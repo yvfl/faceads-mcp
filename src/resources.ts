@@ -13,8 +13,61 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { loadAllDocuments, loadMarkdownFile, getDocsPath, DocumentInfo } from './utils/fileLoader.js';
 import * as path from 'path';
+import * as fs from 'fs';
+import { fileURLToPath } from 'url';
 
 const URI_SCHEME = 'fb-marketing-docs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Guias curados (não scrapados) que ficam no root do pacote
+type GuideResource = {
+  slug: string;
+  filename: string;
+  name: string;
+  description: string;
+};
+
+const GUIDES: GuideResource[] = [
+  {
+    slug: 'skill',
+    filename: 'SKILL.md',
+    name: 'SKILL — Guia do gestor de tráfego',
+    description: 'Instruções de skill para agentes IA usarem o MCP como gestor de tráfego.',
+  },
+  {
+    slug: 'playbook',
+    filename: 'PLAYBOOK.md',
+    name: 'PLAYBOOK — Regras de otimização',
+    description: 'Regras de negócio, thresholds e fluxos de diagnóstico/otimização.',
+  },
+  {
+    slug: 'andromeda',
+    filename: 'ANDROMEDA.md',
+    name: 'ANDROMEDA — Guia Meta Andromeda',
+    description: 'Guia oficial Meta Andromeda — estratégia + referências técnicas da API.',
+  },
+];
+
+function getProjectRoot(): string {
+  // Quando rodando do build local (dist/) ou instalado via npm (node_modules/fb-marketing-mcp/dist/),
+  // os .md de guias ficam um nível acima de dist/.
+  return path.resolve(__dirname, '..');
+}
+
+function readGuide(slug: string): string | null {
+  const guide = GUIDES.find((g) => g.slug === slug);
+  if (!guide) return null;
+
+  const filePath = path.join(getProjectRoot(), guide.filename);
+  if (!fs.existsSync(filePath)) return null;
+
+  try {
+    return fs.readFileSync(filePath, 'utf-8');
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Converte um documento para formato de resource
@@ -33,56 +86,74 @@ function documentToResource(doc: DocumentInfo): {
   };
 }
 
-/**
- * Extrai o caminho do arquivo de uma URI
- */
-function extractPathFromUri(uri: string): string | null {
-  const prefix = `${URI_SCHEME}://docs/`;
-  if (uri.startsWith(prefix)) {
-    return uri.substring(prefix.length);
+type UriResolution =
+  | { kind: 'doc'; relativePath: string }
+  | { kind: 'guide'; slug: string }
+  | { kind: 'unknown' };
+
+function resolveUri(uri: string): UriResolution {
+  const docPrefix = `${URI_SCHEME}://docs/`;
+  if (uri.startsWith(docPrefix)) {
+    return { kind: 'doc', relativePath: uri.substring(docPrefix.length) };
   }
-  return null;
+
+  const guidePrefix = `${URI_SCHEME}://guides/`;
+  if (uri.startsWith(guidePrefix)) {
+    return { kind: 'guide', slug: uri.substring(guidePrefix.length) };
+  }
+
+  return { kind: 'unknown' };
 }
 
 /**
  * Registra handlers de resources no servidor
  */
 export function registerResourceHandlers(server: Server): void {
-  // Handler para listar recursos disponíveis
+  // Handler para listar recursos disponíveis (docs scrapados + guias curados)
   server.setRequestHandler(ListResourcesRequestSchema, async () => {
     const documents = loadAllDocuments();
+    const docResources = documents.map(documentToResource);
 
-    const resources = documents.map(documentToResource);
+    const guideResources = GUIDES.map((g) => ({
+      uri: `${URI_SCHEME}://guides/${g.slug}`,
+      name: g.name,
+      description: g.description,
+      mimeType: 'text/markdown',
+    }));
 
-    return { resources };
+    return { resources: [...guideResources, ...docResources] };
   });
 
   // Handler para ler um recurso específico
   server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
     const { uri } = request.params;
+    const resolved = resolveUri(uri);
 
-    const relativePath = extractPathFromUri(uri);
-    if (!relativePath) {
-      throw new Error(`URI inválida: ${uri}. Use o formato: ${URI_SCHEME}://docs/{caminho}`);
+    if (resolved.kind === 'doc') {
+      const docsPath = getDocsPath();
+      const fullPath = path.join(docsPath, resolved.relativePath);
+      const doc = loadMarkdownFile(fullPath);
+      if (!doc) {
+        throw new Error(`Documento não encontrado: ${resolved.relativePath}`);
+      }
+      return {
+        contents: [{ uri, mimeType: 'text/markdown', text: doc.content }],
+      };
     }
 
-    const docsPath = getDocsPath();
-    const fullPath = path.join(docsPath, relativePath);
-
-    const doc = loadMarkdownFile(fullPath);
-    if (!doc) {
-      throw new Error(`Documento não encontrado: ${relativePath}`);
+    if (resolved.kind === 'guide') {
+      const content = readGuide(resolved.slug);
+      if (content === null) {
+        throw new Error(`Guia não encontrado: ${resolved.slug}`);
+      }
+      return {
+        contents: [{ uri, mimeType: 'text/markdown', text: content }],
+      };
     }
 
-    return {
-      contents: [
-        {
-          uri,
-          mimeType: 'text/markdown',
-          text: doc.content,
-        },
-      ],
-    };
+    throw new Error(
+      `URI inválida: ${uri}. Use ${URI_SCHEME}://docs/{caminho} ou ${URI_SCHEME}://guides/{skill|playbook|andromeda}`
+    );
   });
 
   // Handler para templates de recursos
@@ -91,8 +162,14 @@ export function registerResourceHandlers(server: Server): void {
       resourceTemplates: [
         {
           uriTemplate: `${URI_SCHEME}://docs/{path}`,
-          name: 'Documento de documentação',
-          description: 'Acessa um documento específico da documentação da Facebook Marketing API',
+          name: 'Documento da Marketing API',
+          description: 'Acessa um documento específico da documentação scrapada de developers.facebook.com',
+          mimeType: 'text/markdown',
+        },
+        {
+          uriTemplate: `${URI_SCHEME}://guides/{slug}`,
+          name: 'Guia curado do projeto',
+          description: 'Acessa um guia curado do projeto (skill, playbook, andromeda)',
           mimeType: 'text/markdown',
         },
       ],
