@@ -117,7 +117,7 @@ async function extractContent(page) {
 // ============================================
 
 function urlToFilePath(urlPath) {
-  let cleanPath = urlPath.replace('/docs/marketing-api', '').replace(/^\//, '');
+  let cleanPath = urlPath.replace('/documentation/ads-commerce/marketing-api', '').replace(/^\//, '');
   
   if (!cleanPath) return 'index.md';
   

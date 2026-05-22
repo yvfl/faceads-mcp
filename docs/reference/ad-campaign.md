@@ -1,113 +1,9129 @@
 ---
-title: "Graph API Referência v24.0: Ad Set"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign"
-scraped_at: "2026-02-01T14:05:21.672Z"
+title: "Conjunto de anúncios | Documentação do desenvolvedor"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign"
+scraped_at: "2026-05-22T02:59:26.125Z"
 ---
 
-Versão Graph API
+                                             
 
-[v24.0](#)
+[![Logotipo Nav](https://static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg)](https://developers.facebook.com/)
 
-# Ad Set
+Desenvolva conosco
 
-[](#)
+[Documentos](/docs/)
 
-Beginning September 2, 2025, we will start to roll out more proactive restrictions on custom audiences and custom conversions that may suggest information not permitted under [our terms](https://www.facebook.com/legal/terms/businesstools?_rdr). For example, any custom audience or custom conversions suggesting specific health conditions (e.g., "arthritis", "diabetes") or financial status (e.g., "credit score", "high income") will be flagged and prevented from being used to run ad campaigns.
+[Blog](/blog/)
 
-**What these restrictions mean for your campaigns:**
+Recursos
 
--   You won’t be able to use flagged custom audiences or custom conversions when creating new campaigns.
--   If you have an active campaign using flagged custom audiences or custom conversions, you should promptly review and resolve the issues by following the resolution steps to avoid delivery and performance issues.
+Centrais para desenvolvedores
 
-**For API developers:**
+[Login](https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2Fdocumentation%2Fads-commerce%2Fmarketing-api%2Freference%2Fad-campaign)
 
--   Starting September 2, 2025, if an ad set contains one or more flagged custom audiences and custom conversions, the [`issues_info` list](/docs/marketing-api/reference/ad-campaign#Reading) will be populated with one issue per flagged items.
--   Creation and editing of ad sets that contain flagged custom audiences and custom conversions will not be blocked, but campaign delivery and performance may be impacted unless the flags are resolved.
+Anúncios e comércio
 
-More information on this update and how to resolve flagged custom audiences can be found [here](https://www.facebook.com/business/help/1055828013359808), while information for resolving flagged custom conversions is available [here](https://www.facebook.com/business/help/2455915321411996).
+Anúncios e comércio
 
-An ad set is a group of ads that share the same daily or lifetime budget, schedule, bid type, bid info, and targeting data. Ad sets enable you to group ads according to your criteria, and you can retrieve the ad-related statistics that apply to a set. See [Optimized CPM](/docs/marketing-api/optimizedcpm) and [Promoted Object](/docs/marketing-api/reference/ad-campaign/promoted-object).
+[
 
-For example, create an ad set with a daily budget:
+Visão geral
 
-```
+
+
+](/documentation/ads-commerce)
+
+[
+
+API de Marketing
+
+
+
+](#)
+
+[
+
+Visão geral da API de Marketing
+
+
+
+](/documentation/ads-commerce/marketing-api)
+
+[
+
+Sobre a API de Marketing
+
+
+
+](#)
+
+[
+
+Como funciona
+
+
+
+](/documentation/ads-commerce/marketing-api/overview)
+
+[
+
+Controle de versões
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/versioning)
+
+[
+
+Limitação de volume
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/rate-limiting)
+
+[
+
+Opções de processamento de dados
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/data-processing-options)
+
+[
+
+Como começar a usar a API de Marketing
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started)
+
+[
+
+Autorização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/authorization)
+
+[
+
+Autenticação
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/authentication)
+
+[
+
+Guias de criação de anúncios
+
+
+
+](#)
+
+[
+
+Criação básica de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation)
+
+[
+
+Criar uma campanha de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
+
+[
+
+Criar um conjunto de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-set)
+
+[
+
+Criar um criativo do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-creative)
+
+[
+
+Criar um anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad)
+
+[
+
+Gerenciar campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/manage-campaigns)
+
+[
+
+Desempenho e Otimização
+
+
+
+](#)
+
+[
+
+Noções básicas de otimização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics)
+
+[
+
+Monitoramento e análises
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics/monitoring-and-analytics)
+
+[
+
+Dicas de otimização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics/optimization-tips)
+
+[
+
+Criativo do anúncio
+
+
+
+](#)
+
+[
+
+Introdução aos criativos de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/creative)
+
+[
+
+Anúncios em vídeo e Anúncios em carrossel
+
+
+
+](#)
+
+[
+
+Vídeo e Carrossel
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/videoads)
+
+[
+
+Anúncios em vídeo do Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/videoads/fbvideoads)
+
+[
+
+Experiências Instantâneas
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instant-experiences)
+
+[
+
+Anúncios de coleção
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/collection-ads)
+
+[
+
+Anúncios de app
+
+
+
+](/documentation/ads-commerce/marketing-api/mobile-app-ads)
+
+[
+
+Guias de anúncios de lead
+
+
+
+](#)
+
+[
+
+Anúncios de cadastro
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads)
+
+[
+
+Criação
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/create)
+
+[
+
+Recursos de qualidade
+
+
+
+](/documentation/ads-commerce/marketing-api/lead-ads/enable-quality-features)
+
+[
+
+Recuperação
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving)
+
+[
+
+Teste e solução de problemas
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/testing-troubleshooting)
+
+[
+
+Anúncios de catálogo Advantage+ para geração de leads
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads-for-leadgen)
+
+[
+
+Integração de CRM
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration)
+
+[
+
+Guias de anúncios do Instagram
+
+
+
+](#)
+
+[
+
+API de Anúncios do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instagramads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instagramads/get-started)
+
+[
+
+Configuração e Gerenciamento
+
+
+
+](#)
+
+[
+
+Personalizações
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides)
+
+[
+
+Configurar contas do Instagram no Gerenciador de Negócios
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/ig-accounts-with-business-manager)
+
+[
+
+Configurar contas do Instagram com Páginas
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account)
+
+[
+
+Anúncios com posicionamentos mistos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/mixed-placements-ads)
+
+[
+
+Adicionar chamada para ação
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/call-to-action)
+
+[
+
+Obter uma prévia do anúncio
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/get-ad-preview)
+
+[
+
+Obter insights sobre anúncios
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/get-ad-insights)
+
+[
+
+Usar posts como anúncios do Instagram
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads)
+
+[
+
+Anúncios de catálogo Advantage+ no Instagram
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/advantage-catalog-ads)
+
+[
+
+Anúncios em carrossel
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/carousel-ads)
+
+[
+
+Anúncios com lembrete
+
+
+
+](/documentation/ads-commerce/instagram/marketing-api/guides/reminder-ads)
+
+[
+
+Moderação de posts
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/post-moderation)
+
+[
+
+Usar tags de URL para rastreamento
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/url-tags-for-tracking)
+
+[
+
+Personalizar stories
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/customize-stories)
+
+[
+
+Adicionar elementos interativos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/add-interactive-elements)
+
+[
+
+Requisitos
+
+
+
+](#)
+
+[
+
+Guias de requisitos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/requirements)
+
+[
+
+Requisitos de mídia
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/reference/media-requirements)
+
+[
+
+Requisitos de dados e chamada para ação
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/reference/data-cta-requirements)
+
+[
+
+Guias de anúncios no Threads
+
+
+
+](#)
+
+[
+
+Anúncios no Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Criação de anúncios no Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation)
+
+[
+
+Anúncios em carrossel
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/carousel-ads)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/advantage-catalog-ads)
+
+[
+
+Anúncios de app
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/app-ads)
+
+[
+
+Usar posts como anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/use-posts-as-ads)
+
+[
+
+Moderação de respostas
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/reply-moderation)
+
+[
+
+Insights sobre anúncios do Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/insights)
+
+[
+
+Guias de anúncios de mensagem
+
+
+
+](#)
+
+[
+
+Anúncios de mensagem
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads)
+
+[
+
+Clique para o Messenger
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-messenger)
+
+[
+
+Clique para o Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-instagram)
+
+[
+
+Clique para o WhatsApp
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
+
+[
+
+Vários destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-multidestination)
+
+[
+
+Anúncios de clique para mensagem no site
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/website-ads-click-to-message)
+
+[
+
+Anúncios multimídia
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/multi-media-ads)
+
+[
+
+Anúncios em parceria
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads)
+
+[
+
+Permissões do parceiro
+
+
+
+](#)
+
+[
+
+Permissões no nível do post
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning)
+
+[
+
+Permissões no nível da conta
+
+
+
+](#)
+
+[
+
+Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/account-level-permissioning)
+
+[
+
+Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/fb-account-level-permissioning)
+
+[
+
+Criação de anúncios em parceria
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation)
+
+[
+
+Anúncios em parceria do Instagram
+
+
+
+](#)
+
+[
+
+Turbinar mídia existente do Instagram como anúncios em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/boost-existing-post)
+
+[
+
+Anúncios em parceria do Instagram com um novo criativo de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/use-new-creative)
+
+[
+
+Configurações compatíveis com anúncios em parceria
+
+
+
+](#)
+
+[
+
+Configurações compatíveis
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations)
+
+[
+
+Personalização de ativos de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/placement-asset-customization)
+
+[
+
+Criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/advantage-creative)
+
+[
+
+Destinos de clique para mensagem
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/click-to-message-destinations)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/advantage-catalog-ads)
+
+[
+
+Anúncios de depoimento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/testimonial-ads)
+
+[
+
+Anúncios de geração de leads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/lead-ads)
+
+[
+
+Anúncios em parceria do Facebook
+
+
+
+](#)
+
+[
+
+Turbinar posts existentes do Facebook como anúncios em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/boost-existing-fb-post)
+
+[
+
+Anúncios em parceria do Facebook com um novo criativo de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/new-fb-creative)
+
+[
+
+Códigos de anúncio em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes)
+
+[
+
+Conteúdo de marca
+
+
+
+](#)
+
+[
+
+Criar conteúdo de marca
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/branded-content)
+
+[
+
+Gerenciar permissões de conteúdo de marca
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/branded-content-permissions)
+
+[
+
+Anúncios locais e de evento
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/event-ads)
+
+[
+
+Campanhas Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-campaigns)
+
+[
+
+Guias de campanhas de compras Advantage+
+
+
+
+](#)
+
+[
+
+API de Campanha de Compras Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns)
+
+[
+
+Otimização para conversão entre canais
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns/cross-channel-conversion)
+
+[
+
+Parâmetros de URL do tipo de público
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns/audience-type-url-parameters)
+
+[
+
+Anúncios das Lojas
+
+
+
+](/documentation/ads-commerce/marketing-api/shops-ads)
+
+[
+
+Guias de especificações do feed de ativos
+
+
+
+](#)
+
+[
+
+Especificação do feed de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec)
+
+[
+
+Opções do feed de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/options)
+
+[
+
+Criativo dinâmico
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/dynamic-creative)
+
+[
+
+Regras de personalização
+
+
+
+](#)
+
+[
+
+Regras de personalização de ativo
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/asset-customization-rules)
+
+[
+
+Personalização de ativos de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/dynamic-creative/placement-asset-customization)
+
+[
+
+Anúncios em vários idiomas
+
+
+
+](/documentation/ads-commerce/marketing-api/multi-language-ads)
+
+[
+
+Informações
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/insights)
+
+[
+
+Guias de anúncios de catálogo Advantage+
+
+
+
+](#)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/get-started)
+
+[
+
+Anúncios de catálogo Advantage+ para celular
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/mobile-apps)
+
+[
+
+Campanhas de app Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/advantage-app-campaigns)
+
+[
+
+Permitir guias em vídeo de produtos
+
+
+
+](#)
+
+[
+
+Permitir vídeo de produto
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/allow-product-video)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/allow-product-video/faq)
+
+[
+
+Imagens com proporção de vários aspectos
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/multi-ratio-images)
+
+[
+
+Criativo Advantage+ para catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-creative-for-catalog)
+
+[
+
+Guias de anúncios de imóveis
+
+
+
+](#)
+
+[
+
+Anúncios de imóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/get-started)
+
+[
+
+Públicos e Gerenciamento
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/guides)
+
+[
+
+Criar público
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/audience)
+
+[
+
+Gerenciamento de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/ads-management)
+
+[
+
+Guias de anúncios de viagem
+
+
+
+](#)
+
+[
+
+Anúncios de viagem
+
+
+
+](/documentation/ads-commerce/marketing-api/travel-ads)
+
+[
+
+Anúncios de viagem – Gerenciamento de público
+
+
+
+](/documentation/ads-commerce/marketing-api/travel-ads/audience-management)
+
+[
+
+Guias de anúncios de hotel
+
+
+
+](#)
+
+[
+
+Anúncios de hotel
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads)
+
+[
+
+Anúncios de hotel – Catálogo e Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/catalog)
+
+[
+
+Anúncios de hotel – Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/events)
+
+[
+
+Anúncios de hotel – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/template-tags)
+
+[
+
+Anúncios de hotel – Preços específicos para datas
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/dynamic-pricing)
+
+[
+
+Guias de anúncios de voo
+
+
+
+](#)
+
+[
+
+Anúncios de voo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads)
+
+[
+
+Catálogo de anúncios de voo e Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/catalog)
+
+[
+
+Eventos de voo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/events)
+
+[
+
+Anúncios de voo – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/template-tags)
+
+[
+
+Guias de anúncios de destino
+
+
+
+](#)
+
+[
+
+Anúncios de destino
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads)
+
+[
+
+Catálogo de destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/catalog)
+
+[
+
+Eventos de destino
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/events)
+
+[
+
+Anúncios de destino – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/template-tags)
+
+[
+
+Guias de anúncios de automóveis
+
+
+
+](#)
+
+[
+
+Anúncios de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/overview)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/get-started)
+
+[
+
+Gerenciamento de anúncios de automóveis
+
+
+
+](#)
+
+[
+
+Configurações comuns
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides)
+
+[
+
+Anúncios de inventário de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/aia)
+
+[
+
+Anúncios de modelos de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/aoa)
+
+[
+
+Catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/catalog)
+
+[
+
+Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/events)
+
+[
+
+Gerenciamento de público
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/audience-mgmt)
+
+[
+
+Gerenciamento de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/ads-mgmt)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/reference)
+
+[
+
+Anúncios de catálogo Advantage+ com destino no Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/on-facebook-destination)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq)
+
+[
+
+Guias do criativo Advantage+
+
+
+
+](#)
+
+[
+
+Criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started)
+
+[
+
+Adicionar links de site
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative/add-site-links)
+
+[
+
+Extensões de produto para criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/product-extensions)
+
+[
+
+Aprimoramentos padrão para criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/standard-enhancements)
+
+[
+
+API de Prévia para criativos Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/creative-preview)
+
+[
+
+Anúncios omnichannel
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/omnichannel-ads)
+
+[
+
+Recursos de IA generativa
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/generative-ai-features)
+
+[
+
+Guias de Anúncios Colaborativos
+
+
+
+](#)
+
+[
+
+Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads)
+
+[
+
+Guias de anúncios de parceiros gerenciados
+
+
+
+](#)
+
+[
+
+Anúncios de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads)
+
+[
+
+Integração
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/integration)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Guia da API
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide)
+
+[
+
+Pré-requisitos e usuários do sistema
+
+
+
+](#)
+
+[
+
+Pré-requisitos
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites)
+
+[
+
+Criar usuário administrador do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/create-system-user)
+
+[
+
+Atribuir permissões a usuários do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/assign-permissions-to-system-user)
+
+[
+
+Gerar token de acesso para usuário do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/generate-access-token-system-user)
+
+[
+
+Guias de gestão de vendedores
+
+
+
+](#)
+
+[
+
+Gestão de vendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller)
+
+[
+
+Verificar qualificação de vendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/eligibility)
+
+[
+
+Integrar um vendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/onboarding)
+
+[
+
+Excluir um vendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/deletion)
+
+[
+
+Guias de gerenciamento de anúncios de parceiros
+
+
+
+](#)
+
+[
+
+Gerenciamento de anúncios de parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/mpa-ads)
+
+[
+
+Guia do usuário sobre a API Assíncrona
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/async-api-user-guide)
+
+[
+
+Guia para gerenciamento de erros
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/error-handling-guide)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/reference)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/faq)
+
+[
+
+Opções Premium do parceiro
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/partner-premium-options)
+
+[
+
+Anúncios com vários anunciantes
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/multi-advertiser-ads)
+
+[
+
+Anúncios no Reels
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/reels-ads)
+
+[
+
+Guias de anúncios com ligação telefônica
+
+
+
+](#)
+
+[
+
+Anúncios com ligação telefônica
+
+
+
+](/documentation/ads-commerce/marketing-api/call-ads)
+
+[
+
+Recurso de retorno de ligação
+
+
+
+](/documentation/ads-commerce/marketing-api/call-ads/callback-feature)
+
+[
+
+Formato de anúncio flexível
+
+
+
+](/documentation/ads-commerce/marketing-api/flexible-ad-format)
+
+[
+
+Automação de formato
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/format-automation)
+
+[
+
+Guias de lances
+
+
+
+](#)
+
+[
+
+Lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding)
+
+[
+
+Orçamento e Estratégia
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview)
+
+[
+
+Orçamentos
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/budgets)
+
+[
+
+Estratégias de lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy)
+
+[
+
+Eventos de cobrança
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/billing-events)
+
+[
+
+Regularidade e programação
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling)
+
+[
+
+Lances e Otimização
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides)
+
+[
+
+Orçamento de campanha Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/advantage-campaign-budget)
+
+[
+
+Compartilhamento do orçamento do conjunto de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing)
+
+[
+
+Anúncios de custo por mil otimizado
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/optimized-cost-per-mille)
+
+[
+
+Anúncios com custo por ação
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/cost-per-action-ads)
+
+[
+
+Reserva
+
+
+
+](/documentation/ads-commerce/marketing-api/reservation)
+
+[
+
+Multiplicadores de lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding-and-optimization/bid-multiplier)
+
+[
+
+Otimização para conversão entre canais
+
+
+
+](/documentation/ads-commerce/ccco)
+
+[
+
+Regras de valor
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/value-rules)
+
+[
+
+Guias sobre o mecanismo de regras de anúncios
+
+
+
+](#)
+
+[
+
+Mecanismo de regras de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules)
+
+[
+
+Especificações de regras de anúncios
+
+
+
+](#)
+
+[
+
+Especificações
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/ad-rules-specs)
+
+[
+
+Especificação de avaliação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/evaluation-spec)
+
+[
+
+Especificação de execução
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/execution-spec)
+
+[
+
+Especificação de alteração
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/change-spec)
+
+[
+
+Regras baseadas em gatilho
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/trigger-based-rules)
+
+[
+
+Regras baseadas em programação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/scheduled-based-rules)
+
+[
+
+Programação avançada
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/advanced-scheduling)
+
+[
+
+Filtros de especificações de avaliação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/evaluation-spec-filters)
+
+[
+
+Reequilibrar o orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/rebalance-budget)
+
+[
+
+Regras de anúncio de ROAS
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/roas-ad-rules)
+
+[
+
+Chamadas de API
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/api-calls)
+
+[
+
+Guias de público
+
+
+
+](#)
+
+[
+
+Públicos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/overview)
+
+[
+
+Públicos personalizados de arquivo de cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/custom-audiences)
+
+[
+
+Regras de público
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/audience-rules)
+
+[
+
+Públicos Semelhantes
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/lookalike-audiences)
+
+[
+
+Semelhantes com base em valor
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/value-based-lookalike-audiences)
+
+[
+
+Públicos personalizados para engajamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/engagement-custom-audiences)
+
+[
+
+Públicos personalizados do app para celular
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/mobile-app-custom-audiences)
+
+[
+
+Públicos personalizados do site
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences)
+
+[
+
+Públicos personalizados offline
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/offline-custom-audiences)
+
+[
+
+Públicos dinâmicos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/dynamic-product-audiences)
+
+[
+
+Anúncios do Audience Network
+
+
+
+](/documentation/ads-commerce/marketing-api/audience-network)
+
+[
+
+API de Estimativa de Alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/reach-estimate)
+
+[
+
+Categoria de anúncio especial
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/special-ad-category)
+
+[
+
+Guias de direcionamento
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference)
+
+[
+
+Direcionamento básico
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting)
+
+[
+
+Direcionamento avançado
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/advanced-targeting)
+
+[
+
+Direcionamento de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/placement-targeting)
+
+[
+
+Pesquisa de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-search)
+
+[
+
+Direcionamento detalhado
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/detailed-targeting)
+
+[
+
+Descrição de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-description)
+
+[
+
+Guias de direcionamento Advantage
+
+
+
+](#)
+
+[
+
+Direcionamento Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/advantage-targeting)
+
+[
+
+Público Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience)
+
+[
+
+Direcionamento detalhado Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-detailed-targeting)
+
+[
+
+Semelhante Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-lookalike)
+
+[
+
+Público personalizado Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-custom-audience)
+
+[
+
+Direcionamento flexível
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/flexible-targeting)
+
+[
+
+Termos de direcionamento que se tornaram obsoletos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/deprecated-targeting-terms)
+
+[
+
+Restrições de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-restrictions)
+
+[
+
+Estimativa de resultados diários
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/estimated-daily-results)
+
+[
+
+Termos de Serviço para Públicos Personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/custom-audience-terms-of-service)
+
+[
+
+API de Insights
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/insights)
+
+[
+
+Detalhamentos
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/breakdowns)
+
+[
+
+Limites e Melhores práticas
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/best-practices)
+
+[
+
+Especificações de rastreamento e de conversão
+
+
+
+](/documentation/ads-commerce/marketing-api/tracking-specs)
+
+[
+
+Marketing mix modeling
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/marketing-mix-modeling)
+
+[
+
+Mensuração de Conversion Lift
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lift-studies)
+
+[
+
+Testes A/B
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/split-testing)
+
+[
+
+Volume de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/insights-api/ads-volume)
+
+[
+
+API de Eventos do App
+
+
+
+](/documentation/ads-commerce/marketing-api/app-event-api)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/error-codes)
+
+[
+
+Guias de adequação e segurança para marcas
+
+
+
+](#)
+
+[
+
+Adequação e segurança para marcas
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability)
+
+[
+
+Configuração da integração
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/brand-safety-partners)
+
+[
+
+API de Listas de Bloqueio de Publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/block-list)
+
+[
+
+API de Listas de Permissão de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-allow-lists)
+
+[
+
+API de Listas de Bloqueio de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-block-lists)
+
+[
+
+API de Relatórios de Veiculação de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-delivery-report)
+
+[
+
+API de Verificação do Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/feed-verification)
+
+[
+
+API de Relatórios de Veiculação de Publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/publisher-delivery-report)
+
+[
+
+API de Passback
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/passback-api)
+
+[
+
+API de Listas de Publishers Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/publisher-list)
+
+[
+
+Boas práticas e Recomendações
+
+
+
+](#)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices)
+
+[
+
+Recomendações para o desempenho de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/performance-recommendations)
+
+[
+
+Guia de configuração omni ideal
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices/omni-optimal-setup-guide)
+
+[
+
+Gerenciar o status de seu objeto de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices/manage-your-ad-object-status)
+
+[
+
+Solicitações em lote e assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/asyncrequests)
+
+[
+
+Pós-processamento para criação de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/using-the-api/post-processing)
+
+[
+
+Solução de problemas
+
+
+
+](#)
+
+[
+
+Solução de erros
+
+
+
+](/documentation/ads-commerce/marketing-api/troubleshooting)
+
+[
+
+Códigos de erro
+
+
+
+](#)
+
+[
+
+Códigos de erro padrão
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference)
+
+[
+
+Códigos de erro do iOS 14
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference/ios-14-error-codes)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/using-the-api/faq)
+
+[
+
+Registros de alterações de versão
+
+
+
+](#)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog)
+
+[
+
+Versões
+
+
+
+](#)
+
+[
+
+Lista de versões
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/versions)
+
+[
+
+v25.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version25.0)
+
+[
+
 v24.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version24.0)
+
+[
+
+v23.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version23.0)
+
+[
+
+v22.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version22.0)
+
+[
+
+v21.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version21.0)
+
+[
+
+v20.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version20.0)
+
+[
+
+v19.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version19.0)
+
+[
+
+v18.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version18.0)
+
+[
+
+Índice de alterações fora de ciclo
+
+
+
+](#)
+
+[
+
+2023
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2023)
+
+[
+
+2024
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2024)
+
+[
+
+2025
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2025)
+
+[
+
+2026
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2026)
+
+[
+
+Alterações fora de ciclo
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes)
+
+[
+
+API de Conversões
+
+
+
+](#)
+
+[
+
+Visão geral da API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/get-started)
+
+[
+
+Como usar a API
+
+
+
+](/documentation/ads-commerce/conversions-api/using-the-api)
+
+[
+
+Verificar a configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/verifying-setup)
+
+[
+
+Parâmetros
+
+
+
+](#)
+
+[
+
+Parâmetros
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters)
+
+[
+
+Parâmetros do corpo principal
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/main-body)
+
+[
+
+Parâmetros de evento do servidor
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/server-event)
+
+[
+
+Parâmetros de informações do cliente
+
+
+
+](#)
+
+[
+
+Parâmetros de informações do cliente
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters)
+
+[
+
+Identificação externa
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/external-id)
+
+[
+
+Parâmetros fbp e fbc
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/fbp-and-fbc)
+
+[
+
+Parâmetros padrão
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/custom-data)
+
+[
+
+Parâmetros de dados do app
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/app-data)
+
+[
+
+Dados do evento original
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/original-event)
+
+[
+
+Biblioteca do Configurador de Parâmetros
+
+
+
+](#)
+
+[
+
+Biblioteca do Configurador de Parâmetros
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library/get-started)
+
+[
+
+Fluxo de trabalho e exemplos
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library/workflow-and-examples)
+
+[
+
+API de Conversões para eventos do app
+
+
+
+](/documentation/ads-commerce/conversions-api/app-events)
+
+[
+
+API de Conversões para eventos offline
+
+
+
+](/documentation/ads-commerce/conversions-api/offline-events)
+
+[
+
+API de Conversões para Business Messaging
+
+
+
+](/documentation/ads-commerce/conversions-api/business-messaging)
+
+[
+
+Integração de leads de conversão
+
+
+
+](#)
+
+[
+
+Integração de leads de conversão
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration)
+
+[
+
+1: Conectar seu CRM para baixar leads
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads)
+
+[
+
+2: Introdução à integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/2-getting-started-with-integration)
+
+[
+
+3: Implementação do desenvolvedor
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/3-implementing-the-crm-integration)
+
+[
+
+3: Implementação do Zapier
+
+
+
+](#)
+
+[
+
+3: Implementação do Zapier
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier)
+
+[
+
+Pré-requisitos
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/prerequisites)
+
+[
+
+Etapa 1: implementar a integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/step-1-implement-integration)
+
+[
+
+Etapa 2: verificar integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/step-2-verify-integration)
+
+[
+
+4: Verificar seus dados
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/4-verify-your-data)
+
+[
+
+5: Configurar seu funil de vendas
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/5-configure-your-sales-funnel)
+
+[
+
+6\. Acompanhar as etapas
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/6-follow-up-steps)
+
+[
+
+Especificação da carga
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/payload-specification)
+
+[
+
+Encontrar o ID de lead
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/how-to-find-the-lead-id)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/faq)
+
+[
+
+Dataset Quality API
+
+
+
+](#)
+
+[
+
+Dataset Quality API
+
+
+
+](/documentation/ads-commerce/conversions-api/dataset-quality-api)
+
+[
+
+Dataset Quality API para eventos offline
+
+
+
+](/documentation/ads-commerce/conversions-api/dataset-quality-api/offline-events)
+
+[
+
+Como lidar com eventos duplicados
+
+
+
+](/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events)
+
+[
+
+Guias
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/conversions-api/guides)
+
+[
+
+Implementação de ponta a ponta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation)
+
+[
+
+API de Conversões como uma plataforma
+
+
+
+](/documentation/ads-commerce/conversions-api/set-up-conversions-api-as-a-platform)
+
+[
+
+Integração do Zapier
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/zapier-integration)
+
+[
+
+API de Conversões para o Gerenciador de tags do Google
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gtm-server-side)
+
+[
+
+API de Conversões para CRM para plataformas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/conversions-api-crm-for-platforms)
+
+[
+
+Configurar a API de Conversões com webhooks do Salesforce
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/salesforce-webhooks)
+
+[
+
+Recursos do SDK de Negócios para a API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/business-sdk-features)
+
+[
+
+Orientação de integração: otimização para valor
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/value-optimization)
+
+[
+
+Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/configuration)
+
+[
+
+Guia de configuração
+
+
+
+](#)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/setup)
+
+[
+
+Guia de configuração de DNS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/setup/dns-setup-guide)
+
+[
+
+Gerenciamento pós-configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/post-setup-management)
+
+[
+
+Suporte à API de eventos que não são do servidor web
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/non-web-server-events)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/upload-events)
+
+[
+
+Informações sobre a integridade do sistema
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/telemetry)
+
+[
+
+Aprimorar eventos com dados de correspondência avançada
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/enhance-events-advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook na API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/include-facebook-login-data)
+
+[
+
+Ferramentas de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/troubleshooting)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/troubleshooting-guide)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/uninstall)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/changelog)
+
+[
+
+Conversions API Gateway: AWS App Runner
+
+
+
+](#)
+
+[
+
+Conversions API Gateway: AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/setup-guide)
+
+[
+
+Arquitetura
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/architecture)
+
+[
+
+Monitoramento de custos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/cost-monitoring)
+
+[
+
+Configuração de domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/custom-domain-setup)
+
+[
+
+Controle de escala
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/scaling-control)
+
+[
+
+Atualizações automáticas e manuais
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/updates)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/uninstallation)
+
+[
+
+Conversions API Gateway para várias contas
+
+
+
+](#)
+
+[
+
+Conversions API Gateway para várias contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts)
+
+[
+
+Integração de host: AWS EKS
+
+
+
+](#)
+
+[
+
+Integração de host: AWS EKS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Configurar uma conta de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/configure-host-account)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Configurar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/set-up-domain)
+
+[
+
+Integração de host: AWS App Runner
+
+
+
+](#)
+
+[
+
+Integração de host: AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Configurar uma conta de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/configure-host-account)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Configurar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/set-up-domain)
+
+[
+
+Integração de host: GCP
+
+
+
+](#)
+
+[
+
+Integração de host: GCP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Criar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/set-up-domain)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Definir limites de escala automática
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/auto-scaling-limits)
+
+[
+
+Gerenciamento de host
+
+
+
+](#)
+
+[
+
+Gerenciamento de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management)
+
+[
+
+Gerenciamento de usuário do host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-user-management)
+
+[
+
+Gerenciar contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-account-management)
+
+[
+
+Configurações de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-settings)
+
+[
+
+Definir a configuração de SMTP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/set-up-smtp)
+
+[
+
+Integração e gerenciamento de contas
+
+
+
+](#)
+
+[
+
+Integração e gerenciamento de contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding)
+
+[
+
+Integração e remoção de contas não gerenciadas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/unmanaged-accounts)
+
+[
+
+Gerenciamento de usuário em contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/account-user-management)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/data-source-management)
+
+[
+
+Gerenciar listas de permissão e de bloqueio de domínios
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/manage-allow-block-lists)
+
+[
+
+Configurar o roteamento de dados para contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/account-data-routing)
+
+[
+
+Arquitetura
+
+
+
+](#)
+
+[
+
+Arquitetura
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture)
+
+[
+
+Arquitetura do AWS EKS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/aws-eks)
+
+[
+
+Arquitetura do AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/aws-app-runner)
+
+[
+
+Arquitetura do GCP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/gcp)
+
+[
+
+Monitorar a configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/monitoring)
+
+[
+
+Agências em potencial: perguntas frequentes
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/agency-faqs)
+
+[
+
+Ferramentas de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/troubleshooting-tools)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/troubleshooting-guide)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/uninstall)
+
+[
+
+Glossário
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/glossary)
+
+[
+
+API do Plano de Controle do Conversions API Gateway para várias contas
+
+
+
+](#)
+
+[
+
+API do Plano de Controle do Conversions API Gateway para várias contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api)
+
+[
+
+Referência
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-management)
+
+[
+
+Gerenciamento de usuários
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/user-management)
+
+[
+
+Gerenciamento do Pixel
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/pixel-management)
+
+[
+
+Configuração do roteamento de dados da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-data-routing)
+
+[
+
+Métricas de evento da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-event-metrics)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/objects)
+
+[
+
+Auxiliar de carga
+
+
+
+](/documentation/ads-commerce/conversions-api/payload-helper)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/conversions-api/best-practices)
+
+[
+
+Solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/support)
+
+[
+
+Conversions API Gateway e Signals Gateway
+
+
+
+](#)
+
+[
+
+Visão geral dos Produtos Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products)
+
+[
+
+Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/setup)
+
+[
+
+Ativação da instância
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/instance-activation)
+
+[
+
+Aprimoramento de eventos com dados adicionais do usuário
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/enhance-events-advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook na API de Conversões
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/include-facebook-login-data)
+
+[
+
+Monitorar a configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/monitoring)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/data-source-management)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/upload-events)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/uninstall)
+
+[
+
+Signals Gateway
+
+
+
+](#)
+
+[
+
+Signals Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/setup)
+
+[
+
+Ativação da instância
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/instance-activation)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/upload-events)
+
+[
+
+Gerenciamento de pipeline
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/pipeline-management)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/data-source-management)
+
+[
+
+Gerenciamento de destinos de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/data-destination-management)
+
+[
+
+Destino de dados personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/custom-data-destination)
+
+[
+
+Filtragem de eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/event-filtering)
+
+[
+
+Central de mensagens
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/message-center)
+
+[
+
+Aba Diagnóstico
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/diagnostics-tab)
+
+[
+
+Plugins
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/plugins)
+
+[
+
+Criação de usuário temporário para depuração
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/temporary-user-for-debugging)
+
+[
+
+Integração do Signals Gateway Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-pixel-onboarding)
+
+[
+
+Configuração do Signals Gateway Pixel no Gerenciador de tags do Google
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/pixel-setup-google-tag-manager)
+
+[
+
+Integração do Signals Gateway SDK
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-sdk-onboarding)
+
+[
+
+Auxiliar do Signals Gateway Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-pixel-helper)
+
+[
+
+Configuração de conexão do Google BigQuery
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/google-bigquery-connection-setup)
+
+[
+
+Público personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/custom-audience)
+
+[
+
+Habilitar domínios CDN
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/enable-cdn)
+
+[
+
+Configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/configuration)
+
+[
+
+Gerenciamento de host
+
+
+
+](#)
+
+[
+
+Gerenciamento de host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management)
+
+[
+
+Gerenciamento pós-configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/post-setup-management)
+
+[
+
+Gerenciamento da conta
+
+
+
+](#)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management)
+
+[
+
+Integração e remoção de contas de host não gerenciadas
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/onboarding-and-offboarding-accounts)
+
+[
+
+Roteamento de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/account-data-routing)
+
+[
+
+Gerenciar listas de bloqueio e de permissão de domínios
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/manage-allow-block-lists)
+
+[
+
+Configurações de host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/host-settings)
+
+[
+
+Gerenciamento de usuário do host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/user-management)
+
+[
+
+Definir a configuração de SMTP
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/set-up-smtp)
+
+[
+
+Definir limites de escala automática
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/auto-scaling-limits)
+
+[
+
+Informações sobre a integridade do sistema
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/system-health-information)
+
+[
+
+Guia de configuração do DNS
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/dns-setup-guide)
+
+[
+
+Pipeline do Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Pipeline do Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline)
+
+[
+
+Correspondência avançada
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline/advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline/include-facebook-login-data)
+
+[
+
+API do Plano de Controle
+
+
+
+](#)
+
+[
+
+API do Plano de Controle
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-management)
+
+[
+
+Gerenciamento de usuários
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/user-management)
+
+[
+
+Gerenciamento do Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/pixel-management)
+
+[
+
+Roteamento de dados da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-data-routing)
+
+[
+
+Métricas de evento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-event-metrics)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/objects)
+
+[
+
+Configurar pipelines de dados
+
+
+
+](#)
+
+[
+
+Configurar pipelines de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines)
+
+[
+
+Pipelines de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-pipelines)
+
+[
+
+Fontes de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-sources)
+
+[
+
+Destinos de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-destinations)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/objects)
+
+[
+
+Integração do GCP
+
+
+
+](#)
+
+[
+
+Integração do GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/host-onboarding)
+
+[
+
+Criar uma instância: agências e parceiros
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/create-instance-agencies-partners)
+
+[
+
+Criar uma instância no Gerenciador de Eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/create-instance-from-events-manager)
+
+[
+
+Arquitetura do GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/architecture)
+
+[
+
+Criar um domínio personalizado para o GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/set-up-domain)
+
+[
+
+Integração do AWS EKS
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-eks)
+
+[
+
+Integração do AWS ECS Express
+
+
+
+](#)
+
+[
+
+Integração do AWS ECS Express
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express)
+
+[
+
+Arquitetura do AWS ECS Express
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/architecture)
+
+[
+
+Configuração de domínio personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/set-up-domain)
+
+[
+
+Monitoramento de custos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/ecs-express-cost-monitoring)
+
+[
+
+Atualizações
+
+
+
+](/documentation/ads-commerce/gateway-products/updates)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/gateway-products/troubleshooting-guide)
+
+[
+
+Enviar eventos usando um servidor
+
+
+
+](/documentation/ads-commerce/gateway-products/non-web-server-events)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/gateway-products/uninstall)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/gateway-products/changelog)
+
+[
+
+Catálogo
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog)
+
+[
+
+Noções básicas do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/overview)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/catalog/get-started)
+
+[
+
+Produtos e serviços compatíveis
+
+
+
+](/documentation/ads-commerce/catalog/get-started/supported-products-services/)
+
+[
+
+Integração de catálogo usando o SDK de Negócios da Meta
+
+
+
+](/documentation/ads-commerce/catalog/get-started/integrate-via-meta-sdk)
+
+[
+
+Guias
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog/guides)
+
+[
+
+Tipos de item do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/catalog-item-types)
+
+[
+
+Gerenciar itens do catálogo
+
+
+
+](#)
+
+[
+
+Gerenciar itens do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items)
+
+[
+
+API de Lote de Catálogo
+
+
+
+](#)
+
+[
+
+API de Lote de Catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items/catalog-batch-api)
+
+[
+
+Migrar para o ponto de extremidade em lote de itens
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items/catalog-batch-api/migrate-to-items-batch)
+
+[
+
+Qualidade do catálogo e dos sinais
+
+
+
+](/documentation/ads-commerce/catalog/guides/cat-signals-quality)
+
+[
+
+Variantes de produto
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-variants)
+
+[
+
+Categorias de produto
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-categories)
+
+[
+
+Deep links de produtos
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-deep-links)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/catalog/guides/inventory)
+
+[
+
+API de Feed
+
+
+
+](/documentation/ads-commerce/catalog/guides/feed-api)
+
+[
+
+Feeds complementares
+
+
+
+](/documentation/ads-commerce/catalog/guides/supplementary-feeds)
+
+[
+
+Programar feeds
+
+
+
+](/documentation/ads-commerce/catalog/guides/scheduled-feeds)
+
+[
+
+API de Diagnóstico
+
+
+
+](/documentation/ads-commerce/catalog/guides/diagnostics-api)
+
+[
+
+Tags de microdados
+
+
+
+](/documentation/ads-commerce/catalog/guides/microdata-tags)
+
+[
+
+Tags de metadados
+
+
+
+](/documentation/ads-commerce/catalog/guides/metadata-tags)
+
+[
+
+Catálogos localizados
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog/guides/localized-catalog)
+
+[
+
+Configuração de catálogo localizado
+
+
+
+](#)
+
+[
+
+Configuração de catálogo localizado
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog/localized-catalog-setup)
+
+[
+
+API de Substituições
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog/localized-catalog-setup/overrides-api)
+
+[
+
+Campos compatíveis com catálogo localizado
+
+
+
+](/documentation/ads-commerce/catalog/guides/localized-catalog/supported-fields)
+
+[
+
+Catálogo localizado para anúncios de catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog-da)
+
+[
+
+Catálogo localizado para o Compras no Instagram
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog-ig)
+
+[
+
+API de Ofertas
+
+
+
+](/documentation/ads-commerce/catalog/guides/offers-api)
+
+[
+
+API de arquivos de feed genéricos
+
+
+
+](/documentation/ads-commerce/catalog/guides/generic-feed-files-api)
+
+[
+
+API de Configurações do Comerciante
+
+
+
+](/documentation/ads-commerce/catalog/guides/commerce-merchant-settings-api)
+
+[
+
+API de Avaliações e Classificações
+
+
+
+](/documentation/ads-commerce/catalog/guides/ratings-and-reviews-api)
+
+[
+
+API de Catálogo de Propriedade da Página
+
+
+
+](/documentation/ads-commerce/catalog/guides/page-owned-product-catalog-api)
+
+[
+
+Referência
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/catalog/reference/)
+
+[
+
+Títulos de mídia
+
+
+
+](#)
+
+[
+
+Títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/)
+
+[
+
+Borda do catálogo de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/product-set-edge)
+
+[
+
+Borda do feed de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/feed-edge)
+
+[
+
+Apps e software
+
+
+
+](#)
+
+[
+
+Apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/)
+
+[
+
+Borda do catálogo de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/product-set-edge)
+
+[
+
+Borda do feed de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/feed-edge)
+
+[
+
+Artigos e publicações
+
+
+
+](#)
+
+[
+
+Artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/)
+
+[
+
+Borda do catálogo de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/product-set-edge)
+
+[
+
+Borda do feed de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/feed-edge)
+
+[
+
+Serviços profissionais
+
+
+
+](#)
+
+[
+
+Serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/)
+
+[
+
+Borda do catálogo de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/product-set-edge)
+
+[
+
+Borda do feed de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/feed-edge)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/catalog/best-practices)
+
+[
+
+Suporte
+
+
+
+](/documentation/ads-commerce/catalog/support)
+
+[
+
+Plataforma de comércio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform)
+
+[
+
+Conceitos
+
+
+
+](#)
+
+[
+
+Conceitos
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts)
+
+[
+
+Experiência do usuário
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/user-experience)
+
+[
+
+Fluxos de pagamento e dados
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/data-exchange)
+
+[
+
+Contas e ativos
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/architecture)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/commerce-platform/get-started)
+
+[
+
+Configuração da integração da API
+
+
+
+](/documentation/ads-commerce/commerce-platform/api-setup)
+
+[
+
+Painel de apps
+
+
+
+](#)
+
+[
+
+Painel de apps
+
+
+
+](/documentation/ads-commerce/commerce-platform/app-dashboard)
+
+[
+
+Integração de vendedores
+
+
+
+](/documentation/ads-commerce/commerce-platform/project-guide)
+
+[
+
+Integração de parceiros
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners)
+
+[
+
+Noções básicas sobre integração de parceiros
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/overview)
+
+[
+
+Integração de integrações
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/onboarding-integration)
+
+[
+
+Integração de catálogos
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/catalog-integration)
+
+[
+
+Criar integração de Ofertas
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/build-offers-integration)
+
+[
+
+Integração de pedidos
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/order-integration)
+
+[
+
+Glossário
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/glossary)
+
+[
+
+Integração da plataforma
+
+
+
+](#)
+
+[
+
+Integração
+
+
+
+](#)
+
+[
+
+Integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding)
+
+[
+
+Integração de integrações para FBE
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/fbe)
+
+[
+
+Integração de redirecionamento do Gerenciador de Comércio
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/cmredirect)
+
+[
+
+Intermediação
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/obo)
+
+[
+
+Elegibilidade da Página para comércio
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/page-elibility)
+
+[
+
+Solução de problemas
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/troubleshooting)
+
+[
+
+Distribuição de comerciantes para MP/IG
+
+
+
+](#)
+
+[
+
+Distribuição de comerciantes para MP/IG
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/distribution)
+
+[
+
+API de Aprovação do Marketplace
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/distribution/MPApprovalAPI)
+
+[
+
+Suporte para comerciantes
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/support)
+
+[
+
+Validar a integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/validation)
+
+[
+
+Esquema do feed de avaliação de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/feed-schema)
+
+[
+
+CSV com esquema de feed
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/feed-schema-csv)
+
+[
+
+Automatizar análise de classificações e avaliações do vendedor
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/automate-seller-analysis)
+
+[
+
+Migrar para a API de Anúncios das Lojas simplificada
+
+
+
+](/documentation/ads-commerce/commerce-platform/migrate-to-simplified-shops-ads-api)
+
+[
+
+Configurar uma URL de finalização da compra
+
+
+
+](/documentation/ads-commerce/commerce-platform/setup-checkout-url)
+
+[
+
+Habilitar assinaturas
+
+
+
+](/documentation/ads-commerce/commerce-platform/enable-subscriptions)
+
+[
+
+Experiência de BOPIS leve com anúncios de Lojas
+
+
+
+](/documentation/ads-commerce/commerce-platform/shops-ads-lightweight-bopis)
+
+[
+
+Experiência de BOPIS completa para anúncios de Lojas
+
+
+
+](/documentation/ads-commerce/commerce-platform/shops-ads-heavyweight-bopis)
+
+[
+
+Catálogo e inventário
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/get-started)
+
+[
+
+Catálogo de produtos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/overview)
+
+[
+
+Campos de catálogo
+
+
+
+](#)
+
+[
+
+Campos de catálogo
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/fields)
+
+[
+
+disabled\_capabilities
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/fields/product-visibility-per-channel)
+
+[
+
+Categorias de produto
+
+
+
+](#)
+
+[
+
+Categorias de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories)
+
+[
+
+Roupas, sapatos e Acessórios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/cloth-access)
+
+[
+
+Decoração de interiores e móveis
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/home)
+
+[
+
+Joias e relógios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/jewelry)
+
+[
+
+Saúde e beleza
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/health-beauty)
+
+[
+
+Eletrônicos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/electronics)
+
+[
+
+Bebês e crianças
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/baby)
+
+[
+
+Mapeamentos de GPC para FPC
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/google-product-category-to-facebook-product-category)
+
+[
+
+Variantes de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/variants)
+
+[
+
+API de Coleções
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/collections)
+
+[
+
+Loja
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/shop)
+
+[
+
+Configurações de comerciante
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/commerce-merchant-settings)
+
+[
+
+Quantidade para venda
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/quantity-to-sell)
+
+[
+
+Referência da API de Feed
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/feed)
+
+[
+
+Feeds complementares
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/supplementary-feeds)
+
+[
+
+Referência da API de Lote
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/batch-api)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/best-practices)
+
+[
+
+Catálogo localizado para o Compras no Instagram
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/localized)
+
+[
+
+Atualizar o catálogo de anúncios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/updating)
+
+[
+
+Gerenciamento de catálogo multiplataforma
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/multiplatform)
+
+[
+
+Feed da Shopify apenas para atualização
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/update-only-feed)
+
+[
+
+Guia de integração do Flexify
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/flexify-integration-guide)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/inventory)
+
+[
+
+Gerenciamento de pedidos
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management)
+
+[
+
+Ciclo de vida do pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-lifecycle)
+
+[
+
+Como usar a API
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/using-api)
+
+[
+
+API de Pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-api)
+
+[
+
+API de Reconhecimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/acknowledgement-api)
+
+[
+
+API de Instantâneo de Pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-snapshot-api)
+
+[
+
+API de Atendimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/fulfillment-api)
+
+[
+
+API de Cancelamento e Reembolso
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/cancellation-refund-api)
+
+[
+
+API de Devoluções
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/returns-api)
+
+[
+
+Referência da API legada
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/legacy-api)
+
+[
+
+Referência da API de Perfil de Envio
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/shipping-profiles-api)
+
+[
+
+Associar perfis de envio a produtos
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/associate-shipping-profiles)
+
+[
+
+Códigos de transportadoras
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/carrier-codes)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/error-codes)
+
+[
+
+Relatórios financeiros
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting)
+
+[
+
+Pagamentos
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/payouts)
+
+[
+
+Transações
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/transactions)
+
+[
+
+Finanças e imposto
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/finance-tax)
+
+[
+
+Pagamentos
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/payments)
+
+[
+
+Promoções
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/promotions)
+
+[
+
+Melhores práticas
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices)
+
+[
+
+Planejar a integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/integration)
+
+[
+
+Integração comercial – Parceiros de plataforma
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/platform)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/inventory)
+
+[
+
+Pedidos
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/orders)
+
+[
+
+Envio e atendimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/ship-fulfillment)
+
+[
+
+Pós-compra
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/post-purchase)
+
+[
+
+Plano de teste
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/test-plan)
+
+[
+
+Comunicação com o cliente
+
+
+
+](/documentation/ads-commerce/commerce-platform/communication)
+
+[
+
+Conectores da IA para Anúncios
+
+
+
+](#)
+
+[
+
+CLI de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/ads-cli-overview)
+
+[
+
+Configuração
+
+
+
+](#)
+
+[
+
+Começar
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/setup/get-started)
+
+[
+
+Configuração
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/setup/configuration)
+
+[
+
+Referência de comando
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/command-reference)
+
+[
+
+Criativos do anúncio
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/ad-creatives)
+
+[
+
+Conjuntos de dados e catálogos
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/datasets-and-catalogs)
+
+[
+
+Tutoriais e receitas
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/tutorials-and-recipes)
+
+[
+
+Informações
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/insights)
+
+* * *
+
+Recursos
+
+[
+
+Referência da API
+
+
+
+](#)
+
+[
+
+Anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/adgroup)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/ad_studies)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/addrafts)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adlabels)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adrules_governed)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/copies)
+
+[
+
+Feedback do Facebook
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/facebook_feedback)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/insights)
+
+[
+
+Leads
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/leads)
+
+[
+
+Prévias
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/previews)
+
+[
+
+Direcionamento de linhas de frases
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/targetingsentencelines)
+
+[
+
+Conta de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account)
+
+[
+
+Objetos de anúncio compatíveis com AAA
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/aaa_compatible_ad_objects)
+
+[
+
+Controles de conta
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/account_controls)
+
+[
+
+Regras de anúncios ativas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/active_adrules)
+
+[
+
+Atividades
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/activities)
+
+[
+
+Tamanhos das colunas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_column_sizes)
+
+[
+
+Métricas derivadas personalizadas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_custom_derived_metrics)
+
+[
+
+Conjuntos de páginas de local do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_place_page_sets)
+
+[
+
+Conjuntos de páginas de local do anúncio assíncrono
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_place_page_sets_async)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/addrafts)
+
+[
+
+Imagens de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adimages)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adlabels)
+
+[
+
+Anúncios interativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adplayables)
+
+[
+
+Contagem de regras de anúncio por tipo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adrules_count_by_type)
+
+[
+
+Biblioteca de regras de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adrules_library)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads)
+
+[
+
+Relatórios de MMM dos Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads_reporting_mmm_reports)
+
+[
+
+Agendadores de MMM para Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads_reporting_mmm_schedulers)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adsets)
+
+[
+
+Pixels de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adspixels)
+
+[
+
+Anúncios em video
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/advideos)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/agencies)
+
+[
+
+Apps
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/applications)
+
+[
+
+Listas de bloqueio de publishers aplicadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/applied_publisher_block_lists)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/assigned_users)
+
+[
+
+Solicitações em lote assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/async_batch_requests)
+
+[
+
+Copias de anúncios assíncronos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadcopies)
+
+[
+
+Criativos de anúncios assíncronos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadcreatives)
+
+[
+
+Conjuntos de solicitações assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadrequestsets)
+
+[
+
+Categorias de direcionamento amplas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/broadtargetingcategories)
+
+[
+
+Opções de atribuição de campanha
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/campaign_attribution_options)
+
+[
+
+Campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/campaigns)
+
+[
+
+Empresas parceiras de Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/collaborative_ads_partner_businesses)
+
+[
+
+Contas do Instagram conectadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/connected_instagram_accounts)
+
+[
+
+Públicos personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customaudiences)
+
+[
+
+Públicos personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customaudiencestos)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customconversions)
+
+[
+
+Estimativa de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/delivery_estimate)
+
+[
+
+Ativos de direcionamento obsoletos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/deprecatedtargetingadsets)
+
+[
+
+Débitos diretos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/direct_debits)
+
+[
+
+Recomendações de RSD
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/dsa_recommendations)
+
+[
+
+Gerar prévias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/generatepreviews)
+
+[
+
+Estudos de anúncios afetados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/impacting_ad_studies)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/insights)
+
+[
+
+Contas do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/instagram_accounts)
+
+[
+
+Clusters de localização
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/locationclusters)
+
+[
+
+Conversões Mcme
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/mcmeconversions)
+
+[
+
+Estimativa de entrega de mensagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/message_delivery_estimate)
+
+[
+
+Orçamentos mínimos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/minimum_budgets)
+
+[
+
+Modelos de nome
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/naming_templates)
+
+[
+
+Conjuntos de dados de conversão offline
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/offline_conversion_data_sets)
+
+[
+
+Qualificação para metas de otimização Aemv2
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/optimization_goals_aemv2_eligibility)
+
+[
+
+Fundo pré-pago
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/prepay_fund)
+
+[
+
+Públicos de produto
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/product_audiences)
+
+[
+
+Promover Páginas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/promote_pages)
+
+[
+
+Propostas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/proposals)
+
+[
+
+Listas de bloqueio de publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/publisher_block_lists)
+
+[
+
+Estimativa de alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reachestimate)
+
+[
+
+Previsões de frequência de alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reachfrequencypredictions)
+
+[
+
+Especificações de relatório
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/report_specs)
+
+[
+
+Geração de relatórios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reporting)
+
+[
+
+Públicos salvos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/saved_audiences)
+
+[
+
+Links do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/site_links)
+
+[
+
+Anúncios sugeridos inteligentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/smart_suggested_ads)
+
+[
+
+Widgets Comece seu dia
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/start_your_day_widgets)
+
+[
+
+Apps inscritos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/subscribed_apps)
+
+[
+
+Anúncios sugeridos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/suggested_ads)
+
+[
+
+Navegação direcionada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingbrowse)
+
+[
+
+Busca direcionada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingsearch)
+
+[
+
+Sugestões de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingsuggestions)
+
+[
+
+Validação de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingvalidation)
+
+[
+
+Informações fiscais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/tax_info)
+
+[
+
+Rastreamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/tracking)
+
+[
+
+URLs para extração de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/urls_for_asset_extraction)
+
+[
+
+Usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/users)
+
+[
+
+Peças publicitárias do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/website_creative_assets)
+
+[
+
+Informações de criativo do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/website_creative_info)
+
+[
+
+Anunciante de anúncios para jovens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/youth_ads_advertiser)
+
+[
+
+Usuário da conta de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account-user)
+
+[
+
+Atividade de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-activity)
+
+[
+
+Criativo do anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/adlabels)
+
+[
+
+Insights sobre criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/creative_insights)
+
+[
+
+Prévias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/previews)
+
+[
+
+Campanha de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/ad_studies)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/addrafts)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adlabels)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adrules_governed)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/ads)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adsets)
+
+[
+
+Programações do orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/budget_schedules)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/copies)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/insights)
+
+[
+
+Grupos de vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/video_groups)
+
+[
+
+Imagem do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-image)
+
+[
+
+Rótulos de anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/adcreatives)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/ads)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/adsets)
+
+[
+
+Campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/campaigns)
+
+[
+
+Prévias do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/generatepreview)
+
+[
+
+Plugin de prévia do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-preview-plugin)
+
+[
+
+Objeto promovido por anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-promoted-object)
+
+[
+
+Conjunto de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign)
+
+[
+
+Atividades
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/activities)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ad_studies)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/addrafts)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adrules_governed)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ads)
+
+[
+
+Solicitações assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/asyncadrequests)
+
+[
+
+Programações do orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/budget_schedules)
+
+[
+
+Conjunto de divisão de orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/budget_split_set)
+
+[
+
+Ações de campanha
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/campaign_actions)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/copies)
+
+[
+
+Estimativa de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/delivery_estimate)
+
+[
+
+Estatísticas de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/delivery_stats)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/insights)
+
+[
+
+Estimativa de entrega de mensagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/message_delivery_estimate)
+
+[
+
+Relatório de veiculação do publisher
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/publisher_delivery_report)
+
+[
+
+Insights sobre direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/targeting_insights)
+
+[
+
+Direcionamento de linhas de frases
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/targetingsentencelines)
+
+[
+
+Estudo de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study)
+
+[
+
+Células
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/cells)
+
+[
+
+Configuração de incrementalidade contínua
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/continuous_lift_config)
+
+[
+
+Instâncias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/instances)
+
+[
+
+Objetivos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/objectives)
+
+[
+
+Contas de anúncios relacionadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/related_ad_accounts)
+
+[
+
+Visualizadores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/viewers)
+
+[
+
+Pixel de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel)
+
+[
+
+Problemas no diagnóstico de sinais de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/ads_signal_diagnostic_issues)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/agencies)
+
+[
+
+Configuração de usuário da entidade de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_entity_user_config)
+
+[
+
+Consulta de funil de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_funnel_query)
+
+[
+
+Segmentos de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_segments)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/assigned_users)
+
+[
+
+Públicos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/audiences)
+
+[
+
+Substituições de recurso
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/capability_overrides)
+
+[
+
+Status do conjunto de dados do Cloudbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/cloudbridge_dataset_status)
+
+[
+
+Informações de depuração de eventos de CPAs
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/cpas_events_debugging_info)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/customconversions)
+
+[
+
+Verificações de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/da_checks)
+
+[
+
+Regra de controle de domínio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/domain_control_rule)
+
+[
+
+Horário de disparo mais recente do domínio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/domain_last_fired_time)
+
+[
+
+Horário de disparo mais recente do evento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/event_last_fired_time)
+
+[
+
+Regras de eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/event_rules)
+
+[
+
+Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/events)
+
+[
+
+Extratores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/extractors)
+
+[
+
+Qualidade da integração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/integration_quality)
+
+[
+
+Estatísticas de preço do item
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/item_price_stats)
+
+[
+
+Estatísticas de microdados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/microdata_stats)
+
+[
+
+Configurações do Openbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/openbridge_configurations)
+
+[
+
+Recomendações para a veiculação do pixel
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/pixel_delivery_recommendations)
+
+[
+
+Disparos brutos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/raw_fires)
+
+[
+
+Registro de eventos em tempo real
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/real_time_event_log)
+
+[
+
+Eventos recentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/recent_events)
+
+[
+
+Segmentos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/segments)
+
+[
+
+Eventos do servidor – Empresas permitidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/server_events_permitted_business)
+
+[
+
+Qualidade da configuração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/setup_quality)
+
+[
+
+Contas compartilhadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/shared_accounts)
+
+[
+
+Agências compartilhadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/shared_agencies)
+
+[
+
+Signals Iwl Feedback Nux
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/signals_iwl_feedback_nux)
+
+[
+
+Signals Iwl Nux
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/signals_iwl_nux)
+
+[
+
+Estatísticas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/stats)
+
+[
+
+Negócios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ad_accounts)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ad_studies)
+
+[
+
+Conta de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adaccount)
+
+[
+
+Adicionar números de telefone
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/add_phone_numbers)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics)
+
+[
+
+Exportação de Adnetworkanalytics
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics_export)
+
+[
+
+Resultados da análise de redes de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics_results)
+
+[
+
+Prévia de mudanças personalizadas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_custom_pivots_preview)
+
+[
+
+Exportações de relatórios de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_exports)
+
+[
+
+Relatórios de MMM dos Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_mmm_reports)
+
+[
+
+Agendadores de MMM para Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_mmm_schedulers)
+
+[
+
+Pixels de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adspixels)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/agencies)
+
+[
+
+Posicionamentos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_placements)
+
+[
+
+Apps com lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_apps)
+
+[
+
+Categorias de lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_categories)
+
+[
+
+Domínios da lista de bloqueio de um publisher de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_domains)
+
+[
+
+Páginas com lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_pages)
+
+[
+
+Listas de bloqueio de publishers aplicadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/applied_publisher_block_lists)
+
+[
+
+Grupos de ativos de negócios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_asset_groups)
+
+[
+
+Faturas de empresas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_invoices)
+
+[
+
+Usuários da empresa
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_users)
+
+[
+
+Atribuições de integração de empresas na China
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/china_business_onboarding_attributions)
+
+[
+
+Reivindicar conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/claim_custom_conversions)
+
+[
+
+Contas de anúncios do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_ad_accounts)
+
+[
+
+Apps do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_apps)
+
+[
+
+Grupos de ativos de negócios do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_business_asset_groups)
+
+[
+
+Contas do Instagram do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_instagram_accounts)
+
+[
+
+Ativos do Instagram do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_instagram_assets)
+
+[
+
+Objetos de cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_objects)
+
+[
+
+Objetos de negócios de contêineres de sinais fora do site do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_offsite_signal_container_business_objects)
+
+[
+
+Páginas do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_pages)
+
+[
+
+Pixels do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_pixels)
+
+[
+
+Catálogos de produtos do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_product_catalogs)
+
+[
+
+Listas de bloqueio de publishers do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_publisher_block_lists)
+
+[
+
+Contas do WhatsApp Business do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_whatsapp_business_accounts)
+
+[
+
+Clientes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/clients)
+
+[
+
+Solicitações de colaboração para Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/collaborative_ads_collaboration_requests)
+
+[
+
+Parceiros sugeridos para Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/collaborative_ads_suggested_partners)
+
+[
+
+Configurações de comerciante
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/commerce_merchant_settings)
+
+[
+
+Listas de bloqueio de conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/content_block_lists)
+
+[
+
+Tags de peça publicitária
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creative_asset_tags)
+
+[
+
+Pastas de criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creative_folders)
+
+[
+
+Criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creatives)
+
+[
+
+Mudanças personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/custom_pivots)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/customconversions)
+
+[
+
+Grupos de origens de eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/event_source_groups)
+
+[
+
+Créditos adicionais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/extendedcredits)
+
+[
+
+Permissões financeiras
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/finance_permissions)
+
+[
+
+Permissões de anúncios para conteúdo de marca no Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ig_bc_ad_permissions)
+
+[
+
+Imagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/images)
+
+[
+
+Solicitações de compartilhamento de público iniciadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/initiated_audience_sharing_requests)
+
+[
+
+Acordos de compartilhamento iniciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/initiated_sharing_agreements)
+
+[
+
+Contas do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/instagram_accounts)
+
+[
+
+Contas comerciais do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/instagram_business_accounts)
+
+[
+
+Empresas gerenciadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_businesses)
+
+[
+
+Detalhes da forma de pagamento de anúncios de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_partner_ads_funding_source_details)
+
+[
+
+Empresas de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_partner_businesses)
+
+[
+
+Relatórios de mensuração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/measurement_reports)
+
+[
+
+Conjuntos de dados de conversão offline
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/offline_conversion_data_sets)
+
+[
+
+Configurações do Openbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/openbridge_configurations)
+
+[
+
+Contas de anúncios próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_ad_accounts)
+
+[
+
+Apps próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_apps)
+
+[
+
+Empresas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_businesses)
+
+[
+
+Conversões personalizadas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_custom_conversions)
+
+[
+
+Domínios próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_domains)
+
+[
+
+Contas do Instagram próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_instagram_accounts)
+
+[
+
+Ativos do Instagram próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_instagram_assets)
+
+[
+
+Objetos comerciais de contêineres de sinais externos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_offsite_signal_container_business_objects)
+
+[
+
+Páginas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_pages)
+
+[
+
+Pixels próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_pixels)
+
+[
+
+Catálogos de produtos pertencentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_product_catalogs)
+
+[
+
+Listas de bloqueio de publishers próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_publisher_block_lists)
+
+[
+
+Contas do WhatsApp Business próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_whatsapp_business_accounts)
+
+[
+
+Páginas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pages)
+
+[
+
+Informações do anunciante principal
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/parent_advertiser_infos)
+
+[
+
+Vinculação de conta de parceiro
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_account_linking)
+
+[
+
+Arquivos de exportação da Central de Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_center_export_files)
+
+[
+
+Relacionamentos de parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_relationships)
+
+[
+
+Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partners)
+
+[
+
+Contas de anúncios de clientes pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_ad_accounts)
+
+[
+
+Apps do cliente pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_apps)
+
+[
+
+Páginas de clientes pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_pages)
+
+[
+
+Conjuntos de dados de conversão offline pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_offline_conversion_data_sets)
+
+[
+
+Contas de anúncios de propriedade pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_owned_ad_accounts)
+
+[
+
+Páginas pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_owned_pages)
+
+[
+
+Objetos de negócios do contêiner de sinal compartilhado fora do site pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_shared_offsite_signal_container_business_objects)
+
+[
+
+Pixels compartilhados pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_shared_pixels)
+
+[
+
+Usuários pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_users)
+
+[
+
+Números pré-verificados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/preverified_numbers)
+
+[
+
+Listas de bloqueio de publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/publisher_block_lists)
+
+[
+
+Permissões de público recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_audience_permissions)
+
+[
+
+Solicitações de compartilhamento de público recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_audience_sharing_requests)
+
+[
+
+Solicitações inprogress onbehalf recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_inprogress_onbehalf_requests)
+
+[
+
+Acordos de propriedade de transferência inprogress recebidos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_inprogress_transfer_ownership_agreements)
+
+[
+
+Acordos de compartilhamento recebidos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_sharing_agreements)
+
+[
+
+Eventos do revendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/reseller_events)
+
+[
+
+Orientações para revendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/reseller_guidances)
+
+[
+
+Solicitações de verificação de revendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/resellervettingrequests)
+
+[
+
+Gerenciamento de inventário de direitos de venda
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/salesrights_inventory_management)
+
+[
+
+Envios da empresa no WhatsApp Business com certificação própria
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/self_certified_whatsapp_business_submissions)
+
+[
+
+Autocertificação do WhatsApp Business
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/self_certify_whatsapp_business)
+
+[
+
+Solicitações inprogress onbehalf enviadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sent_inprogress_onbehalf_requests)
+
+[
+
+Compartilhamento de números pré-verificados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/share_preverified_numbers)
+
+[
+
+Permissões de público compartilhado
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/shared_audience_permissions)
+
+[
+
+Usuários comerciais migrados com SSO
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sso_migrated_business_users)
+
+[
+
+Usuários comerciais não migrados com SSO
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sso_unmigrated_business_users)
+
+[
+
+Tokens de acesso de usuário do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/system_user_access_tokens)
+
+[
+
+Usuários do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/system_users)
+
+[
+
+Solicitações de incrementalidade para parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_lift_requests)
+
+[
+
+Solicitações recorrentes no painel de parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_panel_recurring_requests)
+
+[
+
+Solicitações de painel do parceiro terceirizado
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_panel_requests)
+
+[
+
+Solicitações de visibilidade de parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_viewability_requests)
+
+[
+
+Vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/videos)
+
+[
+
+Contas do WhatsApp Business
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/whatsapp_business_accounts)
+
+[
+
+Solicitação de função empresarial
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request)
+
+[
+
+Ativos de clientes atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request/assigned_client_assets)
+
+[
+
+Ativos próprios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request/assigned_owned_assets)
+
+[
+
+Usuário comercial
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user)
+
+[
+
+Contas de anúncios atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_ad_accounts)
+
+[
+
+Pixels de anúncio atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_ads_pixels)
+
+[
+
+Apps atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_apps)
+
+[
+
+Grupos de ativos de negócios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_business_asset_groups)
+
+[
+
+Pastas de criativos atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_creative_folders)
+
+[
+
+Contas do Instagram atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_instagram_accounts)
+
+[
+
+Propriedades de monetização atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_monetization_properties)
+
+[
+
+Conjuntos de dados de conversão offline atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_offline_conversion_data_sets)
+
+[
+
+Páginas atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_pages)
+
+[
+
+Catálogos de produtos atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_product_catalogs)
+
+[
+
+Contas do WhatsApp Business atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_whatsapp_business_accounts)
+
+[
+
+Moedas
+
+
+
+](/documentation/ads-commerce/marketing-api/currencies)
+
+[
+
+Direcionamento de pblico personalizado
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/ad_accounts)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/adaccounts)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/ads)
+
+[
+
+Recursos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/capabilities)
+
+[
+
+Vida
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/health)
+
+[
+
+Sessões
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/sessions)
+
+[
+
+Informações de campanha de conta compartilhada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/shared_account_campaign_info)
+
+[
+
+Informações da conta compartilhada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/shared_account_info)
+
+[
+
+Usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/users)
+
+[
+
+Substituição de usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/usersreplace)
+
+[
+
+Período de alta demanda
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/high-demand-period)
+
+[
+
+Corte de imagem
+
+
+
+](/documentation/ads-commerce/marketing-api/image-crops)
+
+[
+
+Catálogo de produtos
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog)
+
+[
+
+Análises adicionais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/additional_reviews)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/assigned_users)
+
+[
+
+Modelos de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/automotive_models)
+
+[
+
+Lote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/batch)
+
+[
+
+Pastas do pacote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/bundle_folders)
+
+[
+
+Pacotes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/bundles)
+
+[
+
+Segmentos do catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/catalog_segments)
+
+[
+
+Loja de catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/catalog_store)
+
+[
+
+Categorias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/categories)
+
+[
+
+Verificação do status da solicitação em lote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/check_batch_request_status)
+
+[
+
+Verificação do status dos vendedores parceiros do Marketplace
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/check_marketplace_partner_sellers_status)
+
+[
+
+Configurações de compartilhamento dos Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/collaborative_ads_share_settings)
+
+[
+
+Empresas conectadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/connected_businesses)
+
+[
+
+Verificações de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/da_checks)
+
+[
+
+Fontes de dados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/data_sources)
+
+[
+
+Destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/destinations)
+
+[
+
+Diagnósticos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/diagnostics)
+
+[
+
+Contas de anúncios qualificadas para DPA
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/dpa_eligible_ad_accounts)
+
+[
+
+Estatísticas de evento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/event_stats)
+
+[
+
+Fontes de eventos externas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/external_event_sources)
+
+[
+
+Facetas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/facets)
+
+[
+
+Voos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/flights)
+
+[
+
+Classificados de imóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/home_listings)
+
+[
+
+Lote de quartos de hotel
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/hotel_rooms_batch)
+
+[
+
+Hotéis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/hotels)
+
+[
+
+Lote de itens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/items_batch)
+
+[
+
+Empresas de serviços locais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/local_service_businesses)
+
+[
+
+Lote de itens localizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/localized_items_batch)
+
+[
+
+Sinais de parceiros do Marketplace
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/marketplace_partner_signals)
+
+[
+
+Lote de variáveis de preços
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/pricing_variables_batch)
+
+[
+
+Feeds de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_feeds)
+
+[
+
+Grupos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_groups)
+
+[
+
+Conjuntos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_sets)
+
+[
+
+Lote de conjuntos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_sets_batch)
+
+[
+
+Produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/products)
+
+[
+
+Configurações do pixel inteligente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/smart_pixel_settings)
+
+[
+
+Atualizar a configuração da imagem gerada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/update_generated_image_config)
+
+[
+
+Tarefas do usuário
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/user_tasks)
+
+[
+
+Ofertas de veículos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/vehicle_offers)
+
+[
+
+Veículos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/vehicles)
+
+[
+
+Vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/videos)
+
+[
+
+Usuário do sistema
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user)
+
+[
+
+Contas de anúncios atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_ad_accounts)
+
+[
+
+Pixels de anúncio atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_ads_pixels)
+
+[
+
+Apps atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_apps)
+
+[
+
+Grupos de ativos de negócios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_business_asset_groups)
+
+[
+
+Pastas de criativos atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_creative_folders)
+
+[
+
+Contas do Instagram atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_instagram_accounts)
+
+[
+
+Propriedades de monetização atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_monetization_properties)
+
+[
+
+Conjuntos de dados de conversão offline atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_offline_conversion_data_sets)
+
+[
+
+Páginas atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_pages)
+
+[
+
+Catálogos de produtos atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_product_catalogs)
+
+[
+
+Contas do WhatsApp Business atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_whatsapp_business_accounts)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference)
+
+[
+
+Documentação
+
+](/docs)
+
+[
+
+Visão geral
+
+](/documentation/ads-commerce)
+
+Conjunto de anúncios
+
+The content on this page has been translated from English into another language using AI. The AI translated content may contain errors, omissions, or unintended meanings. Since AI translated language may be inaccurate or unclear, you may refer to the [original source content in English](#) for this page to review the intended guidance.
+
+Version
+
+v22.0v23.0v24.0v25.0
+
+# Conjunto de anúncios
+
+Updated: 26 de fev de 2026
+
+A partir de 2 de setembro de 2025, serão aplicadas restrições adicionais e proativas a públicos e conversões personalizados que possam sugerir informações não permitidas nos [nossos termos⁠](https://www.facebook.com/legal/terms/businesstools?_rdr). Por exemplo, qualquer público personalizado ou conversões personalizadas que sugerem condições de saúde específicas (como "artrite", "diabetes") ou situação financeira (como "pontuação de crédito", "alta renda") será sinalizado e impedido de ser usado para veicular campanhas publicitárias.
+
+**Como essas restrições afetam suas campanhas:**
+
+-   Você não poderá usar públicos ou conversões personalizadas sinalizados ao criar novas campanhas.-   Se você tiver uma campanha ativa com públicos personalizados ou conversões personalizadas sinalizados, deverá analisar e resolver os problemas imediatamente seguindo as etapas de resolução para evitar problemas de veiculação e desempenho.
+
+**Para desenvolvedores da API:**
+
+-   A partir de 2 de setembro de 2025, se um conjunto de anúncios contiver um ou mais públicos personalizados e conversões personalizadas sinalizados, a lista [`issues_info`](/documentation/ads-commerce/marketing-api/reference/ad-campaign#Reading) será preenchida com um problema por item sinalizado.-   A criação e a edição de conjuntos de anúncios que contenham públicos personalizados e conversões personalizadas sinalizados não serão bloqueadas. No entanto, a veiculação e o desempenho da campanha poderão ser afetados, a menos que as sinalizações sejam resolvidas.
+
+Para mais informações sobre como resolver públicos personalizados sinalizados, clique [aqui⁠](https://www.facebook.com/business/help/1055828013359808). Para resolver conversões personalizadas sinalizadas, clique [aqui⁠](https://www.facebook.com/business/help/2455915321411996).
+
+Um conjunto de anúncios é um grupo de anúncios com o mesmo orçamento diário ou total, programação, tipo de lance, informações do lance e dados de direcionamento. Com os conjuntos de anúncios, é possível agrupar anúncios de acordo com seus critérios. Você também pode recuperar as estatísticas relacionadas aos anúncios de um conjunto. Consulte [CPM otimizado](/docs/marketing-api/optimizedcpm) e [Objeto promovido](/docs/marketing-api/reference/ad-campaign/promoted-object).
+
+Por exemplo, crie um conjunto de anúncios com um orçamento diário:
+
+```
+curl -X POST \
+-F 'name="My Reach Ad Set"' \
+-F 'optimization_goal="REACH"' \
+-F 'billing_event="IMPRESSIONS"' \
+-F 'bid_amount=2' \
+-F 'daily_budget=1000' \
+-F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+-F 'targeting={
+"geo_locations": {
+"countries": [
+"US"
+]
+},
+"facebook_positions": [
+"feed"
+]
+}' \
+-F 'status="PAUSED"' \
+-F 'promoted_object={
+"page_id": "<PAGE_ID>"
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Create an ad set with a lifetime budget
+Criar um conjunto de anúncios com orçamento total
 
 ```
-v24.0
+curl -X POST \
+-F 'name="My First Adset"' \
+-F 'lifetime_budget=20000' \
+-F 'start_time="2025-12-04T20:32:30-0800"' \
+-F 'end_time="2025-12-14T20:32:30-0800"' \
+-F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+-F 'bid_amount=100' \
+-F 'billing_event="LINK_CLICKS"' \
+-F 'optimization_goal="LINK_CLICKS"' \
+-F 'targeting={
+"facebook_positions": [
+"feed"
+],
+"geo_locations": {
+"countries": [
+"US"
+]
+},
+"publisher_platforms": [
+"facebook",
+"audience_network"
+]
+}' \
+-F 'status="PAUSED"' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Limits
+### Limites
 
-The following are the limits on ad sets
+Veja a seguir os limites em conjuntos de anúncios.
 
-Limit
+Limite
 
-Value
+Valor
 
-Maximum number of ad sets per regular ad account
+Número máximo de conjuntos de anúncios por conta de anúncios comum
 
-5000 non-deleted ad sets
+5.000 conjuntos de anúncios não excluídos
 
-Maximum number of ad sets per bulk ad account
+Número máximo de conjuntos de anúncios por conta de anúncios em massa
 
-10000 non-deleted ad sets
+10.000 conjuntos de anúncios não excluídos
 
-Maximum number of ads per ad set
+Número máximo de anúncios por conjunto de anúncios
 
-50 non-archived ads
+50 anúncios não arquivados
 
-### Housing, Employment and Credit Ads
+### Anúncios de moradia, emprego e crédito
 
-Facebook is committed to protecting people from discrimination, and we are continually improving our ability to detect and deter potential abuse. It’s already against [our policies](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices) to discriminate by wrongfully targeting or excluding specific groups of people. As part of a [historic settlement agreement](https://l.facebook.com/l.php?u=https%3A%2F%2Fnewsroom.fb.com%2Fnews%2F2019%2F03%2Fprotecting-against-discrimination-in-ads%2F&h=AT24VuHg7K4MRbtk5SfRC_JgIiDzv6p8r8RqtnvVWrFJx5KCMkgl-lg0cHaNhqWC9N95XAe-cCbYpLo7SyARXawMaJDngF22JL1qx4wQ8qbmVb83TDU26ZGS9gkgN0l3zY83LXDLa9dhCxAlj3r8KVJFRgg2SpZABDya50TIKS4), we are making changes to the way we manage housing, employment and credit ads.
+O Facebook tem o compromisso de proteger as pessoas contra discriminação, e temos melhorado continuamente a nossa capacidade de detectar e deter potenciais abusos. A discriminação ao direcionar injustamente ou excluir grupos específicos de pessoas é uma violação das [nossas políticas⁠](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices). Como parte de um [acordo de reparação histórica⁠](https://l.facebook.com/l.php?u=https%3A%2F%2Fnewsroom.fb.com%2Fnews%2F2019%2F03%2Fprotecting-against-discrimination-in-ads%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c), estamos fazendo alterações na forma como gerenciamos anúncios de moradia, emprego e crédito.
 
-Advertisers must specify a `special_ad_category` for ad campaigns that market housing, employment, and credit. In doing so, the set of targeting options available for ads in these campaigns will be restricted. See [Special Ad Category](/docs/marketing-api/special-ad-category) for more information.
+Os anunciantes precisam especificar uma `special_ad_category` para campanhas publicitárias que comercializam imóveis, empregos e créditos. Ao fazer isso, o conjunto de opções de direcionamento disponíveis para anúncios nessas campanhas será restringido. Leia [Categoria de anúncio especial](/docs/marketing-api/special-ad-category) para saber mais.
 
-### Flagged custom conversions, custom audiences and/or lookalike audiences
+### Conversões personalizadas, públicos personalizados e/ou públicos semelhantes sinalizados
 
-If an ad set contains one or more custom lookalike audiences flagged with an `operation_status` of `471`, the `issues_info` list will be populated with one issue per flagged audience as warning.
+Se um conjunto de anúncios contiver um ou mais públicos semelhantes personalizados sinalizados com uma `operation_status` de `471`, a lista `issues_info` será preenchida com um problema por público sinalizado como aviso.
 
-**Example**
+**Exemplo**
 
 ```
-{
-  "effective_status": "ACTIVE",
-  "issues_info": [
-    {
-      "level": "AD_SET",
-      "error_code": 2460003,
-      "error_summary": "Custom Audience is blocked",
-      "error_message": "Custom Audience is blocked: Some of this ad set’s custom audiences and/or lookalikes are blocked because they suggest the use of information (e.g., health, financial) not allowed under Meta’s terms. Go to Audience Manager for more details, and you can either review each custom audience or lookalike and remove prohibited information, or choose a different one for your ad set or create a new one and make sure it does not include potentially prohibited information. You can also request a review in Audience Manager if you think any don’t use restricted information.",
-      "error_type": "SOFT_ERROR",
-      "additional_info": "Custom Audience ID: 120231141155310247"
-    },
-    {
-      "level": "AD_SET",
-      "error_code": 2460003,
-      "error_summary": "Custom Audience is blocked",
-      "error_message": "Custom Audience is blocked: Some of this ad set’s custom audiences and/or lookalikes are blocked because they suggest the use of information (e.g., health, financial) not allowed under Meta’s terms. Go to Audience Manager for more details, and you can either review each custom audience or lookalike and remove prohibited information, or choose a different one for your ad set or create a new one and make sure it does not include potentially prohibited information. You can also request a review in Audience Manager if you think any don’t use restricted information.",
-      "error_type": "SOFT_ERROR",
-      "additional_info": "Custom Audience ID: 120232742978230247"
-    },
-    {
-      "level": "AD_SET",
-      "error_code": 2460004,
-      "error_summary": "Custom Conversion is blocked",
-      "error_message": "Custom Conversion is blocked: This ad set’s custom conversion is blocked because it suggests the use of information (e.g., health, financial) not allowed under Meta’s terms. You can’t edit this custom conversion, but you can choose a different one for this ad set or create a new one that doesn’t use prohibited information. You can also request a review if you think your custom conversion doesn’t use prohibited information.",
-      "error_type": "SOFT_ERROR",
-      "additional_info": "Custom Conversion ID: 730362226205831"
-    }
-  ],
-  "id": "120228591637010247"
-}
+{  "effective_status": "ACTIVE",  "issues_info": [    {      "level": "AD_SET",      "error_code": 2460003,      "error_summary": "Custom Audience is blocked",      "error_message": "Custom Audience is blocked: Some of this ad set’s custom audiences and/or lookalikes are blocked because they suggest the use of information (e.g., health, financial) not allowed under Meta’s terms. Go to Audience Manager for more details, and you can either review each custom audience or lookalike and remove prohibited information, or choose a different one for your ad set or create a new one and make sure it does not include potentially prohibited information. You can also request a review in Audience Manager if you think any don’t use restricted information.",      "error_type": "SOFT_ERROR",      "additional_info": "Custom Audience ID: 120231141155310247"    },    {      "level": "AD_SET",      "error_code": 2460003,      "error_summary": "Custom Audience is blocked",      "error_message": "Custom Audience is blocked: Some of this ad set’s custom audiences and/or lookalikes are blocked because they suggest the use of information (e.g., health, financial) not allowed under Meta’s terms. Go to Audience Manager for more details, and you can either review each custom audience or lookalike and remove prohibited information, or choose a different one for your ad set or create a new one and make sure it does not include potentially prohibited information. You can also request a review in Audience Manager if you think any don’t use restricted information.",      "error_type": "SOFT_ERROR",      "additional_info": "Custom Audience ID: 120232742978230247"    },    {      "level": "AD_SET",      "error_code": 2460004,      "error_summary": "Custom Conversion is blocked",      "error_message": "Custom Conversion is blocked: This ad set’s custom conversion is blocked because it suggests the use of information (e.g., health, financial) not allowed under Meta’s terms. You can’t edit this custom conversion, but you can choose a different one for this ad set or create a new one that doesn’t use prohibited information. You can also request a review if you think your custom conversion doesn’t use prohibited information.",      "error_type": "SOFT_ERROR",      "additional_info": "Custom Conversion ID: 730362226205831"    }  ],  "id": "120228591637010247"}
 ```
 
-In addition, attempting to create or modify ad sets containing any flagged custom audience, lookalike audience or custom conversion will fail with an error. The error will contain the list of IDs for the restricted assets.
+Além disso, a tentativa de criar ou modificar conjuntos de anúncios contendo públicos personalizados, públicos semelhantes ou conversões personalizadas sinalizados resultará em um erro. O erro mostrará a lista de IDs dos ativos restritos.
 
-##### For flagged custom audiences
+##### Para públicos personalizados sinalizados
 
 ```
 {
@@ -120,12 +9136,12 @@ In addition, attempting to create or modify ad sets containing any flagged custo
       ]
     }
     "error_user_title": "Your custom audience is currently blocked",
-    "error_user_msg": "	This custom audience is blocked because it may contain information (e.g., health, financial) not allowed under Meta’s terms. Visit the audience manager to appeal this decision, edit your audience and remove prohibited information, or choose a different audience."
+    "error_user_msg": "  This custom audience is blocked because it may contain information (e.g., health, financial) not allowed under Meta’s terms. Visit the audience manager to appeal this decision, edit your audience and remove prohibited information, or choose a different audience."
   },
 }
 ```
 
-##### For flagged custom conversions
+##### Para conversões personalizadas sinalizadas
 
 ```
 {
@@ -140,2279 +9156,1824 @@ In addition, attempting to create or modify ad sets containing any flagged custo
 }
 ```
 
-#### To resolve flagged audiences
+#### Para resolver públicos sinalizados
 
-If your custom or lookalike audiences are flagged, consider these options.
+Se os seus públicos personalizados ou semelhantes forem sinalizados, considere estas opções.
 
-To resolve flagged custom audiences:
+Para resolver públicos personalizados sinalizados:
 
--   **Review flagged audiences**: Use Audience Manager to review your custom audience along with other information included in an audience, and remove any information that is not allowed under edit the audience to comply with [Meta's terms](https://www.facebook.com/legal/terms/businesstools/).
--   **Create new or choose different audiences**: Alternatively, you can create a new custom audience or choose a different existing custom audience and make sure that it does not include information not allowed under our terms and use that to run campaigns.
+-   **Analise públicos sinalizados**: use o Gerenciador de Público para analisar seu público personalizado juntamente com outras informações incluídas em um público e remova informações que não são permitidas ao editar o público para cumprir com os [termos da Meta⁠](https://www.facebook.com/legal/terms/businesstools/).-   **Criar novo ou escolher públicos diferentes**: como alternativa, você pode criar um público personalizado novo ou escolher um público personalizado existente e garantir que ele não inclua informações não permitidas pelos nossos termos e usá-lo para veicular campanhas.
 
-To resolve flagged lookalike audiences:
+Para resolver públicos semelhantes sinalizados:
 
--   **Resolve issues with the underlying custom audience**: If the underlying custom audience (also known as the seed audience) of your lookalike audience is flagged, you will need to resolve the issue with the underlying custom audience on which the lookalike audience is built. Please refer to the preceding section on how to resolve flagged custom audiences.
--   **Create new audiences**: Consider developing new lookalike audiences and make sure that they don't include information that is not allowed under our terms.
+-   **Resolva problemas com o público personalizado subjacente**: se o público personalizado subjacente (também conhecido como público de origem) do seu público semelhante for sinalizado, você precisará resolver o problema com o público personalizado subjacente no qual o público semelhante foi criado. Consulte a seção anterior sobre como resolver públicos personalizados sinalizados.-   **Crie novos públicos**: desenvolva novos públicos semelhantes e se certifique de que eles não incluam informações que não são permitidas pelos nossos termos.
 
-##### Request a review
+##### Pedir uma análise
 
-If you believe your custom audience or lookalike audience has been flagged in error and doesn't include non-permitted information, you can request a review via Ads Manager under the campaigns table or, or in Audience Manager by clicking on individual audiences and under the summary tab of the impacted audience.
+Caso acredite que seu público personalizado ou semelhante foi sinalizado por engano e não inclui informações não permitidas, você poderá solicitar uma análise via Gerenciador de Anúncios na tabela de campanhas. Outra opção é acessar o Gerenciador de Público, clicar em públicos individuais e depois na aba de resumo do público afetado.
 
-#### To resolve flagged custom conversions
+#### Para resolver conversões personalizadas que foram sinalizadas
 
-If any of your custom conversions are flagged for suggesting information that is not allowed under our terms, you may want to consider the following options.
+Se alguma das suas conversões personalizadas for sinalizada por sugerir informações não permitidas pelos nossos termos, você terá as seguintes opções.
 
-To resolve a flagged custom conversion in a new campaign creation:
+Para resolver uma conversão personalizada sinalizada durante a criação de uma nova campanha:
 
--   **Create new custom conversion**: Use a new custom conversion and make sure that it does not include information that is not allowed under our terms.
--   **Choose a different custom conversion**: Select a different existing custom conversion and make sure it does not include information that is not allowed under our terms.
+-   **Crie uma nova conversão personalizada**: use uma nova conversão personalizada e verifique se ela não inclui informações vedadas pelos nossos termos.-   **Escolha uma conversão personalizada diferente**: selecione outra conversão personalizada existente e verifique se ela não contém informações vedadas pelos nossos termos.
 
-To resolve a flagged custom conversion in an existing campaign:
+Para resolver uma conversão personalizada sinalizada em uma campanha existente:
 
--   **Duplicate your campaign and select an existing custom conversion**: If you have a running campaign that is flagged due to a flagged custom conversion, consider duplicating the campaign and selecting a different custom conversion that is not flagged before publishing the new duplicated campaign. **Note:** Once the campaign is published, you cannot remove or select a different custom conversion.
+-   **Duplique sua campanha e selecione uma conversão personalizada existente**: se você tiver uma campanha em veiculação que foi sinalizada devido a um problema na conversão personalizada, considere duplicar a campanha e selecionar uma conversão personalizada diferente que não esteja sinalizada antes de publicar a nova campanha duplicada. **Importante**: depois que a campanha for publicada, não será mais possível remover a conversão personalizada nem selecionar uma opção diferente.
 
-##### Request a review
+##### Pedir uma análise
 
-If you believe your custom conversion has been flagged in error and doesn't include non-permitted information, you can request a review via Ads Manager under the campaigns table, or in Events Manager under the custom conversions page.
+Caso você acredite que sua conversão personalizada tenha sido sinalizada por engano e não inclua informações não permitidas, peça uma análise via Gerenciador de Anúncios usando a tabela de campanhas ou pelo Gerenciador de Eventos acessando a página de conversões personalizadas.
 
-### Targeting European Union Ads
+### Direcionamento de anúncios na União Europeia
 
-Beginning Tuesday, May 16, 2023 advertisers who include the European Union (EU), associated territories, or select global/worldwide in their ad targeting on Facebook and Instagram will be asked to include information about who benefits from the ad (the beneficiary) and who is paying for the ad (the payor) for each ad set. Advertisers will be prompted for this information in all ads buying surfaces including Ads Manager and the Marketing API. Beginning Wednesday, August 16, 2023, if beneficiary and payer information is not provided, the ad will not be published.
+A partir de terça-feira, dia 16 de maio de 2023, os anunciantes que incluírem a União Europeia (UE), os territórios associados ou selecionarem "Global" no direcionamento de anúncios no Facebook e no Instagram deverão fornecer informações sobre o beneficiário e o pagador de cada conjunto de anúncios. Os anunciantes deverão fornecer essas informações em todas as plataformas de compra de anúncios, incluindo o Gerenciador de Anúncios e a API de Marketing. A partir de quarta-feira, 16 de agosto de 2023, se as informações sobre o beneficiário e o pagador não forem fornecidas, o anúncio não será publicado.
 
-We are launching this requirement to respond to the EU Digital Services Act (DSA) which goes into full effect for Facebook and Instagram later this year.
+Estamos lançando esse requisito para responder à Lei dos Serviços Digitais (DSA, pelas iniciais em inglês) da UE, que entrará em vigor para o Facebook e o Instagram ainda este ano.
 
-Ad sets targeted to the EU and/or associated territories (see [here](https://www.facebook.com/business/help/605021638170961/) for a complete list) are required to provide beneficiary information (who benefits from the ad running), and payer information (who pays for the ad). This applies to new ads, duplicated ads, or significantly edited ads from May 16 forward, and without the required information, the API will respond with a wrong parameter error. For convenience the advertiser can set a saved beneficiary and payor in their ad account, which will be auto-populated during ad set creation, copying, and updating targets to include EU locations and ads under existing ad seta without configured the payor and beneficiary.. For more information about the ad account level parameters, `default_dsa_payor` and `default_dsa_beneficiary`, see to the check the [Ad Account reference document](/docs/marketing-api/reference/ad-account).
+Os conjuntos de anúncios direcionados para a UE e/ou territórios associados (consulte [aqui⁠](https://www.facebook.com/business/help/605021638170961/) para ver uma lista completa) precisam fornecer informações sobre o beneficiário (quem se beneficia com a veiculação do anúncio) e sobre o pagador (quem paga pelo anúncio). Isso se aplica a novos anúncios, anúncios duplicados ou anúncios significativamente editados a partir de 16 de maio. Sem as informações necessárias, a API responderá com um erro de parâmetro incorreto. Para conveniência, o anunciante pode definir um beneficiário e um pagador salvos na sua conta de anúncios, que serão preenchidos automaticamente durante a criação do conjunto de anúncios, copiando e atualizando os alvos para incluir locais e anúncios da UE no conjunto de anúncios existente sem configurar o pagador e o beneficiário. Para obter mais informações sobre os parâmetros no nível da conta de anúncios, `default_dsa_payor` e `default_dsa_beneficiary`, consulte o documento de referência [Conta de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-account).
 
-To facilitate the creation of ad sets targeting the EU, we're offering a new API which allows developers to get a list of likely beneficiary/payer strings, based on ad account activity. See [Ad Account DSA Recommendations](/docs/marketing-api/reference/ad-account/dsa_recommendations) for more information.
+Para facilitar a criação de conjuntos de anúncios direcionados à UE, estamos oferecendo uma nova API que permite aos desenvolvedores obter uma lista de strings de prováveis ​​beneficiários/pagadores, com base na atividade da conta de anúncios. Consulte [Recomendações de DSA da conta de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-account/dsa_recommendations) para saber mais.
 
-**Notice:**
+**Aviso:**
 
--   When the default values are set in the ad account, during ad set creation, updating, and ad creation under an existing ad set, if one of them is not provided, the API will automatically fill the default value listed in the ad account. **Do not pass only one of them and expect the API to set the other one to be the same value.** For example, in the ad account settings, `default_dsa_payor` is `payor_default` and `default_dsa_beneficiary` is `beneficiary_default`. During ad set creation, if only `dsa_payor` is passed with the payor, the `dsa_beneficiary` will be automatically filled with value of `beneficiary_default` instead of `dsa_payor`.
--   If no saved default values are set or the values are unset, without explicitly passing the payor or beneficiary during ad set creation or when making updates, it will trigger an error and the request will fail.
--   The `payer` and the `beneficiary` fields are only for ad sets targeting the EU and/or associated territories.
--   For ad sets targeting regions other than the EU and/or associated territories, that information will not be saved even if it is provided.
+-   Quando os valores padrão forem definidos na conta de anúncios, durante a criação do conjunto de anúncios e a atualização, bem como na criação de anúncio em um conjunto existente, se um deles não for fornecido, a API preencherá automaticamente o valor padrão listado na conta de anúncios. **Não transmita apenas um deles e espere que a API defina o outro como o mesmo valor.** Por exemplo, nas configurações da conta de anúncios, `default_dsa_payor` é `payor_default`, e `default_dsa_beneficiary` é `beneficiary_default`. Durante a criação do conjunto de anúncios, se apenas `dsa_payor` for passado com o pagador, `dsa_beneficiary` será automaticamente preenchido com o valor de `beneficiary_default` em vez de `dsa_payor`.-   Se nenhum valor padrão salvo for definido ou se os valores não forem definidos, sem passar explicitamente o pagador ou beneficiário durante a criação do conjunto de anúncios ou ao fazer atualizações, isso acionará um erro e a solicitação falhará.-   Os campos `payer` e `beneficiary` são apenas para conjuntos de anúncios direcionados à UE e/ou territórios associados.-   Para conjuntos de anúncios com direcionamento em regiões que não sejam a UE e/ou os territórios associados, essas informações não serão salvas, mesmo que sejam fornecidas.
 
-To facilitate the creation of ad sets targeting the EU, we're offering a new API which allows developers to get a list of likely beneficiary/payer strings, based on ad account activity. See [Ad Account Dsa Recommendations](/docs/marketing-api/reference/ad-account/dsa_recommendations) for more information.
-
-[](#)
+Para facilitar a criação de conjuntos de anúncios direcionados à UE, estamos oferecendo uma nova API que permite aos desenvolvedores obter uma lista de strings de prováveis ​​beneficiários/pagadores, com base na atividade da conta de anúncios. Consulte [Recomendações de DSA da conta de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-account/dsa_recommendations) para saber mais.
 
 ## Leitura
 
-An ad set is a group of ads that share the same daily or lifetime budget, schedule, bid type, bid info, and targeting data. Ad sets enable you to group ads according to your criteria, and you can retrieve the ad-related statistics that apply to a set.
+Um conjunto de anúncios é um grupo de anúncios com o mesmo orçamento diário ou total, programação, tipo de lance, informações do lance e dados de direcionamento. Com os conjuntos de anúncios, é possível agrupar anúncios de acordo com seus critérios. Você também pode recuperar as estatísticas relacionadas aos anúncios de um conjunto.
 
 O parâmetro `date_preset = lifetime` foi desativado na Graph API v10.0 e substituído por `date_preset = maximum`, que retorna um máximo de 37 meses de dados. Para a v9.0 e versões anteriores, `date_preset = maximum` será ativado em 25 de maio de 2021, e todas as chamadas de `lifetime` serão definidas como `maximum` por padrão e retornarão somente 37 meses de dados.
 
-[](#)
-
-### Examples
+### Exemplos
 
 ```
-v24.0
+curl -X GET \
+-d 'fields="name,status"' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
 ```
 
-To retrieve date-time related fields in a UNIX timestamp format, use the `date_format` parameter:
+Para recuperar campos relacionados a data e hora em um formato de registro de data e hora UNIX, use o parâmetro `date_format`:
 
 ```
-v24.0
+curl -X GET \
+-d 'fields="id,name,start_time,end_time"' \
+-d 'date_format="U"' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
 ```
 
-### Exemplo
+#### Exemplo
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=GET&path=%3CAD_SET_ID%3E%2F%3Ffields%3Dadset_schedule&version=v24.0)
+Selecionar idioma
+
+HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL
+
+* * *
 
 ```
-GET /v24.0/<AD_SET_ID>/?fields=adset_schedule HTTP/1.1
-Host: graph.facebook.com
-```
-```
-/* PHP SDK v5.0.0 */
-/* make the API call */
-try {
-  // Returns a `Facebook\FacebookResponse` object
-  $response = $fb->get(
-    '/<AD_SET_ID>/?fields=adset_schedule',
-    '{access-token}'
-  );
-} catch(Facebook\Exceptions\FacebookResponseException $e) {
-  echo 'Graph returned an error: ' . $e->getMessage();
-  exit;
-} catch(Facebook\Exceptions\FacebookSDKException $e) {
-  echo 'Facebook SDK returned an error: ' . $e->getMessage();
-  exit;
-}
-$graphNode = $response->getGraphNode();
-/* handle the result */
-```
-```
-/* make the API call */
-FB.api(
-    "/<AD_SET_ID>/",
-    {
-        "fields": "adset_schedule"
-    },
-    function (response) {
-      if (response && !response.error) {
-        /* handle the result */
-      }
-    }
-);
-```
-```
-Bundle params = new Bundle();
-params.putString("fields", "adset_schedule");
-/* make the API call */
-new GraphRequest(
-    AccessToken.getCurrentAccessToken(),
-    "/<AD_SET_ID>/",
-    params,
-    HttpMethod.GET,
-    new GraphRequest.Callback() {
-        public void onCompleted(GraphResponse response) {
-            /* handle the result */
-        }
-    }
-).executeAsync();
-```
-```
-NSDictionary *params = @{
-  @"fields": @"adset_schedule",
-};
-/* make the API call */
-FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
-                               initWithGraphPath:@"/<AD_SET_ID>/"
-                                      parameters:params
-                                      HTTPMethod:@"GET"];
-[request startWithCompletionHandler:^(FBSDKGraphRequestConnection *connection,
-                                      id result,
-                                      NSError *error) {
-    // Handle the result
-}];
-```
-```
-curl -X GET -G \
-  -d 'fields="adset_schedule"' \
-  -d 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/<AD_SET_ID>/
+GET /v25.0/<AD_SET_ID>/?fields=adset_schedule HTTP/1.1Host: graph.facebook.com
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Experimente no [Explorador da Graph API](/tools/explorer/?method=GET&path=%3CAD_SET_ID%3E%2F%3Ffields%3Dadset_schedule&version=v25.0)
 
-### Parâmetros
+Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](/docs/graph-api/using-graph-api)
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`date_preset`
+`date_preset`\\n\[pt\_BR\]  
+_enum{today, yesterday, this\_month, last\_month, this\_quarter, maximum, data\_maximum, last\_3d, last\_7d, last\_14d, last\_28d, last\_30d, last\_90d, last\_week\_mon\_sun, last\_week\_sun\_sat, last\_quarter, last\_year, this\_week\_mon\_today, this\_week\_sun\_today, this\_year}_
 
-enum{today, yesterday, this\_month, last\_month, this\_quarter, maximum, data\_maximum, last\_3d, last\_7d, last\_14d, last\_28d, last\_30d, last\_90d, last\_week\_mon\_sun, last\_week\_sun\_sat, last\_quarter, last\_year, this\_week\_mon\_today, this\_week\_sun\_today, this\_year}
+Predefinição de data
 
-Date Preset
+`time_range`\\n\[pt\_BR\]  
+_{‘since’:YYYY-MM-DD,’until’:YYYY-MM-DD}_
 
-`time_range`
+Intervalo de tempo. Se o intervalo de tempo for inválido, ele será ignorado.
 
-{'since':YYYY-MM-DD,'until':YYYY-MM-DD}
+* * *
 
-Time Range. Note if time range is invalid, it will be ignored.
+`since`_datetime_
 
-`since`
+Uma data no formato "AAAA-MM-DD", que significa a partir da meia-noite daquele dia.
 
-datetime
+`until`_datetime_
 
-A date in the format of "YYYY-MM-DD", which means from the beginning midnight of that day.
+Uma data no formato "AAAA-MM-DD", que significa a meia-noite inicial do dia seguinte.
 
-`until`
+Show child parameters
 
-datetime
-
-A date in the format of "YYYY-MM-DD", which means to the beginning midnight of the following day.
-
-### Campos
+#### Campos
 
 Campo
 
 Descrição
 
-`id`
+`id`\\n\[pt\_BR\]  
+_string numérica_
 
-numeric string
+Identificação do conjunto de anúncios.
 
-ID for the Ad Set
+  
 
-[Padrão](https://developers.facebook.com/docs/graph-api/using-graph-api/#fields)
+padrão
 
-`account_id`
+`account_id`\\n\[pt\_BR\]  
+_string numérica_
 
-numeric string
+Identificação da conta de anúncios associada ao conjunto de anúncios.
 
-ID for the Ad Account associated with this Ad Set
+`adlabels`\\n\[pt\_BR\]  
+_[list<AdLabel>](/documentation/ads-commerce/marketing-api/reference/ad-label)_
 
-`adlabels`
+Rótulos de anúncios associados ao conjunto de anúncios.
 
-[list<AdLabel>](https://developers.facebook.com/docs/marketing-api/reference/ad-label/)
+`adset_schedule`\\n\[pt\_BR\]  
+_list<DayPart>_
 
-Ad Labels associated with this ad set
+Programação do conjunto de anúncios, representando uma programação de veiculação para um único dia
 
-`adset_schedule`
+`asset_feed_id`\\n\[pt\_BR\]  
+_string numérica_
 
-list<DayPart>
+O ID do feed de ativos que contém um conteúdo para criar anúncios.
 
-Ad set schedule, representing a delivery schedule for a single day
+`attribution_spec`\\n\[pt\_BR\]  
+_list<AttributionSpec>_
 
-`asset_feed_id`
+Especificação da atribuição de conversão usada ao atribuir conversões para otimização. As durações de janela compatíveis diferem conforme a meta de otimização e o objetivo da campanha. Consulte [Objective, Optimization Goal and `attribution_spec`](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group#attribution_spec).
 
-numeric string
+`bid_adjustments`\\n\[pt\_BR\]  
+_[AdBidAdjustments](/docs/marketing-api/reference/ad-bid-adjustments)_
 
-The ID of the asset feed that constains a content to create ads
+Mapa dos tipos de ajuste de lances para valores
 
-`attribution_spec`
+`bid_amount`\\n\[pt\_BR\]  
+_unsigned int32_
 
-list<AttributionSpec>
+Limite de lance ou custo-alvo do conjunto de anúncios. O limite de lance usado em um leilão é definido como o lance máximo que você quer pagar por um resultado com base em `optimization_goal`. O custo-alvo usado no lance permite que o Facebook faça lances em seu nome para atingir sua meta, em média, e manter os custos estáveis conforme você aumenta o orçamento.
 
-Conversion attribution spec used for attributing conversions for optimization. Supported window lengths differ by optimization goal and campaign objective. See [Objective, Optimization Goal and `attribution_spec`](/docs/marketing-api/reference/ad-campaign-group#attribution_spec).
+A unidade do valor do lance é centavos para moedas como USD, EUR e a unidade básica para moedas como JPY, KRW. O valor do lance para anúncios com `IMPRESSION` ou `REACH` como `billing_event` é por 1.000 ocorrências desse evento, e o valor do lance para anúncios com outras `billing_event` é por cada ocorrência.
 
-`bid_adjustments`
+`bid_constraints`\\n\[pt\_BR\]  
+_[AdCampaignBidConstraint](/docs/marketing-api/reference/ad-campaign-bid-constraint)_
 
-[AdBidAdjustments](https://developers.facebook.com/docs/marketing-api/reference/ad-bid-adjustments/)
+Escolha restrições de lance para o anúncio que atendam às suas metas de negócios específicas. Normalmente funciona com o campo `bid_strategy`.
 
-Map of bid adjustment types to values
+`bid_info`\\n\[pt\_BR\]  
+_map<string, unsigned int32>_
 
-`bid_amount`
+Mapa do objetivo do lance para o valor do lance.
 
-unsigned int32
+`bid_strategy`\\n\[pt\_BR\]   
+_enum {LOWEST\_COST\_WITHOUT\_CAP, LOWEST\_COST\_WITH\_BID\_CAP, COST\_CAP, LOWEST\_COST\_WITH\_MIN\_ROAS}_
 
-Bid cap or target cost for this ad set. The bid cap used in a _lowest cost bid strategy_ is defined as the maximum bid you want to pay for a result based on your `optimization_goal`. The target cost used in a _target cost bid strategy_ lets Facebook bid on your behalf to meet your target on average and keep costs stable as you raise budget.
+Estratégia de lance desse conjunto de anúncios quando você usa `AUCTION` como tipo de compra:  
+`LOWEST_COST_WITHOUT_CAP`: projetado para obter o máximo de resultados para seu orçamento com base no seu conjunto de anúncios `optimization_goal` sem limitar o valor do lance. Essa é a melhor estratégia se você se importar mais com a otimização de custos. No entanto, com essa estratégia, pode ser mais difícil obter custos médios estáveis à medida que você gasta. Essa estratégia também é conhecida como . Saiba mais em [Sobre as estratégias de lance: custo mais baixo⁠](https://www.facebook.com/business/help/721453268045071).  
+`LOWEST_COST_WITH_BID_CAP`: projetado para obter o máximo de resultados para seu orçamento com base no conjunto de anúncios `optimization_goal` ao mesmo tempo que limita o lance real para o valor especificado. Com um limite de lance, você tem mais controle sobre o custo por evento de otimização real. No entanto, se você definir um limite muito baixo, poderá obter menos veiculações de anúncios. Obtenha seu limite de lance com o campo `bid_amount`. Essa estratégia também é conhecida como . Saiba mais em [Sobre as estratégias de lance: custo mais baixo⁠](https://www.facebook.com/business/help/721453268045071).  
+Observações:
 
-The bid amount's unit is cents for currencies like USD, EUR, and the basic unit for currencies like JPY, KRW. The bid amount for ads with `IMPRESSION` or `REACH` as `billing_event` is per 1,000 occurrences of that event, and the bid amount for ads with other `billing_event`s is for each occurrence.
+-   Se você habilitar a otimização do orçamento da campanha, deverá obter `bid_strategy` no nível da campanha principal.
+    -   A estratégia de lances `TARGET_COST` ficou obsoleta a partir da [versão 9.0 da API de Marketing](/docs/graph-api/changelog/version9.0).
+    
 
-`bid_constraints`
+`billing_event`\\n\[pt\_BR\]  
+_enum {APP\_INSTALLS, CLICKS, IMPRESSIONS, LINK\_CLICKS, NONE, OFFER\_CLAIMS, PAGE\_LIKES, POST\_ENGAGEMENT, THRUPLAY, PURCHASE, LISTING\_INTERACTION}_
 
-[AdCampaignBidConstraint](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-bid-constraint/)
+O evento de cobrança do conjunto de anúncios:  
+`APP_INSTALLS`: Pague quando as pessoas instalarem seu aplicativo.  
+`CLICKS`: pague quando as pessoas clicarem em qualquer lugar no anúncio.  
+`IMPRESSIONS`: pague quando os anúncios forem exibidos às pessoas.  
+`LINK_CLICKS`: pague quando as pessoas clicarem no link do anúncio.  
+`OFFER_CLAIMS`: pague quando as pessoas obtiverem a oferta.  
+`PAGE_LIKES`: Pague quando as pessoas curtirem sua Página.  
+`POST_ENGAGEMENT`: pague quando as pessoas se engajarem com sua publicação.  
+`VIDEO_VIEWS`: pague quando as pessoas assistirem aos seus anúncios em vídeo por pelo menos 10 segundos.  
+`THRUPLAY`: pague por anúncios que são reproduzidos até o fim ou por pelo menos 15 segundos.
 
-Choose bid constraints for ad set to suit your specific business goals. It usually works together with `bid_strategy` field.
-
-`bid_info`
-
-map<string, unsigned int32>
-
-Map of bid objective to bid value.
-
-`bid_strategy`[](#)
-
-enum {LOWEST\_COST\_WITHOUT\_CAP, LOWEST\_COST\_WITH\_BID\_CAP, COST\_CAP, LOWEST\_COST\_WITH\_MIN\_ROAS}
-
-Bid strategy for this ad set when you use `AUCTION` as your buying type:  
-`LOWEST_COST_WITHOUT_CAP`: Designed to get the most results for your budget based on your ad set `optimization_goal` without limiting your bid amount. This is the best strategy if you care most about cost efficiency. However with this strategy it may be harder to get stable average costs as you spend. This strategy is also known as _automatic bidding_. Learn more in [Ads Help Center, About bid strategies: Lowest cost](https://www.facebook.com/business/help/721453268045071).  
-`LOWEST_COST_WITH_BID_CAP`: Designed to get the most results for your budget based on your ad set `optimization_goal` while limiting actual bid to your specified amount. With a bid cap you have more control over your cost per actual optimization event. However if you set a limit which is too low you may get less ads delivery. Get your bid cap with the field `bid_amount`. This strategy is also known as _manual maximum-cost bidding_. Learn more in [Ads Help Center, About bid strategies: Lowest cost](https://www.facebook.com/business/help/721453268045071).  
-Notes:
-
--   If you enable campaign budget optimization, you should get `bid_strategy` at the parent campaign level.
--   `TARGET_COST` bidding strategy has been deprecated with [Marketing API v9](/docs/graph-api/changelog/version9.0).
-
-`billing_event`
-
-enum {APP\_INSTALLS, CLICKS, IMPRESSIONS, LINK\_CLICKS, NONE, OFFER\_CLAIMS, PAGE\_LIKES, POST\_ENGAGEMENT, THRUPLAY, PURCHASE, LISTING\_INTERACTION}
-
-The billing event for this ad set:  
-`APP_INSTALLS`: Pay when people install your app.  
-`CLICKS`: Pay when people click anywhere in the ad.  
-`IMPRESSIONS`: Pay when the ads are shown to people.  
-`LINK_CLICKS`: Pay when people click on the link of the ad.  
-`OFFER_CLAIMS`: Pay when people claim the offer.  
-`PAGE_LIKES`: Pay when people like your page.  
-`POST_ENGAGEMENT`: Pay when people engage with your post.  
-`VIDEO_VIEWS`: Pay when people watch your video ads for at least 10 seconds.  
-`THRUPLAY`: Pay for ads that are played to completion, or played for at least 15 seconds.
-
-`brand_safety_config`
-
-BrandSafetyCampaignConfig
+`brand_safety_config`\\n\[pt\_BR\]  
+_BrandSafetyCampaignConfig_
 
 brand\_safety\_config
 
-`budget_remaining`
+`budget_remaining`\\n\[pt\_BR\]  
+_string numérica_
 
-numeric string
+Orçamento restante deste conjunto de anúncios.
 
-Remaining budget of this Ad Set
+`campaign`\\n\[pt\_BR\]  
+_[Campanha](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group)_
 
-`campaign`
+A campanha que contém este conjunto de anúncios.
 
-[Campaign](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/)
+`campaign_active_time`\\n\[pt\_BR\]  
+_string numérica_
 
-The campaign that contains this ad set
+Duração da veiculação da campanha.
 
-`campaign_active_time`
+`campaign_attribution`\\n\[pt\_BR\]  
+_enumeração_
 
-numeric string
+campaign\_attribution, um novo campo para campanha de anúncios de app, usado para indicar o tipo de atribuição de uma campanha, por exemplo: SKAN ou AEM
 
-Campaign running length
+`campaign_id`\\n\[pt\_BR\]  
+_string numérica_
 
-`campaign_attribution`
+A identificação da campanha que contém este conjunto de anúncios.
 
-enum
+`configured_status`\\n\[pt\_BR\]  
+_enum {ACTIVE, PAUSED, DELETED, ARCHIVED}_
 
-campaign\_attribution, a new field for app ads campaign, used to indicate a campaign's attribution type, eg: SKAN or AEM
+O status definido no nível do conjunto de anúncios. Pode ser diferente do status efetivo devido à campanha principal. É preferível usar "status" em vez disso.
 
-`campaign_id`
+`contextual_bundling_spec`\\n\[pt\_BR\]  
+_ContextualBundlingSpec_
 
-numeric string
+especificações da configuração do conjunto de anúncios de agrupamento contextual, incluindo sinal de ativação/desativação do recurso
 
-The ID of the campaign that contains this ad set
+`created_time`\\n\[pt\_BR\]  
+_datetime_
 
-`configured_status`
+É a hora em que o conjunto de anúncios foi criado.
 
-enum {ACTIVE, PAUSED, DELETED, ARCHIVED}
+`creative_sequence`\\n\[pt\_BR\]  
+_list<numeric string>_\\n\[
 
-The status set at the ad set level. It can be different from the effective status due to its parent campaign. Prefer using 'status' instead of this.
+Ordem da sequência de grupos de anúncios a ser exibida aos usuários.
 
-`contextual_bundling_spec`
+`daily_budget`\\n\[pt\_BR\]  
+_string numérica_
 
-ContextualBundlingSpec
+O orçamento diário do conjunto definido na [moeda da conta](/docs/marketing-api/adset/budget-limits).
 
-specs of contextual bundling Ad Set setup, including signal of opt-in/out the feature
+`daily_min_spend_target`\\n\[pt\_BR\]  
+_string numérica_
 
-`created_time`
+Objetivo de gasto mínimo diário do conjunto de anúncios definido na moeda da sua conta. Para usar este campo, é preciso especificar um orçamento diário na campanha. Essa meta não é uma garantia, mas sim o nosso melhor esforço.
 
-datetime
+`daily_spend_cap`\\n\[pt\_BR\]  
+_string numérica_
 
-Time when this Ad Set was created
+Limite de gastos diário do conjunto de anúncios definido na moeda da sua conta. Para usar este campo, é preciso especificar um orçamento diário na campanha.
 
-`creative_sequence`
+`destination_type`\\n\[pt\_BR\]  
+_string_
 
-list<numeric string>
+O destino dos anúncios nesse conjunto.
 
-Order of the adgroup sequence to be shown to users
+Opções: `WEBSITE`, `APP`, `MESSENGER`, `INSTAGRAM_DIRECT`.
 
-`daily_budget`
+No momento, os tipos de destino `ON_AD`, `ON_POST`, `ON_VIDEO`, `ON_PAGE` e `ON_EVENT` estão em teste beta limitado. Tentar duplicar campanhas com tipos de destino existentes usando esses novos tipos de destino pode causar um erro. Consulte a seção [Experiências de anúncios orientadas por resultados](#odax) abaixo para ver mais informações.
 
-numeric string
+`dsa_beneficiary`\\n\[pt\_BR\]  
+_string_
 
-The daily budget of the set defined in your [account currency](/docs/marketing-api/adset/budget-limits).
+O beneficiário de todos os anúncios neste conjunto de anúncios.
 
-`daily_min_spend_target`
+`dsa_payor`\\n\[pt\_BR\]  
+_string_
 
-numeric string
+O pagador de todos os anúncios neste conjunto de anúncios.
 
-Daily minimum spend target of the ad set defined in your account currency. To use this field, daily budget must be specified in the Campaign. This target is not a guarantee but our best effort.
+`effective_status`\\n\[pt\_BR\]  
+_enum {ACTIVE, PAUSED, DELETED, CAMPAIGN\_PAUSED, ARCHIVED, IN\_PROCESS, WITH\_ISSUES}_
 
-`daily_spend_cap`
+O status efetivo do conjunto de anúncios. O status pode ser efetivo devido ao próprio status ou ao status da campanha principal. `WITH_ISSUES` está disponível a partir da versão 3.2. `IN_PROCESS` está disponível a partir da versão 4.0.
 
-numeric string
+`end_time`\\n\[pt\_BR\]  
+_datetime_
 
-Daily spend cap of the ad set defined in your account currency. To use this field, daily budget must be specified in the Campaign.
+É a hora de término no registro de data e hora UNIX (UTC).
 
-`destination_type`
+`frequency_control_specs`\\n\[pt\_BR\]  
+_[list<AdCampaignFrequencyControlSpecs>](/docs/marketing-api/reference/ad-campaign-frequency-control-specs)_
 
-string
+Uma matriz de especificações de controle de frequência para este conjunto de anúncios. As gravações nesse campo só estão disponíveis em conjuntos de anúncios em que `REACH` e `THRUPLAY` são a meta de desempenho.
 
-Destination of ads in this Ad Set.
+`instagram_user_id`\\n\[pt\_BR\]   
+_string numérica_
 
-Options include: `WEBSITE`, `APP`, `MESSENGER`, `INSTAGRAM_DIRECT`.
+Representa a identificação da sua conta do Instagram, usada para anúncios, incluindo anúncios de criativo dinâmico no Instagram.
 
-The `ON_AD`, `ON_POST`, `ON_VIDEO`, `ON_PAGE`, and `ON_EVENT` destination types are currently in limited beta testing. Trying to duplicate campaigns with existing destination types using these new destination types may throw an error. See the [Outcome-Driven Ads Experiences](#odax) section below for more information.
+`is_dynamic_creative`\\n\[pt\_BR\]   
+_booliano_
 
-`dsa_beneficiary`
+Indica se o conjunto de anúncios é de criativo dinâmico. Os anúncios desse tipo só podem ser criados em conjuntos de anúncios com esse campo definido como verdadeiro.
 
-string
+`is_incremental_attribution_enabled`\\n\[pt\_BR\]  
+_booliano_
 
-The beneficiary of all ads in this ad set.
+Indica se a campanha deve usar a otimização de atribuição incremental.
 
-`dsa_payor`
+`issues_info`\\n\[pt\_BR\]   
+_[list<AdCampaignIssuesInfo>](/docs/marketing-api/reference/ad-campaign-issues-info)_
 
-string
+Problemas neste conjunto de anúncios que impediram a veiculação.
 
-The payor of all ads in this ad set.
+`learning_stage_info`\\n\[pt\_BR\]  
+_[AdCampaignLearningStageInfo](/docs/marketing-api/reference/ad-campaign-learning-stage-info)_
 
-`effective_status`
+Informações sobre se o sistema de classificação ou veiculação ainda está aprendendo para o conjunto de anúncios. Enquanto o conjunto de anúncios ainda estiver em aprendizado, poderemos desestabilizar os desempenhos de veiculação.
 
-enum {ACTIVE, PAUSED, DELETED, CAMPAIGN\_PAUSED, ARCHIVED, IN\_PROCESS, WITH\_ISSUES}
+`lifetime_budget`\\n\[pt\_BR\]  
+_string numérica_
 
-The effective status of the adset. The status could be effective either because of its own status, or the status of its parent campaign. `WITH_ISSUES` is available for version 3.2 or higher. `IN_PROCESS` is available for version 4.0 or higher.
+O orçamento total do conjunto definido na [moeda da conta](/docs/marketing-api/adset/budget-limits).
 
-`end_time`
+`lifetime_imps`\\n\[pt\_BR\]  
+_int32_
 
-datetime
+Impressões vitalícias. Disponível somente para campanhas com `buying_type=FIXED_CPM`
 
-End time, in UTC UNIX timestamp
+`lifetime_min_spend_target`\\n\[pt\_BR\]  
+_string numérica_
 
-`frequency_control_specs`
+Objetivo de gasto mínimo total do conjunto de anúncios definido na moeda da sua conta. Para usar este campo, é necessário especificar o orçamento total na campanha. Essa meta não é uma garantia, mas sim o nosso melhor esforço.
 
-[list<AdCampaignFrequencyControlSpecs>](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-frequency-control-specs/)
+`lifetime_spend_cap`\\n\[pt\_BR\]  
+_string numérica_
 
-An array of frequency control specs for this ad set. Writes to this field are only available in ad sets where `REACH` and `THRUPLAY` are the performance goal.
+Limite de gastos total do conjunto de anúncios definido na moeda da sua conta.\\n\[ Para usar este campo, é necessário especificar o orçamento total na campanha.
 
-`instagram_user_id`[](#)
-
-numeric string
-
-Represents your Instagram account id, used for ads, including dynamic creative ads on Instagram.
-
-`is_dynamic_creative`[](#)
-
-bool
-
-Whether this ad set is a dynamic creative ad set. dynamic creative ad can be created only under ad set with this field set to be true.
-
-`is_incremental_attribution_enabled`
-
-bool
-
-Whether the campaign should use incremental attribution optimization.
-
-`issues_info`[](#)
-
-[list<AdCampaignIssuesInfo>](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-issues-info/)
-
-Issues for this ad set that prevented it from deliverying
-
-`learning_stage_info`
-
-[AdCampaignLearningStageInfo](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-learning-stage-info/)
-
-Info about whether the ranking or delivery system is still learning for this ad set. While the ad set is still in learning , we might unstablized delivery performances.
-
-`lifetime_budget`
-
-numeric string
-
-The lifetime budget of the set defined in your [account currency](/docs/marketing-api/adset/budget-limits).
-
-`lifetime_imps`
-
-int32
-
-Lifetime impressions. Available only for campaigns with `buying_type=FIXED_CPM`
-
-`lifetime_min_spend_target`
-
-numeric string
-
-Lifetime minimum spend target of the ad set defined in your account currency. To use this field, lifetime budget must be specified in the Campaign. This target is not a guarantee but our best effort.
-
-`lifetime_spend_cap`
-
-numeric string
-
-Lifetime spend cap of the ad set defined in your account currency. To use this field, lifetime budget must be specified in the Campaign.
-
-`min_budget_spend_percentage`
-
-numeric string
+`min_budget_spend_percentage`\\n\[pt\_BR\]  
+_string numérica_
 
 min\_budget\_spend\_percentage
 
-`multi_optimization_goal_weight`
-
-string
+`multi_optimization_goal_weight`\\n\[pt\_BR\]  
+_string_
 
 multi\_optimization\_goal\_weight
 
-`name`
+`name`\\n\[pt\_BR\]  
+_string_
+
+Nome do conjunto de anúncios.
 
-string
+`optimization_goal`\\n\[pt\_BR\]  
+_enum {NONE, APP\_INSTALLS, AD\_RECALL\_LIFT, ENGAGED\_USERS, EVENT\_RESPONSES, IMPRESSIONS, LEAD\_GENERATION, QUALITY\_LEAD, LINK\_CLICKS, OFFSITE\_CONVERSIONS, PAGE\_LIKES, POST\_ENGAGEMENT, QUALITY\_CALL, REACH, LANDING\_PAGE\_VIEWS, VISIT\_INSTAGRAM\_PROFILE, ENGAGED\_PAGE\_VIEWS, VALUE, THRUPLAY, DERIVED\_EVENTS, APP\_INSTALLS\_AND\_OFFSITE\_CONVERSIONS, CONVERSATIONS, IN\_APP\_VALUE, MESSAGING\_PURCHASE\_CONVERSION, SUBSCRIBERS, REMINDERS\_SET, MEANINGFUL\_CALL\_ATTEMPT, PROFILE\_VISIT, PROFILE\_AND\_PAGE\_ENGAGEMENT, ADVERTISER\_SILOED\_VALUE, AUTOMATIC\_OBJECTIVE, MESSAGING\_APPOINTMENT\_CONVERSION}_
 
-Name of the ad set
+A meta de otimização usada pelo conjunto de anúncios.  
+`NONE`: disponível apenas no modo de leitura para campanhas criadas antes da versão 2.4.  
+`APP_INSTALLS`: otimize para pessoas com maior probabilidade de instalar o app.  
+`AD_RECALL_LIFT`: otimize para as pessoas com maior probabilidade de se lembrarem dos seus anúncios.  
+`CLICKS`: obsoleto Disponível apenas no modo de leitura.  
+`ENGAGED_USERS`: otimize para as pessoas com maior probabilidade de realizar uma ação específica no seu app.  
+`EVENT_RESPONSES`: otimize para pessoas com maior probabilidade de participarem do seu evento.  
+`IMPRESSIONS`: exibe os anúncios o maior número de vezes possível.  
+`LEAD_GENERATION`: otimize para alcançar pessoas com maior probabilidade de preencher um formulário de geração de leads.  
+`QUALITY_LEAD`: otimize para pessoas que provavelmente terão uma conversa mais detalhada com os anunciantes após o envio do lead.  
+`LINK_CLICKS`: otimize para as pessoas com maior probabilidade de clicar no link do anúncio.  
+`OFFSITE_CONVERSIONS`: otimize para pessoas com maior probabilidade de gerar uma conversão no site.  
+`PAGE_LIKES`: otimize para as pessoas com maior probabilidade de curtir a página.  
+`POST_ENGAGEMENT`: otimize para as pessoas com maior probabilidade de interagir com sua publicação.  
+`QUALITY_CALL`: otimize para pessoas com probabilidade de ligar para o anunciante.  
+`REACH`: otimize para alcançar o maior número de usuários únicos por dia ou o intervalo especificado em `frequency_control_specs`.  
+`LANDING_PAGE_VIEWS`: otimize para pessoas com maior probabilidade de clicar e carregar a página de destino escolhida.  
+`VISIT_INSTAGRAM_PROFILE`: otimize para visitas ao perfil do Instagram do anunciante.  
+`VALUE`: otimize para valor de compra total máximo dentro da janela de atribuição especificada.  
+`THRUPLAY`: otimize a veiculação dos seus anúncios para alcançar as pessoas com maior probabilidade de reproduzir o anúncio até o fim ou por pelo menos 15 segundos.  
+`DERIVED_EVENTS`: otimize para retenção, alcançando pessoas com maior probabilidade de retornar e abrir o app novamente dentro de um período específico após a instalação. É possível escolher dois dias, o que significa que o app provavelmente será reaberto entre 24 e 48 horas após a instalação; ou sete dias, o que significa que o app provavelmente será reaberto entre 144 e 168 horas após a instalação.  
+`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`: otimização para pessoas com maior probabilidade de instalar o app e fazer uma conversão no seu site.  
+`CONVERSATIONS`: direciona anúncios para pessoas com maior probabilidade de conversar com a empresa.
 
-`optimization_goal`
+`optimization_sub_event`\\n\[pt\_BR\]  
+_string_
 
-enum {NONE, APP\_INSTALLS, AD\_RECALL\_LIFT, ENGAGED\_USERS, EVENT\_RESPONSES, IMPRESSIONS, LEAD\_GENERATION, QUALITY\_LEAD, LINK\_CLICKS, OFFSITE\_CONVERSIONS, PAGE\_LIKES, POST\_ENGAGEMENT, QUALITY\_CALL, REACH, LANDING\_PAGE\_VIEWS, VISIT\_INSTAGRAM\_PROFILE, ENGAGED\_PAGE\_VIEWS, VALUE, THRUPLAY, DERIVED\_EVENTS, APP\_INSTALLS\_AND\_OFFSITE\_CONVERSIONS, CONVERSATIONS, IN\_APP\_VALUE, MESSAGING\_PURCHASE\_CONVERSION, SUBSCRIBERS, REMINDERS\_SET, MEANINGFUL\_CALL\_ATTEMPT, PROFILE\_VISIT, PROFILE\_AND\_PAGE\_ENGAGEMENT, ADVERTISER\_SILOED\_VALUE, AUTOMATIC\_OBJECTIVE, MESSAGING\_APPOINTMENT\_CONVERSION}
+Subevento de otimização para uma meta de otimização específica. Por exemplo: o evento Sound-On para a meta de otimização Video-View-2s.
 
-The optimization goal this ad set is using.  
-`NONE`: Only available in read mode for campaigns created pre-v2.4.  
-`APP_INSTALLS`: Optimize for people more likely to install your app.  
-`AD_RECALL_LIFT`: Optimize for people more likely to remember seeing your ads.  
-`CLICKS`: Deprecated. Only available in read mode.  
-`ENGAGED_USERS`: Optimize for people more likely to take a particular action in your app.  
-`EVENT_RESPONSES`: Optimize for people more likely to attend your event.  
-`IMPRESSIONS`: Show the ads as many times as possible.  
-`LEAD_GENERATION`: Optimize for people more likely to fill out a lead generation form.  
-`QUALITY_LEAD`: Optimize for people who are likely to have a deeper conversation with advertisers after lead submission.  
-`LINK_CLICKS`: Optimize for people more likely to click in the link of the ad.  
-`OFFSITE_CONVERSIONS`: Optimize for people more likely to make a conversion on the site.  
-`PAGE_LIKES`: Optimize for people more likely to like your page.  
-`POST_ENGAGEMENT`: Optimize for people more likely to engage with your post.  
-`QUALITY_CALL`: Optimize for people who are likely to call the advertiser.  
-`REACH`: Optimize to reach the most unique users for each day or interval specified in `frequency_control_specs`.  
-`LANDING_PAGE_VIEWS`: Optimize for people who are most likely to click on and load your chosen landing page.  
-`VISIT_INSTAGRAM_PROFILE`: Optimize for visits to the advertiser's Instagram profile.  
-`VALUE`: Optimize for maximum total purchase value within the specified attribution window.  
-`THRUPLAY`: Optimize delivery of your ads to people who are more likely to play your ad to completion, or play it for at least 15 seconds.  
-`DERIVED_EVENTS`: Optimize for retention, which reaches people who are most likely to return to the app and open it again during a given time frame after installing. You can choose either two days, meaning the app is likely to be reopened between 24 and 48 hours after installation; or seven days, meaning the app is likely to be reopened between 144 and 168 hours after installation.  
-`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`: Optimizes for people more likely to install your app and make a conversion on your site.  
-`CONVERSATIONS`: Directs ads to people more likely to have a conversation with the business.
+`pacing_type`\\n\[pt\_BR\]  
+_list<string>_
 
-`optimization_sub_event`
+Define o tipo de regularidade, padrão ou usando a programação de anúncios.
 
-string
+`promoted_object`\\n\[pt\_BR\]  
+_[AdPromotedObject](/documentation/ads-commerce/marketing-api/reference/ad-promoted-object)_
 
-Optimization sub event for a specific optimization goal. For example: Sound-On event for Video-View-2s optimization goal.
+O objeto que o conjunto promove em todos os anúncios.
 
-`pacing_type`
+`recommendations`\\n\[pt\_BR\]  
+_list<AdRecommendation>_
 
-list<string>
+Se houver recomendações para o conjunto de anúncios, elas serão incluídas neste campo. Caso contrário, não será incluído na resposta. Este campo não está incluído no modo de redownload.
 
-Defines the pacing type, standard or using ad scheduling
+`recurring_budget_semantics`\\n\[pt\_BR\]  
+_booliano_
 
-`promoted_object`
+Se esse campo for `true`, seu gasto diário poderá ser maior do que o orçamento diário, mas o gasto semanal não excederá 7 vezes o orçamento diário. Para obter mais detalhes, consulte o documento [Orçamento do conjunto de anúncios](/docs/marketing-api/adset/budget-limits). Se for `false`, o valor usado diariamente não excederá o orçamento diário. Este campo não se aplica a orçamentos totais.
 
-[AdPromotedObject](https://developers.facebook.com/docs/marketing-api/reference/ad-promoted-object/)
+`regional_regulated_categories`\\n\[pt\_BR\]  
+_list<enum>_
 
-The object this ad set is promoting across all its ads.
+Esse parâmetro é usado para especificar `regional_regulated_categories`. Atualmente, ele é compatível com `null` e os seguintes valores:
 
-`recommendations`
+-   TAIWAN\_FINSERV: use esse valor para declarar um conjunto de anúncios de serviços financeiros se o anúncio for direcionado para um público em Taiwan.
+    -   AUSTRALIA\_FINSERV: use esse valor para declarar um conjunto de anúncios de serviços financeiros se o conjunto de anúncios for direcionado para um público na Austrália.
+    -   INDIA\_FINSERV: use esse valor para declarar um conjunto de anúncios de títulos e investimentos se o público-alvo for na Índia.
+    -   TAIWAN\_UNIVERSAL: use esse valor para declarar um conjunto de anúncios se ele for direcionado ao público de Taiwan.
+    -   SINGAPORE\_UNIVERSAL: use esse valor para declarar um conjunto de anúncios se ele for direcionado para o público de Singapura.
+    -   THAILAND\_UNIVERSAL: use esse valor para declarar um conjunto de anúncios se ele for direcionado para o público da Tailândia e você estiver vendo os erros "Beneficiário/pagador ausente" (3858634, 3858636).
+    -   BRAZIL\_REGULATION: use esse valor para declarar um conjunto de anúncios se ele for direcionado para um público da Tailândia e você estiver vendo os erros "Beneficiário/pagador ausente" (3858634, 3858636).
+    
 
-list<AdRecommendation>
+Se um conjunto de anúncios for sobre serviços financeiros e for direcionado para Taiwan, será preciso declarar `TAIWAN_FINSERV` e `TAIWAN_UNIVERSAL`.
 
-If there are recommendations for this ad set, this field includes them. Otherwise, will not be included in the response. This field is not included in redownload mode.
+Exemplo: `null` ou `[AUSTRALIA_FINSERV]` ou `[TAIWAN_FINSERV, TAIWAN_UNIVERSAL]`
 
-`recurring_budget_semantics`
+`regional_regulation_identities`\\n\[pt\_BR\]  
+_RegionalRegulationIdentities_
 
-bool
+Esse parâmetro é usado para especificar as identidades de regional\_regulation\_identities utilizadas para representar o conjunto de anúncios. Atualmente, ele é compatível com os seguintes campos:
 
-If this field is `true`, your daily spend may be more than your daily budget while your weekly spend will not exceed 7 times your daily budget. More details explained in the [Ad Set Budget](/docs/marketing-api/adset/budget-limits) document. If this is `false`, your amount spent daily will not exceed the daily budget. This field is not applicable for lifetime budgets.
+-   taiwan\_finserv\_beneficiary: usada para a categoria TAIWAN\_FINSERV.
+    -   taiwan\_finserv\_payer: usada para a categoria TAIWAN\_FINSERV.
+    -   australia\_finserv\_beneficiary: usada para a categoria AUSTRALIA\_FINSERV
+    -   australia\_finserv\_payer: usada para a categoria AUSTRALIA\_FINSERV
+    -   india\_finserv\_beneficiary: usada para a categoria INDIA\_FINSERV.
+    -   india\_finserv\_payer: usada para a categoria INDIA\_FINSERV
+    -   taiwan\_universal\_beneficiary: usada para a categoria TAIWAN\_UNIVERSAL.
+    -   taiwan\_universal\_payer: usada para a categoria TAIWAN\_UNIVERSAL.
+    -   singapore\_universal\_beneficiary: usada para a categoria SINGAPORE\_UNIVERSAL
+    -   singapore\_universal\_payer: usada para a categoria SINGAPORE\_UNIVERSAL
+    -   universal\_beneficiary: usada para a categoria THAILAND\_UNIVERSAL.
+    -   universal\_payer: usada para a categoria THAILAND\_UNIVERSAL.
+    -   universal\_beneficiary: usado para a categoria BRAZIL\_REGULATION
+    -   universal\_payer: usado para a categoria BRAZIL\_REGULATION
+    
 
-`regional_regulated_categories`
+Exemplo:
 
-list<enum>
+`regional_regulation_identities: { "taiwan_finserv_beneficiary": <verified_identity_id>, "taiwan_finserv_payer": <verified_identity_id>, "taiwan_universal_beneficiary": <verified_identity_id>, "taiwan_universal_payer": <verified_identity_id>, }`\\n\[pt\_BR\]
 
-This param is used to specify `regional_regulated_categories`. Currently it supports `null` and the following values:
+Durante a criação e atualização, os campos de identidade transmitidos precisam corresponder às categorias declaradas. As identidades do beneficiário e do pagador devem ser incluídas e podem usar a mesma identificação.
 
-1.  TAIWAN\_FINSERV: Use this value to declare a Financial Service ad set if the ad targets Taiwan Audience
-2.  AUSTRALIA\_FINSERV: Use this value to declare a Financial Service ad set if the ad set targets Australia Audience
-3.  INDIA\_FINSERV: Use this value to declare a Securities and Investments ad set if the ad set targets India Audience
-4.  TAIWAN\_UNIVERSAL: Use this value to declare an ad set if it targets Taiwan Audience
-5.  SINGAPORE\_UNIVERSAL: Use this value to declare an ad set if it targets Singapore Audience
-6.  THAILAND\_UNIVERSAL: Use this value to declare an ad set if it targets Thailand Audience and you are seeing "Beneficiary/payer is missing" errors (3858634, 3858636).
-7.  BRAZIL\_REGULATION: Use this value to declare an Ad Set if it targets Thailand Audience and you are seeing "Beneficiary/payer is missing" errors (3858634, 3858636).
+Para atualizar as identidades de um conjunto de anúncios existente, você precisa passar novos valores para as categorias e identidades para substituir a identificação ou `null` para remover a identificação existente.
 
-If an ad set is a Financial Service Ad and it targets Taiwan, it needs to declare both `TAIWAN_FINSERV` and `TAIWAN_UNIVERSAL`
+Por exemplo:
 
-Example: `null` or `[AUSTRALIA_FINSERV]` or `[TAIWAN_FINSERV, TAIWAN_UNIVERSAL]`
+Após a criação, `regional_regulated_categories` é `[TAIWAN_FINSERV, TAIWAN_UNIVERSAL]`, e `regional_regulation_identities` é
 
-`regional_regulation_identities`
+`regional_regulation_identities: { "taiwan_finserv_beneficiary": <id_123>, "taiwan_finserv_payer": <id_123>, "taiwan_universal_beneficiary": <id_456>, "taiwan_universal_payer": <id_456>, }`\\n\[pt\_BR\]
 
-RegionalRegulationIdentities
+Para atualização, transmitindo `[TAIWAN_UNIVERSAL]` e `regional_regulation_identities: { "taiwan_finserv_beneficiary": null "taiwan_finserv_payer": null, "taiwan_universal_beneficiary": <id_789>, "taiwan_universal_payer": <id_789>, }`
 
-This param is used to specify regional\_regulation\_identities used to represent the ad set. Currently it supports the following fields:
+remove a declaração `TAIWAN_FINSERV` e atualiza o ID de identidades de `TAIWAN_UNIVERSAL`
 
-1.  taiwan\_finserv\_beneficiary: used for TAIWAN\_FINSERV category
-2.  taiwan\_finserv\_payer: used for TAIWAN\_FINSERV category
-3.  australia\_finserv\_beneficiary: used for AUSTRALIA\_FINSERV category
-4.  australia\_finserv\_payer: used for AUSTRALIA\_FINSERV category
-5.  india\_finserv\_beneficiary: used for INDIA\_FINSERV category
-6.  india\_finserv\_payer: used for INDIA\_FINSERV category
-7.  taiwan\_universal\_beneficiary: used for TAIWAN\_UNIVERSAL category
-8.  taiwan\_universal\_payer: used for TAIWAN\_UNIVERSAL category
-9.  singapore\_universal\_beneficiary: used for SINGAPORE\_UNIVERSAL category
-10.  singapore\_universal\_payer: used for SINGAPORE\_UNIVERSAL category
-11.  universal\_beneficiary: used for THAILAND\_UNIVERSAL category
-12.  universal\_payer: used for THAILAND\_UNIVERSAL category
-13.  universal\_beneficiary: used for BRAZIL\_REGULATION category
-14.  universal\_payer: used for BRAZIL\_REGULATION category
+`review_feedback`\\n\[pt\_BR\]  
+_string_
 
-Example:
+Avaliações para anúncios com criativos dinâmicos
 
-`regional_regulation_identities: { "taiwan_finserv_beneficiary": <verified_identity_id>, "taiwan_finserv_payer": <verified_identity_id>, "taiwan_universal_beneficiary": <verified_identity_id>, "taiwan_universal_payer": <verified_identity_id>, }`
+`rf_prediction_id`\\n\[pt\_BR\]  
+_id_
 
-During creation and update, the passed identities fields need to correspond to declared categories. Both beneficiary and payer identities must be included, and they can use the same identity ID.
+Identificação de previsão de alcance e frequência.
 
-To update an existing ad set identities, you need to pass new values for both categories and identities to overwrite the identity id or `null` to remove existing id.
+`source_adset`\\n\[pt\_BR\]  
+_[AdSet](/documentation/ads-commerce/marketing-api/reference/ad-campaign)_
 
-For example:
+O conjunto de anúncios de origem do qual este conjunto de anúncios foi copiado.
 
-Upon creation, `regional_regulated_categories` is `[TAIWAN_FINSERV, TAIWAN_UNIVERSAL]` and `regional_regulation_identities` is
+`source_adset_id`\\n\[pt\_BR\]  
+_string numérica_
 
-`regional_regulation_identities: { "taiwan_finserv_beneficiary": <id_123>, "taiwan_finserv_payer": <id_123>, "taiwan_universal_beneficiary": <id_456>, "taiwan_universal_payer": <id_456>, }`
+A identificação do conjunto de anúncios de origem do qual este conjunto de anúncios foi copiado.
 
-For update, passing `[TAIWAN_UNIVERSAL]` and `regional_regulation_identities: { "taiwan_finserv_beneficiary": null "taiwan_finserv_payer": null, "taiwan_universal_beneficiary": <id_789>, "taiwan_universal_payer": <id_789>, }`
+`start_time`\\n\[pt\_BR\]  
+_datetime_
 
-will remove `TAIWAN_FINSERV` declaration and update the identities ID of `TAIWAN_UNIVERSAL`
+Hora de início, no registro de data e hora UNIX (UTC)
 
-`review_feedback`
+`status`\\n\[pt\_BR\]  
+_enum {ACTIVE, PAUSED, DELETED, ARCHIVED}_
 
-string
+O status definido no nível do conjunto de anúncios. Pode ser diferente do status efetivo devido à campanha principal. O campo retorna o mesmo valor que `configured_status` e é a opção sugerida para uso.
 
-Reviews for dynamic creative ad
+`targeting`\\n\[pt\_BR\]  
+_Direcionamento_
 
-`rf_prediction_id`
+Direcionamento
 
-id
+`targeting_optimization_types`\\n\[pt\_BR\]   
+_list<KeyValue:string,int32>_
 
-Reach and frequency prediction ID
+Opções de direcionamento que são flexíveis e usadas como um sinal para otimização
 
-`source_adset`
+`time_based_ad_rotation_id_blocks`\\n\[pt\_BR\]  
+_list<list<integer>>_\\n\[
 
-[AdSet](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/)
+Especifique o criativo do anúncio que será exibido em intervalos de datas personalizados de uma campanha como uma matriz. Uma lista de números de identificação do grupo de anúncios. A lista de anúncios que serão exibidos em cada período de um determinado cronograma. Por exemplo, mostre o primeiro anúncio no grupo de anúncios para o primeiro intervalo de datas, o segundo anúncio para o segundo intervalo de datas e assim por diante. É possível exibir mais de um anúncio por intervalo de datas fornecendo mais de um ID de anúncio por matriz. Por exemplo, defina `time_based_ad_rotation_id_blocks` como \[\[1\], \[2, 3\], \[1, 4\]\]. No primeiro intervalo de datas, mostre o anúncio 1; no segundo, exiba o anúncio 2 e o anúncio 3; e no último, mostre o anúncio 1 e o anúncio 4. Use com `time_based_ad_rotation_intervals` para especificar intervalos de datas.
 
-The source ad set that this ad set was copied from
+`time_based_ad_rotation_intervals`\\n\[pt\_BR\]  
+_list<unsigned int32>_
 
-`source_adset_id`
+O intervalo de datas em que um criativo do anúncio específico é exibido durante a campanha. Forneça intervalos de datas em uma matriz de registros de data e hora UNIX, sendo que cada registro representa a hora de início de cada intervalo. Por exemplo, uma campanha de 3 dias, que vai de 9 de maio às 00h00 até 11 de maio às 23h59 (PST), pode ter três intervalos de datas. O primeiro intervalo de datas começa em 9 de maio às 00h00 e termina em 9 de maio às 23h59, o segundo começa em 10 de maio às 00h00 e termina em 10 de maio às 23h59, e o último começa em 11 de maio às 00h00 e termina em 11 de maio às 23h59. O primeiro registro de data e hora deve corresponder à hora de início da campanha. O último registro de data e hora deve ser pelo menos 1 hora antes do término da campanha. É necessário fornecer pelo menos dois intervalos de datas. Todos os intervalos de datas devem cobrir a duração inteira da campanha. Assim, nenhum intervalo de datas pode exceder a duração da campanha. Use com `time_based_ad_rotation_id_blocks` para especificar o criativo do anúncio em cada intervalo de datas.
 
-numeric string
+`updated_time`\\n\[pt\_BR\]  
+_datetime_
 
-The source ad set id that this ad set was copied from
+O horário em que o conjunto de anúncios foi atualizado.
 
-`start_time`
+`use_new_app_click`\\n\[pt\_BR\]  
+_booliano_
 
-datetime
+Se for definido, permitirá que anúncios de engajamento com o app para celular otimizem para LINK\_CLICKS.
 
-Start time, in UTC UNIX timestamp
-
-`status`
-
-enum {ACTIVE, PAUSED, DELETED, ARCHIVED}
-
-The status set at the ad set level. It can be different from the effective status due to its parent campaign. The field returns the same value as `configured_status`, and is the suggested one to use.
-
-`targeting`
-
-Targeting
-
-Targeting
-
-`targeting_optimization_types`[](#)
-
-list<KeyValue:string,int32>
-
-Targeting options that are relaxed and used as a signal for optimization
-
-`time_based_ad_rotation_id_blocks`
-
-list<list<integer>>
-
-Specify ad creative that displays at custom date ranges in a campaign as an array. A list of Adgroup IDs. The list of ads to display for each time range in a given schedule. For example display first ad in Adgroup for first date range, second ad for second date range, and so on. You can display more than one ad per date range by providing more than one ad ID per array. For example set `time_based_ad_rotation_id_blocks` to \[\[1\], \[2, 3\], \[1, 4\]\]. On the first date range show ad 1, on the second date range show ad 2 and ad 3 and on the last date range show ad 1 and ad 4. Use with `time_based_ad_rotation_intervals` to specify date ranges.
-
-`time_based_ad_rotation_intervals`
-
-list<unsigned int32>
-
-Date range when specific ad creative displays during a campaign. Provide date ranges in an array of UNIX timestamps where each timestamp represents the start time for each date range. For example a 3-day campaign from May 9 12am to May 11 11:59PM PST can have three date ranges, the first date range starts from May 9 12:00AM to May 9 11:59PM, second date range starts from May 10 12:00AM to May 10 11:59PM and last starts from May 11 12:00AM to May 11 11:59PM. The first timestamp should match the campaign start time. The last timestamp should be at least 1 hour before the campaign end time. You must provide at least two date ranges. All date ranges must cover the whole campaign length, so any date range cannot exceed campaign length. Use with `time_based_ad_rotation_id_blocks` to specify ad creative for each date range.
-
-`updated_time`
-
-datetime
-
-Time when the Ad Set was updated
-
-`use_new_app_click`
-
-bool
-
-If set, allows Mobile App Engagement ads to optimize for LINK\_CLICKS
-
-`value_rule_set_id`
-
-numeric string
+`value_rule_set_id`\\n\[pt\_BR\]  
+_string numérica_
 
 value\_rule\_set\_id
 
-### Bordas
+#### Bordas
 
 Borda
 
 Descrição
 
-[`activities`](/docs/marketing-api/reference/ad-campaign/activities/)
+[`activities`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/activities)  
+_Borda<AdActivity>_
 
-Edge<AdActivity>
+As atividades do conjunto de anúncios.
 
-The activities of this ad set
+[`ad_studies`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ad_studies)  
+_Borda<AdStudy>_
 
-[`ad_studies`](/docs/marketing-api/reference/ad-campaign/ad_studies/)
+Os estudos de anúncio que contêm este conjunto de anúncios.
 
-Edge<AdStudy>
+[`adcreatives`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adcreatives)  
+_Borda<AdCreative>_
 
-The ad studies containing this ad set
+São os criativos desse conjunto de anúncios.
 
-[`adcreatives`](/docs/marketing-api/reference/ad-campaign/adcreatives/)
+[`adrules_governed`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adrules_governed)  
+_Borda<AdRule>_
 
-Edge<AdCreative>
+Regras de anúncios que regem o conjunto de anúncios. Por padrão, retorna apenas regras que mencionam o conjunto de anúncios diretamente por identificação ou indiretamente por meio do conjunto `entity_type`.
 
-The creatives of this ad set
+[`ads`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ads)  
+_Borda<Adgroup>_
 
-[`adrules_governed`](/docs/marketing-api/reference/ad-campaign/adrules_governed/)
+Os anúncios sob este conjunto de anúncios.
 
-Edge<AdRule>
+[`asyncadrequests`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/asyncadrequests)  
+_Borda<AdAsyncRequest>_
 
-Ad rules that govern this ad set - by default, this only returns rules that either directly mention the ad set by id or indirectly through the set `entity_type`
+Solicitações de anúncio assíncronas para o conjunto de anúncios.
 
-[`ads`](/docs/marketing-api/reference/ad-campaign/ads/)
+[`copies`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/copies)  
+_Borda<AdCampaign>_
 
-Edge<Adgroup>
+As cópias do conjunto de anúncios.
 
-The ads under this ad set
+[`delivery_estimate`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/delivery_estimate)  
+_Borda<AdCampaignDeliveryEstimate>_
 
-[`asyncadrequests`](/docs/marketing-api/reference/ad-campaign/asyncadrequests/)
+A estimativa de veiculação do conjunto de anúncios.
 
-Edge<AdAsyncRequest>
+[`message_delivery_estimate`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/message_delivery_estimate)  
+_Borda<MessageDeliveryEstimate>_
 
-Async ad requests for this ad set
+Estimativa de veiculação da campanha de mensagens de marketing.
 
-[`copies`](/docs/marketing-api/reference/ad-campaign/copies/)
+[`targetingsentencelines`](/documentation/ads-commerce/marketing-api/reference/ad-campaign/targetingsentencelines)  
+_Borda<TargetingSentenceLine>_
 
-Edge<AdCampaign>
+A frase descritiva de direcionamento para este conjunto de anúncios.
 
-The copies of this ad set
+#### Códigos de erro
 
-[`delivery_estimate`](/docs/marketing-api/reference/ad-campaign/delivery_estimate/)
-
-Edge<AdCampaignDeliveryEstimate>
-
-The delivery estimate for this ad set
-
-[`message_delivery_estimate`](/docs/marketing-api/reference/ad-campaign/message_delivery_estimate/)
-
-Edge<MessageDeliveryEstimate>
-
-Delivery estimation of the marketing message campaign
-
-[`targetingsentencelines`](/docs/marketing-api/reference/ad-campaign/targetingsentencelines/)
-
-Edge<TargetingSentenceLine>
-
-The targeting description sentence for this ad set
-
-### Error Codes
-
-Erro
+Código de erro
 
 Descrição
 
 2635
 
-You are calling a deprecated version of the Ads API. Please update to the latest version.
+Você está chamando uma versão obsoleta da API de Anúncios. Atualize para a versão mais recente.
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
 80004
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+Houve muitas chamadas para esta conta de anúncios. Espere um pouco e tente de novo. Para obter mais informações, consulte /docs/graph-api/overview/rate-limiting#ads-management.
 
 190
 
-Invalid OAuth 2.0 Access Token
+Token de acesso OAuth 2.0 inválido
 
 200
 
-Permissions error
+Erro de permissões
 
-2500
+2.500
 
-Error parsing graph query
+Erro ao analisar a consulta do gráfico
 
-[](#)
+## Criação
 
-## Criando
+Na versão 20.0 e posteriores, o objetivo de otimização de impressões está obsoleto para o antigo objetivo de engajamento com o post e o destination\_type `ON_POST`.
 
-For v20.0+, the Impressions optimization goal is deprecated for the legacy Post Engagement objective and the `ON_POST` destination\_type.
+### Exemplos
 
-### Examples
-
-Validate an ad set with a daily budget where the campaign objective is set to `APP_INSTALLS`.
+Faça a validação de um conjunto de anúncios com um orçamento diário em que o objetivo da campanha esteja definido como `APP_INSTALLS`.
 
 ```
-v24.0
+curl -X POST \
+-F 'name="Mobile App Installs Ad Set"' \
+-F 'daily_budget=1000' \
+-F 'bid_amount=2' \
+-F 'billing_event="IMPRESSIONS"' \
+-F 'optimization_goal="APP_INSTALLS"' \
+-F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+-F 'promoted_object={
+"application_id": "<APP_ID>",
+"object_store_url": "<APP_STORE_URL>"
+}' \
+-F 'targeting={
+"device_platforms": [
+"mobile"
+],
+"facebook_positions": [
+"feed"
+],
+"geo_locations": {
+"countries": [
+"US"
+]
+},
+"publisher_platforms": [
+"facebook",
+"audience_network"
+],
+"user_os": [
+"IOS"
+]
+}' \
+-F 'status="PAUSED"' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Considerations
+### Considerações
 
-#### Bid/Budget Validations
+#### Validações de lance/orçamento
 
-**Note:**
+**Observações**:
 
--   All values in this section are in US Dollars.
-    
--   Differenct currencies have different minimum daily budget limits.
-    
--   Minimum values are defined in terms of the daily budget but apply to lifetime budgets as well.
-    
--   Minimum budget takes the total spent budget into account.
+-   Todos os valores dessa seção estão em dólar americano.
+    -   Moedas diferentes têm limites mínimos de orçamento diário diferentes.
+    -   Os valores mínimos são definidos em termos de orçamento diário, mas também se aplicam a orçamentos totais.
+    -   O orçamento mínimo considera o orçamento total gasto.
     
 
-When creating an ad set, there will be a minimum budget for different billing events (Clicks, Impressions, Actions). If the minimum daily budget is $5, a campaign lasting 5 days will need at least $25 for budget.
+Ao criar um conjunto de anúncios, haverá um orçamento mínimo para diferentes eventos de cobrança (cliques, impressões, ações). Se o orçamento diário mínimo for de US$ 5, uma campanha com duração de 5 dias precisará de pelo menos US$ 25 no orçamento.
 
-Budget amounts shown are for illustrative purposes only and can change based on situation.
+Os valores de orçamento exibidos são apenas para fins ilustrativos e podem mudar com base na situação.
 
-If `bid_strategy` is set to `LOWEST_COST_WITHOUT_CAP` in the ad set:
+Se `bid_strategy` for definida como `LOWEST_COST_WITHOUT_CAP` no conjunto de anúncios:
 
-Billing Event
+Evento de cobrança
 
-Minimum Daily Budget
+Orçamento diário mínimo
 
-Impressions
+Impressões
 
-$0.50
+US$ 0,50
 
-Clicks/Likes/Video Views
+Cliques/curtidas/visualizações do vídeo
 
 $2.50
 
-Low-frequency Actions  
-(Includes mobile app installs, offer claims, or canvas app installs)
+Ações de baixa frequência  
+(Inclui instalações do app para celular, obtenção da oferta ou instalações do app no canvas)
 
-$40  
-**Important:** This minimum daily budget is the same for all countries.
+US$ 40  
+**Importante:** este orçamento diário mínimo é o mesmo para todos os países.
 
-If `bid_strategy` is set to `LOWEST_COST_WITH_BID_CAP` in the ad set:
+Se `bid_strategy` for definida como `LOWEST_COST_WITH_BID_CAP` no conjunto de anúncios:
 
-Billing Event
+Evento de cobrança
 
-Minimum Daily Budget
+Orçamento diário mínimo
 
-Impressions
+Impressões
 
-At least the `bid_amount`. For example, if the bid amount is $10, then $10 will be the minimum budget required.
+Pelo menos `bid_amount`. Por exemplo, se o valor do lance for US$ 10, esse será o orçamento mínimo necessário.
 
-Clicks/Actions
+Cliques/ações
 
-5x the `bid_amount` for a Click or Action. For example, if the bid amount is $5 per click/action, then $25 will be the minimum budget required.
+5x `bid_amount` para um clique ou ação. Por exemplo, se o valor do lance for US$ 5,00 por clique/ação, o orçamento mínimo exigido será de US$ 25,00.
 
-Budgets in non-USD currencies will be converted and validated upon time of ad set creation.
+Os orçamentos em moedas diferentes de dólar americano serão convertidos e validados no momento da criação do conjunto de anúncios.
 
-For ads belonging to ad accounts from countries in the list below, the minimum values are 2x the ones in the tables. For example, if the billing event is an Impression, the minimum daily budget is $0.50, but in the the following countries the minimum would be $1.00:
+Para anúncios pertencentes a contas de anúncios de países na lista abaixo, os valores mínimos são o dobro dos valores nas tabelas. Por exemplo, se o evento de cobrança for uma impressão, o orçamento diário mínimo será de US$ 0,50, mas nos países a seguir, esse valor mínimo seria de US$ 1,00:
 
-Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Greece, Hong Kong, Israel, Italy, Japan, Netherlands, New Zealand, Norway, Singapore, South Korea, Spain, Sweden, Switzerland, Taiwan, United Kingdom, United States of America.
+Austrália, Áustria, Bélgica, Canadá, Dinamarca, Finlândia, França, Alemanha, Grécia, Hong Kong, Israel, Itália, Japão, Países Baixos, Nova Zelândia, Noruega, Singapura, Coreia do Sul, Espanha, Suécia, Suíça, Taiwan, Reino Unido, Estados Unidos da América.
 
-The only exception to this rule are Low-Frequency Actions when `bid_strategy` is `LOWEST_COST_WITHOUT_CAP`.
+A única exceção a essa regra são as ações de baixa frequência quando `bid_strategy` é `LOWEST_COST_WITHOUT_CAP`.
 
-#### Locale targeted page post
+#### Publicação da Página direcionada por localidade
 
-If you promote a Page post which has been targeted by locale the ad set targeting must include the same, or a subset of, locale targeting as the Page post.
+Se você promover uma publicação da Página que tenha sido direcionada por localidade, o direcionamento do conjunto de anúncios deverá incluir a mesma localidade ou um subconjunto dela.
 
-E.g. if the Page post is targeted at locales 6 (US English) and 24 (UK English), then the ad set must be targeted at one or more of the same locales.
+Por exemplo, se o post da Página for direcionado para as localidades 6 (inglês dos EUA) e 24 (inglês do Reino Unido), o conjunto de anúncios deverá ser direcionado para uma ou mais das mesmas localidades.
 
-#### Mobile App Ads
+#### Anúncios de app para celular
 
-Mobile app ad sets should
+Os conjuntos de anúncios de app para celular devem
 
--   be used in conjunction with [targeting spec](/docs/reference/ads-api/targeting-specs#mobile) fields `user_device` and `user_os`
-    
--   have a `MOBILE_APP_*` objective on the [campaign](/docs/marketing-api/adcampaign)
-    
-
-#### Desktop App Ads
-
-Desktop app ad sets must
-
--   include a [targeting spec](/docs/reference/ads-api/targeting-specs) of either
-    
-    -   `'page_types':['desktopfeed']` or
-        
-    -   `'page_types':['rightcolumn']` or
-        
-    -   `'page_types':['desktop']` along with the other targeting options you have selected.
-        
-    
--   include a `CANVAS_APP_*` objective
+-   ser usado em conjunto com os campos de [especificação de direcionamento](/docs/reference/ads-api/targeting-specs#mobile)`user_device` e `user_os`
+    -   ter um objetivo `MOBILE_APP_*` na [campanha](/docs/marketing-api/adcampaign);
     
 
-#### Lookalike Expansion
+#### Anúncios do app para computador
 
-Beginning with v13.0, for newly created ad sets that optimize for value, conversions, or app events, lookalike expansion will be turned on by default and cannot be disabled. When getting an ad set that optimizes for value, conversions, or app events, we will return a new lookalike property in the `targeting_optimization_types` map that indicates lookalike expansion is enabled and complements the existing `detailed_targeting` property for the detailed targeting expansion.
+Os conjuntos de anúncios de app para computador devem
 
-#### Targeting DSA Regulated Locations (EU)
+-   incluir uma [especificação de direcionamento](/docs/reference/ads-api/targeting-specs) de
+    
+    -   `'page_types':['desktopfeed']` ou
+        -   `'page_types':['rightcolumn']` ou
+        -   `'page_types':['desktop']` junto com as outras opções de direcionamento que você selecionou.
+        -   incluir um objetivo `CANVAS_APP_*`;
+    
 
-For ad sets targeting the EU and/or associated territories, the `dsa_payor` and `dsa_beneficiary` fields are required. The information provided in these 2 fields will be shown to end users to indicate who is paying for the ad and who is the beneficiary of the ad.
+#### Expansão de semelhantes
 
-**Request**  
-Include the following fields in an API call to the `/{adset_id}` endpoint.
+A partir da versão 13.0, para conjuntos de anúncios recém-criados com otimização de valor, de conversões ou de eventos do app, a expansão de semelhantes ficará ativa por padrão e não poderá ser desabilitada. Ao obter um conjunto de anúncios com otimização de valor, de conversões ou de eventos do aplicativo, retornaremos uma nova propriedade de semelhantes no mapa `targeting_optimization_types`, indicando que a expansão de semelhantes está ativada e complementa a propriedade `detailed_targeting` existente para a expansão do direcionamento detalhado.
+
+#### Como direcionar localizações regulamentadas pelo RSD (UE)
+
+Para conjuntos de anúncios direcionados à UE e/ou territórios associados, os campos `dsa_payor` e `dsa_beneficiary` são obrigatórios. As informações fornecidas nesses 2 campos serão mostradas aos usuários finais para indicar o pagador e o beneficiário do anúncio.
+
+**Solicitação**  
+Inclua os seguintes campos em uma chamada de API para o ponto de extremidade `/{adset_id}`.
 
 ```
 {
-  "dsa_payor": "<PAYOR_NAME>",
-  "dsa_beneficiary": "<BENEFICIARY_NAME>"
-  ...
+"dsa_payor": "<PAYOR_NAME>",
+"dsa_beneficiary": "<BENEFICIARY_NAME>"
+...
 }
 ```
 
-**Fields**
+**Campos**
 
-Name
+Nome
 
-Description
+Descrição
 
-`dsa_payor`
+`dsa_payor`\\n\[pt\_BR\]
 
-string (max 512 char)
+string (máx. 512 caracteres)
 
-The payor of all ads in this ad set.
+O pagador de todos os anúncios neste conjunto de anúncios.
 
-`dsa_beneficiary`
+`dsa_beneficiary`\\n\[pt\_BR\]
 
-string (max 512 char)
+string (máx. 512 caracteres)
 
-The beneficiary of all ads in this ad set.
+O beneficiário de todos os anúncios neste conjunto de anúncios.
 
-If these fields are not provided, the API may returns the following errors:  
-**Payor missing error**
+Se esses campos não forem fornecidos, a API poderá retornar os seguintes erros:  
+**Erro de pagamento não identificado**
 
 ```
 {
-  "error": {
-    "message": "Invalid parameter",
-    "type": "FacebookApiException",
-    "code": 100,
-    "error_data": "{\"blame_field_specs\":[[\"dsa_payor\"]]}",
-    "error_subcode": 3858079,
-    "is_transient": false,
-    "error_user_title": "No payor provided in DSA regulated region",
-    "error_user_msg": "The DSA requires ads to provide payor information in regulated regions. Updating/creating ad needs to provide payor of the ad.",
-    "fbtrace_id": "fbtrace_id"
-  },
-  "__fb_trace_id__": "fbtrace_id",
-  "__www_request_id__": "request_id"
+"error": {
+"message": "Invalid parameter",
+"type": "FacebookApiException",
+"code": 100,
+"error_data": "{\"blame_field_specs\":[[\"dsa_payor\"]]}",
+"error_subcode": 3858079,
+"is_transient": false,
+"error_user_title": "No payor provided in DSA regulated region",
+"error_user_msg": "The DSA requires ads to provide payor information in regulated regions. Updating/creating ad needs to provide payor of the ad.",
+"fbtrace_id": "fbtrace_id"
+},
+"__fb_trace_id__": "fbtrace_id",
+"__www_request_id__": "request_id"
 }
 ```
-**Beneficiary missing error**
+
+**Erro de beneficiário ausente**
+
 ```
 {
-  "error": {
-    "message": "Invalid parameter",
-    "type": "FacebookApiException",
-    "code": 100,
-    "error_data": "{\"blame_field_specs\":[[\"dsa_beneficiary\"]]}",
-    "error_subcode": 3858081,
-    "is_transient": false,
-    "error_user_title": "No payor/beneficiary provided in DSA regulated location",
-    "error_user_msg": "The DSA requires ads to provide beneficiary information in regulated regions. Updating/creating ad needs to provide beneficiary of the ad.",
-    "fbtrace_id": "fbtrace_id"
-  },
-  "__fb_trace_id__": "fbtrace_id",
-  "__www_request_id__": "request_id"
+"error": {
+"message": "Invalid parameter",
+"type": "FacebookApiException",
+"code": 100,
+"error_data": "{\"blame_field_specs\":[[\"dsa_beneficiary\"]]}",
+"error_subcode": 3858081,
+"is_transient": false,
+"error_user_title": "No payor/beneficiary provided in DSA regulated location",
+"error_user_msg": "The DSA requires ads to provide beneficiary information in regulated regions. Updating/creating ad needs to provide beneficiary of the ad.",
+"fbtrace_id": "fbtrace_id"
+},
+"__fb_trace_id__": "fbtrace_id",
+"__www_request_id__": "request_id"
 }
 ```
 
-You can make a POST request to `copies` edge from the following paths:
+### /{ad\_set\_id}/copies
 
--   [`/{ad_set_id}/copies`](/docs/marketing-api/reference/ad-campaign/copies/)
+É possível fazer uma solicitação POST para a borda _copies_ a partir dos seguintes caminhos:
 
-When posting to this edge, an [AdSet](/docs/marketing-api/reference/ad-campaign/) will be created.
+-   [/{ad\_set\_id}/copies](/documentation/ads-commerce/marketing-api/reference/ad-campaign/copies)
 
-### Parâmetros
+Ao publicar nessa borda, um [AdSet](/documentation/ads-commerce/marketing-api/reference/ad-campaign) será criado.
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`campaign_id`
+`campaign_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
-numeric string or integer
+Identificação única de uma campanha para tornar principal da cópia. A cópia herda todas as configurações da campanha, como o orçamento da campanha principal. Ignore se quiser manter a cópia sob a campanha principal original.
 
-Single ID of a campaign to make parent of the copy. The copy inherits all campaign settings, such as budget from the parent.Ignore if you want to keep the copy under the original campaign parent.
+`deep_copy`\\n\[pt\_BR\]  
+_booleano_
 
-`deep_copy`
+  
+**Valor padrão:** `false`
 
-boolean
+Indica se todos os anúncios subordinados serão copiados. Limites: o número total de anúncios filhos a serem copiados não deve exceder 3 para uma chamada síncrona e 51 para uma assíncrona.
 
-Valor padrão: `false`
+`end_time`\\n\[pt\_BR\]  
+_datetime_
 
-Whether to copy all the child ads. Limits: the total number of children ads to copy should not exceed 3 for a synchronous call and 51 for an asynchronous call.
+O horário de término do conjunto, por exemplo, `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC). Ao criar um conjunto com um orçamento diário, especifique `end_time=0` para definir que o conjunto deve continuar em veiculação sem data de término. Se não for definido, o conjunto de anúncios copiado herdará o horário de término do conjunto original.
 
-`end_time`
+`rename_options`\\n\[pt\_BR\]  
+_JSON ou matrizes semelhantes a objetos_
 
-datetime
+Opções de renomeação
 
-The end time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. When creating a set with a daily budget, specify `end_time=0` to set the set to be ongoing without end date. If not set, the copied adset will inherit the end time from the original set
+* * *
 
-`rename_options`
+`rename_strategy`_enum {DEEP\_RENAME, ONLY\_TOP\_LEVEL\_RENAME, NO\_RENAME}_  
+**Valor padrão:** `ONLY_TOP_LEVEL_RENAME`
 
-JSON or object-like arrays
+`DEEP_RENAME`: altera o nome desse objeto e os nomes dos objetos filhos no objeto copiado. `ONLY_TOP_LEVEL_RENAME`: altera o nome desse objeto, mas não altera o nome dos objetos filhos no objeto copiado. `NO_RENAME`: não altera nenhum nome no objeto copiado.
 
-Rename options
+`rename_prefix`_string_
 
-`rename_strategy`
+Um prefixo para copiar nomes. Se não for fornecido, o padrão será nulo.
 
-enum {DEEP\_RENAME, ONLY\_TOP\_LEVEL\_RENAME, NO\_RENAME}
+`rename_suffix`_string_
 
-Valor padrão: `ONLY_TOP_LEVEL_RENAME`
+Um sufixo para copiar nomes. Será nulo por padrão se não for fornecido e adicionará uma string localizada de `- Copy` com base no idioma da conta de anúncios.
 
-`DEEP_RENAME`: will change this object's name and children's names in the copied object. `ONLY_TOP_LEVEL_RENAME`: will change the this object's name but won't change the children's name in the copied object. `NO_RENAME`: will change no name in the copied object
+Show child parameters
 
-`rename_prefix`
+`start_time`\\n\[pt\_BR\]  
+_datetime_
 
-string
+A hora de início do conjunto, por exemplo, `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC). Se não for definido, o conjunto de anúncios copiado herdará a hora de início do conjunto original.
 
-A prefix to copy names. Defaults to null if not provided.
+`status_option`\\n\[pt\_BR\]  
+_enum {ACTIVE, PAUSED, INHERITED\_FROM\_SOURCE}_
 
-`rename_suffix`
+  
+**Valor padrão:** `PAUSED`
 
-string
+`ACTIVE`: o conjunto de anúncios copiado terá o status ativo. `PAUSED`: o conjunto de anúncios copiado terá o status pausado. `INHERITED_FROM_SOURCE`: o conjunto de anúncios copiado terá o status do conjunto original.
 
-A suffix to copy names. Defaults to null if not provided and appends a localized string of `- Copy` based on the ad account locale.
+#### Tipo de retorno
 
-`start_time`
+Esse ponto de extremidade é compatível com [read-after-write](/docs/graph-api/overview#read-after-write) e lê o nó representado por _copied\_adset\_id_ no tipo de retorno.
 
-datetime
-
-The start time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. If not set, the copied adset will inherit the start time from the original set
-
-`status_option`
-
-enum {ACTIVE, PAUSED, INHERITED\_FROM\_SOURCE}
-
-Valor padrão: `PAUSED`
-
-`ACTIVE`: the copied adset will have active status. `PAUSED`: the copied adset will have paused status. `INHERITED_FROM_SOURCE`: the copied adset will have the status from the original set.
-
-### Return Type
-
-This endpoint supports [read-after-write](/docs/graph-api/overview/#read-after-write) and will read the node represented by `copied_adset_id` in the return type.
-
-Struct {
-
-`copied_adset_id`: numeric string,
-
-`ad_object_ids`: List \[
-
-Struct {
-
-`ad_object_type`: enum {unique\_adcreative, ad, ad\_set, campaign, opportunities, privacy\_info\_center, topline, ad\_account, product},
-
-`source_id`: numeric string,
-
-`copied_id`: numeric string,
-
+```
+Struct  {
+copied_adset_id: numeric string,
+ad_object_ids:  List  [ Struct  {
+ad_object_type: enum {
+unique_adcreative,
+ad,
+ad_set,
+campaign,
+opportunities,
+privacy_info_center,
+topline,
+ad_account,
+product},
+source_id: numeric string,
+copied_id: numeric string,
+}],
 }
+```
 
-\],
+#### Códigos de erro
 
-}
-
-### Error Codes
-
-Erro
+Código de erro
 
 Descrição
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
 200
 
-Permissions error
+Erro de permissões
 
 190
 
-Invalid OAuth 2.0 Access Token
+Token de acesso OAuth 2.0 inválido
 
 2695
 
-The ad set creation reached its campaign group(ios14) limit.
+A criação do conjunto de anúncios atingiu o limite do grupo de campanhas (ios14).
 
 2635
 
-You are calling a deprecated version of the Ads API. Please update to the latest version.
+Você está chamando uma versão obsoleta da API de Anúncios. Atualize para a versão mais recente.
 
-You can make a POST request to `adsets` edge from the following paths:
+* * *
 
--   [`/act_{ad_account_id}/adsets`](/docs/marketing-api/reference/ad-account/adsets/)
+### /act\_{ad\_account\_id}/adsets
 
-When posting to this edge, an [AdSet](/docs/marketing-api/reference/ad-campaign/) will be created.
+É possível fazer uma solicitação POST à borda _adsets_ a partir dos seguintes caminhos:
 
-### Exemplo
+-   [/act\_{ad\_account\_id}/adsets](/documentation/ads-commerce/marketing-api/reference/ad-account/adsets)
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=POST&path=act_%3CAD_ACCOUNT_ID%3E%2Fadsets%3Fname%3DMy%2BFirst%2BAdset%26lifetime_budget%3D20000%26start_time%3D2026-02-01T06%253A05%253A17-0800%26end_time%3D2026-02-11T06%253A05%253A17-0800%26campaign_id%3D%253CAD_CAMPAIGN_ID%253E%26bid_amount%3D100%26billing_event%3DLINK_CLICKS%26optimization_goal%3DLINK_CLICKS%26targeting%3D%257B%2522facebook_positions%2522%253A%255B%2522feed%2522%255D%252C%2522geo_locations%2522%253A%257B%2522countries%2522%253A%255B%2522US%2522%255D%257D%252C%2522publisher_platforms%2522%253A%255B%2522facebook%2522%252C%2522audience_network%2522%255D%257D%26status%3DPAUSED&version=v24.0)
+Ao publicar nessa borda, um [AdSet](/documentation/ads-commerce/marketing-api/reference/ad-campaign) será criado.
+
+#### Exemplo
+
+Selecionar idioma
+
+HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL
+
+* * *
 
 ```
-POST /v24.0/act_<AD_ACCOUNT_ID>/adsets HTTP/1.1
-Host: graph.facebook.com
-
-name=My+First+Adset&lifetime_budget=20000&start_time=2026-02-01T06%3A05%3A17-0800&end_time=2026-02-11T06%3A05%3A17-0800&campaign_id=%3CAD_CAMPAIGN_ID%3E&bid_amount=100&billing_event=LINK_CLICKS&optimization_goal=LINK_CLICKS&targeting=%7B%22facebook_positions%22%3A%5B%22feed%22%5D%2C%22geo_locations%22%3A%7B%22countries%22%3A%5B%22US%22%5D%7D%2C%22publisher_platforms%22%3A%5B%22facebook%22%2C%22audience_network%22%5D%7D&status=PAUSED
-```
-```
-/* PHP SDK v5.0.0 */
-/* make the API call */
-try {
-  // Returns a `Facebook\FacebookResponse` object
-  $response = $fb->post(
-    '/act_<AD_ACCOUNT_ID>/adsets',
-    array (
-      'name' => 'My First Adset',
-      'lifetime_budget' => '20000',
-      'start_time' => '2026-02-01T06:05:17-0800',
-      'end_time' => '2026-02-11T06:05:17-0800',
-      'campaign_id' => '<AD_CAMPAIGN_ID>',
-      'bid_amount' => '100',
-      'billing_event' => 'LINK_CLICKS',
-      'optimization_goal' => 'LINK_CLICKS',
-      'targeting' => '{"facebook_positions":["feed"],"geo_locations":{"countries":["US"]},"publisher_platforms":["facebook","audience_network"]}',
-      'status' => 'PAUSED',
-    ),
-    '{access-token}'
-  );
-} catch(Facebook\Exceptions\FacebookResponseException $e) {
-  echo 'Graph returned an error: ' . $e->getMessage();
-  exit;
-} catch(Facebook\Exceptions\FacebookSDKException $e) {
-  echo 'Facebook SDK returned an error: ' . $e->getMessage();
-  exit;
-}
-$graphNode = $response->getGraphNode();
-/* handle the result */
-```
-```
-/* make the API call */
-FB.api(
-    "/act_<AD_ACCOUNT_ID>/adsets",
-    "POST",
-    {
-        "name": "My First Adset",
-        "lifetime_budget": "20000",
-        "start_time": "2026-02-01T06:05:17-0800",
-        "end_time": "2026-02-11T06:05:17-0800",
-        "campaign_id": "<AD_CAMPAIGN_ID>",
-        "bid_amount": "100",
-        "billing_event": "LINK_CLICKS",
-        "optimization_goal": "LINK_CLICKS",
-        "targeting": "{\"facebook_positions\":[\"feed\"],\"geo_locations\":{\"countries\":[\"US\"]},\"publisher_platforms\":[\"facebook\",\"audience_network\"]}",
-        "status": "PAUSED"
-    },
-    function (response) {
-      if (response && !response.error) {
-        /* handle the result */
-      }
-    }
-);
-```
-```
-Bundle params = new Bundle();
-params.putString("name", "My First Adset");
-params.putString("lifetime_budget", "20000");
-params.putString("start_time", "2026-02-01T06:05:17-0800");
-params.putString("end_time", "2026-02-11T06:05:17-0800");
-params.putString("campaign_id", "<AD_CAMPAIGN_ID>");
-params.putString("bid_amount", "100");
-params.putString("billing_event", "LINK_CLICKS");
-params.putString("optimization_goal", "LINK_CLICKS");
-params.putString("targeting", "{\"facebook_positions\":[\"feed\"],\"geo_locations\":{\"countries\":[\"US\"]},\"publisher_platforms\":[\"facebook\",\"audience_network\"]}");
-params.putString("status", "PAUSED");
-/* make the API call */
-new GraphRequest(
-    AccessToken.getCurrentAccessToken(),
-    "/act_<AD_ACCOUNT_ID>/adsets",
-    params,
-    HttpMethod.POST,
-    new GraphRequest.Callback() {
-        public void onCompleted(GraphResponse response) {
-            /* handle the result */
-        }
-    }
-).executeAsync();
-```
-```
-NSDictionary *params = @{
-  @"name": @"My First Adset",
-  @"lifetime_budget": @"20000",
-  @"start_time": @"2026-02-01T06:05:17-0800",
-  @"end_time": @"2026-02-11T06:05:17-0800",
-  @"campaign_id": @"<AD_CAMPAIGN_ID>",
-  @"bid_amount": @"100",
-  @"billing_event": @"LINK_CLICKS",
-  @"optimization_goal": @"LINK_CLICKS",
-  @"targeting": @"{\"facebook_positions\":[\"feed\"],\"geo_locations\":{\"countries\":[\"US\"]},\"publisher_platforms\":[\"facebook\",\"audience_network\"]}",
-  @"status": @"PAUSED",
-};
-/* make the API call */
-FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
-                               initWithGraphPath:@"/act_<AD_ACCOUNT_ID>/adsets"
-                                      parameters:params
-                                      HTTPMethod:@"POST"];
-[request startWithCompletionHandler:^(FBSDKGraphRequestConnection *connection,
-                                      id result,
-                                      NSError *error) {
-    // Handle the result
-}];
-```
-```
-curl -X POST \
-  -F 'name="My First Adset"' \
-  -F 'lifetime_budget=20000' \
-  -F 'start_time="2026-02-01T06:05:17-0800"' \
-  -F 'end_time="2026-02-11T06:05:17-0800"' \
-  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
-  -F 'bid_amount=100' \
-  -F 'billing_event="LINK_CLICKS"' \
-  -F 'optimization_goal="LINK_CLICKS"' \
-  -F 'targeting={
-       "facebook_positions": [
-         "feed"
-       ],
-       "geo_locations": {
-         "countries": [
-           "US"
-         ]
-       },
-       "publisher_platforms": [
-         "facebook",
-         "audience_network"
-       ]
-     }' \
-  -F 'status="PAUSED"' \
-  -F 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/act_<AD_ACCOUNT_ID>/adsets
+POST /v25.0/act_<AD_ACCOUNT_ID>/adsets HTTP/1.1Host: graph.facebook.comname=My+First+Adset&lifetime_budget=20000&start_time=2026-03-04T12%3A23%3A01-0800&end_time=2026-03-14T12%3A23%3A01-0700&campaign_id=%3CAD_CAMPAIGN_ID%3E&bid_amount=100&billing_event=LINK_CLICKS&optimization_goal=LINK_CLICKS&targeting=%7B%22facebook_positions%22%3A%5B%22feed%22%5D%2C%22geo_locations%22%3A%7B%22countries%22%3A%5B%22US%22%5D%7D%2C%22publisher_platforms%22%3A%5B%22facebook%22%2C%22audience_network%22%5D%7D&status=PAUSED
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Experimente no [Explorador da Graph API](/tools/explorer/?method=POST&path=act_%3CAD_ACCOUNT_ID%3E%2Fadsets%3Fname%3DMy%2BFirst%2BAdset%26lifetime_budget%3D20000%26start_time%3D2026-03-04T12%253A23%253A01-0800%26end_time%3D2026-03-14T12%253A23%253A01-0700%26campaign_id%3D%253CAD_CAMPAIGN_ID%253E%26bid_amount%3D100%26billing_event%3DLINK_CLICKS%26optimization_goal%3DLINK_CLICKS%26targeting%3D%257B%2522facebook_positions%2522%253A%255B%2522feed%2522%255D%252C%2522geo_locations%2522%253A%257B%2522countries%2522%253A%255B%2522US%2522%255D%257D%252C%2522publisher_platforms%2522%253A%255B%2522facebook%2522%252C%2522audience_network%2522%255D%257D%26status%3DPAUSED&version=v25.0)
 
-### Parâmetros
+Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](/docs/graph-api/using-graph-api)
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`adlabels`
+`adlabels`\\n\[pt\_BR\]  
+_list<Object>_
 
-list<Object>
+Especifica a lista de rótulos que serão associados ao objeto. Este campo é opcional.
 
-Specifies list of labels to be associated with this object. This field is optional
+`adset_schedule`\\n\[pt\_BR\]  
+_list<Object>_
 
-`adset_schedule`
+Programação do conjunto de anúncios, representando uma programação de veiculação para um único dia
 
-list<Object>
+* * *
 
-Ad set schedule, representing a delivery schedule for a single day
+`start_minute`_int64_
 
-`start_minute`
+Um minuto do dia (com base em 0) que representa o início da programação.
 
-int64
+obrigatório
 
-A 0 based minute of the day representing when the schedule starts
+`end_minute`_int64_
 
-Obrigatório
+Um minuto do dia (com base em 0) que representa o fim da programação.
 
-`end_minute`
+obrigatório
 
-int64
+`days`_list<int64>_
 
-A 0 based minute of the day representing when the schedule ends
+É a matriz de ints que representa os dias em que a programação está ativa. Os valores válidos são de 0 a 6, sendo 0 o domingo, 1 a segunda-feira e assim por diante, com 6 representando o sábado.
 
-Obrigatório
+obrigatório
 
-`days`
+`timezone_type`_enum {USER, ADVERTISER}_  
+**Valor padrão:** `USER`
 
-list<int64>
+Show child parameters
 
-Array of ints representing which days the schedule is active. Valid values are 0-6 with 0 representing Sunday, 1 representing Monday, ... and 6 representing Saturday.
-
-Obrigatório
-
-`timezone_type`
-
-enum {USER, ADVERTISER}
-
-Valor padrão: `USER`
-
-`anchor_event_attribution_window_days`
-
-int64
+`anchor_event_attribution_window_days`\\n\[pt\_BR\]  
+_int64_
 
 anchor\_event\_attribution\_window\_days
 
-`attribution_spec`
+`attribution_spec`\\n\[pt\_BR\]  
+_list<JSON object>_\\n\[
 
-list<JSON object>
+Especificação da atribuição de conversão usada ao atribuir conversões para otimização. As durações de janela compatíveis diferem conforme a meta de otimização e o objetivo da campanha.
 
-Conversion attribution spec used for attributing conversions for optimization. Supported window lengths differ by optimization goal and campaign objective.
+* * *
 
-`event_type`
+`event_type`_enum {CLICK\_THROUGH, VIEW\_THROUGH, ENGAGED\_VIDEO\_VIEW}_
 
-enum {CLICK\_THROUGH, VIEW\_THROUGH, ENGAGED\_VIDEO\_VIEW}
+obrigatório
 
-Obrigatório
+`window_days`_int64_
 
-`window_days`
+obrigatório
 
-int64
+`weight`_flutuante_  
+**Valor padrão:** `100`
 
-Obrigatório
+Show child parameters
 
-`weight`
-
-float
-
-Valor padrão: `100`
-
-`automatic_manual_state`
-
-enum{UNSET, AUTOMATIC, MANUAL}
+`automatic_manual_state`\\n\[pt\_BR\]  
+_enum{UNSET, AUTOMATIC, MANUAL}_
 
 automatic\_manual\_state
 
-`bid_amount`
+`bid_amount`\\n\[pt\_BR\]  
+_integer_
 
-integer
+Limite de lance ou custo-alvo do conjunto de anúncios. O limite de lance usado em um leilão é definido como o lance máximo que você quer pagar por um resultado com base em `optimization_goal`. O custo-alvo usado permite que o Facebook faça lances para atingir seu objetivo, em média, e mantenha os custos estáveis à medida que você gasta. Se uma `bid_amount` de nível de anúncio for especificada, a atualização desse valor substituirá o lance de nível de anúncio anterior. Exceto quando você usa [alcance e frequência](/docs/marketing-api/reachandfrequency), `bid_amount` será necessário se `bid_strategy` estiver definido como `LOWEST_COST_WITH_BID_CAP` ou `COST_CAP`.  
+A unidade do valor do lance é centavos para moedas como USD, EUR e a unidade básica para moedas como JPY, KRW. O valor do lance para anúncios com `IMPRESSION` ou `REACH` como `billing_event` é por 1.000 ocorrências e deve ser de pelo menos 2 centavos de dólar americano ou mais. Para anúncios com outras `billing_event`s, o valor do lance é para cada ocorrência e tem um valor mínimo de 1 centavo dos EUA. Os valores mínimos de lance de outras moedas são semelhantes aos valores em dólar americano fornecidos.
 
-Bid cap or target cost for this ad set. The bid cap used in a _lowest cost bid strategy_ is defined as the maximum bid you want to pay for a result based on your `optimization_goal`. The target cost used in a _target cost bid strategy_ lets Facebook bid to meet your target on average and keep costs stable as you spend. If an ad level `bid_amount` is specified, updating this value will overwrite the previous ad level bid. Unless you are using [Reach and Frequency](/docs/marketing-api/reachandfrequency), `bid_amount` is required if `bid_strategy` is set to `LOWEST_COST_WITH_BID_CAP` or `COST_CAP`.  
-The bid amount's unit is cents for currencies like USD, EUR, and the basic unit for currencies like JPY, KRW. The bid amount for ads with `IMPRESSION` or `REACH` as `billing_event` is per 1,000 occurrences, and has to be at least 2 US cents or more. For ads with other `billing_event`s, the bid amount is for each occurrence, and has a minimum value 1 US cents. The minimum bid amounts of other currencies are of similar value to the US Dollar values provided.
+`bid_strategy`\\n\[pt\_BR\]   
+_enum{LOWEST\_COST\_WITHOUT\_CAP, LOWEST\_COST\_WITH\_BID\_CAP, COST\_CAP, LOWEST\_COST\_WITH\_MIN\_ROAS}_
 
-`bid_strategy`[](#)
+Escolha a estratégia de lance do conjunto de anúncios para atender às suas metas de negócios específicas. Cada estratégia apresenta vantagens e desvantagens e pode estar disponível para determinadas `optimization_goal`:  
+`LOWEST_COST_WITHOUT_CAP`: projetado para obter o máximo de resultados para seu orçamento com base no seu conjunto de anúncios `optimization_goal` sem limitar o valor do lance. Essa é a melhor estratégia se você se importar mais com a otimização de custos. No entanto, com essa estratégia, pode ser mais difícil obter custos médios estáveis à medida que você gasta. Essa estratégia também é conhecida como . Saiba mais em [Sobre as estratégias de lance: custo mais baixo⁠](https://www.facebook.com/business/help/721453268045071).  
+`LOWEST_COST_WITH_BID_CAP`: projetado para obter o máximo de resultados para seu orçamento com base no conjunto de anúncios `optimization_goal` ao mesmo tempo que limita o lance real para o valor especificado. Com um limite de lance, você tem mais controle sobre o custo por evento de otimização real. No entanto, se você definir um limite muito baixo, poderá obter menos veiculações de anúncios. Se você selecionar essa opção, será necessário fornecer um limite de lance com o campo `bid_amount`. Observação: durante a criação, essa estratégia de lance será definida se você fornecer somente `bid_amount`. Essa estratégia também é conhecida como . Saiba mais em [Sobre as estratégias de lance: custo mais baixo⁠](https://www.facebook.com/business/help/721453268045071).  
 
-enum{LOWEST\_COST\_WITHOUT\_CAP, LOWEST\_COST\_WITH\_BID\_CAP, COST\_CAP, LOWEST\_COST\_WITH\_MIN\_ROAS}
+Observações:
 
-Choose bid strategy for this ad set to suit your specific business goals. Each strategy has tradeoffs and may be available for certain `optimization_goal`s:  
-`LOWEST_COST_WITHOUT_CAP`: Designed to get the most results for your budget based on your ad set `optimization_goal` without limiting your bid amount. This is the best strategy if you care most about cost efficiency. However with this strategy it may be harder to get stable average costs as you spend. This strategy is also known as _automatic bidding_. Learn more in [Ads Help Center, About bid strategies: Lowest cost](https://www.facebook.com/business/help/721453268045071).  
-`LOWEST_COST_WITH_BID_CAP`: Designed to get the most results for your budget based on your ad set `optimization_goal` while limiting actual bid to your specified amount. With a bid cap you have more control over your cost per actual optimization event. However if you set a limit which is too low you may get less ads delivery. If you select this, you must provide a bid cap with the `bid_amount` field. Note: during creation this bid strategy is set if you provide `bid_amount` only. This strategy is also known as _manual maximum-cost bidding_. Learn more in [Ads Help Center, About bid strategies: Lowest cost](https://www.facebook.com/business/help/721453268045071).  
-
-Notes:
-
--   If you enable campaign budget optimization, you should set `bid_strategy` at the parent campaign level.
-    
--   `TARGET_COST` bidding strategy has been deprecated with [Marketing API v9](/docs/graph-api/changelog/version9.0).
+-   Se você habilitar a otimização do orçamento da campanha, será necessário definir `bid_strategy` no nível da campanha principal.
+    -   A estratégia de lances `TARGET_COST` ficou obsoleta a partir da [versão 9.0 da API de Marketing](/docs/graph-api/changelog/version9.0).
     
 
-`billing_event`
+`billing_event`\\n\[pt\_BR\]  
+_enum{APP\_INSTALLS, CLICKS, IMPRESSIONS, LINK\_CLICKS, NONE, OFFER\_CLAIMS, PAGE\_LIKES, POST\_ENGAGEMENT, THRUPLAY, PURCHASE, LISTING\_INTERACTION}_
 
-enum{APP\_INSTALLS, CLICKS, IMPRESSIONS, LINK\_CLICKS, NONE, OFFER\_CLAIMS, PAGE\_LIKES, POST\_ENGAGEMENT, THRUPLAY, PURCHASE, LISTING\_INTERACTION}
+O evento de cobrança que este conjunto de anúncios está usando:  
+APP\_INSTALLS: pague quando as pessoas instalarem seu app.  
+CLICKS: obsoleto.  
+IMPRESSIONS: pague quando os anúncios forem exibidos às pessoas.  
+LINK\_CLICKS: pague quando as pessoas clicarem no link do anúncio.  
+OFFER\_CLAIMS: pague quando as pessoas obtiverem a oferta.  
+PAGE\_LIKES: pague quando as pessoas curtirem sua página.  
+POST\_ENGAGEMENT: pague quando as pessoas interagirem com sua publicação.  
+VIDEO\_VIEWS: pague quando as pessoas assistirem aos seus anúncios em vídeo por pelo menos 10 segundos.  
+THRUPLAY: pague por anúncios que são reproduzidos até o fim ou por pelo menos 15 segundos.
 
-The billing event that this ad set is using:  
-APP\_INSTALLS: Pay when people install your app.  
-CLICKS: Deprecated.  
-IMPRESSIONS: Pay when the ads are shown to people.  
-LINK\_CLICKS: Pay when people click on the link of the ad.  
-OFFER\_CLAIMS: Pay when people claim the offer.  
-PAGE\_LIKES: Pay when people like your page.  
-POST\_ENGAGEMENT: Pay when people engage with your post.  
-VIDEO\_VIEWS: Pay when people watch your video ads for at least 10 seconds.  
-THRUPLAY: Pay for ads that are played to completion, or played for at least 15 seconds.
+`budget_schedule_specs`\\n\[pt\_BR\]  
+_list<JSON or object-like arrays>_
 
-`budget_schedule_specs`
-
-list<JSON or object-like arrays>
-
-Initial high demand periods to be created with the ad set.  
-Provide list of `time_start`, `time_end`,`budget_value`, and `budget_value_type`.  
-For example,  
+Os períodos iniciais de alta demanda a serem criados com o conjunto de anúncios.  
+Forneça uma lista de `time_start`, `time_end`,`budget_value` e `budget_value_type`.  
+Por exemplo,  
 \-F 'budget\_schedule\_specs=\[{  
 "time\_start":1699081200,  
 "time\_end":1699167600,  
 "budget\_value":100,  
 "budget\_value\_type":"ABSOLUTE"  
 }\]'  
-See [High Demand Period](https://developers.facebook.com/docs/graph-api/reference/high-demand-period/) for more details on each field.
+Consulte [Período de alta demanda](/docs/graph-api/reference/high-demand-period) para obter mais detalhes sobre cada campo.
 
-`id`
+* * *
 
-int64
+`id`_int64_
 
-`time_start`
+`time_start`_datetime_
 
-datetime
+`time_end`_datetime_
 
-`time_end`
+`budget_value`_int64_
 
-datetime
+`budget_value_type`_enum{ABSOLUTE, MULTIPLIER}_
 
-`budget_value`
+`recurrence_type`_enum{ONE\_TIME, WEEKLY}_
 
-int64
+`weekly_schedule`_list<JSON or object-like arrays>_
 
-`budget_value_type`
+* * *
 
-enum{ABSOLUTE, MULTIPLIER}
+`days`_list<int64>_
 
-`recurrence_type`
+`minute_start`_int64_
 
-enum{ONE\_TIME, WEEKLY}
+`minute_end`_int64_
 
-`weekly_schedule`
+`timezone_type`_string_
 
-list<JSON or object-like arrays>
+Show child parameters
 
-`days`
+Show child parameters
 
-list<int64>
-
-`minute_start`
-
-int64
-
-`minute_end`
-
-int64
-
-`timezone_type`
-
-string
-
-`budget_source`
-
-enum{NONE, RMN}
+`budget_source`\\n\[pt\_BR\]  
+_enum{NONE, RMN}_
 
 budget\_source
 
-`budget_split_set_id`
-
-numeric string or integer
+`budget_split_set_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
 budget\_split\_set\_id
 
-`campaign_attribution`
-
-enum{}
+`campaign_attribution`\\n\[pt\_BR\]  
+_enumeração{}_
 
 campaign\_attribution
 
-`campaign_id`
+`campaign_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
-numeric string or integer
+A campanha de anúncios à qual você quer adicionar o conjunto de anúncios.
 
-The ad campaign you wish to add this ad set to.
+`campaign_spec`\\n\[pt\_BR\]  
+_Especificação da campanha_
 
-`campaign_spec`
-
-Campaign spec
-
-Provide `name`, `objective` and `buying_type` for a campaign you want to create. Otherwise you need to provide `campaign_id` for an existing ad campaign. For example:  
+Forneça `name`, `objective` e `buying_type` para a campanha que você quer criar. Caso contrário, você precisa fornecer `campaign_id` para uma campanha de anúncios existente. Por exemplo:  
 \-F 'campaign\_spec={  
-  "name": "Inline created campaign",  
-  "objective": "CONVERSIONS",  
-  "buying\_type": "AUCTION"  
+"name": "Inline created campaign",  
+"objective": "CONVERSIONS",  
+"buying\_type": "AUCTION"  
 }'  
   
-Please refer to the [Outcome-Driven Ads Experiences mapping table](/docs/marketing-api/reference/ad-campaign-group#odax-mapping) to find new objectives and their corresponding destination types, optimization goals and promoted objects.
+Consulte a [tabela de mapeamento de experiências de anúncios orientados para resultados](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group#odax-mapping) para encontrar novos objetivos e os tipos de destino, metas de otimização e objetos promovidos correspondentes.
 
-`contextual_bundling_spec`
+`contextual_bundling_spec`\\n\[pt\_BR\]  
+_Objeto_
 
-Object
+Configurações do pacote contextual para dar suporte à veiculação de anúncios em plataformas contextuais do Facebook
 
-settings of Contextual Bundle to support ads serving in Facebook contextual surfaces
+* * *
 
-`status`
+`status`_enum{OPT\_OUT, OPT\_IN}_
 
-enum{OPT\_OUT, OPT\_IN}
+Show child parameters
 
-`creative_sequence`
+`creative_sequence`\\n\[pt\_BR\]  
+_list<numeric string or integer>_
 
-list<numeric string or integer>
+Ordem da sequência de grupos de anúncios a ser exibida aos usuários.
 
-Order of the adgroup sequence to be shown to users
+`daily_budget`\\n\[pt\_BR\]  
+_int64_
 
-`daily_budget`
+Orçamento diário definido na [moeda da sua conta](/docs/marketing-api/adset/budget-limits), permitido apenas para conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) maior que 24 horas.  
+`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
 
-int64
+`daily_imps`\\n\[pt\_BR\]  
+_int64_
 
-The daily budget defined in your [account currency](/docs/marketing-api/adset/budget-limits), allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.  
-Either `daily_budget` or `lifetime_budget` must be greater than 0.
+Impressões diárias. Disponível somente para campanhas com `buying_type=FIXED_CPM`
 
-`daily_imps`
+`daily_min_spend_target`\\n\[pt\_BR\]  
+_int64_
 
-int64
+Objetivo de gasto mínimo diário do conjunto de anúncios definido na moeda da sua conta.\\n\[1\] Para usar este campo, é preciso especificar um orçamento diário na campanha. Essa meta não é uma garantia, mas sim o nosso melhor esforço.
 
-Daily impressions. Available only for campaigns with `buying_type=FIXED_CPM`
+`daily_spend_cap`\\n\[pt\_BR\]  
+_int64_
 
-`daily_min_spend_target`
+Limite de gastos diário do conjunto de anúncios definido na moeda da sua conta. Para usar este campo, é preciso especificar um orçamento diário na campanha. Defina o valor como 922337203685478 para remover o limite de gastos.
 
-int64
+`destination_type`\\n\[pt\_BR\]  
+_enum{WEBSITE, APP, MESSENGER, APPLINKS\_AUTOMATIC, WHATSAPP, INSTAGRAM\_DIRECT, FACEBOOK, MESSAGING\_MESSENGER\_WHATSAPP, MESSAGING\_INSTAGRAM\_DIRECT\_MESSENGER, MESSAGING\_INSTAGRAM\_DIRECT\_MESSENGER\_WHATSAPP, MESSAGING\_INSTAGRAM\_DIRECT\_WHATSAPP, SHOP\_AUTOMATIC, ON\_AD, ON\_POST, ON\_EVENT, ON\_VIDEO, ON\_PAGE, INSTAGRAM\_PROFILE, FACEBOOK\_PAGE, INSTAGRAM\_PROFILE\_AND\_FACEBOOK\_PAGE, INSTAGRAM\_LIVE, FACEBOOK\_LIVE, IMAGINE}_
 
-Daily minimum spend target of the ad set defined in your account currency. To use this field, daily budget must be specified in the Campaign. This target is not a guarantee but our best effort.
+O destino dos anúncios nesse conjunto. Opções possíveis: Website, App, Messenger, `INSTAGRAM_DIRECT`, `INSTAGRAM_PROFILE`.
 
-`daily_spend_cap`
-
-int64
-
-Daily spend cap of the ad set defined in your account currency. To use this field, daily budget must be specified in the Campaign. Set the value to 922337203685478 to remove the spend cap.
-
-`destination_type`
-
-enum{WEBSITE, APP, MESSENGER, APPLINKS\_AUTOMATIC, WHATSAPP, INSTAGRAM\_DIRECT, FACEBOOK, MESSAGING\_MESSENGER\_WHATSAPP, MESSAGING\_INSTAGRAM\_DIRECT\_MESSENGER, MESSAGING\_INSTAGRAM\_DIRECT\_MESSENGER\_WHATSAPP, MESSAGING\_INSTAGRAM\_DIRECT\_WHATSAPP, SHOP\_AUTOMATIC, ON\_AD, ON\_POST, ON\_EVENT, ON\_VIDEO, ON\_PAGE, INSTAGRAM\_PROFILE, FACEBOOK\_PAGE, INSTAGRAM\_PROFILE\_AND\_FACEBOOK\_PAGE, INSTAGRAM\_LIVE, FACEBOOK\_LIVE, IMAGINE}
-
-Destination of ads in this Ad Set. Options include: Website, App, Messenger, `INSTAGRAM_DIRECT`, `INSTAGRAM_PROFILE`.
-
-`dsa_beneficiary`
-
-string
+`dsa_beneficiary`\\n\[pt\_BR\]  
+_string_
 
 dsa\_beneficiary
 
-`dsa_payor`
-
-string
+`dsa_payor`\\n\[pt\_BR\]  
+_string_
 
 dsa\_payor
 
-`end_time`
+`end_time`\\n\[pt\_BR\]  
+_datetime_
 
-datetime
+Hora de término, obrigatória quando `lifetime_budget` for especificada. Por exemplo, `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Ao criar um conjunto com orçamento diário, especifique `end_time=0` para definir que o conjunto é contínuo e não tem data de término. Registro de data e hora UNIX (UTC).
 
-End time, required when `lifetime_budget` is specified. e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. When creating a set with a daily budget, specify `end_time=0` to set the set to be ongoing and have no end date. UTC UNIX timestamp
+`execution_options`\\n\[pt\_BR\]  
+_list<enum{validate\_only, include\_recommendations}>_
 
-`execution_options`
+  
+**Valor padrão:** `Set`
 
-list<enum{validate\_only, include\_recommendations}>
+Uma configuração de execução  
+`validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.  
+`include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para [recomendação](/docs/marketing-api/reference/ad-recommendation) será incluída na resposta, mas somente se existirem recomendações para tal especificação.  
+Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes. Essas opções podem ser usadas para melhorar qualquer interface do usuário para exibir erros com muito mais antecedência (por exemplo, assim que um novo valor é digitado em qualquer campo correspondente a este objeto de anúncio), em vez de na etapa de carregamento/salvamento ou após a análise.
 
-Valor padrão: `Set`
-
-An execution setting  
-`validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.  
-`include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section [recommendations](/docs/marketing-api/reference/ad-recommendation) will be included in the response, but only if recommendations for this specification exist.  
-If the call passes validation or review, response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. These options can be used to improve any UI to display errors to the user much sooner, e.g. as soon as a new value is typed into any field corresponding to this ad object, rather than at the upload/save stage, or after review.
-
-`existing_customer_budget_percentage`
-
-int64
+`existing_customer_budget_percentage`\\n\[pt\_BR\]  
+_int64_
 
 existing\_customer\_budget\_percentage
 
-`frequency_control_specs`
+`frequency_control_specs`\\n\[pt\_BR\]  
+_list<Object>_
 
-list<Object>
+Uma matriz de especificações de controle de frequência para este conjunto de anúncios. Esse campo só pode ser escrito em conjuntos de anúncios em que `REACH` e `THRUPLAY` são a meta de desempenho.
 
-An array of frequency control specs for this ad set. Writes to this field are only available in ad sets where `REACH` and `THRUPLAY` are the performance goal.
+* * *
 
-`event`
+`event`_enum{IMPRESSIONS, VIDEO\_VIEWS, VIDEO\_VIEWS\_2S, VIDEO\_VIEWS\_15S}_
 
-enum{IMPRESSIONS, VIDEO\_VIEWS, VIDEO\_VIEWS\_2S, VIDEO\_VIEWS\_15S}
+Nome do evento, somente `IMPRESSIONS` atualmente.
 
-Event name, only `IMPRESSIONS` currently.
+obrigatório
 
-Obrigatório
+`interval_days`_inteiro_
 
-`interval_days`
+Período do intervalo, em dias, entre 1 e 90 (inclusivo)
 
-integer
+obrigatório
 
-Interval period in days, between 1 and 90 (inclusive)
+`max_frequency`_inteiro_
 
-Obrigatório
+A frequência máxima, entre 1 e 90 (inclusivo).
 
-`max_frequency`
+obrigatório
 
-integer
+`type`_enum{NONE, CAP, TARGET}_
 
-The maximum frequency, between 1 and 90 (inclusive)
+Show child parameters
 
-Obrigatório
+`is_dynamic_creative`\\n\[pt\_BR\]   
+_booleano_
 
-`type`
+Indica que o conjunto de anúncios só pode ser usado para criativos dinâmicos. É possível criar anúncios de criativo dinâmico neste conjunto de anúncios. O padrão é `false`
 
-enum{NONE, CAP, TARGET}
-
-`is_dynamic_creative`[](#)
-
-boolean
-
-Indicates the ad set must only be used for dynamic creatives. Dynamic creative ads can be created in this ad set. Defaults to `false`
-
-`is_sac_cfca_terms_certified`
-
-boolean
+`is_sac_cfca_terms_certified`\\n\[pt\_BR\]  
+_booleano_
 
 is\_sac\_cfca\_terms\_certified
 
-`lifetime_budget`
+`lifetime_budget`\\n\[pt\_BR\]  
+_int64_
 
-int64
+Orçamento total, definido na [moeda da sua conta](/docs/marketing-api/adset/budget-limits). Se for especificado, será preciso definir também um `end_time`.  
+`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
 
-Lifetime budget, defined in your [account currency](/docs/marketing-api/adset/budget-limits). If specified, you must also specify an `end_time`.  
-Either `daily_budget` or `lifetime_budget` must be greater than 0.
+`lifetime_imps`\\n\[pt\_BR\]  
+_int64_
 
-`lifetime_imps`
+Impressões vitalícias. Disponível somente para campanhas com `buying_type=FIXED_CPM`
 
-int64
+`lifetime_min_spend_target`\\n\[pt\_BR\]  
+_int64_
 
-Lifetime impressions. Available only for campaigns with `buying_type=FIXED_CPM`
+Objetivo de gasto mínimo total do conjunto de anúncios definido na moeda da sua conta. Para usar este campo, é necessário especificar o orçamento total na campanha. Essa meta não é uma garantia, mas sim o nosso melhor esforço.
 
-`lifetime_min_spend_target`
+`lifetime_spend_cap`\\n\[pt\_BR\]  
+_int64_
 
-int64
+Limite de gastos total do conjunto de anúncios definido na moeda da sua conta.\\n\[ Para usar este campo, é necessário especificar o orçamento total na campanha. Defina o valor como 922337203685478 para remover o limite de gastos.
 
-Lifetime minimum spend target of the ad set defined in your account currency. To use this field, lifetime budget must be specified in the Campaign. This target is not a guarantee but our best effort.
-
-`lifetime_spend_cap`
-
-int64
-
-Lifetime spend cap of the ad set defined in your account currency. To use this field, lifetime budget must be specified in the Campaign. Set the value to 922337203685478 to remove the spend cap.
-
-`max_budget_spend_percentage`
-
-int64
+`max_budget_spend_percentage`\\n\[pt\_BR\]  
+_int64_
 
 max\_budget\_spend\_percentage
 
-`min_budget_spend_percentage`
-
-int64
+`min_budget_spend_percentage`\\n\[pt\_BR\]  
+_int64_
 
 min\_budget\_spend\_percentage
 
-`multi_optimization_goal_weight`
-
-enum{UNDEFINED, BALANCED, PREFER\_INSTALL, PREFER\_EVENT}
+`multi_optimization_goal_weight`\\n\[pt\_BR\]  
+_enum{UNDEFINED, BALANCED, PREFER\_INSTALL, PREFER\_EVENT}_
 
 multi\_optimization\_goal\_weight
 
-`name`
+`name`\\n\[pt\_BR\]  
+_string_
 
-string
+Nome do conjunto de anúncios, comprimento máximo de 400 caracteres.
 
-Ad set name, max length of 400 characters.
+obrigatório
 
-ObrigatórioSupports Emoji
+Aceita emojis.
 
-`optimization_goal`
+`optimization_goal`\\n\[pt\_BR\]  
+_enum{NONE, APP\_INSTALLS, AD\_RECALL\_LIFT, ENGAGED\_USERS, EVENT\_RESPONSES, IMPRESSIONS, LEAD\_GENERATION, QUALITY\_LEAD, LINK\_CLICKS, OFFSITE\_CONVERSIONS, PAGE\_LIKES, POST\_ENGAGEMENT, QUALITY\_CALL, REACH, LANDING\_PAGE\_VIEWS, VISIT\_INSTAGRAM\_PROFILE, ENGAGED\_PAGE\_VIEWS, VALUE, THRUPLAY, DERIVED\_EVENTS, APP\_INSTALLS\_AND\_OFFSITE\_CONVERSIONS, CONVERSATIONS, IN\_APP\_VALUE, MESSAGING\_PURCHASE\_CONVERSION, SUBSCRIBERS, REMINDERS\_SET, MEANINGFUL\_CALL\_ATTEMPT, PROFILE\_VISIT, PROFILE\_AND\_PAGE\_ENGAGEMENT, ADVERTISER\_SILOED\_VALUE, AUTOMATIC\_OBJECTIVE, MESSAGING\_APPOINTMENT\_CONVERSION}_
 
-enum{NONE, APP\_INSTALLS, AD\_RECALL\_LIFT, ENGAGED\_USERS, EVENT\_RESPONSES, IMPRESSIONS, LEAD\_GENERATION, QUALITY\_LEAD, LINK\_CLICKS, OFFSITE\_CONVERSIONS, PAGE\_LIKES, POST\_ENGAGEMENT, QUALITY\_CALL, REACH, LANDING\_PAGE\_VIEWS, VISIT\_INSTAGRAM\_PROFILE, ENGAGED\_PAGE\_VIEWS, VALUE, THRUPLAY, DERIVED\_EVENTS, APP\_INSTALLS\_AND\_OFFSITE\_CONVERSIONS, CONVERSATIONS, IN\_APP\_VALUE, MESSAGING\_PURCHASE\_CONVERSION, SUBSCRIBERS, REMINDERS\_SET, MEANINGFUL\_CALL\_ATTEMPT, PROFILE\_VISIT, PROFILE\_AND\_PAGE\_ENGAGEMENT, ADVERTISER\_SILOED\_VALUE, AUTOMATIC\_OBJECTIVE, MESSAGING\_APPOINTMENT\_CONVERSION}
+Para o que o conjunto de anúncios está otimizado.  
+`APP_INSTALLS`: otimizará para pessoas com maior probabilidade de instalar o app.  
+`ENGAGED_USERS`: otimizará para as pessoas com maior probabilidade de realizar uma ação específica no seu app.  
+`EVENT_RESPONSES`: otimizará para as pessoas com maior probabilidade de participarem do evento.  
+`IMPRESSIONS` – exibe o anúncio o maior número de vezes possível.  
+`LEAD_GENERATION`: otimizará para pessoas com maior probabilidade de preencher um formulário de geração de cadastros.  
+`LINK_CLICKS`: otimizará para pessoas com maior probabilidade de clicar no link do anúncio.  
+`OFFER_CLAIMS`: otimizará para as pessoas com maior probabilidade de reivindicar a oferta.  
+`OFFSITE_CONVERSIONS`: otimizará para pessoas com maior probabilidade de gerar uma conversão no site.  
+`PAGE_ENGAGEMENT`: otimizará para pessoas com maior probabilidade de interagir com a página.  
+`PAGE_LIKES`: otimizará para pessoas com maior probabilidade de curtir a página.  
+`POST_ENGAGEMENT`: otimizará para pessoas com maior probabilidade de interagir com sua publicação.  
+`REACH`: otimize para alcançar os usuários únicos de cada dia ou o intervalo especificado em `frequency_control_specs`.  
+`SOCIAL_IMPRESSIONS`: aumente o número de impressões com contexto social. Por exemplo, com os nomes de um ou mais amigos do usuário anexados ao anúncio, que já curtiram a página ou instalaram o app.  
+`VALUE`: otimizará para o valor de compra máximo total na janela de atribuição especificada.  
+`THRUPLAY`: otimizará a veiculação dos anúncios para as pessoas com maior probabilidade de reproduzir seu anúncio até o fim ou por pelo menos 15 segundos.  
+`AD_RECALL_LIFT`: otimize para as pessoas com maior probabilidade de se lembrarem dos seus anúncios.  
+`VISIT_INSTAGRAM_PROFILE`: otimize para visitas ao perfil do Instagram do anunciante.
 
-What the ad set is optimizing for.  
-`APP_INSTALLS`: Will optimize for people more likely to install your app.  
-`ENGAGED_USERS`: Will optimize for people more likely to take a particular action in your app.  
-`EVENT_RESPONSES`: Will optimize for people more likely to attend your event.  
-`IMPRESSIONS`: Will show the ads as many times as possible.  
-`LEAD_GENERATION`: Will optimize for people more likely to fill out a lead generation form.  
-`LINK_CLICKS`: Will optimize for people more likely to click in the link of the ad.  
-`OFFER_CLAIMS`: Will optimize for people more likely to claim the offer.  
-`OFFSITE_CONVERSIONS`: Will optimize for people more likely to make a conversion in the site  
-`PAGE_ENGAGEMENT`: Will optimize for people more likely to engage with your page.  
-`PAGE_LIKES`: Will optimize for people more likely to like your page.  
-`POST_ENGAGEMENT`: Will optimize for people more likely to engage with your post.  
-`REACH`: Optimize to reach the most unique users of each day or interval specified in `frequency_control_specs`.  
-`SOCIAL_IMPRESSIONS`: Increase the number of impressions with social context. For example, with the names of one or more of the user's friends attached to the ad who have already liked the page or installed the app.  
-`VALUE`: Will optimize for maximum total purchase value within the specified attribution window.  
-`THRUPLAY`: Will optimize delivery of your ads to people are more likely to play your ad to completion, or play it for at least 15 seconds.  
-`AD_RECALL_LIFT`: Optimize for people more likely to remember seeing your ads.  
-`VISIT_INSTAGRAM_PROFILE`: Optimize for visits to the advertiser's instagram profile.
+`optimization_sub_event`\\n\[pt\_BR\]  
+_enum{NONE, VIDEO\_SOUND\_ON, TRIP\_CONSIDERATION, TRAVEL\_INTENT, TRAVEL\_INTENT\_NO\_DESTINATION\_INTENT, TRAVEL\_INTENT\_BUCKET\_01, TRAVEL\_INTENT\_BUCKET\_02, TRAVEL\_INTENT\_BUCKET\_03, TRAVEL\_INTENT\_BUCKET\_04, TRAVEL\_INTENT\_BUCKET\_05, POST\_INTERACTION}_
 
-`optimization_sub_event`
+Subevento de otimização para uma meta de otimização específica (por exemplo, o evento Sound-On para a meta de otimização Video-View-2s)
 
-enum{NONE, VIDEO\_SOUND\_ON, TRIP\_CONSIDERATION, TRAVEL\_INTENT, TRAVEL\_INTENT\_NO\_DESTINATION\_INTENT, TRAVEL\_INTENT\_BUCKET\_01, TRAVEL\_INTENT\_BUCKET\_02, TRAVEL\_INTENT\_BUCKET\_03, TRAVEL\_INTENT\_BUCKET\_04, TRAVEL\_INTENT\_BUCKET\_05, POST\_INTERACTION}
+`pacing_type`\\n\[pt\_BR\]  
+_list<string>_
 
-Optimization sub event for a specific optimization goal (ex: Sound-On event for Video-View-2s optimization goal)
+Define o tipo de regularidade, padrão ou usando a [programação de anúncios](/docs/marketing-api/adset/pacing)
 
-`pacing_type`
+`promoted_object`\\n\[pt\_BR\]  
+_Objeto_
 
-list<string>
+O objeto que o conjunto promove em todos os anúncios. Obrigatório para determinados objetivos da campanha.  
+**CONVERSÕES**
 
-Defines the pacing type, standard by default or using [ad scheduling](/docs/marketing-api/adset/pacing)
-
-`promoted_object`
-
-Object
-
-The object this ad set is promoting across all its ads. Required with certain campaign objectives.  
-**CONVERSIONS**
-
--   `pixel_id` (Conversion pixel ID)
--   `pixel_id` (Facebook pixel ID) and `custom_event_type`
--   `pixel_id` (Facebook pixel ID) and `pixel_rule` and `custom_event_type`
--   `event_id` (Facebook event ID) and `custom_event_type`
--   `application_id`, `object_store_url`, and `custom_event_type` for mobile app events
--   `offline_conversion_data_set_id` (Offline dataset ID) and `custom_event_type` for offline conversions
+-   `pixel_id` (Identificação do pixel de conversão)
+    -   `pixel_id` (identificação do pixel do Facebook) e `custom_event_type`
+    -   `pixel_id` (identificação do pixel do Facebook), `pixel_rule` e `custom_event_type`
+    -   `event_id` (ID de evento do Facebook) e `custom_event_type`
+    -   `application_id`, `object_store_url` e `custom_event_type` para eventos do app para celular
+    -   `offline_conversion_data_set_id` (ID do conjunto de dados offline) e `custom_event_type` para conversões offline
+    
 
 **PAGE\_LIKES**
 
--   `page_id`
+-   `page_id`\\n\[pt\_BR\]
+    
 
 **OFFER\_CLAIMS**
 
--   `page_id`
+-   `page_id`\\n\[pt\_BR\]
+    
 
 **LINK\_CLICKS**
 
--   `application_id` and `object_store_url` for mobile app or Canvas app engagement link clicks
+-   `application_id` e `object_store_url` para cliques no link de engajamento com o app para celular ou app Canvas
+    
 
 **APP\_INSTALLS**
 
--   `application_id` and `object_store_url`
+-   `application_id` e `object_store_url`
+    
 
-**if the `optimization_goal` is `OFFSITE_CONVERSIONS`**
+**se a `optimization_goal` for `OFFSITE_CONVERSIONS`**
 
--   `application_id`, `object_store_url`, and `custom_event_type` (Standard Events)
--   `application_id`, `object_store_url`, `custom_event_type = OTHER` and `custom_event_str` (Custom Events)
+-   `application_id`, `object_store_url` e `custom_event_type` (eventos padrão)
+    -   `application_id`, `object_store_url`, `custom_event_type = OTHER` e `custom_event_str` (eventos personalizados)
+    
 
 **PRODUCT\_CATALOG\_SALES**
 
--   `product_set_id`
--   `product_set_id` and `custom_event_type`
+-   `product_set_id`\\n\[pt\_BR\]
+    -   `product_set_id` e `custom_event_type`
+    
 
-When `optimization_goal` is `LEAD_GENERATION`, `page_id` needs to be passed as promoted\_object.  
+Quando `optimization_goal` for `LEAD_GENERATION`, `page_id` precisará ser transmitido como promoted\_object.  
   
-Please refer to the [Outcome-Driven Ads Experiences mapping table](/docs/marketing-api/reference/ad-campaign-group#odax-mapping) to find new objectives and their corresponding destination types, optimization goals and promoted objects.
+Consulte a [tabela de mapeamento de experiências de anúncios orientados para resultados](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group#odax-mapping) para encontrar novos objetivos e os tipos de destino, metas de otimização e objetos promovidos correspondentes.
 
-`application_id`
+* * *
 
-int
+`application_id`_int_
 
-The ID of a Facebook Application. Usually related to mobile or canvas games being promoted on Facebook for installs or engagement
+O ID de um app do Facebook. Normalmente, estão relacionados com jogos para dispositivos móveis ou canvas que são promovidos no Facebook para instalações ou engajamento.
 
-`pixel_id`
+`pixel_id`_string numérica ou número inteiro_
 
-numeric string or integer
+O ID de um pixel de conversão do Facebook. Usado com campanhas de conversão fora do site.
 
-The ID of a Facebook conversion pixel. Used with offsite conversion campaigns.
+`custom_event_type`_enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}_
 
-`custom_event_type`
+O evento de um evento do app para celular que não está na lista de eventos padrão.
 
-enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}
+`object_store_url`_URL_
 
-The event from an App Event of a mobile app, not in the standard event list.
+O URI da loja móvel/digital onde um app pode ser comprado/baixado. Isso é específico da plataforma. Quando combinado com o "application\_id", especifica de modo exclusivo um objeto que pode ser o assunto de uma campanha de publicidade do Facebook.
 
-`object_store_url`
+`object_store_urls`_list<URL>_
 
-URL
+O vetor de URI da loja móvel/digital onde um app pode ser comprado/baixado. Isso é específico da plataforma. Quando combinado com o "application\_id", especifica de modo exclusivo um objeto que pode ser o assunto de uma campanha de publicidade do Facebook.
 
-The uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application\_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.
+`offer_id`_string numérica ou número inteiro_
 
-`object_store_urls`
+A identificação de uma oferta em uma Página do Facebook.
 
-list<URL>
+`page_id`_Identificação da Página_
 
-The vec of uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application\_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.
+A identificação de uma Página do Facebook.
 
-`offer_id`
+`product_catalog_id`_string numérica ou número inteiro_
 
-numeric string or integer
+A identificação de um catálogo de produtos. Usado com [anúncios de produtos dinâmicos](/docs/marketing-api/dynamic-product-ads).
 
-The ID of an Offer from a Facebook Page.
+`product_item_id`_string numérica ou número inteiro_
 
-`page_id`
+O ID do item de produto.
 
-Page ID
+`instagram_profile_id`_string numérica ou número inteiro_
 
-The ID of a Facebook Page
+É a identificação do perfil do Instagram.
 
-`product_catalog_id`
+`product_set_id`_string numérica ou número inteiro_
 
-numeric string or integer
+A identificação de um conjunto de produtos dentro de um catálogo de produtos no nível do conjunto de anúncios. Usado com [anúncios de produtos dinâmicos](/docs/marketing-api/dynamic-product-ads).
 
-The ID of a Product Catalog. Used with [Dynamic Product Ads](/docs/marketing-api/dynamic-product-ads).
+`event_id`_string numérica ou número inteiro_
 
-`product_item_id`
+O ID de um evento do Facebook.
 
-numeric string or integer
+`offline_conversion_data_set_id`_string numérica ou número inteiro_
 
-The ID of the product item.
+É a identificação do conjunto de dados offline.
 
-`instagram_profile_id`
+`fundraiser_campaign_id`_string numérica ou número inteiro_
 
-numeric string or integer
+A identificação da campanha de arrecadação de fundos.
 
-The ID of the instagram profile id.
+`custom_event_str`_string_
 
-`product_set_id`
+O evento de um evento do app para celular que não está na lista de eventos padrão.
 
-numeric string or integer
+`mcme_conversion_id`_string numérica ou número inteiro_
 
-The ID of a Product Set within an Ad Set level Product Catalog. Used with [Dynamic Product Ads](/docs/marketing-api/dynamic-product-ads).
+O ID de uma conversão MCME.
 
-`event_id`
+`conversion_goal_id`_string numérica ou número inteiro_
 
-numeric string or integer
+O ID de uma meta de conversão.
 
-The ID of a Facebook Event
+`offsite_conversion_event_id`_string numérica ou número inteiro_
 
-`offline_conversion_data_set_id`
+O ID de um evento de conversão fora do site.
 
-numeric string or integer
+`boosted_product_set_id`_string numérica ou número inteiro_
 
-The ID of the offline dataset.
+A identificação do conjunto de produtos turbinados dentro de um catálogo de produtos no nível do conjunto de anúncios. Deve estar presente apenas quando o anunciante tiver optado por usar o turbinamento de conjunto de produtos.
 
-`fundraiser_campaign_id`
+`lead_ads_form_event_source_type`_enum{inferred, offsite\_crm, offsite\_web, onsite\_crm, onsite\_crm\_single\_event, onsite\_clo\_dep\_aet, onsite\_web, onsite\_p2b\_call, onsite\_messaging}_
 
-numeric string or integer
+A origem do evento do formulário de anúncios de lead.
 
-The ID of the fundraiser campaign.
+`lead_ads_custom_event_type`_enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}_
 
-`custom_event_str`
+O evento de um evento do app para celular que não está na lista de eventos padrão.
 
-string
+`lead_ads_custom_event_str`_string_
 
-The event from an App Event of a mobile app, not in the standard event list.
+O evento de um evento do app para celular que não está na lista de eventos padrão.
 
-`mcme_conversion_id`
+`lead_ads_offsite_conversion_type`_enum{default, clo}_\\n\[
 
-numeric string or integer
+O tipo de conversão fora do site para anúncios de lead.
 
-The ID of a MCME conversion.
+`value_semantic_type`_enum {VALUE, MARGIN, LIFETIME\_VALUE}_
 
-`conversion_goal_id`
+A semântica do valor do evento a ser usado para otimização.
 
-numeric string or integer
+`variation`_enum {OMNI\_CHANNEL\_SHOP\_AUTOMATIC\_DATA\_COLLECTION, PRODUCT\_SET\_AND\_APP, PRODUCT\_SET\_AND\_IN\_STORE, PRODUCT\_SET\_AND\_OMNICHANNEL, PRODUCT\_SET\_AND\_PHONE\_CALL, PRODUCT\_SET\_AND\_WEBSITE, PRODUCT\_SET\_AND\_WEBSITE\_AND\_PHONE\_CALL, PRODUCT\_SET\_WEBSITE\_APP\_AND\_INSTORE}_
 
-The ID of a Conversion Goal.
+Variação do objeto promovido para um anúncio de PCA.
 
-`offsite_conversion_event_id`
+`passback_pixel_id`_string numérica ou número inteiro_
 
-numeric string or integer
+Identificação do pixel usada para rastrear eventos de passback.
 
-The ID of a Offsite Conversion Event
+`passback_application_id`_string numérica ou número inteiro_
 
-`boosted_product_set_id`
+O ID do app usado para rastrear eventos de passback.
 
-numeric string or integer
+`product_set_optimization`_enum{enabled, disabled}_
 
-The ID of the Boosted Product Set within an Ad Set level Product Catalog. Should only be present when the advertiser has opted into Product Set Boosting.
+Enumeração que define se o anúncio deve ou não ser otimizado para o conjunto de produtos promovido.
 
-`lead_ads_form_event_source_type`
+`full_funnel_objective`_enum{OFFER\_CLAIMS, PAGE\_LIKES, EVENT\_RESPONSES, POST\_ENGAGEMENT, WEBSITE\_CONVERSIONS, LINK\_CLICKS, VIDEO\_VIEWS, LOCAL\_AWARENESS, PRODUCT\_CATALOG\_SALES, LEAD\_GENERATION, BRAND\_AWARENESS, STORE\_VISITS, REACH, APP\_INSTALLS, MESSAGES, OUTCOME\_AWARENESS, OUTCOME\_ENGAGEMENT, OUTCOME\_LEADS, OUTCOME\_SALES, OUTCOME\_TRAFFIC, OUTCOME\_APP\_PROMOTION}_
 
-enum{inferred, offsite\_crm, offsite\_web, onsite\_crm, onsite\_crm\_single\_event, onsite\_web, onsite\_p2b\_call, onsite\_messaging}
+A enumeração define o objetivo do funil completo da campanha.
 
-The event source of lead ads form.
+`dataset_split_id`_string numérica ou número inteiro_
 
-`lead_ads_custom_event_type`
+A identificação da divisão do conjunto de dados usada para otimização adicional no conjunto de dados.
 
-enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}
+`dataset_split_ids`_matriz<numeric string>_\\n\[
 
-The event from an App Event of a mobile app, not in the standard event list.
+As identificações das divisões do conjunto de dados usadas para otimização adicional no conjunto de dados.
 
-`lead_ads_custom_event_str`
+`lead_ads_selected_pixel_id`_string numérica ou número inteiro_
 
-string
+A identificação do pixel selecionada para a otimização de leads de conversão de anúncios.
 
-The event from an App Event of a mobile app, not in the standard event list.
+`multi_event_product`_int64_
 
-`lead_ads_offsite_conversion_type`
+Identifica qual produto de ação para ação o anunciante está usando.
 
-enum{default, clo}
+`product_sales_channel`_enum {ONLINE, IN\_STORE, OMNI}_
 
-The offsite conversion type for lead ads
+O ProductSalesChannel do objeto promovido para anúncios Omni L3 DA SBLI.
 
-`value_semantic_type`
+`anchor_event_config`_Objeto JSON_\\n\[
 
-enum {VALUE, MARGIN, LIFETIME\_VALUE}
+Configuração para evento de ancoragem em campanhas de otimização com vários eventos
 
-The semantic of the event value to be using for optimization
+`multi_event_conversion_info`_Objeto JSON_\\n\[
 
-`variation`
+Configuração para informações de conversão de vários eventos em campanhas de CLO
 
-enum {OMNI\_CHANNEL\_SHOP\_AUTOMATIC\_DATA\_COLLECTION, PRODUCT\_SET\_AND\_APP, PRODUCT\_SET\_AND\_IN\_STORE, PRODUCT\_SET\_AND\_OMNICHANNEL, PRODUCT\_SET\_AND\_PHONE\_CALL, PRODUCT\_SET\_AND\_WEBSITE, PRODUCT\_SET\_AND\_WEBSITE\_AND\_PHONE\_CALL, PRODUCT\_SET\_WEBSITE\_APP\_AND\_INSTORE}
+`live_video_destination`_string_
 
-Variation of the promoted object for a PCA ad
+O tipo de destino de vídeo ao vivo para anúncios de vídeo ao vivo.
 
-`passback_pixel_id`
+`smart_pse_enabled`_booleano_
 
-numeric string or integer
+Indica se a expansão do conjunto de produtos inteligente está habilitada para a campanha.
 
-ID of the pixel used for tracking passback events
+`smart_pse_setting`_enum{ENABLED, DISABLED}_
 
-`passback_application_id`
+Configuração para expansão do conjunto de produtos inteligente. Usa uma enumeração em vez de um booliano para evitar problemas de processamento de TAO nulo.
 
-numeric string or integer
+`omnichannel_object`_Objeto_
 
-ID of the application used for tracking passback events
+* * *
 
-`product_set_optimization`
+`app`_matriz<JSON object>_\\n\[
 
-enum{enabled, disabled}
+`pixel`_matriz<JSON object>_\\n\[
 
-Enum defining whether or not the ad should be optimized for the promoted product set
+obrigatório
 
-`full_funnel_objective`
+`onsite`_matriz<JSON object>_\\n\[
 
-enum{OFFER\_CLAIMS, PAGE\_LIKES, EVENT\_RESPONSES, POST\_ENGAGEMENT, WEBSITE\_CONVERSIONS, LINK\_CLICKS, VIDEO\_VIEWS, LOCAL\_AWARENESS, PRODUCT\_CATALOG\_SALES, LEAD\_GENERATION, BRAND\_AWARENESS, STORE\_VISITS, REACH, APP\_INSTALLS, MESSAGES, OUTCOME\_AWARENESS, OUTCOME\_ENGAGEMENT, OUTCOME\_LEADS, OUTCOME\_SALES, OUTCOME\_TRAFFIC, OUTCOME\_APP\_PROMOTION}
+Show child parameters
 
-Enum defining the full funnel objective of the campaign
+`whats_app_business_phone_number_id`_string numérica ou número inteiro_
 
-`dataset_split_id`
+`whatsapp_phone_number`_string_
 
-numeric string or integer
+Show child parameters
 
-ID of the dataset split used to perform additional optimization on the dataset
+`rf_prediction_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
-`dataset_split_ids`
+Identificação de previsão de alcance e frequência.
 
-array<numeric string>
+`source_adset_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
-IDs of the dataset splits used to perform additional optimization on the dataset
+A identificação do conjunto de anúncios de origem do qual o anúncio foi copiado (se aplicável).
 
-`lead_ads_selected_pixel_id`
+`start_time`\\n\[pt\_BR\]  
+_datetime_
 
-numeric string or integer
+A hora de início do conjunto, por exemplo, `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
 
-The selected pixel id for lead ads conversion leads optimization
+`status`\\n\[pt\_BR\]  
+_enum{ACTIVE, PAUSED, DELETED, ARCHIVED}_
 
-`multi_event_product`
+Apenas `ACTIVE` e `PAUSED` são válidos para criação. Os outros status podem ser usados para atualização. Se for definido como `PAUSED`, todos os respectivos anúncios ativos serão pausados e terão um status efetivo de `ADSET_PAUSED`.
 
-int64
+`targeting`\\n\[pt\_BR\]  
+_Objeto de direcionamento_
 
-Identifies which action-to-action product the advertiser is using
+A estrutura de direcionamento de um conjunto de anúncios. “countries” é obrigatório. Consulte [direcionamento](/docs/marketing-api/targeting-specs).
 
-`product_sales_channel`
+`time_based_ad_rotation_id_blocks`\\n\[pt\_BR\]  
+_list<list<int64>>_\\n\[
 
-enum {ONLINE, IN\_STORE, OMNI}
+Especifique o criativo do anúncio que será exibido em intervalos de datas personalizados de uma campanha como uma matriz. Uma lista de números de identificação do grupo de anúncios. A lista de anúncios que serão exibidos em cada período de um determinado cronograma. Por exemplo, mostre o primeiro anúncio no grupo de anúncios para o primeiro intervalo de datas, o segundo anúncio para o segundo intervalo de datas e assim por diante. Você pode exibir mais de um anúncio por intervalo de datas fornecendo mais de um ID de anúncio por matriz. Por exemplo, defina `time_based_ad_rotation_id_blocks` como \[\[1\], \[2, 3\], \[1, 4\]\]. No primeiro intervalo de datas, mostre o anúncio 1; no segundo, exiba o anúncio 2 e o anúncio 3; e no último, mostre o anúncio 1 e o anúncio 4. Use com `time_based_ad_rotation_intervals` para especificar intervalos de datas.
 
-ProductSalesChannel of the promoted object for Omni L3 DA SBLI ads
+`time_based_ad_rotation_intervals`\\n\[pt\_BR\]  
+_list<int64>_
 
-`anchor_event_config`
+O intervalo de datas em que um criativo do anúncio específico é exibido durante a campanha. Forneça intervalos de datas em uma matriz de registros de data e hora UNIX, sendo que cada registro representa a hora de início de cada intervalo. Por exemplo, uma campanha de 3 dias, que vai de 9 de maio às 00h00 até 11 de maio às 23h59 (PST), pode ter três intervalos de datas. O primeiro intervalo de datas começa em 9 de maio às 00h00 e termina em 9 de maio às 23h59, o segundo começa em 10 de maio às 00h00 e termina em 10 de maio às 23h59, e o último começa em 11 de maio às 00h00 e termina em 11 de maio às 23h59. O primeiro registro de data e hora deve corresponder à hora de início da campanha. O último registro de data e hora deve ser pelo menos 1 hora antes do término da campanha. É necessário fornecer pelo menos dois intervalos de datas. Todos os intervalos de datas devem cobrir a duração inteira da campanha. Assim, nenhum intervalo de datas pode exceder a duração da campanha. Use com `time_based_ad_rotation_id_blocks` para especificar o criativo do anúncio em cada intervalo de datas.
 
-JSON object
+`time_start`\\n\[pt\_BR\]  
+_datetime_
 
-Configuration for anchor event in multi-event optimization campaigns
+Hora de início
 
-`multi_event_conversion_info`
+`time_stop`\\n\[pt\_BR\]  
+_datetime_
 
-JSON object
+Hora de encerramento.
 
-Configuration for multi-event conversion info in CLO campaigns
-
-`live_video_destination`
-
-enum{FACEBOOK, INSTAGRAM}
-
-The live video destination type for live video ads
-
-`omnichannel_object`
-
-Object
-
-`app`
-
-array<JSON object>
-
-`pixel`
-
-array<JSON object>
-
-Obrigatório
-
-`onsite`
-
-array<JSON object>
-
-`whats_app_business_phone_number_id`
-
-numeric string or integer
-
-`whatsapp_phone_number`
-
-string
-
-`rf_prediction_id`
-
-numeric string or integer
-
-Reach and frequency prediction ID
-
-`source_adset_id`
-
-numeric string or integer
-
-The source adset id that this ad is copied from (if applicable).
-
-`start_time`
-
-datetime
-
-The start time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp
-
-`status`
-
-enum{ACTIVE, PAUSED, DELETED, ARCHIVED}
-
-Only `ACTIVE` and `PAUSED` are valid for creation. The other statuses can be used for update. If it is set to `PAUSED`, all its active ads will be paused and have an effective status `ADSET_PAUSED`.
-
-`targeting`
-
-Targeting object
-
-An ad set's targeting structure. "countries" is required. See [targeting](/docs/marketing-api/targeting-specs).
-
-`time_based_ad_rotation_id_blocks`
-
-list<list<int64>>
-
-Specify ad creative that displays at custom date ranges in a campaign as an array. A list of Adgroup IDs. The list of ads to display for each time range in a given schedule. For example display first ad in Adgroup for first date range, second ad for second date range, and so on. You can display more than one ad per date range by providing more than one ad ID per array. For example set `time_based_ad_rotation_id_blocks` to \[\[1\], \[2, 3\], \[1, 4\]\]. On the first date range show ad 1, on the second date range show ad 2 and ad 3 and on the last date range show ad 1 and ad 4. Use with `time_based_ad_rotation_intervals` to specify date ranges.
-
-`time_based_ad_rotation_intervals`
-
-list<int64>
-
-Date range when specific ad creative displays during a campaign. Provide date ranges in an array of UNIX timestamps where each timestamp represents the start time for each date range. For example a 3-day campaign from May 9 12am to May 11 11:59PM PST can have three date ranges, the first date range starts from May 9 12:00AM to May 9 11:59PM, second date range starts from May 10 12:00AM to May 10 11:59PM and last starts from May 11 12:00AM to May 11 11:59PM. The first timestamp should match the campaign start time. The last timestamp should be at least 1 hour before the campaign end time. You must provide at least two date ranges. All date ranges must cover the whole campaign length, so any date range cannot exceed campaign length. Use with `time_based_ad_rotation_id_blocks` to specify ad creative for each date range.
-
-`time_start`
-
-datetime
-
-Time start
-
-`time_stop`
-
-datetime
-
-Time stop
-
-`tune_for_category`
-
-enum{NONE, EMPLOYMENT, HOUSING, CREDIT, ISSUES\_ELECTIONS\_POLITICS, ONLINE\_GAMBLING\_AND\_GAMING, FINANCIAL\_PRODUCTS\_SERVICES}
+`tune_for_category`\\n\[pt\_BR\]  
+_enum{NONE, EMPLOYMENT, HOUSING, CREDIT, ISSUES\_ELECTIONS\_POLITICS, ONLINE\_GAMBLING\_AND\_GAMING, FINANCIAL\_PRODUCTS\_SERVICES}_
 
 tune\_for\_category
 
-`value_rule_set_id`
+`value_rule_set_id`\\n\[pt\_BR\]  
+_string numérica ou número inteiro_
 
-numeric string or integer
+Identificação do conjunto de regras de valor
 
-Value Rule Set ID
-
-`value_rules_applied`
-
-boolean
+`value_rules_applied`\\n\[pt\_BR\]  
+_booleano_
 
 value\_rules\_applied
 
-### Return Type
+#### Tipo de retorno
 
-This endpoint supports [read-after-write](/docs/graph-api/overview/#read-after-write) and will read the node represented by `id` in the return type.
+Este ponto de extremidade é compatível com [read-after-write](/docs/graph-api/overview#read-after-write) e lê o nó representado pelo _id_ no tipo de retorno.
 
-Struct {
-
-`id`: numeric string,
-
-`success`: bool,
-
+```
+Struct  {
+id: numeric string,
+success: bool,
 }
+```
 
-### Error Codes
+#### Códigos de erro
 
-Erro
+Código de erro
 
 Descrição
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
 200
 
-Permissions error
+Erro de permissões
 
 2635
 
-You are calling a deprecated version of the Ads API. Please update to the latest version.
+Você está chamando uma versão obsoleta da API de Anúncios. Atualize para a versão mais recente.
 
 368
 
-The action attempted has been deemed abusive or is otherwise disallowed
+A ação tentada foi considerada abusiva ou não é permitida.
 
 2695
 
-The ad set creation reached its campaign group(ios14) limit.
+A criação do conjunto de anúncios atingiu o limite do grupo de campanhas (ios14).
 
 80004
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+Houve muitas chamadas para esta conta de anúncios. Espere um pouco e tente de novo. Para obter mais informações, consulte /docs/graph-api/overview/rate-limiting#ads-management.
 
 2641
 
-Your ad includes or excludes locations that are currently restricted
+Seu anúncio inclui ou exclui localizações atualmente restringidas.
 
 190
 
-Invalid OAuth 2.0 Access Token
+Token de acesso OAuth 2.0 inválido
 
 900
 
-No such application exists.
+Esse app não existe.
 
-[](#)
+* * *
 
-## Atualizando
+## Atualização
 
-### Examples
-
-```
-v24.0
-```
-
-To update the `end_time` of an ad set, using ISO-8601 date-time format
-
-PHP SDKPython SDKcURL
+### Exemplos
 
 ```
-use FacebookAds\Object\AdSet;
-
-$adset = new AdSet('<AD_SET_ID>');
-$adset->end_time = '2013-10-02T00:00:00-0700';
-$adset->update();
+curl -X POST \
+-F 'billing_event="IMPRESSIONS"' \
+-F 'optimization_goal="LINK_CLICKS"' \
+-F 'bid_amount=200' \
+-F 'targeting={
+"geo_locations": {
+"countries": [
+"US"
+]
+},
+"facebook_positions": [
+"feed"
+]
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
 ```
 
-```
-from facebookads.objects import AdSet
+Para atualizar a `end_time` de um conjunto de anúncios usando o formato de data e hora ISO-8601
 
-adset = AdSet('<AD_SET_ID>')
-adset[AdSet.Field.end_time] = '2013-10-02T00:00:00-0700'
-adset.remote_update()
-```
+Selecionar idioma
 
-```
-curl \
--F "end_time=2013-10-02T00:00:00-0700" \
--F "access_token=<ACCESS_TOKEN>" \
-"https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>"
-```
+PHP Business SDKPython Business SDKcURL
 
-To update the status of an ad set to paused
-
-PHP SDKPython SDKcURL
+* * *
 
 ```
-use FacebookAds\Object\AdSet;
-
-$adset = new AdSet('<AD_SET_ID>');
-$adset->campaign_status = AdSet::STATUS_PAUSED;
-$adset->update();
+use FacebookAds\Object\AdSet;$adset = new AdSet('<AD_SET_ID>');$adset->end_time = '2013-10-02T00:00:00-0700';$adset->update();
 ```
 
-```
-from facebookads.objects import AdSet
+Para atualizar o status de um conjunto de anúncios para pausado
 
-adset = AdSet('<AD_SET_ID>')
-adset[AdSet.Field.status] = AdSet.Status.paused
-adset.remote_update()
-```
+Selecionar idioma
+
+PHP Business SDKPython Business SDKcURL
+
+* * *
 
 ```
-curl \
--F "campaign_status=PAUSED" \
--F "access_token=<ACCESS_TOKEN>" \
-"https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>"
+use FacebookAds\Object\AdSet;$adset = new AdSet('<AD_SET_ID>');$adset->campaign_status = AdSet::STATUS_PAUSED;$adset->update();
 ```
 
-### Remarks
+### Considerações
 
-An archived ad set can only update two fields: `name` and `campaign_status`. The `campaign_status` field can only be changed to `DELETED`.
+Um conjunto de anúncios arquivado só poderá atualizar dois campos: `name` e `campaign_status`. O campo `campaign_status` só pode ser alterado para `DELETED`.
 
-A deleted ad set can only change its `name`.
+Um conjunto de anúncios excluído só poderá alterar seu `name`.
 
-There are two considerations to take into account when adjusting an ad set's budget value or budget type:
+Há duas considerações a serem levadas em conta ao ajustar o valor do orçamento ou o tipo de orçamento de um conjunto de anúncios:
 
--   When updating a set's lifetime or daily budget to a lower value, the new value must be at least 10% greater than the current amount spent already. For example: if an ad set has a $1000 lifetime budget and has spend $300 so far, the lowest new lifetime budget would be $330.
-    
--   Since `v2.4`, ad sets have a minimum required budget. Any update must take that into consideration. Check the details at the [Create Considerations](#create-considerations) section from this page.
+-   Ao atualizar o orçamento diário ou total de um conjunto para um valor mais baixo, o novo valor deve ser pelo menos 10% maior do que a quantia gasta atualmente. Por exemplo: se um conjunto de anúncios tiver um orçamento total de US$ 1.000,00 e tiver gasto US$ 300,00 até o momento, o novo orçamento total mais baixo será de US$ 330,00.
+    -   Desde `v2.4`, os conjuntos de anúncios têm um orçamento mínimo exigido. Qualquer atualização deve levar isso em consideração. Confira os detalhes na seção [Criar considerações](#create-considerations) desta página.
     
 
-**Note:** When using the Reservation buying type, some fields may not be available to be updated through the API.
+**Observação:** ao usar o tipo de compra de reserva, alguns campos podem não estar disponíveis para atualização via API.
 
-Não é possível executar esta operação neste ponto de extremidade.
+Não é possível executar essa operação no ponto de extremidade.
 
-[](#)
+## Exclusão
 
-## Excluindo
-
-### Examples
+### Exemplos
 
 ```
-v24.0
+curl -X DELETE \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
 ```
 
-You can delete an [AdSet](/docs/marketing-api/reference/ad-campaign/) by making a DELETE request to [`/{ad_set_id}`](/docs/marketing-api/reference/ad-campaign/).
+### /{ad\_set\_id}
 
-### Exemplo
+É possível excluir um [AdSet](/documentation/ads-commerce/marketing-api/reference/ad-campaign) fazendo uma solicitação DELETE para [/{ad\_set\_id}](/documentation/ads-commerce/marketing-api/reference/ad-campaign).
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=DELETE&path=%3CAD_SET_ID%3E%2F&version=v24.0)
+#### Exemplo
+
+Selecionar idioma
+
+HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL
+
+* * *
 
 ```
-DELETE /v24.0/<AD_SET_ID>/ HTTP/1.1
-Host: graph.facebook.com
+DELETE /v25.0/<AD_SET_ID>/ HTTP/1.1Host: graph.facebook.com
 ```
+
+Experimente no [Explorador da Graph API](/tools/explorer/?method=DELETE&path=%3CAD_SET_ID%3E%2F&version=v25.0)
+
+Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](/docs/graph-api/using-graph-api)
+
+#### Parâmetros
+
+Este ponto de extremidade não tem parâmetros.
+
+#### Tipo de retorno
+
 ```
-/* PHP SDK v5.0.0 */
-/* make the API call */
-try {
-  // Returns a `Facebook\FacebookResponse` object
-  $response = $fb->delete(
-    '/<AD_SET_ID>/',
-    array (),
-    '{access-token}'
-  );
-} catch(Facebook\Exceptions\FacebookResponseException $e) {
-  echo 'Graph returned an error: ' . $e->getMessage();
-  exit;
-} catch(Facebook\Exceptions\FacebookSDKException $e) {
-  echo 'Facebook SDK returned an error: ' . $e->getMessage();
-  exit;
+Struct  {
+success: bool,
 }
-$graphNode = $response->getGraphNode();
-/* handle the result */
-```
-```
-/* make the API call */
-FB.api(
-    "/<AD_SET_ID>/",
-    "DELETE",
-    function (response) {
-      if (response && !response.error) {
-        /* handle the result */
-      }
-    }
-);
-```
-```
-/* make the API call */
-new GraphRequest(
-    AccessToken.getCurrentAccessToken(),
-    "/<AD_SET_ID>/",
-    null,
-    HttpMethod.DELETE,
-    new GraphRequest.Callback() {
-        public void onCompleted(GraphResponse response) {
-            /* handle the result */
-        }
-    }
-).executeAsync();
-```
-```
-/* make the API call */
-FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
-                               initWithGraphPath:@"/<AD_SET_ID>/"
-                                      parameters:params
-                                      HTTPMethod:@"DELETE"];
-[request startWithCompletionHandler:^(FBSDKGraphRequestConnection *connection,
-                                      id result,
-                                      NSError *error) {
-    // Handle the result
-}];
-```
-```
-curl -X DELETE -G \
-  -F 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/<AD_SET_ID>/
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+#### Códigos de erro
 
-### Parâmetros
-
-Este ponto de extremidade não tem nenhum parâmetro.
-
-### Return Type
-
-Struct {
-
-`success`: bool,
-
-}
-
-### Error Codes
-
-Erro
+Código de erro
 
 Descrição
 
 200
 
-Permissions error
+Erro de permissões
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
 80004
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+Houve muitas chamadas para esta conta de anúncios. Espere um pouco e tente de novo. Para obter mais informações, consulte /docs/graph-api/overview/rate-limiting#ads-management.
 
-[](#)
+* * *
 
-## Outcome-Driven Ads Experiences
+## Experiências de anúncios orientadas por resultados
 
-### Example
+### Exemplo
 
-**Outcome-Driven Ads Experiences (Engagement Outcome + `ON_PAGE` destination\_type)**
+**Experiências de anúncios orientadas por resultados (resultado de engajamento + `ON_PAGE` destination\_type)**
 
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=510023043449140&version=1756159753)
+![Image](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/591890978_1378315450693772_5831798303519783075_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=e280be&_nc_ohc=OlGgerC5T3cQ7kNvwHWcOLw&_nc_oc=Adpd-yL3Wl7LAkTQPzzgyvL0bhDaXmVSvJDAZNyls38FkXFf_JXhDvuMgf25lKYVPos&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af6ZyXVDtIr8W0UJmaJSSkJdMigSIoNEUVXOfynLWmF6RQ&oe=6A29EE32)
 
 ```
 curl -i -X POST \
@@ -2433,7 +10994,7 @@ curl -i -X POST \
 
 **Legacy**
 
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=423919395898286&version=1756159753)
+![Image](https://scontent-gru2-2.xx.fbcdn.net/v/t39.2365-6/591716921_1378315357360448_9026844666584760226_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=e280be&_nc_ohc=GavvpOxqfIUQ7kNvwFdfL62&_nc_oc=AdrSD-NOaRVZ9GEjPhhvZVc86ZIIsyV9RtFgj2_Xj5Myrv0aFSY2PUHAti5L6QVhUMI&_nc_zt=14&_nc_ht=scontent-gru2-2.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af4ffMNN2K56GEh_yV3kCd4LXDLxBgfhmsV5fL-Ki20D_A&oe=6A2A05E0)
 
 ```
 curl -i -X POST \
@@ -2451,368 +11012,499 @@ curl -i -X POST \
   act_AD_ACCOUNT_ID/adsets
 ```
 
-### Restrictions
+### Restrições
 
-There will be new restrictions on Outcome-Driven Ads Experiences (ODAX) campaigns as outlined in the table below. Refer to the [Outcome-Driven Ads Experiences mapping table](/docs/marketing-api/reference/ad-campaign-group#odax-mapping) to find the new objectives and their corresponding destination types, optimization goals and promoted objects.
+Haverá novas restrições nas campanhas de Experiências de anúncios orientadas por resultados (ODAX, pelas iniciais em inglês), conforme descrito na tabela abaixo. Consulte a [tabela de mapeamento de experiências de anúncios orientados para resultados](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group#odax-mapping) para conhecer os novos objetivos e os tipos de destino, as metas de otimização e os objetos promovidos correspondentes.
 
-ODAX Objectives
+Objetivos ODAX
 
-Conversion Location (L2)
+Localização da conversão (L2)
 
-Conversion Events (L2)
+Eventos de conversão (L2)
 
-Optimization Goals (L2)
+Metas de otimização (L2)
 
-Legacy Objectives
+Objetivos antigos
 
-**Awareness**  
-_Reach the largest number of people who are likely to remember your ad._
-
-N/A
+**Reconhecimento**  
+_Alcance um número maior de pessoas com probabilidade de lembrar do seu anúncio._
 
 N/A
 
-Ad Recall Lift, Reach, Impressions
+N/A
 
-  
+Incrementalidade na lembrança do anúncio, alcance, impressões  
+Enumeração da API {`AD_RECALL_LIFT`, `REACH`, `IMPRESSIONS`}
 
-API enum {`AD_RECALL_LIFT`, `REACH`, `IMPRESSIONS`}
+Alcance, reconhecimento da marca
 
-Reach, Brand Awareness
+**Tráfego**  
+_Direcione pessoas para um destino como seu site, app ou Loja._
 
-**Traffic**  
-_Send people to a destination like your website, app or Shop._
-
-Facebook Shops (closed beta)
+Lojas do Facebook (beta fechado)
 
 N/A
 
-Link Clicks
+Cliques no link  
+Enumeração da API {`LINK_CLICKS`}
 
-  
+Tráfego
 
-API enum {`LINK_CLICKS`}
-
-Traffic
-
-Website
+Site
 
 N/A
 
-Landing Page Views, Link Clicks, Impressions, Daily Unique Reach
+Visualizações da página de destino, Cliques no link, Impressões, Alcance diário único  
+Enumeração da API {`LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
-
-API enum {`LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Traffic
+Tráfego
 
 App
 
 N/A
 
-Link Clicks, Daily Unique Reach
+Cliques no link, alcance diário único  
+Enumeração da API {`LINK_CLICKS`, `REACH`}
 
-  
-
-API enum {`LINK_CLICKS`, `REACH`}
-
-Traffic
+Tráfego
 
 Messenger
 
 N/A
 
-Link Clicks, Impressions, Daily Unique Reach
+Cliques no link, impressões, alcance diário único  
+Enumeração da API {`LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
-
-API enum {`LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Traffic
+Tráfego
 
 WhatsApp
 
 N/A
 
-Link Clicks, Impressions, Daily Unique Reach
+Cliques no link, impressões e alcance diário único  
+Enumeração da API {`LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
+Tráfego
 
-API enum {`LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
+**Engajamento**  
+_Encontre pessoas com maior probabilidade de interagir com sua empresa online e realizar ações como iniciar uma conversa ou comentar em publicações._
 
-Traffic
-
-**Engagement**  
-_Find people likely to interact with your business online, and take actions like starting a conversation or commenting on posts._
-
-On Video
+No vídeo
 
 N/A
 
-ThruPlay, 2 second continuous view
+ThruPlay, visualização contínua de 2 segundos  
+Enumeração da API {`THRUPLAY`, `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`}
 
-  
+Visualizações do vídeo
 
-API enum {`THRUPLAY`, `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`}
-
-Video Views
-
-On Post
+Em publicações
 
 N/A
 
-Post Engagement, Impressions, Daily Unique Reach
+Engajamento com a publicação, impressões e alcance diário único  
+Enumeração da API {`POST_ENGAGEMENT`, `IMPRESSIONS`, `REACH`}
 
-  
+Engajamento com a publicação
 
-API enum {`POST_ENGAGEMENT`, `IMPRESSIONS`, `REACH`}
-
-Post Engagement
-
-On Event
+Em Evento
 
 N/A
 
-Event Response, Impressions, Post Engagement, Daily Unique Reach
+Participação no evento, impressões, engajamento com a publicação, alcance diário único  
+Enumeração da API {`EVENT_RESPONSES`, `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH`}
 
-  
-
-API enum {`EVENT_RESPONSES`, `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH`}
-
-Event Responses
+Participações no evento
 
 Messenger
 
 N/A
 
-Conversations, Link Clicks
+Conversas, cliques no link  
+Enumeração da API {`CONVERSATIONS`, `LINK_CLICKS`}
 
-  
-
-API enum {`CONVERSATIONS`, `LINK_CLICKS`}
-
-Messages
+Mensagens
 
 WhatsApp
 
 N/A
 
-Conversations, Link Clicks
+Conversas, cliques no link  
+Enumeração da API {`CONVERSATIONS`, `LINK_CLICKS`}
 
-  
-
-API enum {`CONVERSATIONS`, `LINK_CLICKS`}
-
-Messages
+Mensagens
 
 Instagram
 
 N/A
 
-Conversations, Link Clicks
+Conversas, cliques no link  
+Enumeração da API {`CONVERSATIONS`, `LINK_CLICKS`}
 
-  
+Mensagens
 
-API enum {`CONVERSATIONS`, `LINK_CLICKS`}
-
-Messages
-
-Website
+Site
 
 AddToWishlist, Contact, CustomizeProduct, Donate, FindLocation,, Schedule, Search, StartTrial, SubmitApplication, Subscribe, ViewContent
 
-Conversions, Landing Page Views, Link Clicks, Impressions, Daily Unique Reach
+Conversões, Visualizações da página de destino, Cliques no link, Impressões, Alcance diário único  
+Enumeração da API {`OFFSITE_CONVERSIONS`, `ONSITE_CONVERSIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
-
-API enum {`OFFSITE_CONVERSIONS`, `ONSITE_CONVERSIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Conversions
+Conversões
 
 App
 
-Achieve Level, Activate App, Add to Wishlist, Complete Tutorial, Contact, Customize Product, Donate, Find Location, In-App Ad Click, In-App Ad Impression, Rate, Schedule, Search, Spent Credits, Start Trial, Submit Application, Subscribe, Unlock Achievement, View Content
+Alcançar nível, Ativar app, Adicionar à lista de desejos, Concluir tutorial, Contato, Personalizar produto, Doar, Encontrar localização, Clique no anúncio no app, Impressão do anúncio no app, Classificação, Programação, Pesquisa, Créditos gastos, Iniciar teste, Enviar candidatura, Assinar, Desbloquear conquista, Ver conteúdo
 
-App Events, Link Clicks, Daily Unique Reach
+Eventos do app, cliques no link, alcance diário único  
+Enumeração da API {`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
 
-  
+Conversões
 
-API enum {`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
-
-Conversions
-
-On Page
+Na Página
 
 N/A
 
-Page Likes
+Curtidas na Página  
+Enumeração da API {`PAGE_LIKES`}
 
-  
+Engajamento
 
-API enum {`PAGE_LIKES`}
+**Cadastros**  
+_Encontre pessoas interessadas na sua empresa e com probabilidade de compartilharem as informações de contato delas._
 
-Engagement
-
-**Leads**  
-_Find people interested in your business who are likely to share their contact information._
-
-Website
+Site
 
 Lead, CompleteRegistration, Contact, FindLocation, Schedule, StartTrial, SubmitApplication, Subscribe
 
-Conversions, Landing Page Views, Link Clicks, Impressions, Daily Unique Reach
+Conversões, Visualizações da página de destino, Cliques no link, Impressões, Alcance diário único  
+Enumeração da API {`OFFSITE_CONVERSIONS`, `ONSITE_CONVERSIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
+Conversões
 
-API enum {`OFFSITE_CONVERSIONS`, `ONSITE_CONVERSIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Conversions
-
-Instant Forms
+Formulários instantâneos
 
 N/A
 
-Leads
+Leads  
+Enumeração da API {`LEAD_GENERATION`, `QUALITY_LEAD`}
 
-  
-
-API enum {`LEAD_GENERATION`, `QUALITY_LEAD`}
-
-Lead Generation
+Geração de leads
 
 Messenger
 
 N/A
 
-Leads
+Leads  
+Enumeração da API {`LEAD_GENERATION`, `QUALITY_LEAD`}
 
-  
+Mensagens
 
-API enum {`LEAD_GENERATION`, `QUALITY_LEAD`}
-
-Messages
-
-Calls
+Ligações
 
 N/A
 
-Calls
+Ligações  
+Enumeração da API {`QUALITY_CALL`}
 
-  
-
-API enum {`QUALITY_CALL`}
-
-Lead Generation
+Geração de leads
 
 App
 
-Complete Registration, Complete Tutorial, Contact, Find Location, Schedule, Start Trial, Submit Application, Subscribe
+Concluir inscrição, Concluir tutorial, Entrar em contato, Encontrar localização, Programar, Iniciar período de avaliação, Enviar inscrição, Assinar
 
-App Events, Link Clicks, Daily Unique Reach
+Eventos do app, cliques no link, alcance diário único  
+Enumeração da API {`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
 
-  
+Conversões
 
-API enum {`APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
-
-Conversions
-
-**App Promotion**  
-_Find people likely to install your app._
+**Promoção do app**  
+_Encontre pessoas com probabilidade de instalar seu aplicativo._
 
 N/A
 
-All app events, including all custom events
+Todos os eventos do app, incluindo todos os eventos personalizados
 
-Non-AAA: Link Clicks, App Installs, App Events, Value
+Não AAA: cliques no link, instalações do app, eventos do app, valor  
+Enumeração da API {`LINK_CLICKS`, `APP_INSTALLS`, `APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `VALUE`}  
+AAA: instalações do app, instalações do app com eventos do app, eventos do app e valor  
+Enumeração da API {`APP_INSTALLS`, `APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `VALUE`}
 
-  
+Instalações do app
 
-API enum {`LINK_CLICKS`, `APP_INSTALLS`, `APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `VALUE`}
+**Vendas**  
+_Encontre pessoas com probabilidade de fazer compras ou executar outras ações importantes online ou na loja._
 
-  
-
-AAA: App Installs, App Installs w/ App Events, App Events, Value
-
-  
-
-API enum {`APP_INSTALLS`, `APP_INSTALLS_AND_OFFSITE_CONVERSIONS`, `VALUE`}
-
-App Installs
-
-**Sales**  
-_Find people likely to make purchases or take other important actions online or in store._
-
-Website & Facebook Shops (closed beta)
+Site e Lojas do Facebook (beta fechado)
 
 Purchase, InitiateCheckout, AddPaymentInfo, AddToCart, CompleteRegistration, Donate, StartTrial, Subscribe, ViewContent
 
-(source of truth: same as today's Conversions objective + web and shop)
+(fonte da verdade: o mesmo que o objetivo de conversões atual + web e loja)  
+Enumeração da API {`OFFSITE_CONVERSIONS`, `VALUE`, `LINK_CLICKS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
+Conversões
 
-API enum {`OFFSITE_CONVERSIONS`, `VALUE`, `LINK_CLICKS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Conversions
-
-Website
+Site
 
 Purchase, InitiateCheckout, AddPaymentInfo, AddToCart, CompleteRegistration, Donate, StartTrial, Subscribe, ViewContent
 
-Conversions, Value, Landing Page Views, Link Clicks, Impressions, Daily Unique Reach
+Conversões, Valor, Visualizações da página de destino, Cliques no link, Impressões, Alcance diário único  
+Enumeração da API: {`OFFSITE_CONVERSIONS`, `VALUE`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
-
-API enum {`OFFSITE_CONVERSIONS`, `VALUE`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Conversions
+Conversões
 
 App
 
-Purchase, Initiate Checkout, Add Payment Info, Add to Cart, Complete Registration, Donate, In-App Ad Click, In-App Ad Impression, Spent Credits, Start Trial, Subscribe, View Content
+Compra, Iniciar finalização da compra, Adicionar informações de pagamento, Adicionar ao carrinho, Concluir inscrição, Doar, Clique do anúncio no app, Impressão do anúncio no app, Gastar créditos, Iniciar período de avaliação, Assinar, Ver conteúdo
 
-App Events, Link Clicks, Daily Unique Reach
+Eventos do app, cliques no link, alcance diário único  
+Enumeração da API {`OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
 
-  
+Conversões
 
-API enum {`OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH`}
-
-Conversions
-
-Website & App
+Site e app
 
 Purchase, InitiateCheckout, AddPaymentInfo, AddToCart, CompleteRegistration, Donate, StartTrial, Subscribe, ViewContent
 
-Conversions
+Conversões  
+Enumeração da API {`OFFSITE_CONVERSIONS`}
 
-  
-
-API enum {`OFFSITE_CONVERSIONS`}
-
-Conversions
+Conversões
 
 Messenger
 
 Purchase, InitiateCheckout, AddPaymentInfo, AddToCart, CompleteRegistration, Donate, StartTrial, Subscribe, ViewContent
 
-Conversations, Conversions, Link Clicks, Impressions, Reach
+Conversas, conversões, cliques no link, impressões e alcance  
+Enumeração da API {`CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
-
-API enum {`CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
-
-Conversions
+Conversões
 
 WhatsApp
 
 Purchase, InitiateCheckout, AddPaymentInfo, AddToCart, CompleteRegistration, Donate, StartTrial, Subscribe, ViewContent
 
-Conversions, Link Clicks, Impressions, Reach
+Conversões, cliques no link, impressões e alcance  
+Enumeração da API: {`OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
 
-  
+Conversões
 
-API enum {`OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`}
+Você achou esta página útil?
 
-Conversions
+![Ícone de polegar para cima](https://static.xx.fbcdn.net/rsrc.php/yR/r/OEXJ0_DJeZv.svg)
 
-[](#)
+![Ícone de polegar para baixo](https://static.xx.fbcdn.net/rsrc.php/yb/r/qKPgNVNeatU.svg)
+
+NESTA PÁGINA
+
+Limites
+
+Conversões personalizadas, públicos personalizados e/ou públicos semelhantes sinalizados
+
+Leitura
+
+Exemplos
+
+Criação
+
+Exemplos
+
+Considerações
+
+/{ad\_set\_id}/copies
+
+/act\_{ad\_account\_id}/adsets
+
+Atualização
+
+Exemplos
+
+Exclusão
+
+Exemplos
+
+/{ad\_set\_id}
+
+Experiências de anúncios orientadas por resultados
+
+Exemplo
+
+Restrições
+
+* * *
+
+* * *
+
+![Meta](https://static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg)
+
+[![Facebook](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425860105_925920989121941_6933048753023841367_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=nt_vKjIN5poQ7kNvwECqlVD&_nc_oc=AdpYXh_4PJYc5SS60QF6CDAFsY2j6uiDhTkdbMtUsIahM1FtMDtVZDNBd7zQO2cT-gk&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af7QVuHdnXJIg6AixEcL4Eq2SUBWr1UAt4HCK096Vtb3rQ&oe=6A1583A2)](https://www.facebook.com/MetaforDevelopers)[![Instagram](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425804778_757649995874129_6917476492193301523_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=Q43tMUmFa60Q7kNvwEQ29WL&_nc_oc=AdrqCMMXnZKaY7g_e2Ryh2VQS5eWxsdHc3pJfhAfaLq0pKxjPBYMDs_xcYxdTSx8BSc&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af4zssvffvTBpAimb1Cds-_2jkgm2rqAnEqmzvD3hqt5dw&oe=6A15A5F8)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fmetafordevelopers%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[![X](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/426747931_385023204117867_5811151062540225287_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=5QxHg9KXJlcQ7kNvwGf5sWh&_nc_oc=Adp0eZyoiqD9e8N0jsE_BPwuGyEBJF9FdNP1kV5e7nGOYblernN0YSW6-T0UpyRLNw8&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af4VvXI1fgFyex2OIwINjqlSD-GnPwj3oJCewusj68mClQ&oe=6A158C2A)](https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2Fmetafordevs&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[![LinkedIn](https://scontent-gru1-2.xx.fbcdn.net/v/t39.2365-6/467689750_1684384502343829_7561568713040200172_n.svg?_nc_cat=103&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=IVemcCGw2XQQ7kNvwHsrs7b&_nc_oc=AdoZ1z97ahhAAdCrNsa-OKiTqH29dtujNO3kDpmD0BmampdnTCtwjNyVK_p5YRlX4ig&_nc_zt=14&_nc_ht=scontent-gru1-2.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af6yZ_iueTKXuWyFvcMQtljQ6c5p5ONZEEAy0siKGUOUEA&oe=6A159BBE)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.linkedin.com%2Fshowcase%2Fmeta-for-developers%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[![YouTube](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425519002_724756916408357_7491658959807896355_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=v63RBzG2jCcQ7kNvwGZu7Az&_nc_oc=AdpjSrFoVXQqm2jbRJLPbd5ztmqTfrJuvCIh-6YQhZjeqPcEwdu8nfPbaLWLWyrXCUs&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=BgoUhitbg2x5KmC8orSBSQ&_nc_ss=7b289&oh=00_Af4j8wO5x0lF2W7i4_aIyYe_k8Ro5AzjN5NSEeVOdnrJog&oe=6A1586DF)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.youtube.com%2FMetaDevelopers%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c) [Tecnologias sociais](/social-technologies/)
+
+* * *
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[Blog](/blog/)[Casos de sucesso](/success-stories/)
+
+* * *
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)[Ferramenta de bug](/support/bugs/)[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)[Relatar um incidente](/incident/report/)
+
+* * *
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)[Termos da plataforma](/terms/dfc_platform_terms/)[Políticas do Desenvolvedor](/devpolicy/)[Política de Privacidade](https://www.facebook.com/about/privacy)[Cookies](https://www.facebook.com/help/cookies)
+
+* * *
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)[Carreiras](https://www.facebook.com/careers)
+
+* * *
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUDqh4sRcv02uWqvJpk8IdaFnAdKR-mD2vhi1TEINeXSmpH54tL3n59Ka9IaUkyPeDrTompupOzb5JFvEdxymbn6tT4cJhfARlQH9PJa0ziL1mFfvNTxWYQ9rFjcoZmh71ymesrHaHX-gDLGd_3oVk-wq1c)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Português (Brasil)

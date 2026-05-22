@@ -11,12 +11,14 @@ const __dirname = path.dirname(__filename);
 // CONFIGURAÇÃO
 // ============================================
 
-const ENTRYPOINT = 'https://developers.facebook.com/docs/marketing-api';
-const URL_PATTERN = /^\/docs\/marketing-api(?:\/|$)/;
+const ENTRYPOINT = 'https://developers.facebook.com/documentation/ads-commerce/marketing-api';
+const URL_PATTERN = /^\/documentation\/ads-commerce\/marketing-api(?:\/|$)/;
 const MAX_DEPTH = 3;
 const MAX_RETRIES = 3;
-const RATE_LIMIT_MS = 2000; // 2s entre requisições
-const NAVIGATION_TIMEOUT = 30000;
+const RATE_LIMIT_MS = 800;
+const NAVIGATION_TIMEOUT = 25000;
+const PAGE_RECYCLE_EVERY = 50;
+const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
 const DOCS_DIR = path.join(__dirname, '..', 'docs');
 const INDEX_PATH = path.join(__dirname, '..', 'url-index.json');
@@ -62,16 +64,33 @@ function createTurndownService() {
 // NAVEGAÇÃO COM RETRY
 // ============================================
 
+async function newConfiguredPage(browser) {
+  const page = await browser.newPage();
+  await page.setUserAgent(USER_AGENT);
+  await page.setViewport({ width: 1920, height: 1080 });
+  // Bloqueia recursos pesados — não precisamos pra extrair HTML do conteúdo
+  await page.setRequestInterception(true);
+  page.on('request', (req) => {
+    const type = req.resourceType();
+    if (type === 'image' || type === 'media' || type === 'font') {
+      req.abort();
+    } else {
+      req.continue();
+    }
+  });
+  return page;
+}
+
 async function navigateWithRetry(page, url, retries = 0) {
   try {
-    await page.goto(url, { 
-      waitUntil: 'networkidle2', 
-      timeout: NAVIGATION_TIMEOUT 
+    await page.goto(url, {
+      waitUntil: 'domcontentloaded',
+      timeout: NAVIGATION_TIMEOUT
     });
     return true;
   } catch (error) {
     if (retries < MAX_RETRIES) {
-      const delay = 2000 * (retries + 1); // 2s, 4s, 6s
+      const delay = 2000 * (retries + 1);
       console.log(`    ⏳ Retry ${retries + 1}/${MAX_RETRIES} em ${delay/1000}s...`);
       await new Promise(r => setTimeout(r, delay));
       return navigateWithRetry(page, url, retries + 1);
@@ -87,7 +106,7 @@ async function navigateWithRetry(page, url, retries = 0) {
 async function extractLinks(page) {
   return page.evaluate((patternSource) => {
     const pattern = new RegExp(patternSource);
-    const links = Array.from(document.querySelectorAll('a[href^="/docs/marketing-api"]'));
+    const links = Array.from(document.querySelectorAll('a[href^="/documentation/ads-commerce/marketing-api"]'));
     return links.map(a => {
       const href = a.getAttribute('href');
       const cleanPath = href.split('#')[0].split('?')[0];
@@ -145,13 +164,13 @@ async function extractContent(page) {
 // ============================================
 
 function urlToFilePath(urlPath) {
-  // /docs/marketing-api -> index.md
-  // /docs/marketing-api/overview -> overview.md
-  // /docs/marketing-api/guides/videoads -> guides/videoads.md
-  // /docs/marketing-api/creative/collection-ads -> creative/collection-ads.md
-  // /docs/marketing-api/lookalike-audience-targeting/ -> lookalike-audience-targeting/index.md
-  
-  let cleanPath = urlPath.replace('/docs/marketing-api', '').replace(/^\//, '');
+  // /documentation/ads-commerce/marketing-api -> index.md
+  // /documentation/ads-commerce/marketing-api/overview -> overview.md
+  // /documentation/ads-commerce/marketing-api/guides/videoads -> guides/videoads.md
+  // /documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec -> ad-creative/asset-feed-spec.md
+  // /documentation/ads-commerce/marketing-api/lookalike-audience-targeting/ -> lookalike-audience-targeting/index.md
+
+  let cleanPath = urlPath.replace('/documentation/ads-commerce/marketing-api', '').replace(/^\//, '');
   
   if (!cleanPath) return 'index.md';
   
@@ -360,14 +379,12 @@ async function scrapeDocs() {
     fs.mkdirSync(DOCS_DIR, { recursive: true });
   }
 
-  const browser = await puppeteer.launch({ 
+  const browser = await puppeteer.launch({
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
-  
-  const page = await browser.newPage();
-  await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
-  await page.setViewport({ width: 1920, height: 1080 });
+
+  let page = await newConfiguredPage(browser);
 
   const turndown = createTurndownService();
 
@@ -375,6 +392,7 @@ async function scrapeDocs() {
   let newCount = 0;
   let modifiedCount = 0;
   let unchangedCount = 0;
+  let sincePageRecycle = 0;
 
   // Salvar estado a cada N páginas
   const SAVE_STATE_INTERVAL = 10;
@@ -382,18 +400,26 @@ async function scrapeDocs() {
   try {
     while (queue.length > 0) {
       const { url, depth } = queue.shift();
-      
+
       // Normalizar URL
       const normalizedUrl = url.split('#')[0].split('?')[0];
       const urlPath = new URL(normalizedUrl).pathname;
-      
+
       if (visited.has(normalizedUrl) || depth > MAX_DEPTH) continue;
       visited.add(normalizedUrl);
+
+      sincePageRecycle++;
+      if (sincePageRecycle >= PAGE_RECYCLE_EVERY) {
+        try { await page.close(); } catch {}
+        page = await newConfiguredPage(browser);
+        sincePageRecycle = 0;
+        console.log(`    🔄 Page reciclada após ${PAGE_RECYCLE_EVERY} navegações`);
+      }
 
       try {
         processedCount++;
         console.log(`[${processedCount}] [Depth ${depth}] ${normalizedUrl}`);
-        
+
         // Navegar com retry
         await navigateWithRetry(page, normalizedUrl);
         
@@ -455,12 +481,20 @@ async function scrapeDocs() {
 
       } catch (error) {
         console.error(`    ❌ Erro após ${MAX_RETRIES} tentativas: ${error.message}`);
-        errors.push({ 
-          url: normalizedUrl, 
+        errors.push({
+          url: normalizedUrl,
           error: error.message,
           timestamp: new Date().toISOString()
         });
-        
+
+        // Recuperar página se o frame foi detached ou o target fechou
+        if (/detached|Target closed|Session closed/i.test(error.message)) {
+          try { await page.close(); } catch {}
+          page = await newConfiguredPage(browser);
+          sincePageRecycle = 0;
+          console.log('    🔄 Page recriada após erro de frame detached');
+        }
+
         // Salvar estado em caso de erro também
         saveState(visited, queue, allLinks, errors);
       }

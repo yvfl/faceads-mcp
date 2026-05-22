@@ -1,940 +1,10116 @@
 ---
-title: "Graph API Referência v24.0: Ad Creative"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-creative"
-scraped_at: "2026-02-01T13:54:48.511Z"
+title: "Criativo do anúncio | Documentação do desenvolvedor"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative"
+scraped_at: "2026-05-22T02:57:08.080Z"
 ---
 
-Versão Graph API
+                                            
 
-[v24.0](#)
+[![Logotipo Nav](https://static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg)](https://developers.facebook.com/)
 
-# Ad Creative
+Desenvolva conosco
 
-[](#)
+[Documentos](/docs/)
 
-Format which provides layout and contains content for the ad. To see available ad creatives, visit [Ads Guide](https://www.facebook.com/business/ads-guide). The guide also contains information on size requirements for each ad unit. See also [Facebook for Business](https://www.facebook.com/business/overview) and [Inline page post creation blog post](/ads/blog/post/2014/08/28/creative-page-post-api).
+[Blog](/blog/)
 
-### Ads About Social Issues, Elections, and Politics
+Recursos
 
-Advertisers running ads about social issues, elections, and politics need to specify [`special_ad_categories`](/docs/marketing-api/audiences/special-ad-category) while creating an ad campaign. In addition, businesses still have to set `authorization_category` to flag at the ad creative level. [Learn more about the requirements.](/docs/marketing-api/audiences/special-ad-category/#issues-elections-politics)
+Centrais para desenvolvedores
 
-### Examples
+[Login](https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2Fdocumentation%2Fads-commerce%2Fmarketing-api%2Freference%2Fad-creative)
 
-For example, get information about an ad creative, such as the ID of the newly created unpublished page post:
+Anúncios e comércio
 
-```
+Anúncios e comércio
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce)
+
+[
+
+API de Marketing
+
+
+
+](#)
+
+[
+
+Visão geral da API de Marketing
+
+
+
+](/documentation/ads-commerce/marketing-api)
+
+[
+
+Sobre a API de Marketing
+
+
+
+](#)
+
+[
+
+Como funciona
+
+
+
+](/documentation/ads-commerce/marketing-api/overview)
+
+[
+
+Controle de versões
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/versioning)
+
+[
+
+Limitação de volume
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/rate-limiting)
+
+[
+
+Opções de processamento de dados
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/data-processing-options)
+
+[
+
+Como começar a usar a API de Marketing
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started)
+
+[
+
+Autorização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/authorization)
+
+[
+
+Autenticação
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/authentication)
+
+[
+
+Guias de criação de anúncios
+
+
+
+](#)
+
+[
+
+Criação básica de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation)
+
+[
+
+Criar uma campanha de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
+
+[
+
+Criar um conjunto de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-set)
+
+[
+
+Criar um criativo do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-creative)
+
+[
+
+Criar um anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad)
+
+[
+
+Gerenciar campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/manage-campaigns)
+
+[
+
+Desempenho e Otimização
+
+
+
+](#)
+
+[
+
+Noções básicas de otimização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics)
+
+[
+
+Monitoramento e análises
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics/monitoring-and-analytics)
+
+[
+
+Dicas de otimização
+
+
+
+](/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics/optimization-tips)
+
+[
+
+Criativo do anúncio
+
+
+
+](#)
+
+[
+
+Introdução aos criativos de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/creative)
+
+[
+
+Anúncios em vídeo e Anúncios em carrossel
+
+
+
+](#)
+
+[
+
+Vídeo e Carrossel
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/videoads)
+
+[
+
+Anúncios em vídeo do Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/videoads/fbvideoads)
+
+[
+
+Experiências Instantâneas
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instant-experiences)
+
+[
+
+Anúncios de coleção
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/collection-ads)
+
+[
+
+Anúncios de app
+
+
+
+](/documentation/ads-commerce/marketing-api/mobile-app-ads)
+
+[
+
+Guias de anúncios de lead
+
+
+
+](#)
+
+[
+
+Anúncios de cadastro
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads)
+
+[
+
+Criação
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/create)
+
+[
+
+Recursos de qualidade
+
+
+
+](/documentation/ads-commerce/marketing-api/lead-ads/enable-quality-features)
+
+[
+
+Recuperação
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving)
+
+[
+
+Teste e solução de problemas
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/testing-troubleshooting)
+
+[
+
+Anúncios de catálogo Advantage+ para geração de leads
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads-for-leadgen)
+
+[
+
+Integração de CRM
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration)
+
+[
+
+Guias de anúncios do Instagram
+
+
+
+](#)
+
+[
+
+API de Anúncios do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instagramads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/instagramads/get-started)
+
+[
+
+Configuração e Gerenciamento
+
+
+
+](#)
+
+[
+
+Personalizações
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides)
+
+[
+
+Configurar contas do Instagram no Gerenciador de Negócios
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/ig-accounts-with-business-manager)
+
+[
+
+Configurar contas do Instagram com Páginas
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account)
+
+[
+
+Anúncios com posicionamentos mistos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/mixed-placements-ads)
+
+[
+
+Adicionar chamada para ação
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/call-to-action)
+
+[
+
+Obter uma prévia do anúncio
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/get-ad-preview)
+
+[
+
+Obter insights sobre anúncios
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/get-ad-insights)
+
+[
+
+Usar posts como anúncios do Instagram
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads)
+
+[
+
+Anúncios de catálogo Advantage+ no Instagram
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/advantage-catalog-ads)
+
+[
+
+Anúncios em carrossel
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/carousel-ads)
+
+[
+
+Anúncios com lembrete
+
+
+
+](/documentation/ads-commerce/instagram/marketing-api/guides/reminder-ads)
+
+[
+
+Moderação de posts
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/post-moderation)
+
+[
+
+Usar tags de URL para rastreamento
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/url-tags-for-tracking)
+
+[
+
+Personalizar stories
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/customize-stories)
+
+[
+
+Adicionar elementos interativos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/guides/add-interactive-elements)
+
+[
+
+Requisitos
+
+
+
+](#)
+
+[
+
+Guias de requisitos
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/requirements)
+
+[
+
+Requisitos de mídia
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/reference/media-requirements)
+
+[
+
+Requisitos de dados e chamada para ação
+
+
+
+](/documentation/ads-commerce/instagram/ads-api/reference/data-cta-requirements)
+
+[
+
+Guias de anúncios no Threads
+
+
+
+](#)
+
+[
+
+Anúncios no Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Criação de anúncios no Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation)
+
+[
+
+Anúncios em carrossel
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/carousel-ads)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/advantage-catalog-ads)
+
+[
+
+Anúncios de app
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/app-ads)
+
+[
+
+Usar posts como anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/use-posts-as-ads)
+
+[
+
+Moderação de respostas
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/reply-moderation)
+
+[
+
+Insights sobre anúncios do Threads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/insights)
+
+[
+
+Guias de anúncios de mensagem
+
+
+
+](#)
+
+[
+
+Anúncios de mensagem
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads)
+
+[
+
+Clique para o Messenger
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-messenger)
+
+[
+
+Clique para o Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-instagram)
+
+[
+
+Clique para o WhatsApp
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
+
+[
+
+Vários destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-multidestination)
+
+[
+
+Anúncios de clique para mensagem no site
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/website-ads-click-to-message)
+
+[
+
+Anúncios multimídia
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/multi-media-ads)
+
+[
+
+Anúncios em parceria
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads)
+
+[
+
+Permissões do parceiro
+
+
+
+](#)
+
+[
+
+Permissões no nível do post
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning)
+
+[
+
+Permissões no nível da conta
+
+
+
+](#)
+
+[
+
+Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/account-level-permissioning)
+
+[
+
+Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/fb-account-level-permissioning)
+
+[
+
+Criação de anúncios em parceria
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation)
+
+[
+
+Anúncios em parceria do Instagram
+
+
+
+](#)
+
+[
+
+Turbinar mídia existente do Instagram como anúncios em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/boost-existing-post)
+
+[
+
+Anúncios em parceria do Instagram com um novo criativo de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/use-new-creative)
+
+[
+
+Configurações compatíveis com anúncios em parceria
+
+
+
+](#)
+
+[
+
+Configurações compatíveis
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations)
+
+[
+
+Personalização de ativos de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/placement-asset-customization)
+
+[
+
+Criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/advantage-creative)
+
+[
+
+Destinos de clique para mensagem
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/click-to-message-destinations)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/advantage-catalog-ads)
+
+[
+
+Anúncios de depoimento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/testimonial-ads)
+
+[
+
+Anúncios de geração de leads
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/supported-configurations/lead-ads)
+
+[
+
+Anúncios em parceria do Facebook
+
+
+
+](#)
+
+[
+
+Turbinar posts existentes do Facebook como anúncios em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/boost-existing-fb-post)
+
+[
+
+Anúncios em parceria do Facebook com um novo criativo de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation/new-fb-creative)
+
+[
+
+Códigos de anúncio em parceria
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ad-codes)
+
+[
+
+Conteúdo de marca
+
+
+
+](#)
+
+[
+
+Criar conteúdo de marca
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/branded-content)
+
+[
+
+Gerenciar permissões de conteúdo de marca
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/branded-content-permissions)
+
+[
+
+Anúncios locais e de evento
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/event-ads)
+
+[
+
+Campanhas Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-campaigns)
+
+[
+
+Guias de campanhas de compras Advantage+
+
+
+
+](#)
+
+[
+
+API de Campanha de Compras Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns)
+
+[
+
+Otimização para conversão entre canais
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns/cross-channel-conversion)
+
+[
+
+Parâmetros de URL do tipo de público
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns/audience-type-url-parameters)
+
+[
+
+Anúncios das Lojas
+
+
+
+](/documentation/ads-commerce/marketing-api/shops-ads)
+
+[
+
+Guias de especificações do feed de ativos
+
+
+
+](#)
+
+[
+
+Especificação do feed de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec)
+
+[
+
+Opções do feed de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/options)
+
+[
+
+Criativo dinâmico
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/dynamic-creative)
+
+[
+
+Regras de personalização
+
+
+
+](#)
+
+[
+
+Regras de personalização de ativo
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/asset-customization-rules)
+
+[
+
+Personalização de ativos de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/dynamic-creative/placement-asset-customization)
+
+[
+
+Anúncios em vários idiomas
+
+
+
+](/documentation/ads-commerce/marketing-api/multi-language-ads)
+
+[
+
+Informações
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/insights)
+
+[
+
+Guias de anúncios de catálogo Advantage+
+
+
+
+](#)
+
+[
+
+Anúncios de Catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/get-started)
+
+[
+
+Anúncios de catálogo Advantage+ para celular
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/mobile-apps)
+
+[
+
+Campanhas de app Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/advantage-app-campaigns)
+
+[
+
+Permitir guias em vídeo de produtos
+
+
+
+](#)
+
+[
+
+Permitir vídeo de produto
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/allow-product-video)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/allow-product-video/faq)
+
+[
+
+Imagens com proporção de vários aspectos
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/multi-ratio-images)
+
+[
+
+Criativo Advantage+ para catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-creative-for-catalog)
+
+[
+
+Guias de anúncios de imóveis
+
+
+
+](#)
+
+[
+
+Anúncios de imóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/get-started)
+
+[
+
+Públicos e Gerenciamento
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/guides)
+
+[
+
+Criar público
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/audience)
+
+[
+
+Gerenciamento de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/real-estate-ads/ads-management)
+
+[
+
+Guias de anúncios de viagem
+
+
+
+](#)
+
+[
+
+Anúncios de viagem
+
+
+
+](/documentation/ads-commerce/marketing-api/travel-ads)
+
+[
+
+Anúncios de viagem – Gerenciamento de público
+
+
+
+](/documentation/ads-commerce/marketing-api/travel-ads/audience-management)
+
+[
+
+Guias de anúncios de hotel
+
+
+
+](#)
+
+[
+
+Anúncios de hotel
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads)
+
+[
+
+Anúncios de hotel – Catálogo e Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/catalog)
+
+[
+
+Anúncios de hotel – Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/events)
+
+[
+
+Anúncios de hotel – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/template-tags)
+
+[
+
+Anúncios de hotel – Preços específicos para datas
+
+
+
+](/documentation/ads-commerce/marketing-api/hotel-ads/dynamic-pricing)
+
+[
+
+Guias de anúncios de voo
+
+
+
+](#)
+
+[
+
+Anúncios de voo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads)
+
+[
+
+Catálogo de anúncios de voo e Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/catalog)
+
+[
+
+Eventos de voo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/events)
+
+[
+
+Anúncios de voo – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/flight-ads/template-tags)
+
+[
+
+Guias de anúncios de destino
+
+
+
+](#)
+
+[
+
+Anúncios de destino
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads)
+
+[
+
+Catálogo de destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/catalog)
+
+[
+
+Eventos de destino
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/events)
+
+[
+
+Anúncios de destino – Tags de modelo
+
+
+
+](/documentation/ads-commerce/marketing-api/destination-ads/template-tags)
+
+[
+
+Guias de anúncios de automóveis
+
+
+
+](#)
+
+[
+
+Anúncios de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/overview)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/get-started)
+
+[
+
+Gerenciamento de anúncios de automóveis
+
+
+
+](#)
+
+[
+
+Configurações comuns
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides)
+
+[
+
+Anúncios de inventário de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/aia)
+
+[
+
+Anúncios de modelos de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/aoa)
+
+[
+
+Catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/catalog)
+
+[
+
+Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/events)
+
+[
+
+Gerenciamento de público
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/audience-mgmt)
+
+[
+
+Gerenciamento de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/guides/ads-mgmt)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/auto-ads/reference)
+
+[
+
+Anúncios de catálogo Advantage+ com destino no Facebook
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/on-facebook-destination)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq)
+
+[
+
+Guias do criativo Advantage+
+
+
+
+](#)
+
+[
+
+Criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started)
+
+[
+
+Adicionar links de site
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/advantage-creative/add-site-links)
+
+[
+
+Extensões de produto para criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/product-extensions)
+
+[
+
+Aprimoramentos padrão para criativo Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/standard-enhancements)
+
+[
+
+API de Prévia para criativos Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads/creative-preview)
+
+[
+
+Anúncios omnichannel
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-creative/omnichannel-ads)
+
+[
+
+Recursos de IA generativa
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/generative-ai-features)
+
+[
+
+Guias de Anúncios Colaborativos
+
+
+
+](#)
+
+[
+
+Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads)
+
+[
+
+Guias de anúncios de parceiros gerenciados
+
+
+
+](#)
+
+[
+
+Anúncios de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads)
+
+[
+
+Integração
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/integration)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Guia da API
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide)
+
+[
+
+Pré-requisitos e usuários do sistema
+
+
+
+](#)
+
+[
+
+Pré-requisitos
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites)
+
+[
+
+Criar usuário administrador do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/create-system-user)
+
+[
+
+Atribuir permissões a usuários do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/assign-permissions-to-system-user)
+
+[
+
+Gerar token de acesso para usuário do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/prerequisites/generate-access-token-system-user)
+
+[
+
+Guias de gestão de vendedores
+
+
+
+](#)
+
+[
+
+Gestão de vendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller)
+
+[
+
+Verificar qualificação de vendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/eligibility)
+
+[
+
+Integrar um vendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/onboarding)
+
+[
+
+Excluir um vendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/seller/deletion)
+
+[
+
+Guias de gerenciamento de anúncios de parceiros
+
+
+
+](#)
+
+[
+
+Gerenciamento de anúncios de parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/mpa-ads)
+
+[
+
+Guia do usuário sobre a API Assíncrona
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/async-api-user-guide)
+
+[
+
+Guia para gerenciamento de erros
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/api-guide/error-handling-guide)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/reference)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads/faq)
+
+[
+
+Opções Premium do parceiro
+
+
+
+](/documentation/ads-commerce/marketing-api/collaborative-ads/partner-premium-options)
+
+[
+
+Anúncios com vários anunciantes
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/multi-advertiser-ads)
+
+[
+
+Anúncios no Reels
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/reels-ads)
+
+[
+
+Guias de anúncios com ligação telefônica
+
+
+
+](#)
+
+[
+
+Anúncios com ligação telefônica
+
+
+
+](/documentation/ads-commerce/marketing-api/call-ads)
+
+[
+
+Recurso de retorno de ligação
+
+
+
+](/documentation/ads-commerce/marketing-api/call-ads/callback-feature)
+
+[
+
+Formato de anúncio flexível
+
+
+
+](/documentation/ads-commerce/marketing-api/flexible-ad-format)
+
+[
+
+Automação de formato
+
+
+
+](/documentation/ads-commerce/marketing-api/creative/format-automation)
+
+[
+
+Guias de lances
+
+
+
+](#)
+
+[
+
+Lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding)
+
+[
+
+Orçamento e Estratégia
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview)
+
+[
+
+Orçamentos
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/budgets)
+
+[
+
+Estratégias de lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy)
+
+[
+
+Eventos de cobrança
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/billing-events)
+
+[
+
+Regularidade e programação
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling)
+
+[
+
+Lances e Otimização
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides)
+
+[
+
+Orçamento de campanha Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/advantage-campaign-budget)
+
+[
+
+Compartilhamento do orçamento do conjunto de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing)
+
+[
+
+Anúncios de custo por mil otimizado
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/optimized-cost-per-mille)
+
+[
+
+Anúncios com custo por ação
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/guides/cost-per-action-ads)
+
+[
+
+Reserva
+
+
+
+](/documentation/ads-commerce/marketing-api/reservation)
+
+[
+
+Multiplicadores de lances
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding-and-optimization/bid-multiplier)
+
+[
+
+Otimização para conversão entre canais
+
+
+
+](/documentation/ads-commerce/ccco)
+
+[
+
+Regras de valor
+
+
+
+](/documentation/ads-commerce/marketing-api/bidding/value-rules)
+
+[
+
+Guias sobre o mecanismo de regras de anúncios
+
+
+
+](#)
+
+[
+
+Mecanismo de regras de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules)
+
+[
+
+Especificações de regras de anúncios
+
+
+
+](#)
+
+[
+
+Especificações
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/ad-rules-specs)
+
+[
+
+Especificação de avaliação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/evaluation-spec)
+
+[
+
+Especificação de execução
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/execution-spec)
+
+[
+
+Especificação de alteração
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/overview/change-spec)
+
+[
+
+Regras baseadas em gatilho
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/trigger-based-rules)
+
+[
+
+Regras baseadas em programação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/scheduled-based-rules)
+
+[
+
+Programação avançada
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/advanced-scheduling)
+
+[
+
+Filtros de especificações de avaliação
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/evaluation-spec-filters)
+
+[
+
+Reequilibrar o orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/rebalance-budget)
+
+[
+
+Regras de anúncio de ROAS
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/roas-ad-rules)
+
+[
+
+Chamadas de API
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-rules/guides/api-calls)
+
+[
+
+Guias de público
+
+
+
+](#)
+
+[
+
+Públicos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/overview)
+
+[
+
+Públicos personalizados de arquivo de cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/custom-audiences)
+
+[
+
+Regras de público
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/audience-rules)
+
+[
+
+Públicos Semelhantes
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/lookalike-audiences)
+
+[
+
+Semelhantes com base em valor
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/value-based-lookalike-audiences)
+
+[
+
+Públicos personalizados para engajamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/engagement-custom-audiences)
+
+[
+
+Públicos personalizados do app para celular
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/mobile-app-custom-audiences)
+
+[
+
+Públicos personalizados do site
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences)
+
+[
+
+Públicos personalizados offline
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/offline-custom-audiences)
+
+[
+
+Públicos dinâmicos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/dynamic-product-audiences)
+
+[
+
+Anúncios do Audience Network
+
+
+
+](/documentation/ads-commerce/marketing-api/audience-network)
+
+[
+
+API de Estimativa de Alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/guides/reach-estimate)
+
+[
+
+Categoria de anúncio especial
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/special-ad-category)
+
+[
+
+Guias de direcionamento
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference)
+
+[
+
+Direcionamento básico
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting)
+
+[
+
+Direcionamento avançado
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/advanced-targeting)
+
+[
+
+Direcionamento de posicionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/placement-targeting)
+
+[
+
+Pesquisa de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-search)
+
+[
+
+Direcionamento detalhado
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/detailed-targeting)
+
+[
+
+Descrição de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-description)
+
+[
+
+Guias de direcionamento Advantage
+
+
+
+](#)
+
+[
+
+Direcionamento Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/advantage-targeting)
+
+[
+
+Público Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience)
+
+[
+
+Direcionamento detalhado Advantage+
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-detailed-targeting)
+
+[
+
+Semelhante Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-lookalike)
+
+[
+
+Público personalizado Advantage
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-custom-audience)
+
+[
+
+Direcionamento flexível
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/flexible-targeting)
+
+[
+
+Termos de direcionamento que se tornaram obsoletos
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/deprecated-targeting-terms)
+
+[
+
+Restrições de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/targeting-restrictions)
+
+[
+
+Estimativa de resultados diários
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/estimated-daily-results)
+
+[
+
+Termos de Serviço para Públicos Personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/audiences/reference/custom-audience-terms-of-service)
+
+[
+
+API de Insights
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/marketing-api/insights)
+
+[
+
+Detalhamentos
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/breakdowns)
+
+[
+
+Limites e Melhores práticas
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/best-practices)
+
+[
+
+Especificações de rastreamento e de conversão
+
+
+
+](/documentation/ads-commerce/marketing-api/tracking-specs)
+
+[
+
+Marketing mix modeling
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/marketing-mix-modeling)
+
+[
+
+Mensuração de Conversion Lift
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/lift-studies)
+
+[
+
+Testes A/B
+
+
+
+](/documentation/ads-commerce/marketing-api/guides/split-testing)
+
+[
+
+Volume de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/insights-api/ads-volume)
+
+[
+
+API de Eventos do App
+
+
+
+](/documentation/ads-commerce/marketing-api/app-event-api)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/marketing-api/insights/error-codes)
+
+[
+
+Guias de adequação e segurança para marcas
+
+
+
+](#)
+
+[
+
+Adequação e segurança para marcas
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability)
+
+[
+
+Configuração da integração
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/brand-safety-partners)
+
+[
+
+API de Listas de Bloqueio de Publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/block-list)
+
+[
+
+API de Listas de Permissão de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-allow-lists)
+
+[
+
+API de Listas de Bloqueio de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-block-lists)
+
+[
+
+API de Relatórios de Veiculação de Conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-delivery-report)
+
+[
+
+API de Verificação do Feed
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/feed-verification)
+
+[
+
+API de Relatórios de Veiculação de Publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/publisher-delivery-report)
+
+[
+
+API de Passback
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/passback-api)
+
+[
+
+API de Listas de Publishers Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/publisher-list)
+
+[
+
+Boas práticas e Recomendações
+
+
+
+](#)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices)
+
+[
+
+Recomendações para o desempenho de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/overview/performance-recommendations)
+
+[
+
+Guia de configuração omni ideal
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices/omni-optimal-setup-guide)
+
+[
+
+Gerenciar o status de seu objeto de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/best-practices/manage-your-ad-object-status)
+
+[
+
+Solicitações em lote e assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/asyncrequests)
+
+[
+
+Pós-processamento para criação de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/using-the-api/post-processing)
+
+[
+
+Solução de problemas
+
+
+
+](#)
+
+[
+
+Solução de erros
+
+
+
+](/documentation/ads-commerce/marketing-api/troubleshooting)
+
+[
+
+Códigos de erro
+
+
+
+](#)
+
+[
+
+Códigos de erro padrão
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference)
+
+[
+
+Códigos de erro do iOS 14
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference/ios-14-error-codes)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/marketing-api/using-the-api/faq)
+
+[
+
+Registros de alterações de versão
+
+
+
+](#)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog)
+
+[
+
+Versões
+
+
+
+](#)
+
+[
+
+Lista de versões
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/versions)
+
+[
+
+v25.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version25.0)
+
+[
+
 v24.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version24.0)
+
+[
+
+v23.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version23.0)
+
+[
+
+v22.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version22.0)
+
+[
+
+v21.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version21.0)
+
+[
+
+v20.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version20.0)
+
+[
+
+v19.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version19.0)
+
+[
+
+v18.0
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/version18.0)
+
+[
+
+Índice de alterações fora de ciclo
+
+
+
+](#)
+
+[
+
+2023
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2023)
+
+[
+
+2024
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2024)
+
+[
+
+2025
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2025)
+
+[
+
+2026
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2026)
+
+[
+
+Alterações fora de ciclo
+
+
+
+](/documentation/ads-commerce/marketing-api/out-of-cycle-changes)
+
+[
+
+API de Conversões
+
+
+
+](#)
+
+[
+
+Visão geral da API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/get-started)
+
+[
+
+Como usar a API
+
+
+
+](/documentation/ads-commerce/conversions-api/using-the-api)
+
+[
+
+Verificar a configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/verifying-setup)
+
+[
+
+Parâmetros
+
+
+
+](#)
+
+[
+
+Parâmetros
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters)
+
+[
+
+Parâmetros do corpo principal
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/main-body)
+
+[
+
+Parâmetros de evento do servidor
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/server-event)
+
+[
+
+Parâmetros de informações do cliente
+
+
+
+](#)
+
+[
+
+Parâmetros de informações do cliente
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters)
+
+[
+
+Identificação externa
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/external-id)
+
+[
+
+Parâmetros fbp e fbc
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/fbp-and-fbc)
+
+[
+
+Parâmetros padrão
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/custom-data)
+
+[
+
+Parâmetros de dados do app
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/app-data)
+
+[
+
+Dados do evento original
+
+
+
+](/documentation/ads-commerce/conversions-api/parameters/original-event)
+
+[
+
+Biblioteca do Configurador de Parâmetros
+
+
+
+](#)
+
+[
+
+Biblioteca do Configurador de Parâmetros
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library/get-started)
+
+[
+
+Fluxo de trabalho e exemplos
+
+
+
+](/documentation/ads-commerce/conversions-api/parameter-builder-library/workflow-and-examples)
+
+[
+
+API de Conversões para eventos do app
+
+
+
+](/documentation/ads-commerce/conversions-api/app-events)
+
+[
+
+API de Conversões para eventos offline
+
+
+
+](/documentation/ads-commerce/conversions-api/offline-events)
+
+[
+
+API de Conversões para Business Messaging
+
+
+
+](/documentation/ads-commerce/conversions-api/business-messaging)
+
+[
+
+Integração de leads de conversão
+
+
+
+](#)
+
+[
+
+Integração de leads de conversão
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration)
+
+[
+
+1: Conectar seu CRM para baixar leads
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads)
+
+[
+
+2: Introdução à integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/2-getting-started-with-integration)
+
+[
+
+3: Implementação do desenvolvedor
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/3-implementing-the-crm-integration)
+
+[
+
+3: Implementação do Zapier
+
+
+
+](#)
+
+[
+
+3: Implementação do Zapier
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier)
+
+[
+
+Pré-requisitos
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/prerequisites)
+
+[
+
+Etapa 1: implementar a integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/step-1-implement-integration)
+
+[
+
+Etapa 2: verificar integração
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/zapier/step-2-verify-integration)
+
+[
+
+4: Verificar seus dados
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/4-verify-your-data)
+
+[
+
+5: Configurar seu funil de vendas
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/5-configure-your-sales-funnel)
+
+[
+
+6\. Acompanhar as etapas
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/crm-integration/6-follow-up-steps)
+
+[
+
+Especificação da carga
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/payload-specification)
+
+[
+
+Encontrar o ID de lead
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/how-to-find-the-lead-id)
+
+[
+
+Perguntas frequentes
+
+
+
+](/documentation/ads-commerce/conversions-api/conversion-leads-integration/faq)
+
+[
+
+Dataset Quality API
+
+
+
+](#)
+
+[
+
+Dataset Quality API
+
+
+
+](/documentation/ads-commerce/conversions-api/dataset-quality-api)
+
+[
+
+Dataset Quality API para eventos offline
+
+
+
+](/documentation/ads-commerce/conversions-api/dataset-quality-api/offline-events)
+
+[
+
+Como lidar com eventos duplicados
+
+
+
+](/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events)
+
+[
+
+Guias
+
+
+
+](#)
+
+[
+
+Guias
+
+
+
+](/documentation/ads-commerce/conversions-api/guides)
+
+[
+
+Implementação de ponta a ponta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation)
+
+[
+
+API de Conversões como uma plataforma
+
+
+
+](/documentation/ads-commerce/conversions-api/set-up-conversions-api-as-a-platform)
+
+[
+
+Integração do Zapier
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/zapier-integration)
+
+[
+
+API de Conversões para o Gerenciador de tags do Google
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gtm-server-side)
+
+[
+
+API de Conversões para CRM para plataformas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/conversions-api-crm-for-platforms)
+
+[
+
+Configurar a API de Conversões com webhooks do Salesforce
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/salesforce-webhooks)
+
+[
+
+Recursos do SDK de Negócios para a API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/business-sdk-features)
+
+[
+
+Orientação de integração: otimização para valor
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/value-optimization)
+
+[
+
+Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/configuration)
+
+[
+
+Guia de configuração
+
+
+
+](#)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/setup)
+
+[
+
+Guia de configuração de DNS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/setup/dns-setup-guide)
+
+[
+
+Gerenciamento pós-configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/post-setup-management)
+
+[
+
+Suporte à API de eventos que não são do servidor web
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/non-web-server-events)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/upload-events)
+
+[
+
+Informações sobre a integridade do sistema
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/telemetry)
+
+[
+
+Aprimorar eventos com dados de correspondência avançada
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/enhance-events-advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook na API de Conversões
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/include-facebook-login-data)
+
+[
+
+Ferramentas de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/troubleshooting)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/troubleshooting-guide)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/uninstall)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway/changelog)
+
+[
+
+Conversions API Gateway: AWS App Runner
+
+
+
+](#)
+
+[
+
+Conversions API Gateway: AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/setup-guide)
+
+[
+
+Arquitetura
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/architecture)
+
+[
+
+Monitoramento de custos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/cost-monitoring)
+
+[
+
+Configuração de domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/custom-domain-setup)
+
+[
+
+Controle de escala
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/scaling-control)
+
+[
+
+Atualizações automáticas e manuais
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/updates)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-aws-app-runner/uninstallation)
+
+[
+
+Conversions API Gateway para várias contas
+
+
+
+](#)
+
+[
+
+Conversions API Gateway para várias contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts)
+
+[
+
+Integração de host: AWS EKS
+
+
+
+](#)
+
+[
+
+Integração de host: AWS EKS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Configurar uma conta de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/configure-host-account)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Configurar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding/set-up-domain)
+
+[
+
+Integração de host: AWS App Runner
+
+
+
+](#)
+
+[
+
+Integração de host: AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Configurar uma conta de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/configure-host-account)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Configurar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-aws-app-runner/set-up-domain)
+
+[
+
+Integração de host: GCP
+
+
+
+](#)
+
+[
+
+Integração de host: GCP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp)
+
+[
+
+1\. Criar uma instância
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/create-instance)
+
+[
+
+www.facebook.com/business/help/113163272211510 Criar um domínio personalizado
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/set-up-domain)
+
+[
+
+Insira o nome da empresa, selecione a Página principal, insira seu nome e email comercial. Definir limites de escala automática
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-onboarding-gcp/auto-scaling-limits)
+
+[
+
+Gerenciamento de host
+
+
+
+](#)
+
+[
+
+Gerenciamento de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management)
+
+[
+
+Gerenciamento de usuário do host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-user-management)
+
+[
+
+Gerenciar contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-account-management)
+
+[
+
+Configurações de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/host-settings)
+
+[
+
+Definir a configuração de SMTP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/host-management/set-up-smtp)
+
+[
+
+Integração e gerenciamento de contas
+
+
+
+](#)
+
+[
+
+Integração e gerenciamento de contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding)
+
+[
+
+Integração e remoção de contas não gerenciadas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/unmanaged-accounts)
+
+[
+
+Gerenciamento de usuário em contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/account-user-management)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/data-source-management)
+
+[
+
+Gerenciar listas de permissão e de bloqueio de domínios
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/manage-allow-block-lists)
+
+[
+
+Configurar o roteamento de dados para contas de host
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/account-onboarding/account-data-routing)
+
+[
+
+Arquitetura
+
+
+
+](#)
+
+[
+
+Arquitetura
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture)
+
+[
+
+Arquitetura do AWS EKS
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/aws-eks)
+
+[
+
+Arquitetura do AWS App Runner
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/aws-app-runner)
+
+[
+
+Arquitetura do GCP
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/architecture/gcp)
+
+[
+
+Monitorar a configuração
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/monitoring)
+
+[
+
+Agências em potencial: perguntas frequentes
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/agency-faqs)
+
+[
+
+Ferramentas de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/troubleshooting-tools)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/troubleshooting-guide)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/uninstall)
+
+[
+
+Glossário
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-multiple-accounts/glossary)
+
+[
+
+API do Plano de Controle do Conversions API Gateway para várias contas
+
+
+
+](#)
+
+[
+
+API do Plano de Controle do Conversions API Gateway para várias contas
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api)
+
+[
+
+Referência
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-management)
+
+[
+
+Gerenciamento de usuários
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/user-management)
+
+[
+
+Gerenciamento do Pixel
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/pixel-management)
+
+[
+
+Configuração do roteamento de dados da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-data-routing)
+
+[
+
+Métricas de evento da conta
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/account-event-metrics)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/conversions-api/guides/gateway-control-plane-api/reference/objects)
+
+[
+
+Auxiliar de carga
+
+
+
+](/documentation/ads-commerce/conversions-api/payload-helper)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/conversions-api/best-practices)
+
+[
+
+Solução de problemas
+
+
+
+](/documentation/ads-commerce/conversions-api/support)
+
+[
+
+Conversions API Gateway e Signals Gateway
+
+
+
+](#)
+
+[
+
+Visão geral dos Produtos Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products)
+
+[
+
+Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/setup)
+
+[
+
+Ativação da instância
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/instance-activation)
+
+[
+
+Aprimoramento de eventos com dados adicionais do usuário
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/enhance-events-advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook na API de Conversões
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/include-facebook-login-data)
+
+[
+
+Monitorar a configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/monitoring)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/data-source-management)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/upload-events)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway/uninstall)
+
+[
+
+Signals Gateway
+
+
+
+](#)
+
+[
+
+Signals Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway)
+
+[
+
+Guia de configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/setup)
+
+[
+
+Ativação da instância
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/instance-activation)
+
+[
+
+Carregar eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/upload-events)
+
+[
+
+Gerenciamento de pipeline
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/pipeline-management)
+
+[
+
+Gerenciamento da fonte de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/data-source-management)
+
+[
+
+Gerenciamento de destinos de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/data-destination-management)
+
+[
+
+Destino de dados personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/custom-data-destination)
+
+[
+
+Filtragem de eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/event-filtering)
+
+[
+
+Central de mensagens
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/message-center)
+
+[
+
+Aba Diagnóstico
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/diagnostics-tab)
+
+[
+
+Plugins
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/plugins)
+
+[
+
+Criação de usuário temporário para depuração
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/temporary-user-for-debugging)
+
+[
+
+Integração do Signals Gateway Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-pixel-onboarding)
+
+[
+
+Configuração do Signals Gateway Pixel no Gerenciador de tags do Google
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/pixel-setup-google-tag-manager)
+
+[
+
+Integração do Signals Gateway SDK
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-sdk-onboarding)
+
+[
+
+Auxiliar do Signals Gateway Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/signals-gateway-pixel-helper)
+
+[
+
+Configuração de conexão do Google BigQuery
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/google-bigquery-connection-setup)
+
+[
+
+Público personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/custom-audience)
+
+[
+
+Habilitar domínios CDN
+
+
+
+](/documentation/ads-commerce/gateway-products/signals-gateway/enable-cdn)
+
+[
+
+Configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/configuration)
+
+[
+
+Gerenciamento de host
+
+
+
+](#)
+
+[
+
+Gerenciamento de host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management)
+
+[
+
+Gerenciamento pós-configuração
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/post-setup-management)
+
+[
+
+Gerenciamento da conta
+
+
+
+](#)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management)
+
+[
+
+Integração e remoção de contas de host não gerenciadas
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/onboarding-and-offboarding-accounts)
+
+[
+
+Roteamento de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/account-data-routing)
+
+[
+
+Gerenciar listas de bloqueio e de permissão de domínios
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/account-management/manage-allow-block-lists)
+
+[
+
+Configurações de host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/host-settings)
+
+[
+
+Gerenciamento de usuário do host
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/user-management)
+
+[
+
+Definir a configuração de SMTP
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/set-up-smtp)
+
+[
+
+Definir limites de escala automática
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/auto-scaling-limits)
+
+[
+
+Informações sobre a integridade do sistema
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/system-health-information)
+
+[
+
+Guia de configuração do DNS
+
+
+
+](/documentation/ads-commerce/gateway-products/host-management/dns-setup-guide)
+
+[
+
+Pipeline do Conversions API Gateway
+
+
+
+](#)
+
+[
+
+Pipeline do Conversions API Gateway
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline)
+
+[
+
+Correspondência avançada
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline/advanced-matching)
+
+[
+
+Incluir dados do Login do Facebook
+
+
+
+](/documentation/ads-commerce/gateway-products/conversions-api-gateway-pipeline/include-facebook-login-data)
+
+[
+
+API do Plano de Controle
+
+
+
+](#)
+
+[
+
+API do Plano de Controle
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api)
+
+[
+
+Gerenciamento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-management)
+
+[
+
+Gerenciamento de usuários
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/user-management)
+
+[
+
+Gerenciamento do Pixel
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/pixel-management)
+
+[
+
+Roteamento de dados da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-data-routing)
+
+[
+
+Métricas de evento da conta
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/account-event-metrics)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/objects)
+
+[
+
+Configurar pipelines de dados
+
+
+
+](#)
+
+[
+
+Configurar pipelines de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines)
+
+[
+
+Pipelines de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-pipelines)
+
+[
+
+Fontes de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-sources)
+
+[
+
+Destinos de dados
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/data-destinations)
+
+[
+
+Objetos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-control-plane-api/setup-data-pipelines/objects)
+
+[
+
+Integração do GCP
+
+
+
+](#)
+
+[
+
+Integração do GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/host-onboarding)
+
+[
+
+Criar uma instância: agências e parceiros
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/create-instance-agencies-partners)
+
+[
+
+Criar uma instância no Gerenciador de Eventos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/create-instance-from-events-manager)
+
+[
+
+Arquitetura do GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/architecture)
+
+[
+
+Criar um domínio personalizado para o GCP
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-gcp/set-up-domain)
+
+[
+
+Integração do AWS EKS
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-eks)
+
+[
+
+Integração do AWS ECS Express
+
+
+
+](#)
+
+[
+
+Integração do AWS ECS Express
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express)
+
+[
+
+Arquitetura do AWS ECS Express
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/architecture)
+
+[
+
+Configuração de domínio personalizado
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/set-up-domain)
+
+[
+
+Monitoramento de custos
+
+
+
+](/documentation/ads-commerce/gateway-products/gateway-aws-ecs-express/ecs-express-cost-monitoring)
+
+[
+
+Atualizações
+
+
+
+](/documentation/ads-commerce/gateway-products/updates)
+
+[
+
+Guia de solução de problemas
+
+
+
+](/documentation/ads-commerce/gateway-products/troubleshooting-guide)
+
+[
+
+Enviar eventos usando um servidor
+
+
+
+](/documentation/ads-commerce/gateway-products/non-web-server-events)
+
+[
+
+Guia de desinstalação
+
+
+
+](/documentation/ads-commerce/gateway-products/uninstall)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/gateway-products/changelog)
+
+[
+
+Catálogo
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog)
+
+[
+
+Noções básicas do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/overview)
+
+[
+
+Primeiros passos
+
+
+
+](#)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/catalog/get-started)
+
+[
+
+Produtos e serviços compatíveis
+
+
+
+](/documentation/ads-commerce/catalog/get-started/supported-products-services/)
+
+[
+
+Integração de catálogo usando o SDK de Negócios da Meta
+
+
+
+](/documentation/ads-commerce/catalog/get-started/integrate-via-meta-sdk)
+
+[
+
+Guias
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog/guides)
+
+[
+
+Tipos de item do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/catalog-item-types)
+
+[
+
+Gerenciar itens do catálogo
+
+
+
+](#)
+
+[
+
+Gerenciar itens do catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items)
+
+[
+
+API de Lote de Catálogo
+
+
+
+](#)
+
+[
+
+API de Lote de Catálogo
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items/catalog-batch-api)
+
+[
+
+Migrar para o ponto de extremidade em lote de itens
+
+
+
+](/documentation/ads-commerce/catalog/guides/manage-catalog-items/catalog-batch-api/migrate-to-items-batch)
+
+[
+
+Qualidade do catálogo e dos sinais
+
+
+
+](/documentation/ads-commerce/catalog/guides/cat-signals-quality)
+
+[
+
+Variantes de produto
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-variants)
+
+[
+
+Categorias de produto
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-categories)
+
+[
+
+Deep links de produtos
+
+
+
+](/documentation/ads-commerce/catalog/guides/product-deep-links)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/catalog/guides/inventory)
+
+[
+
+API de Feed
+
+
+
+](/documentation/ads-commerce/catalog/guides/feed-api)
+
+[
+
+Feeds complementares
+
+
+
+](/documentation/ads-commerce/catalog/guides/supplementary-feeds)
+
+[
+
+Programar feeds
+
+
+
+](/documentation/ads-commerce/catalog/guides/scheduled-feeds)
+
+[
+
+API de Diagnóstico
+
+
+
+](/documentation/ads-commerce/catalog/guides/diagnostics-api)
+
+[
+
+Tags de microdados
+
+
+
+](/documentation/ads-commerce/catalog/guides/microdata-tags)
+
+[
+
+Tags de metadados
+
+
+
+](/documentation/ads-commerce/catalog/guides/metadata-tags)
+
+[
+
+Catálogos localizados
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/catalog/guides/localized-catalog)
+
+[
+
+Configuração de catálogo localizado
+
+
+
+](#)
+
+[
+
+Configuração de catálogo localizado
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog/localized-catalog-setup)
+
+[
+
+API de Substituições
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog/localized-catalog-setup/overrides-api)
+
+[
+
+Campos compatíveis com catálogo localizado
+
+
+
+](/documentation/ads-commerce/catalog/guides/localized-catalog/supported-fields)
+
+[
+
+Catálogo localizado para anúncios de catálogo Advantage+
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog-da)
+
+[
+
+Catálogo localizado para o Compras no Instagram
+
+
+
+](/documentation/ads-commerce/catalog/localized-catalog-ig)
+
+[
+
+API de Ofertas
+
+
+
+](/documentation/ads-commerce/catalog/guides/offers-api)
+
+[
+
+API de arquivos de feed genéricos
+
+
+
+](/documentation/ads-commerce/catalog/guides/generic-feed-files-api)
+
+[
+
+API de Configurações do Comerciante
+
+
+
+](/documentation/ads-commerce/catalog/guides/commerce-merchant-settings-api)
+
+[
+
+API de Avaliações e Classificações
+
+
+
+](/documentation/ads-commerce/catalog/guides/ratings-and-reviews-api)
+
+[
+
+API de Catálogo de Propriedade da Página
+
+
+
+](/documentation/ads-commerce/catalog/guides/page-owned-product-catalog-api)
+
+[
+
+Referência
+
+
+
+](#)
+
+[
+
+Referência
+
+
+
+](/documentation/ads-commerce/catalog/reference/)
+
+[
+
+Títulos de mídia
+
+
+
+](#)
+
+[
+
+Títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/)
+
+[
+
+Borda do catálogo de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/product-set-edge)
+
+[
+
+Borda do feed de títulos de mídia
+
+
+
+](/documentation/ads-commerce/catalog/reference/media-titles/feed-edge)
+
+[
+
+Apps e software
+
+
+
+](#)
+
+[
+
+Apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/)
+
+[
+
+Borda do catálogo de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/product-set-edge)
+
+[
+
+Borda do feed de apps e software
+
+
+
+](/documentation/ads-commerce/catalog/reference/apps-and-software/feed-edge)
+
+[
+
+Artigos e publicações
+
+
+
+](#)
+
+[
+
+Artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/)
+
+[
+
+Borda do catálogo de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/product-set-edge)
+
+[
+
+Borda do feed de artigos e publicações
+
+
+
+](/documentation/ads-commerce/catalog/reference/articles-and-publications/feed-edge)
+
+[
+
+Serviços profissionais
+
+
+
+](#)
+
+[
+
+Serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/)
+
+[
+
+Borda do catálogo de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/catalog-edge)
+
+[
+
+Borda do conjunto de produtos de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/product-set-edge)
+
+[
+
+Borda do feed de serviços profissionais
+
+
+
+](/documentation/ads-commerce/catalog/reference/professional-services/feed-edge)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/catalog/best-practices)
+
+[
+
+Suporte
+
+
+
+](/documentation/ads-commerce/catalog/support)
+
+[
+
+Plataforma de comércio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform)
+
+[
+
+Conceitos
+
+
+
+](#)
+
+[
+
+Conceitos
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts)
+
+[
+
+Experiência do usuário
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/user-experience)
+
+[
+
+Fluxos de pagamento e dados
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/data-exchange)
+
+[
+
+Contas e ativos
+
+
+
+](/documentation/ads-commerce/commerce-platform/concepts/architecture)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/commerce-platform/get-started)
+
+[
+
+Configuração da integração da API
+
+
+
+](/documentation/ads-commerce/commerce-platform/api-setup)
+
+[
+
+Painel de apps
+
+
+
+](#)
+
+[
+
+Painel de apps
+
+
+
+](/documentation/ads-commerce/commerce-platform/app-dashboard)
+
+[
+
+Integração de vendedores
+
+
+
+](/documentation/ads-commerce/commerce-platform/project-guide)
+
+[
+
+Integração de parceiros
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners)
+
+[
+
+Noções básicas sobre integração de parceiros
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/overview)
+
+[
+
+Integração de integrações
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/onboarding-integration)
+
+[
+
+Integração de catálogos
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/catalog-integration)
+
+[
+
+Criar integração de Ofertas
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/build-offers-integration)
+
+[
+
+Integração de pedidos
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/order-integration)
+
+[
+
+Glossário
+
+
+
+](/documentation/ads-commerce/commerce-platform/partners/glossary)
+
+[
+
+Integração da plataforma
+
+
+
+](#)
+
+[
+
+Integração
+
+
+
+](#)
+
+[
+
+Integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding)
+
+[
+
+Integração de integrações para FBE
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/fbe)
+
+[
+
+Integração de redirecionamento do Gerenciador de Comércio
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/cmredirect)
+
+[
+
+Intermediação
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/obo)
+
+[
+
+Elegibilidade da Página para comércio
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/page-elibility)
+
+[
+
+Solução de problemas
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/onboarding/troubleshooting)
+
+[
+
+Distribuição de comerciantes para MP/IG
+
+
+
+](#)
+
+[
+
+Distribuição de comerciantes para MP/IG
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/distribution)
+
+[
+
+API de Aprovação do Marketplace
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/distribution/MPApprovalAPI)
+
+[
+
+Suporte para comerciantes
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/support)
+
+[
+
+Validar a integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/validation)
+
+[
+
+Esquema do feed de avaliação de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/feed-schema)
+
+[
+
+CSV com esquema de feed
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/feed-schema-csv)
+
+[
+
+Automatizar análise de classificações e avaliações do vendedor
+
+
+
+](/documentation/ads-commerce/commerce-platform/platforms/automate-seller-analysis)
+
+[
+
+Migrar para a API de Anúncios das Lojas simplificada
+
+
+
+](/documentation/ads-commerce/commerce-platform/migrate-to-simplified-shops-ads-api)
+
+[
+
+Configurar uma URL de finalização da compra
+
+
+
+](/documentation/ads-commerce/commerce-platform/setup-checkout-url)
+
+[
+
+Habilitar assinaturas
+
+
+
+](/documentation/ads-commerce/commerce-platform/enable-subscriptions)
+
+[
+
+Experiência de BOPIS leve com anúncios de Lojas
+
+
+
+](/documentation/ads-commerce/commerce-platform/shops-ads-lightweight-bopis)
+
+[
+
+Experiência de BOPIS completa para anúncios de Lojas
+
+
+
+](/documentation/ads-commerce/commerce-platform/shops-ads-heavyweight-bopis)
+
+[
+
+Catálogo e inventário
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog)
+
+[
+
+Primeiros passos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/get-started)
+
+[
+
+Catálogo de produtos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/overview)
+
+[
+
+Campos de catálogo
+
+
+
+](#)
+
+[
+
+Campos de catálogo
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/fields)
+
+[
+
+disabled\_capabilities
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/fields/product-visibility-per-channel)
+
+[
+
+Categorias de produto
+
+
+
+](#)
+
+[
+
+Categorias de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories)
+
+[
+
+Roupas, sapatos e Acessórios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/cloth-access)
+
+[
+
+Decoração de interiores e móveis
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/home)
+
+[
+
+Joias e relógios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/jewelry)
+
+[
+
+Saúde e beleza
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/health-beauty)
+
+[
+
+Eletrônicos
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/electronics)
+
+[
+
+Bebês e crianças
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/baby)
+
+[
+
+Mapeamentos de GPC para FPC
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/categories/google-product-category-to-facebook-product-category)
+
+[
+
+Variantes de produto
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/variants)
+
+[
+
+API de Coleções
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/collections)
+
+[
+
+Loja
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/shop)
+
+[
+
+Configurações de comerciante
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/commerce-merchant-settings)
+
+[
+
+Quantidade para venda
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/quantity-to-sell)
+
+[
+
+Referência da API de Feed
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/feed)
+
+[
+
+Feeds complementares
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/supplementary-feeds)
+
+[
+
+Referência da API de Lote
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/batch-api)
+
+[
+
+Melhores práticas
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/best-practices)
+
+[
+
+Catálogo localizado para o Compras no Instagram
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/localized)
+
+[
+
+Atualizar o catálogo de anúncios
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/updating)
+
+[
+
+Gerenciamento de catálogo multiplataforma
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/multiplatform)
+
+[
+
+Feed da Shopify apenas para atualização
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/update-only-feed)
+
+[
+
+Guia de integração do Flexify
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/flexify-integration-guide)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/commerce-platform/catalog/inventory)
+
+[
+
+Gerenciamento de pedidos
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management)
+
+[
+
+Ciclo de vida do pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-lifecycle)
+
+[
+
+Como usar a API
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/using-api)
+
+[
+
+API de Pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-api)
+
+[
+
+API de Reconhecimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/acknowledgement-api)
+
+[
+
+API de Instantâneo de Pedido
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/order-snapshot-api)
+
+[
+
+API de Atendimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/fulfillment-api)
+
+[
+
+API de Cancelamento e Reembolso
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/cancellation-refund-api)
+
+[
+
+API de Devoluções
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/returns-api)
+
+[
+
+Referência da API legada
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/legacy-api)
+
+[
+
+Referência da API de Perfil de Envio
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/shipping-profiles-api)
+
+[
+
+Associar perfis de envio a produtos
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/associate-shipping-profiles)
+
+[
+
+Códigos de transportadoras
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/carrier-codes)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/commerce-platform/order-management/error-codes)
+
+[
+
+Relatórios financeiros
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting)
+
+[
+
+Pagamentos
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/payouts)
+
+[
+
+Transações
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/transactions)
+
+[
+
+Finanças e imposto
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/finance-tax)
+
+[
+
+Pagamentos
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/payments)
+
+[
+
+Promoções
+
+
+
+](/documentation/ads-commerce/commerce-platform/reporting/promotions)
+
+[
+
+Melhores práticas
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices)
+
+[
+
+Planejar a integração
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/integration)
+
+[
+
+Integração comercial – Parceiros de plataforma
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/platform)
+
+[
+
+Inventário
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/inventory)
+
+[
+
+Pedidos
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/orders)
+
+[
+
+Envio e atendimento
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/ship-fulfillment)
+
+[
+
+Pós-compra
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/post-purchase)
+
+[
+
+Plano de teste
+
+
+
+](/documentation/ads-commerce/commerce-platform/best-practices/test-plan)
+
+[
+
+Comunicação com o cliente
+
+
+
+](/documentation/ads-commerce/commerce-platform/communication)
+
+[
+
+Conectores da IA para Anúncios
+
+
+
+](#)
+
+[
+
+CLI de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/ads-cli-overview)
+
+[
+
+Configuração
+
+
+
+](#)
+
+[
+
+Começar
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/setup/get-started)
+
+[
+
+Configuração
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/setup/configuration)
+
+[
+
+Referência de comando
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/command-reference)
+
+[
+
+Criativos do anúncio
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/ad-creatives)
+
+[
+
+Conjuntos de dados e catálogos
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/datasets-and-catalogs)
+
+[
+
+Tutoriais e receitas
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/tutorials-and-recipes)
+
+[
+
+Informações
+
+
+
+](/documentation/ads-commerce/ads-ai-connectors/ads-cli/insights)
+
+* * *
+
+Recursos
+
+[
+
+Referência da API
+
+
+
+](#)
+
+[
+
+Anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/adgroup)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/ad_studies)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/addrafts)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adlabels)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/adrules_governed)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/copies)
+
+[
+
+Feedback do Facebook
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/facebook_feedback)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/insights)
+
+[
+
+Leads
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/leads)
+
+[
+
+Prévias
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/previews)
+
+[
+
+Direcionamento de linhas de frases
+
+
+
+](/documentation/ads-commerce/graph-api/reference/adgroup/targetingsentencelines)
+
+[
+
+Conta de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account)
+
+[
+
+Objetos de anúncio compatíveis com AAA
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/aaa_compatible_ad_objects)
+
+[
+
+Controles de conta
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/account_controls)
+
+[
+
+Regras de anúncios ativas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/active_adrules)
+
+[
+
+Atividades
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/activities)
+
+[
+
+Tamanhos das colunas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_column_sizes)
+
+[
+
+Métricas derivadas personalizadas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_custom_derived_metrics)
+
+[
+
+Conjuntos de páginas de local do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_place_page_sets)
+
+[
+
+Conjuntos de páginas de local do anúncio assíncrono
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ad_place_page_sets_async)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/addrafts)
+
+[
+
+Imagens de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adimages)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adlabels)
+
+[
+
+Anúncios interativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adplayables)
+
+[
+
+Contagem de regras de anúncio por tipo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adrules_count_by_type)
+
+[
+
+Biblioteca de regras de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adrules_library)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads)
+
+[
+
+Relatórios de MMM dos Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads_reporting_mmm_reports)
+
+[
+
+Agendadores de MMM para Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/ads_reporting_mmm_schedulers)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adsets)
+
+[
+
+Pixels de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/adspixels)
+
+[
+
+Anúncios em video
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/advideos)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/agencies)
+
+[
+
+Apps
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/applications)
+
+[
+
+Listas de bloqueio de publishers aplicadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/applied_publisher_block_lists)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/assigned_users)
+
+[
+
+Solicitações em lote assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/async_batch_requests)
+
+[
+
+Copias de anúncios assíncronos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadcopies)
+
+[
+
+Criativos de anúncios assíncronos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadcreatives)
+
+[
+
+Conjuntos de solicitações assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/asyncadrequestsets)
+
+[
+
+Categorias de direcionamento amplas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/broadtargetingcategories)
+
+[
+
+Opções de atribuição de campanha
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/campaign_attribution_options)
+
+[
+
+Campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/campaigns)
+
+[
+
+Empresas parceiras de Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/collaborative_ads_partner_businesses)
+
+[
+
+Contas do Instagram conectadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/connected_instagram_accounts)
+
+[
+
+Públicos personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customaudiences)
+
+[
+
+Públicos personalizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customaudiencestos)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/customconversions)
+
+[
+
+Estimativa de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/delivery_estimate)
+
+[
+
+Ativos de direcionamento obsoletos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/deprecatedtargetingadsets)
+
+[
+
+Débitos diretos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/direct_debits)
+
+[
+
+Recomendações de RSD
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/dsa_recommendations)
+
+[
+
+Gerar prévias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/generatepreviews)
+
+[
+
+Estudos de anúncios afetados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/impacting_ad_studies)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/insights)
+
+[
+
+Contas do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/instagram_accounts)
+
+[
+
+Clusters de localização
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/locationclusters)
+
+[
+
+Conversões Mcme
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/mcmeconversions)
+
+[
+
+Estimativa de entrega de mensagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/message_delivery_estimate)
+
+[
+
+Orçamentos mínimos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/minimum_budgets)
+
+[
+
+Modelos de nome
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/naming_templates)
+
+[
+
+Conjuntos de dados de conversão offline
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/offline_conversion_data_sets)
+
+[
+
+Qualificação para metas de otimização Aemv2
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/optimization_goals_aemv2_eligibility)
+
+[
+
+Fundo pré-pago
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/prepay_fund)
+
+[
+
+Públicos de produto
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/product_audiences)
+
+[
+
+Promover Páginas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/promote_pages)
+
+[
+
+Propostas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/proposals)
+
+[
+
+Listas de bloqueio de publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/publisher_block_lists)
+
+[
+
+Estimativa de alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reachestimate)
+
+[
+
+Previsões de frequência de alcance
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reachfrequencypredictions)
+
+[
+
+Especificações de relatório
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/report_specs)
+
+[
+
+Geração de relatórios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/reporting)
+
+[
+
+Públicos salvos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/saved_audiences)
+
+[
+
+Links do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/site_links)
+
+[
+
+Anúncios sugeridos inteligentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/smart_suggested_ads)
+
+[
+
+Widgets Comece seu dia
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/start_your_day_widgets)
+
+[
+
+Apps inscritos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/subscribed_apps)
+
+[
+
+Anúncios sugeridos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/suggested_ads)
+
+[
+
+Navegação direcionada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingbrowse)
+
+[
+
+Busca direcionada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingsearch)
+
+[
+
+Sugestões de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingsuggestions)
+
+[
+
+Validação de direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/targetingvalidation)
+
+[
+
+Informações fiscais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/tax_info)
+
+[
+
+Rastreamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/tracking)
+
+[
+
+URLs para extração de ativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/urls_for_asset_extraction)
+
+[
+
+Usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/users)
+
+[
+
+Peças publicitárias do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/website_creative_assets)
+
+[
+
+Informações de criativo do site
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/website_creative_info)
+
+[
+
+Anunciante de anúncios para jovens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account/youth_ads_advertiser)
+
+[
+
+Usuário da conta de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-account-user)
+
+[
+
+Atividade de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-activity)
+
+[
+
+Criativo do anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/adlabels)
+
+[
+
+Insights sobre criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/creative_insights)
+
+[
+
+Prévias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-creative/previews)
+
+[
+
+Campanha de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/ad_studies)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/addrafts)
+
+[
+
+Marcações de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adlabels)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adrules_governed)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/ads)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/adsets)
+
+[
+
+Programações do orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/budget_schedules)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/copies)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/insights)
+
+[
+
+Grupos de vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign-group/video_groups)
+
+[
+
+Imagem do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-image)
+
+[
+
+Rótulos de anúncio
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/adcreatives)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/ads)
+
+[
+
+Conjuntos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/adsets)
+
+[
+
+Campanhas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-label/campaigns)
+
+[
+
+Prévias do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/generatepreview)
+
+[
+
+Plugin de prévia do anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/ad-preview-plugin)
+
+[
+
+Objeto promovido por anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-promoted-object)
+
+[
+
+Conjunto de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign)
+
+[
+
+Atividades
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/activities)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ad_studies)
+
+[
+
+Criativos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adcreatives)
+
+[
+
+Rascunhos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/addrafts)
+
+[
+
+Regras de anúncio regidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/adrules_governed)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/ads)
+
+[
+
+Solicitações assíncronas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/asyncadrequests)
+
+[
+
+Programações do orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/budget_schedules)
+
+[
+
+Conjunto de divisão de orçamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/budget_split_set)
+
+[
+
+Ações de campanha
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/campaign_actions)
+
+[
+
+Cópias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/copies)
+
+[
+
+Estimativa de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/delivery_estimate)
+
+[
+
+Estatísticas de veiculação
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/delivery_stats)
+
+[
+
+Insights
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/insights)
+
+[
+
+Estimativa de entrega de mensagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/message_delivery_estimate)
+
+[
+
+Relatório de veiculação do publisher
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/publisher_delivery_report)
+
+[
+
+Insights sobre direcionamento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/targeting_insights)
+
+[
+
+Direcionamento de linhas de frases
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-campaign/targetingsentencelines)
+
+[
+
+Estudo de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study)
+
+[
+
+Células
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/cells)
+
+[
+
+Configuração de incrementalidade contínua
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/continuous_lift_config)
+
+[
+
+Instâncias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/instances)
+
+[
+
+Objetivos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/objectives)
+
+[
+
+Contas de anúncios relacionadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/related_ad_accounts)
+
+[
+
+Visualizadores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ad-study/viewers)
+
+[
+
+Pixel de anúncios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel)
+
+[
+
+Problemas no diagnóstico de sinais de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/ads_signal_diagnostic_issues)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/agencies)
+
+[
+
+Configuração de usuário da entidade de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_entity_user_config)
+
+[
+
+Consulta de funil de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_funnel_query)
+
+[
+
+Segmentos de análise
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/analytics_segments)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/assigned_users)
+
+[
+
+Públicos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/audiences)
+
+[
+
+Substituições de recurso
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/capability_overrides)
+
+[
+
+Status do conjunto de dados do Cloudbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/cloudbridge_dataset_status)
+
+[
+
+Informações de depuração de eventos de CPAs
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/cpas_events_debugging_info)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/customconversions)
+
+[
+
+Verificações de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/da_checks)
+
+[
+
+Regra de controle de domínio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/domain_control_rule)
+
+[
+
+Horário de disparo mais recente do domínio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/domain_last_fired_time)
+
+[
+
+Horário de disparo mais recente do evento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/event_last_fired_time)
+
+[
+
+Regras de eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/event_rules)
+
+[
+
+Eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/events)
+
+[
+
+Extratores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/extractors)
+
+[
+
+Qualidade da integração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/integration_quality)
+
+[
+
+Estatísticas de preço do item
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/item_price_stats)
+
+[
+
+Estatísticas de microdados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/microdata_stats)
+
+[
+
+Configurações do Openbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/openbridge_configurations)
+
+[
+
+Recomendações para a veiculação do pixel
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/pixel_delivery_recommendations)
+
+[
+
+Disparos brutos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/raw_fires)
+
+[
+
+Registro de eventos em tempo real
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/real_time_event_log)
+
+[
+
+Eventos recentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/recent_events)
+
+[
+
+Segmentos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/segments)
+
+[
+
+Eventos do servidor – Empresas permitidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/server_events_permitted_business)
+
+[
+
+Qualidade da configuração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/setup_quality)
+
+[
+
+Contas compartilhadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/shared_accounts)
+
+[
+
+Agências compartilhadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/shared_agencies)
+
+[
+
+Signals Iwl Feedback Nux
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/signals_iwl_feedback_nux)
+
+[
+
+Signals Iwl Nux
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/signals_iwl_nux)
+
+[
+
+Estatísticas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/ads-pixel/stats)
+
+[
+
+Negócios
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ad_accounts)
+
+[
+
+Estudos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ad_studies)
+
+[
+
+Conta de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adaccount)
+
+[
+
+Adicionar números de telefone
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/add_phone_numbers)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics)
+
+[
+
+Exportação de Adnetworkanalytics
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics_export)
+
+[
+
+Resultados da análise de redes de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adnetworkanalytics_results)
+
+[
+
+Prévia de mudanças personalizadas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_custom_pivots_preview)
+
+[
+
+Exportações de relatórios de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_exports)
+
+[
+
+Relatórios de MMM dos Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_mmm_reports)
+
+[
+
+Agendadores de MMM para Relatórios de Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ads_reporting_mmm_schedulers)
+
+[
+
+Pixels de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/adspixels)
+
+[
+
+Agências
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/agencies)
+
+[
+
+Posicionamentos de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_placements)
+
+[
+
+Apps com lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_apps)
+
+[
+
+Categorias de lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_categories)
+
+[
+
+Domínios da lista de bloqueio de um publisher de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_domains)
+
+[
+
+Páginas com lista de bloqueio de publishers de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/an_publisher_blocklist_pages)
+
+[
+
+Listas de bloqueio de publishers aplicadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/applied_publisher_block_lists)
+
+[
+
+Grupos de ativos de negócios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_asset_groups)
+
+[
+
+Faturas de empresas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_invoices)
+
+[
+
+Usuários da empresa
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/business_users)
+
+[
+
+Atribuições de integração de empresas na China
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/china_business_onboarding_attributions)
+
+[
+
+Reivindicar conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/claim_custom_conversions)
+
+[
+
+Contas de anúncios do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_ad_accounts)
+
+[
+
+Apps do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_apps)
+
+[
+
+Grupos de ativos de negócios do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_business_asset_groups)
+
+[
+
+Contas do Instagram do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_instagram_accounts)
+
+[
+
+Ativos do Instagram do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_instagram_assets)
+
+[
+
+Objetos de cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_objects)
+
+[
+
+Objetos de negócios de contêineres de sinais fora do site do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_offsite_signal_container_business_objects)
+
+[
+
+Páginas do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_pages)
+
+[
+
+Pixels do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_pixels)
+
+[
+
+Catálogos de produtos do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_product_catalogs)
+
+[
+
+Listas de bloqueio de publishers do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_publisher_block_lists)
+
+[
+
+Contas do WhatsApp Business do cliente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/client_whatsapp_business_accounts)
+
+[
+
+Clientes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/clients)
+
+[
+
+Solicitações de colaboração para Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/collaborative_ads_collaboration_requests)
+
+[
+
+Parceiros sugeridos para Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/collaborative_ads_suggested_partners)
+
+[
+
+Configurações de comerciante
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/commerce_merchant_settings)
+
+[
+
+Listas de bloqueio de conteúdo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/content_block_lists)
+
+[
+
+Tags de peça publicitária
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creative_asset_tags)
+
+[
+
+Pastas de criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creative_folders)
+
+[
+
+Criativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/creatives)
+
+[
+
+Mudanças personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/custom_pivots)
+
+[
+
+Conversões personalizadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/customconversions)
+
+[
+
+Grupos de origens de eventos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/event_source_groups)
+
+[
+
+Créditos adicionais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/extendedcredits)
+
+[
+
+Permissões financeiras
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/finance_permissions)
+
+[
+
+Permissões de anúncios para conteúdo de marca no Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/ig_bc_ad_permissions)
+
+[
+
+Imagens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/images)
+
+[
+
+Solicitações de compartilhamento de público iniciadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/initiated_audience_sharing_requests)
+
+[
+
+Acordos de compartilhamento iniciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/initiated_sharing_agreements)
+
+[
+
+Contas do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/instagram_accounts)
+
+[
+
+Contas comerciais do Instagram
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/instagram_business_accounts)
+
+[
+
+Empresas gerenciadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_businesses)
+
+[
+
+Detalhes da forma de pagamento de anúncios de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_partner_ads_funding_source_details)
+
+[
+
+Empresas de parceiros gerenciados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/managed_partner_businesses)
+
+[
+
+Relatórios de mensuração
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/measurement_reports)
+
+[
+
+Conjuntos de dados de conversão offline
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/offline_conversion_data_sets)
+
+[
+
+Configurações do Openbridge
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/openbridge_configurations)
+
+[
+
+Contas de anúncios próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_ad_accounts)
+
+[
+
+Apps próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_apps)
+
+[
+
+Empresas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_businesses)
+
+[
+
+Conversões personalizadas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_custom_conversions)
+
+[
+
+Domínios próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_domains)
+
+[
+
+Contas do Instagram próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_instagram_accounts)
+
+[
+
+Ativos do Instagram próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_instagram_assets)
+
+[
+
+Objetos comerciais de contêineres de sinais externos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_offsite_signal_container_business_objects)
+
+[
+
+Páginas próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_pages)
+
+[
+
+Pixels próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_pixels)
+
+[
+
+Catálogos de produtos pertencentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_product_catalogs)
+
+[
+
+Listas de bloqueio de publishers próprios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_publisher_block_lists)
+
+[
+
+Contas do WhatsApp Business próprias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/owned_whatsapp_business_accounts)
+
+[
+
+Páginas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pages)
+
+[
+
+Informações do anunciante principal
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/parent_advertiser_infos)
+
+[
+
+Vinculação de conta de parceiro
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_account_linking)
+
+[
+
+Arquivos de exportação da Central de Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_center_export_files)
+
+[
+
+Relacionamentos de parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partner_relationships)
+
+[
+
+Parceiros
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/partners)
+
+[
+
+Contas de anúncios de clientes pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_ad_accounts)
+
+[
+
+Apps do cliente pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_apps)
+
+[
+
+Páginas de clientes pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_client_pages)
+
+[
+
+Conjuntos de dados de conversão offline pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_offline_conversion_data_sets)
+
+[
+
+Contas de anúncios de propriedade pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_owned_ad_accounts)
+
+[
+
+Páginas pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_owned_pages)
+
+[
+
+Objetos de negócios do contêiner de sinal compartilhado fora do site pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_shared_offsite_signal_container_business_objects)
+
+[
+
+Pixels compartilhados pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_shared_pixels)
+
+[
+
+Usuários pendentes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/pending_users)
+
+[
+
+Números pré-verificados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/preverified_numbers)
+
+[
+
+Listas de bloqueio de publishers
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/publisher_block_lists)
+
+[
+
+Permissões de público recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_audience_permissions)
+
+[
+
+Solicitações de compartilhamento de público recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_audience_sharing_requests)
+
+[
+
+Solicitações inprogress onbehalf recebidas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_inprogress_onbehalf_requests)
+
+[
+
+Acordos de propriedade de transferência inprogress recebidos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_inprogress_transfer_ownership_agreements)
+
+[
+
+Acordos de compartilhamento recebidos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/received_sharing_agreements)
+
+[
+
+Eventos do revendedor
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/reseller_events)
+
+[
+
+Orientações para revendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/reseller_guidances)
+
+[
+
+Solicitações de verificação de revendedores
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/resellervettingrequests)
+
+[
+
+Gerenciamento de inventário de direitos de venda
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/salesrights_inventory_management)
+
+[
+
+Envios da empresa no WhatsApp Business com certificação própria
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/self_certified_whatsapp_business_submissions)
+
+[
+
+Autocertificação do WhatsApp Business
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/self_certify_whatsapp_business)
+
+[
+
+Solicitações inprogress onbehalf enviadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sent_inprogress_onbehalf_requests)
+
+[
+
+Compartilhamento de números pré-verificados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/share_preverified_numbers)
+
+[
+
+Permissões de público compartilhado
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/shared_audience_permissions)
+
+[
+
+Usuários comerciais migrados com SSO
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sso_migrated_business_users)
+
+[
+
+Usuários comerciais não migrados com SSO
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/sso_unmigrated_business_users)
+
+[
+
+Tokens de acesso de usuário do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/system_user_access_tokens)
+
+[
+
+Usuários do sistema
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/system_users)
+
+[
+
+Solicitações de incrementalidade para parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_lift_requests)
+
+[
+
+Solicitações recorrentes no painel de parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_panel_recurring_requests)
+
+[
+
+Solicitações de painel do parceiro terceirizado
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_panel_requests)
+
+[
+
+Solicitações de visibilidade de parceiros terceirizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/third_party_partner_viewability_requests)
+
+[
+
+Vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/videos)
+
+[
+
+Contas do WhatsApp Business
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business/whatsapp_business_accounts)
+
+[
+
+Solicitação de função empresarial
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request)
+
+[
+
+Ativos de clientes atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request/assigned_client_assets)
+
+[
+
+Ativos próprios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-role-request/assigned_owned_assets)
+
+[
+
+Usuário comercial
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user)
+
+[
+
+Contas de anúncios atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_ad_accounts)
+
+[
+
+Pixels de anúncio atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_ads_pixels)
+
+[
+
+Apps atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_apps)
+
+[
+
+Grupos de ativos de negócios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_business_asset_groups)
+
+[
+
+Pastas de criativos atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_creative_folders)
+
+[
+
+Contas do Instagram atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_instagram_accounts)
+
+[
+
+Propriedades de monetização atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_monetization_properties)
+
+[
+
+Conjuntos de dados de conversão offline atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_offline_conversion_data_sets)
+
+[
+
+Páginas atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_pages)
+
+[
+
+Catálogos de produtos atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_product_catalogs)
+
+[
+
+Contas do WhatsApp Business atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/business-user/assigned_whatsapp_business_accounts)
+
+[
+
+Moedas
+
+
+
+](/documentation/ads-commerce/marketing-api/currencies)
+
+[
+
+Direcionamento de pblico personalizado
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/ad_accounts)
+
+[
+
+Contas de anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/adaccounts)
+
+[
+
+Anúncios
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/ads)
+
+[
+
+Recursos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/capabilities)
+
+[
+
+Vida
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/health)
+
+[
+
+Sessões
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/sessions)
+
+[
+
+Informações de campanha de conta compartilhada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/shared_account_campaign_info)
+
+[
+
+Informações da conta compartilhada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/shared_account_info)
+
+[
+
+Usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/users)
+
+[
+
+Substituição de usuários
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/custom-audience/usersreplace)
+
+[
+
+Período de alta demanda
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/high-demand-period)
+
+[
+
+Corte de imagem
+
+
+
+](/documentation/ads-commerce/marketing-api/image-crops)
+
+[
+
+Catálogo de produtos
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog)
+
+[
+
+Análises adicionais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/additional_reviews)
+
+[
+
+Usuários atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/assigned_users)
+
+[
+
+Modelos de automóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/automotive_models)
+
+[
+
+Lote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/batch)
+
+[
+
+Pastas do pacote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/bundle_folders)
+
+[
+
+Pacotes
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/bundles)
+
+[
+
+Segmentos do catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/catalog_segments)
+
+[
+
+Loja de catálogo
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/catalog_store)
+
+[
+
+Categorias
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/categories)
+
+[
+
+Verificação do status da solicitação em lote
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/check_batch_request_status)
+
+[
+
+Verificação do status dos vendedores parceiros do Marketplace
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/check_marketplace_partner_sellers_status)
+
+[
+
+Configurações de compartilhamento dos Anúncios Colaborativos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/collaborative_ads_share_settings)
+
+[
+
+Empresas conectadas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/connected_businesses)
+
+[
+
+Verificações de anúncio
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/da_checks)
+
+[
+
+Fontes de dados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/data_sources)
+
+[
+
+Destinos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/destinations)
+
+[
+
+Diagnósticos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/diagnostics)
+
+[
+
+Contas de anúncios qualificadas para DPA
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/dpa_eligible_ad_accounts)
+
+[
+
+Estatísticas de evento
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/event_stats)
+
+[
+
+Fontes de eventos externas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/external_event_sources)
+
+[
+
+Facetas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/facets)
+
+[
+
+Voos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/flights)
+
+[
+
+Classificados de imóveis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/home_listings)
+
+[
+
+Lote de quartos de hotel
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/hotel_rooms_batch)
+
+[
+
+Hotéis
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/hotels)
+
+[
+
+Lote de itens
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/items_batch)
+
+[
+
+Empresas de serviços locais
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/local_service_businesses)
+
+[
+
+Lote de itens localizados
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/localized_items_batch)
+
+[
+
+Sinais de parceiros do Marketplace
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/marketplace_partner_signals)
+
+[
+
+Lote de variáveis de preços
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/pricing_variables_batch)
+
+[
+
+Feeds de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_feeds)
+
+[
+
+Grupos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_groups)
+
+[
+
+Conjuntos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_sets)
+
+[
+
+Lote de conjuntos de produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/product_sets_batch)
+
+[
+
+Produtos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/products)
+
+[
+
+Configurações do pixel inteligente
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/smart_pixel_settings)
+
+[
+
+Atualizar a configuração da imagem gerada
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/update_generated_image_config)
+
+[
+
+Tarefas do usuário
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/user_tasks)
+
+[
+
+Ofertas de veículos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/vehicle_offers)
+
+[
+
+Veículos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/vehicles)
+
+[
+
+Vídeos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/product-catalog/videos)
+
+[
+
+Usuário do sistema
+
+
+
+](#)
+
+[
+
+Visão geral
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user)
+
+[
+
+Contas de anúncios atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_ad_accounts)
+
+[
+
+Pixels de anúncio atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_ads_pixels)
+
+[
+
+Apps atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_apps)
+
+[
+
+Grupos de ativos de negócios atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_business_asset_groups)
+
+[
+
+Pastas de criativos atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_creative_folders)
+
+[
+
+Contas do Instagram atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_instagram_accounts)
+
+[
+
+Propriedades de monetização atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_monetization_properties)
+
+[
+
+Conjuntos de dados de conversão offline atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_offline_conversion_data_sets)
+
+[
+
+Páginas atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_pages)
+
+[
+
+Catálogos de produtos atribuídos
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_product_catalogs)
+
+[
+
+Contas do WhatsApp Business atribuídas
+
+
+
+](/documentation/ads-commerce/marketing-api/reference/system-user/assigned_whatsapp_business_accounts)
+
+[
+
+Registro de alterações
+
+
+
+](/documentation/ads-commerce/marketing-api/marketing-api-changelog/)
+
+[
+
+Códigos de erro
+
+
+
+](/documentation/ads-commerce/marketing-api/error-reference)
+
+[
+
+Documentação
+
+](/docs)
+
+[
+
+Visão geral
+
+](/documentation/ads-commerce)
+
+Criativo do anúncio
+
+The content on this page has been translated from English into another language using AI. The AI translated content may contain errors, omissions, or unintended meanings. Since AI translated language may be inaccurate or unclear, you may refer to the [original source content in English](#) for this page to review the intended guidance.
+
+Version
+
+v22.0v23.0v24.0v25.0
+
+# Criativo do anúncio
+
+Updated: 18 de fev de 2026
+
+O formato que fornece layout e inclui o conteúdo do anúncio. Para ver os criativos de anúncio disponíveis, acesse o [Guia de Anúncios⁠](https://www.facebook.com/business/ads-guide). Além disso, o guia contém informações sobre os requisitos de tamanho para cada unidade de anúncio. Veja também [Facebook para Empresas⁠](https://www.facebook.com/business/overview) e [Publicação de blog sobre criação de publicação da página inline](/ads/blog/post/2014/08/28/creative-page-post-api).
+
+### Anúncios sobre temas sociais, eleições e política
+
+Os anunciantes que veiculam anúncios sobre temas sociais, eleições e política devem especificar [`special_ad_categories`](/documentation/ads-commerce/marketing-api/audiences/special-ad-category) ao criar uma campanha. Além disso, as empresas também precisam definir `authorization_category` para sinalizar no nível do criativo do anúncio. [Saiba mais sobre os requisitos.](/documentation/ads-commerce/marketing-api/audiences/special-ad-category#issues-elections-politics)
+
+### Exemplos
+
+Por exemplo, obtenha informações sobre um criativo do anúncio, como o ID do post sem exibição na Página recém-criado:
+
+```
+curl -G \
+-d 'fields=name,object_story_id' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>
 ```
 
-Create a link ad:
+Crie um anúncio com link:
 
 ```
-v24.0
+curl \
+-F 'name=Sample Creative' \
+-F 'object_story_spec={
+"link_data": {
+"image_hash": "<IMAGE_HASH>",
+"link": "<URL>",
+"message": "try it out"
+},
+"page_id": "<PAGE_ID>"
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-You can replace `picture` with `image_hash` to specify an image from your ad account's image library. You can also specify image cropping with `image_crops` in `link_data`. See [Image Crop, Reference](/docs/reference/ads-api/image-crops/).
+É possível substituir `picture` por `image_hash` para especificar uma imagem da biblioteca da conta de anúncios. Você também pode especificar o corte de imagem com `image_crops` em `link_data`. Consulte a [referência sobre corte de imagens](/docs/reference/ads-api/image-crops).
 
-To create a political ad creative, use the field `authorization_category` with value `POLITICAL`. For example:
-
-```
-v24.0
-```
-
-Beginning January 9, 2024, to create an issue, electoral, or political ad creative that uses media that is digitally created or altered, use the `authorization_category` field with the `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` value. For example:
+Para criar um criativo do anúncio político, use o campo `authorization_category` com o valor `POLITICAL`. Por exemplo:
 
 ```
-v24.0
+curl \
+-F 'authorization_category=POLITICAL' \
+-F 'object_story_spec={
+...
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-For guidelines on Facebook ads see [Ad Guidelines](https://www.facebook.com/ad_guidelines.php).
+A partir de 9 de janeiro de 2024, para criar um anúncio sobre temas sociais, eleições ou política que usa mídia criada ou alterada digitalmente, use o campo `authorization_category` com o valor `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA`. Por exemplo:
 
-## Related Resources
+```
+curl \
+-F 'authorization_category=POLITICAL_WITH_DIGITALLY_CREATED_MEDIA' \
+-F 'object_story_spec={
+...
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
 
--   [App Ads](/docs/marketing-api/mobile-app-ads)
-    
--   [Video & Carousel Ads](/docs/marketing-api/guides/videoads)
-    
--   [Advantage+ Catalog Ads](/docs/marketing-api/advantage-catalog-ads)
-    
--   [Instagram Ads](/docs/marketing-api/guides/instagramads)
-    
--   [Ads that Click to WhatsApp](/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
-    
--   [Lead Ads](/docs/marketing-api/guides/lead-ads)
-    
+Para obter as diretrizes sobre anúncios do Facebook, consulte [Diretrizes de Anúncios⁠](https://www.facebook.com/ad_guidelines.php).
 
-## Limits
+## Artigos relacionados
 
-Only returns 50,000 ad creatives, pagination past this is unavailable.
-
-### Fields-Level Limits
-
-Limit
-
-Value
-
-Maximum ad title length
-
-25 characters, recommended
-
-Minimum ad title length
-
-1 character
-
-Maximum ad body length
-
-90 characters, recommended
-
-Minimum ad body length
-
-1 character
-
-Maximum length of a URL
-
-1000 characters
-
-Maximum length of an individual word in title or body
-
-30 characters, recommended
-
-### Title and Body Limits
-
--   Should be between minimum and maximum title and body lengths.
-    
--   Cannot start with punctuation `\ / ! . ? - * ( ) , ; :`
-    
--   Cannot have consecutive punctuation except of three full-stops `...`
-    
--   Words no longer than 30 characters
-    
--   Only three 1-character words allowed
+-   [Anúncios de app](/documentation/ads-commerce/marketing-api/mobile-app-ads)
+    -   [Anúncios em vídeo e em carrossel](/documentation/ads-commerce/marketing-api/guides/videoads)
+    -   [Anúncios de Catálogo Advantage+](/documentation/ads-commerce/marketing-api/advantage-catalog-ads)
+    -   [Anúncios do Instagram](/documentation/ads-commerce/marketing-api/guides/instagramads)
+    -   [Anúncios de clique para o WhatsApp](/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
+    -   [Anúncios de lead](/documentation/ads-commerce/marketing-api/guides/lead-ads)
     
 
-The following characters are not allowed:
+## Limites
 
--   IPA Symbols. Except: &#601;, &#602;, &#603;, &#604;, &#605;, &#606;, &#607;
-    
--   Diacritical Marks. Precomposed version of a character + diacritical mark are allowed. Standalone diacritical marks are not allowed.
-    
--   Superscript and subscript characters except &#8482; and &#8480;
-    
--   These characters `^~_={}[]|<>`
+Retorna apenas 50.000 criativos do anúncio. A paginação além desse número não está disponível.
+
+### Limites em nível de campo
+
+Limite
+
+Valor
+
+Comprimento máximo do título do anúncio
+
+25 caracteres (recomendado)
+
+Comprimento mínimo do título do anúncio
+
+1 caractere
+
+Comprimento máximo do corpo do anúncio
+
+90 caracteres (recomendado)
+
+Comprimento mínimo do corpo do anúncio
+
+1 caractere
+
+Comprimento máximo de uma URL
+
+1.000 caracteres
+
+Tamanho máximo de uma palavra individual no título ou no corpo
+
+30 caracteres (recomendado)
+
+### Limites de título e corpo
+
+-   Deve estar entre os tamanhos mínimo e máximo do título e do corpo.
+    -   Não pode iniciar com um sinal de pontuação `\ / ! . ? - * ( ) , ; :`
+    -   Não pode ter pontuação consecutiva, exceto três pontos finais `...`
+    -   Palavras com até 30 caracteres
+    -   Apenas três palavras de um caractere são permitidas.
     
 
-### Exceptions
+Os caracteres a seguir não são permitidos:
 
--   **Link Ads** cannot use special characters
+-   Símbolos IPA. Exceto: ə, ɚ, ɛ, ɜ, ɝ, ɞ, ɟ
+    -   Sinais diacríticos A versão pré-composta de um caractere e o sinal diacrítico são permitidos. Não são permitidos sinais diacríticos independentes.
+    -   Caracteres de sobrescritivo e subscrito, exceto ™ e ℠
+    -   Esses caracteres `^~_={}[]|<>`
     
--   **Page Posts Ads** allow special characters such as `★`
+
+### Exceções
+
+-   **Anúncios com link** não podem usar caracteres especiais
+    -   **Anúncios de publicações da Página** permitem caracteres especiais, como `★`
     
 
-### Placement
+### Posicionamento
 
-See [Placement](/docs/marketing-api/creative/#placements) for restrictions on placement of your ad based on creative.
-
-[](#)
+Consulte [Posicionamento](/documentation/ads-commerce/marketing-api/creative#placements) para ver restrições de posicionamento do anúncio com base no criativo.
 
 ## Leitura
 
-An ad creative object is an instance of a specific creative which is being used to define the `creative` field of one or more [ads](/docs/marketing-api/adgroup/)
+Um objeto de criativo do anúncio é uma instância de um criativo específico que está sendo usado para definir o campo `creative` de um ou mais [anúncios](/docs/marketing-api/adgroup).
 
-### Read Thumbnail
+### Ler miniatura
 
-Request the thumbnail URL and dimensions:
-
-```
-v24.0
-```
-
-### Exemplo
-
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=GET&path=%3CCREATIVE_ID%3E%2F%3Ffields%3Dasset_feed_spec&version=v24.0)
+Solicitar o URL e as dimensões da miniatura:
 
 ```
-GET /v24.0/<CREATIVE_ID>/?fields=asset_feed_spec HTTP/1.1
-Host: graph.facebook.com
-```
-```
-/* PHP SDK v5.0.0 */
-/* make the API call */
-try {
-  // Returns a `Facebook\FacebookResponse` object
-  $response = $fb->get(
-    '/<CREATIVE_ID>/?fields=asset_feed_spec',
-    '{access-token}'
-  );
-} catch(Facebook\Exceptions\FacebookResponseException $e) {
-  echo 'Graph returned an error: ' . $e->getMessage();
-  exit;
-} catch(Facebook\Exceptions\FacebookSDKException $e) {
-  echo 'Facebook SDK returned an error: ' . $e->getMessage();
-  exit;
-}
-$graphNode = $response->getGraphNode();
-/* handle the result */
-```
-```
-/* make the API call */
-FB.api(
-    "/<CREATIVE_ID>/",
-    {
-        "fields": "asset_feed_spec"
-    },
-    function (response) {
-      if (response && !response.error) {
-        /* handle the result */
-      }
-    }
-);
-```
-```
-Bundle params = new Bundle();
-params.putString("fields", "asset_feed_spec");
-/* make the API call */
-new GraphRequest(
-    AccessToken.getCurrentAccessToken(),
-    "/<CREATIVE_ID>/",
-    params,
-    HttpMethod.GET,
-    new GraphRequest.Callback() {
-        public void onCompleted(GraphResponse response) {
-            /* handle the result */
-        }
-    }
-).executeAsync();
-```
-```
-NSDictionary *params = @{
-  @"fields": @"asset_feed_spec",
-};
-/* make the API call */
-FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
-                               initWithGraphPath:@"/<CREATIVE_ID>/"
-                                      parameters:params
-                                      HTTPMethod:@"GET"];
-[request startWithCompletionHandler:^(FBSDKGraphRequestConnection *connection,
-                                      id result,
-                                      NSError *error) {
-    // Handle the result
-}];
-```
-```
-curl -X GET -G \
-  -d 'fields="asset_feed_spec"' \
-  -d 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/<CREATIVE_ID>/
+curl -G \
+-d 'thumbnail_width=150' \
+-d 'thumbnail_height=120' \
+-d 'fields=thumbnail_url' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+#### Exemplo
 
-### Parâmetros
+Selecionar idioma
+
+HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL
+
+* * *
+
+```
+GET /v25.0/<CREATIVE_ID>/?fields=asset_feed_spec HTTP/1.1Host: graph.facebook.com
+```
+
+Teste no [Explorador da Graph API](/tools/explorer/?method=GET&path=%3CCREATIVE_ID%3E%2F%3Ffields%3Dasset_feed_spec&version=v25.0)
+
+Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](/docs/graph-api/using-graph-api)
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`thumbnail_height`
+`thumbnail_height`  
+_int64_
 
-int64
+  
+**Valor padrão:** `64`
 
-Valor padrão: `64`
+Altura renderizada das miniaturas fornecidas em thumbnail\_url, em pixels.
 
-Rendered height of thumbnails provided in thumbnail\_url, in pixels
+`thumbnail_width`  
+_int64_
 
-`thumbnail_width`
+  
+**Valor padrão:** `64`
 
-int64
+Largura renderizada de miniaturas acessíveis em thumbnail\_url, em pixels.
 
-Valor padrão: `64`
-
-Rendered width of thumbnails accessible in thumbnail\_url, in pixels
-
-### Campos
+#### Campos
 
 Campo
 
 Descrição
 
-`id`
+`id`  
+_string numérica_
 
-numeric string
+Identificação única do criativo do anúncio, string numérica.
 
-Unique ID for an ad creative, numeric string.
+`account_id`  
+_string numérica_
 
-`account_id`
+Identificação da conta de anúncios à qual o criativo pertence.
 
-numeric string
+`actor_id`  
+_string numérica_
 
-Ad account ID for the account this ad creative belongs to.
+O ID do ator (ID da Página) deste criativo.
 
-`actor_id`
+`ad_disclaimer_spec`  
+_[AdCreativeAdDisclaimer](/docs/marketing-api/reference/ad-creative-ad-disclaimer)_
 
-numeric string
+Dados de rótulo de anúncio no criativo para informações adicionais.
 
-The actor ID (Page ID or User ID) of this creative
+`adlabels`  
+_[lista<AdLabel>](/documentation/ads-commerce/marketing-api/reference/ad-label)_
 
-`ad_disclaimer_spec`
+[Rótulos de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-label) associados a este criativo. Usado para agrupar com objetos de anúncio relacionados.
 
-[AdCreativeAdDisclaimer](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-ad-disclaimer/)
+`applink_treatment`  
+_enumeração_
 
-Ad disclaimer data on creative for additional information on ads.
+Usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-product-ads/ads-management). Especifique o que deve acontecer se alguém clicar em um link no anúncio, mas o app da empresa não estiver instalado no dispositivo. Por exemplo, abra uma página da web que mostre o produto ou abra o app em uma loja de apps no dispositivo móvel da pessoa.
 
-`adlabels`
+`asset_feed_spec`  
+_[AdAssetFeedSpec](/docs/marketing-api/reference/ad-asset-feed-spec)_
 
-[list<AdLabel>](https://developers.facebook.com/docs/marketing-api/reference/ad-label/)
+Usado para [criativo dinâmico](/docs/marketing-api/dynamic-creative/dynamic-creative-optimization) a fim de experimentar e veicular automaticamente diferentes variações do criativo de um anúncio. Especifica um feed de ativos com várias imagens, textos e outros ativos usados para gerar variações de um anúncio. Formatado como uma string JSON.
 
-[Ad Labels](/docs/marketing-api/reference/ad-label) associated with this creative. Used to group it with related ad objects.
+`authorization_category`  
+_enumeração_
 
-`applink_treatment`
+Especifica se o anúncio foi configurado para ser rotulado como conteúdo político ou não. Consulte as [Políticas de Publicidade do Facebook⁠](https://www.facebook.com/policies/ads). Este campo não pode ser usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-ad).
 
-enum
+`body`  
+_string_
 
-Used for [Dynamic Ads](/docs/marketing-api/dynamic-product-ads/ads-management). Specify what action should occur if a person clicks a link in the ad, but the business' app is not installed on their device. For example, open a webpage displaying the product, or open the app in an app store on the person's mobile device.
+O corpo do anúncio. Não há suporte para criativos de publicação de vídeo.
 
-`asset_feed_spec`
-
-[AdAssetFeedSpec](https://developers.facebook.com/docs/marketing-api/reference/ad-asset-feed-spec/)
-
-Used for [Dynamic Creative](/docs/marketing-api/dynamic-creative/dynamic-creative-optimization) to automatically experiment and deliver different variations of an ad's creative. Specifies an asset feed with multiple images, text and other assets used to generate variations of an ad. Formatted as a JSON string.
-
-`authorization_category`
-
-enum
-
-Specifies whether ad was configured to be labeled as a political ad or not. See [Facebook Advertising Policies](https://www.facebook.com/policies/ads). This field cannot be used for [Dynamic Ads](https://developers.facebook.com/docs/marketing-api/dynamic-ad).
-
-`body`
-
-string
-
-The body of the ad. Not supported for video post creatives
-
-`branded_content`
-
-[AdCreativeBrandedContentAds](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-branded-content-ads/)
+`branded_content`  
+_[AdCreativeBrandedContentAds](/docs/marketing-api/reference/ad-creative-branded-content-ads)_
 
 branded\_content
 
-`branded_content_sponsor_page_id`
+`branded_content_sponsor_page_id`  
+_string numérica_
 
-numeric string
+Identificação da página que representa a empresa que veicula anúncios de conteúdo de marca. Consulte [Como criar anúncios de conteúdo de marca](/documentation/ads-commerce/marketing-api/guides/branded-content).
 
-ID for page representing business which runs Branded Content ads. See [Creating Branded Content Ads](/docs/marketing-api/guides/branded-content).
+`bundle_folder_id`  
+_string numérica_
 
-`bundle_folder_id`
+O ID da pasta do pacote do [anúncio dinâmico](/docs/marketing-api/dynamic-product-ads).
 
-numeric string
+`call_to_action`  
+_[AdCreativeLinkDataCallToAction](/docs/marketing-api/reference/ad-creative-link-data-call-to-action)_
 
-The [Dynamic Ad's](/docs/marketing-api/dynamic-product-ads) bundle folder ID
+Chamada para ação de um anúncio criado a partir de um post existente do Instagram
 
-`call_to_action`
+`call_to_action_type`  
+_enum {OPEN\_LINK, LIKE\_PAGE, SHOP\_NOW, PLAY\_GAME, INSTALL\_APP, USE\_APP, CALL, CALL\_ME, VIDEO\_CALL, INSTALL\_MOBILE\_APP, USE\_MOBILE\_APP, MOBILE\_DOWNLOAD, BOOK\_TRAVEL, LISTEN\_MUSIC, WATCH\_VIDEO, LEARN\_MORE, SIGN\_UP, DOWNLOAD, WATCH\_MORE, NO\_BUTTON, VISIT\_PAGES\_FEED, CALL\_NOW, APPLY\_NOW, CONTACT, BUY\_NOW, GET\_OFFER, GET\_OFFER\_VIEW, BUY\_TICKETS, UPDATE\_APP, GET\_DIRECTIONS, BUY, SEND\_UPDATES, MESSAGE\_PAGE, DONATE, SUBSCRIBE, SAY\_THANKS, SELL\_NOW, SHARE, DONATE\_NOW, GET\_QUOTE, CONTACT\_US, ORDER\_NOW, START\_ORDER, ADD\_TO\_CART, VIEW\_CART, VIEW\_IN\_CART, VIDEO\_ANNOTATION, RECORD\_NOW, INQUIRE\_NOW, CONFIRM, REFER\_FRIENDS, REQUEST\_TIME, GET\_SHOWTIMES, LISTEN\_NOW, TRY\_DEMO, WOODHENGE\_SUPPORT, SOTTO\_SUBSCRIBE, FOLLOW\_USER, RAISE\_MONEY, SEE\_SHOP, GET\_DETAILS, FIND\_OUT\_MORE, VISIT\_WEBSITE, BROWSE\_SHOP, EVENT\_RSVP, WHATSAPP\_MESSAGE, FOLLOW\_NEWS\_STORYLINE, SEE\_MORE, BOOK\_NOW, FIND\_A\_GROUP, FIND\_YOUR\_GROUPS, PAY\_TO\_ACCESS, PURCHASE\_GIFT\_CARDS, FOLLOW\_PAGE, SEND\_A\_GIFT, SWIPE\_UP\_SHOP, SWIPE\_UP\_PRODUCT, SEND\_GIFT\_MONEY, PLAY\_GAME\_ON\_FACEBOOK, GET\_STARTED, OPEN\_INSTANT\_APP, AUDIO\_CALL, GET\_PROMOTIONS, JOIN\_CHANNEL, MAKE\_AN\_APPOINTMENT, ASK\_ABOUT\_SERVICES, BOOK\_A\_CONSULTATION, GET\_A\_QUOTE, BUY\_VIA\_MESSAGE, ASK\_FOR\_MORE\_INFO, CHAT\_WITH\_US, VIEW\_PRODUCT, VIEW\_CHANNEL, GET\_IN\_TOUCH, ASK\_A\_QUESTION, START\_A\_CHAT, CHAT\_NOW, ASK\_US, WATCH\_LIVE\_VIDEO, SHOP\_WITH\_AI, TRY\_ON\_WITH\_AI}_
 
-[AdCreativeLinkDataCallToAction](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-link-data-call-to-action/)
+O tipo de botão de chamada para ação no anúncio. Isso determina o texto do botão e o texto do cabeçalho do anúncio. Consulte o [Guia de Anúncios⁠](https://www.facebook.com/business/ads-guide/) para [objetivos de campanha](/docs/marketing-api/adcampaign) e tipos de chamada para ação permitidos.
 
-Call to action for an ad created from existing Instagram post
+`categorization_criteria`  
+_enumeração_
 
-`call_to_action_type`
+O campo de categorização do [anúncio de categoria dinâmica](/docs/marketing-api/dynamic-product-ads), por exemplo, marca.
 
-enum {OPEN\_LINK, LIKE\_PAGE, SHOP\_NOW, PLAY\_GAME, INSTALL\_APP, USE\_APP, CALL, CALL\_ME, VIDEO\_CALL, INSTALL\_MOBILE\_APP, USE\_MOBILE\_APP, MOBILE\_DOWNLOAD, BOOK\_TRAVEL, LISTEN\_MUSIC, WATCH\_VIDEO, LEARN\_MORE, SIGN\_UP, DOWNLOAD, WATCH\_MORE, NO\_BUTTON, VISIT\_PAGES\_FEED, CALL\_NOW, APPLY\_NOW, CONTACT, BUY\_NOW, GET\_OFFER, GET\_OFFER\_VIEW, BUY\_TICKETS, UPDATE\_APP, GET\_DIRECTIONS, BUY, SEND\_UPDATES, MESSAGE\_PAGE, DONATE, SUBSCRIBE, SAY\_THANKS, SELL\_NOW, SHARE, DONATE\_NOW, GET\_QUOTE, CONTACT\_US, ORDER\_NOW, START\_ORDER, ADD\_TO\_CART, VIEW\_CART, VIEW\_IN\_CART, VIDEO\_ANNOTATION, RECORD\_NOW, INQUIRE\_NOW, CONFIRM, REFER\_FRIENDS, REQUEST\_TIME, GET\_SHOWTIMES, LISTEN\_NOW, TRY\_DEMO, WOODHENGE\_SUPPORT, SOTTO\_SUBSCRIBE, FOLLOW\_USER, RAISE\_MONEY, SEE\_SHOP, GET\_DETAILS, FIND\_OUT\_MORE, VISIT\_WEBSITE, BROWSE\_SHOP, EVENT\_RSVP, WHATSAPP\_MESSAGE, FOLLOW\_NEWS\_STORYLINE, SEE\_MORE, BOOK\_NOW, FIND\_A\_GROUP, FIND\_YOUR\_GROUPS, PAY\_TO\_ACCESS, PURCHASE\_GIFT\_CARDS, FOLLOW\_PAGE, SEND\_A\_GIFT, SWIPE\_UP\_SHOP, SWIPE\_UP\_PRODUCT, SEND\_GIFT\_MONEY, PLAY\_GAME\_ON\_FACEBOOK, GET\_STARTED, OPEN\_INSTANT\_APP, AUDIO\_CALL, GET\_PROMOTIONS, JOIN\_CHANNEL, MAKE\_AN\_APPOINTMENT, ASK\_ABOUT\_SERVICES, BOOK\_A\_CONSULTATION, GET\_A\_QUOTE, BUY\_VIA\_MESSAGE, ASK\_FOR\_MORE\_INFO, CHAT\_WITH\_US, VIEW\_PRODUCT, VIEW\_CHANNEL, GET\_IN\_TOUCH, WATCH\_LIVE\_VIDEO, SHOP\_WITH\_AI, TRY\_ON\_WITH\_AI}
+`category_media_source`  
+_enumeração_
 
-Type of call to action button in your ad. This determines the button text and header text for your ad. See [Ads Guide](https://www.facebook.com/business/ads-guide/) for [campaign objectives](/docs/marketing-api/adcampaign/) and permitted call to action types.
+O modo de renderização do [anúncio dinâmico](/docs/marketing-api/dynamic-product-ads) para anúncios de categoria
 
-`categorization_criteria`
+`collaborative_ads_lsb_image_bank_id`  
+_string numérica_
 
-enum
+Usado para o banco de imagens de entrega local do CPAS
 
-The [Dynamic Category Ad's](/docs/marketing-api/dynamic-product-ads) categorization field, e.g. brand
-
-`category_media_source`
-
-enum
-
-The [Dynamic Ad's](/docs/marketing-api/dynamic-product-ads) rendering mode for category ads
-
-`collaborative_ads_lsb_image_bank_id`
-
-numeric string
-
-Used for CPAS local delivery image bank
-
-`contextual_multi_ads`
-
-AdCreativeContextualMultiAds
+`contextual_multi_ads`  
+_AdCreativeContextualMultiAds_
 
 contextual\_multi\_ads
 
-`creative_sourcing_spec`
-
-[AdCreativeSourcingSpec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-sourcing-spec/)
+`creative_sourcing_spec`  
+_[AdCreativeSourcingSpec](/docs/marketing-api/reference/ad-creative-sourcing-spec)_
 
 creative\_sourcing\_spec
 
-`degrees_of_freedom_spec`
+`degrees_of_freedom_spec`  
+_[AdCreativeDegreesOfFreedomSpec](/docs/marketing-api/reference/ad-creative-degrees-of-freedom-spec)_
 
-[AdCreativeDegreesOfFreedomSpec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-degrees-of-freedom-spec/)
+Especifica os tipos de transformações habilitadas para o criativo.
 
-Specifies the types of transformations that are enabled for the given creative
+`destination_set_id`  
+_string numérica_
 
-`destination_set_id`
+O ID do conjunto de produtos para um catálogo de destinos que será usado para vinculação com catálogos de viagens.
 
-numeric string
+`dynamic_ad_voice`  
+_string_
 
-The ID of the Product Set for a Destination Catalog that will be used to link with Travel Catalogs
+Usado para o [objetivo de tráfego para o estabelecimento dentro de anúncios dinâmicos](/docs/marketing-api/guides/dynamic-ad/store-visits). Permite que você controle a voz do seu anúncio. Se for definida como `DYNAMIC`, o nome de Página e a foto de perfil na sua publicação de anúncio virão da localização de Página mais próxima. Se for definido como `STORY_OWNER`, o nome da página e a foto de perfil na sua publicação de anúncio virão da localização da Página principal.
 
-`dynamic_ad_voice`
+`effective_authorization_category`  
+_enumeração_
 
-string
+Especifica se o anúncio é de teor político ou não. Consulte as [Políticas de Publicidade do Facebook⁠](https://www.facebook.com/policies/ads). Este campo não pode ser usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-ad).
 
-Used for [Store Traffic Objective inside Dynamic Ads](/docs/marketing-api/guides/dynamic-ad/store-visits). Allows you to control the voice of your ad. If set to `DYNAMIC`, page name and profile picture in your ad post come from the nearest page location. If set to `STORY_OWNER`, page name and profile picture in your ad post come from the main page location.
+Esse valor pode ser diferente do valor de "authorization\_category" caso nossos sistemas tenham identificado o anúncio como político, mesmo que ele não tenha sido configurado para ser rotulado como tal.
 
-`effective_authorization_category`
+`effective_instagram_media_id`  
+_string numérica_
 
-enum
+A identificação de uma publicação do Instagram a ser usada no anúncio.
 
-Specifies whether ad is a political ad or not. See [Facebook Advertising Policies](https://www.facebook.com/policies/ads). This field cannot be used for [Dynamic Ads](https://developers.facebook.com/docs/marketing-api/dynamic-ad).
+`effective_object_story_id`  
+_token com estrutura: identificação do post_
 
-This value can be different than the authorization\_category value in case our systems have identified the ad as political even though it was not configured to be labeled as such.
+A identificação de uma publicação da Página a ser usada no anúncio, independentemente de ser uma publicação orgânica ou não exibida na Página.
 
-`effective_instagram_media_id`
+`enable_direct_install`  
+_booliano_
 
-numeric string
+Indica se a instalação direta deve ser habilitada em dispositivos compatíveis.
 
-The ID of an Instagram post to use in an ad
+`enable_launch_instant_app`  
+_booliano_
 
-`effective_object_story_id`
+Indica se o app instantâneo deve ser habilitado em dispositivos compatíveis.
 
-token with structure: Post ID
+`facebook_branded_content`  
+_AdCreativeFacebookBrandedContent_
 
-The ID of a page post to use in an ad, regardless of whether it's an organic or unpublished page post
+Campos de armazenamento para conteúdo de marca do Facebook
 
-`enable_direct_install`
+`format_transformation_spec`  
+_lista<AdCreativeFormatTransformationSpec>_
 
-bool
+format\_transformation\_spec
 
-Whether Direct Install should be enabled on supported devices
+`image_crops`  
+_[AdsImageCrops](/docs/marketing-api/reference/ads-image-crops)_
 
-`enable_launch_instant_app`
+Um objeto JSON usado para definir dimensões de corte para a imagem especificada. Consulte a [referência de corte de imagem](/documentation/ads-commerce/marketing-api/image-crops) para obter mais detalhes.
 
-bool
+`image_hash`  
+_string_
 
-Whether Instant App should be enabled on supported devices
+Hash de imagem para o criativo do anúncio. Se for fornecida, não adicione `image_url`. Consulte a [biblioteca de imagens](/docs/marketing-api/adimage) para obter mais detalhes.
 
-`facebook_branded_content`
+`image_url`  
+_string_
 
-AdCreativeFacebookBrandedContent
+Um URL da imagem para esse criativo. Salvaremos a imagem nesse URL na biblioteca de imagens da conta de anúncios. Caso for fornecida, não inclua `image_hash`.
 
-Stores fields for Facebook Branded Content
+`instagram_permalink_url`  
+_string_
 
-`image_crops`
+A URL de uma publicação do Instagram que você quer veicular como anúncio. Também conhecido como mídia do Instagram.
 
-[AdsImageCrops](https://developers.facebook.com/docs/marketing-api/reference/ads-image-crops/)
+`instagram_user_id`  
+_string numérica_
 
-A JSON object defining crop dimensions for the image specified. See [image crop reference](/docs/marketing-api/image-crops/) for more details
+Identificação do ator do Instagram
 
-`image_hash`
+`interactive_components_spec`  
+_[AdCreativeInteractiveComponentsSpec](/docs/graph-api/reference/ad-creative-interactive-components-spec)_
 
-string
+Especificações de todos os componentes interativos que serão exibidos no anúncio.
 
-Image hash for ad creative. If provided, do not add `image_url`. See [image library](/docs/marketing-api/adimage/) for more details.
+`link_destination_display_url`  
+_string_
 
-`image_url`
+Substitui o URL de exibição para anúncios com link quando `object_url` for definida como uma tag de clique.
 
-string
+`link_og_id`  
+_string numérica_
 
-A URL for the image for this creative. We save the image at this URL to the ad account's image library. If provided, do not include `image_hash`.
+O ID do Open Graph (OG) para o link no criativo, caso a página de destino tenha tags do OG.
 
-`instagram_permalink_url`
+`link_url`  
+_string_
 
-string
+Identifique uma aba de destino específica na sua Página do Facebook pela URL da aba da Página. Consulte os [objetos de conexão](/docs/reference/ads-api/connectionobjects) para obter URLs de abas de Páginas. É possível adicionar parâmetros [app\_data](/docs/facebook-login/manually-build-a-login-flow) à URL para transmitir dados à aba de uma Página.
 
-URL for a post on Instagram you want to run as an ad. Also known as Instagram media.
+`media_sourcing_spec`  
+_[AdCreativeMediaSourcingSpec](/docs/marketing-api/reference/ad-creative-media-sourcing-spec)_
 
-`instagram_user_id`
+media\_sourcing\_spec
 
-numeric string
+`messenger_sponsored_message`  
+_string_
 
-Instagram actor ID
+Usado para mensagens patrocinadas do Messenger. A string JSON com mensagem para o criativo do anúncio. Consulte [Plataforma do Messenger, Referência da API de Envio](docs/messenger-platform/reference/send-api).
 
-`interactive_components_spec`
+`name`  
+_string_
 
-[AdCreativeInteractiveComponentsSpec](https://developers.facebook.com/docs/graph-api/reference/ad-creative-interactive-components-spec/)
+O nome do criativo do anúncio, conforme exibido na biblioteca da conta de anúncios. Este campo tem um limite de 100 caracteres.
 
-Specification for all the interactive components that would show up on the ad
+`object_id`  
+_string numérica_
 
-`link_destination_display_url`
+O ID do objeto do Facebook que está sendo promovido ou é relevante para o anúncio ou tipo de anúncio. Por exemplo, uma identificação de página se estiver executando anúncios para gerar curtidas na Página. Consulte [promoted\_object](/docs/marketing-api/reference/ad-campaign/promoted-object).
 
-string
+`object_store_url`  
+_string_
 
-Overwrites the display URL for link ads when `object_url` is set to a click tag
+iTunes ou Google Play do destino de um anúncio de app
 
-`link_og_id`
+`object_story_id`  
+_token com estrutura: identificação do post_
 
-numeric string
+Identificação de uma publicação da Página do Facebook a ser usada no anúncio. É possível obter essa identificação [consultando os posts da página](/docs/graph-api/reference/page/feed). Se a publicação incluir uma imagem, ela não deverá exceder 8 MB. O Facebook carregará a imagem da publicação na [biblioteca de imagens](/docs/marketing-api/adimage) da sua conta de anúncios. Se você criar uma publicação sem exibição na Página via `object_story_spec` ao mesmo tempo que criar o anúncio, esse número de identificação será nulo. Porém, `effective_object_story_id` será a identificação da publicação de página, independentemente de ser uma publicação orgânica ou não exibida na página.
 
-The Open Graph (OG) ID for the link in this creative if the landing page has OG tags
+`object_story_spec`  
+_[AdCreativeObjectStorySpec](/docs/marketing-api/reference/ad-creative-object-story-spec)_
 
-`link_url`
+Use esta opção se quiser criar um novo post sem exibição na Página e transformá-lo em um anúncio. A identificação da Página e o conteúdo para criar um novo post sem exibição na Página. Especifique `link_data`, `photo_data`, `video_data`, `text_data` ou `template_data` com o conteúdo.
 
-string
+`object_type`  
+_enum {APPLICATION, DOMAIN, EVENT, OFFER, PAGE, PHOTO, SHARE, STATUS, STORE\_ITEM, VIDEO, INVALID, PRIVACY\_CHECK\_FAIL, POST\_DELETED}_
 
-Identify a specific landing tab on your Facebook page by the Page tab's URL. See [connection objects](/docs/reference/ads-api/connectionobjects/) for retrieving Page tab URLs. You can add [app\_data](/docs/facebook-login/manually-build-a-login-flow) parameters to the URL to pass data to a Page's tab.
-
-`media_sourcing_spec`
-
-[AdCreativeMediaSourcingSpec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-media-sourcing-spec/)
-
-media sourcing spec to allow advertisers to specify additional media from various sources.
-
-`messenger_sponsored_message`
-
-string
-
-Used for Messenger sponsored message. JSON string with message for this ad creative. See [Messenger Platform, Send API Reference](docs/messenger-platform/reference/send-api).
-
-`name`
-
-string
-
-Name of this ad creative as seen in the ad account's library. This field has a limit of 100 characters.
-
-`object_id`
-
-numeric string
-
-ID for Facebook object being promoted with ads or relevant to the ad or ad type. For example a page ID if you are running ads to generate Page Likes. See [promoted\_object](/docs/marketing-api/reference/ad-campaign/promoted-object).
-
-`object_store_url`
-
-string
-
-iTunes or Google Play of the destination of an app ad
-
-`object_story_id`
-
-token with structure: Post ID
-
-ID of a Facebook Page post to use in an ad. You can get this ID by [querying the posts of the page](/docs/graph-api/reference/page/feed/). If this post includes an image, it should not exceed 8 MB. Facebook will upload the image from the post to your ad account's [image library](/docs/marketing-api/adimage). If you create an unpublished page post via `object_story_spec` at the same time as creating the ad, this ID will be null. However, the `effective_object_story_id` will be the ID of the page post regardless of whether it's an organic or unpublished page post.
-
-`object_story_spec`
-
-[AdCreativeObjectStorySpec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-object-story-spec/)
-
-Use if you want to create a new unpublished page post and turn the post into an ad. The Page ID and the content to create a new unpublished page post. Specify `link_data`, `photo_data`, `video_data`, `text_data` or `template_data` with the content.
-
-**Note:** The `object_story_spec` field may be null if the ad creative was generated through boosting an Instagram post.
-
-`object_type`
-
-enum {APPLICATION, DOMAIN, EVENT, OFFER, PAGE, PHOTO, SHARE, STATUS, STORE\_ITEM, VIDEO, INVALID, PRIVACY\_CHECK\_FAIL, POST\_DELETED}
-
-The type of Facebook object you want to advertise. Allowed values are:  
+O tipo de objeto do Facebook que você quer anunciar. Valores permitidos:  
 `PAGE`  
 `DOMAIN`  
 `EVENT`  
-`STORE_ITEM`: refers to an iTunes or Google Play store destination  
-`SHARE`: from a page  
+`STORE_ITEM`: refere-se a um destino da Google Play Store ou do iTunes  
+`SHARE`: de uma página  
 `PHOTO`  
-`STATUS`: of a page  
+`STATUS`: de uma página  
 `VIDEO`  
-`APPLICATION`: app on Facebook  
-`INVALID`: when an invalid object\_id was specified such as a deleted object or if you do not have permission to see the object. In very few cases, this field may be empty if Facebook is unable to identify the type of advertised object  
-`PRIVACY_CHECK_FAIL`: you are missing the permission to load this object type  
-`POST_DELETED`: this object\_type has been deleted
+`APPLICATION`: app no Facebook  
+`INVALID`: quando um object\_id inválido foi especificado, como um objeto excluído, ou se você não tiver permissão para ver o objeto. Em alguns casos, esse campo poderá ficar vazio se o Facebook não conseguir identificar o tipo de objeto anunciado.  
+`PRIVACY_CHECK_FAIL`: você não tem permissão para carregar esse tipo de objeto  
+`POST_DELETED`: este object\_type foi excluído
 
-`object_url`
+`object_url`  
+_string_
 
-string
+URL que abre quando alguém clica no seu link em um anúncio com link. O URL não está conectado a uma página do Facebook.
 
-URL that opens if someone clicks your link on a link ad. This URL is not connected to a Facebook page.
+`page_welcome_message`  
+_string_
 
-`page_welcome_message`
+Mensagem de boas-vindas da Página para anúncios de CTM
 
-string
-
-Page welcome message for CTM ads
-
-`photo_album_source_object_story_id`
-
-string
+`photo_album_source_object_story_id`  
+_string_
 
 photo\_album\_source\_object\_story\_id
 
-`place_page_set_id`
+`place_page_set_id`  
+_string numérica_
 
-numeric string
+A identificação da página definida para o criativo. Consulte o guia [Divulgação nas imediações](/docs/marketing-api/guides/local-awareness).
 
-The ID of the page set for this creative. See the[Local Awareness guide](/docs/marketing-api/guides/local-awareness)
+`platform_customizations`  
+_[AdCreativePlatformCustomization](/docs/marketing-api/reference/ad-creative-platform-customization)_
 
-`platform_customizations`
+Use este campo para especificar a mídia exata a ser usada em diferentes posicionamentos [do Facebook](/docs/marketing-api/targeting-specs#placement). Atualmente, você pode usar essa configuração para imagens e vídeos. O Facebook substitui a mídia originalmente definida no criativo do anúncio por essa mídia quando o anúncio é exibido em posicionamentos específicos. Por exemplo, se você definir uma mídia aqui para `instagram`, o Facebook usará essa mídia, em vez da mídia definida no criativo do anúncio, quando o anúncio aparecer no Instagram.
 
-[AdCreativePlatformCustomization](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-platform-customization/)
+`playable_asset_id`  
+_string numérica_
 
-Use this field to specify the exact media to use on different Facebook [placements](/docs/marketing-api/targeting-specs/#placement). You can currently use this setting for images and videos. Facebook replaces the media originally defined in ad creative with this media when the ad displays in a specific placements. For example, if you define a media here for `instagram`, Facebook uses that media instead of the media defined in the ad creative when the ad appears on Instagram.
+O ID do ativo reproduzível neste criativo.
 
-`playable_asset_id`
+`portrait_customizations`  
+_AdCreativePortraitCustomizations_
 
-numeric string
+Este campo descreve as personalizações de renderização selecionadas para anúncios no modo retrato, como IG Stories, FB Stories, IGTV e assim por diante.
 
-The ID of the playable asset in this creative
-
-`portrait_customizations`
-
-AdCreativePortraitCustomizations
-
-This field describes the rendering customizations selected for portrait mode ads like IG Stories, FB Stories, IGTV, etc
-
-`product_data`
-
-list<AdCreativeProductData>
+`product_data`  
+_lista<AdCreativeProductData>_
 
 product\_data
 
-`product_set_id`
+`product_set_id`  
+_string numérica_
 
-numeric string
+Usado para [anúncio dinâmico](/docs/marketing-api/dynamic-product-ads). O ID de um conjunto de produtos, que agrupa produtos relacionados ou outros itens anunciados.
 
-Used for [Dynamic Ad](/docs/marketing-api/dynamic-product-ads). An ID for a product set, which groups related products or other items being advertised.
+`product_suggestion_settings`  
+_AdCreativeProductSuggestionSettings_
 
-`recommender_settings`
+product\_suggestion\_settings
 
-AdCreativeRecommenderSettings
+`recommender_settings`  
+_AdCreativeRecommenderSettings_
 
-Used for [Dynamic Ads](/docs/marketing-api/dynamic-product-ads). Settings to display Dynamic ads based on product recommendations.
+Usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-product-ads). Configurações para exibir anúncios dinâmicos com base nas recomendações de produtos.
 
-`referral_id`
+`referral_id`  
+_string numérica_
 
-numeric string
+O ID da configuração do anúncio de referência no criativo.
 
-The ID of Referral Ad Configuration in this creative
+`source_facebook_post_id`  
+_string numérica_
 
-`source_facebook_post_id`
+source\_facebook\_post\_id
 
-numeric string
+`source_instagram_media_id`  
+_string numérica_
 
-The ID of a Facebook post for creating ads
+A identificação de uma publicação do Instagram para a criação de anúncios
 
-`source_instagram_media_id`
+`status`  
+_enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}_
 
-numeric string
+O status do criativo. `WITH_ISSUES` e `IN_PROCESS` estão disponíveis para 4.0 ou superior
 
-The ID of an Instagram post for creating ads
+`template_url`  
+_string_
 
-`status`
+Usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-product-ads) quando você quer usar rastreamento de cliques de terceiros. Consulte [Anúncios dinâmicos, rastreamento de cliques e modelos](/docs/marketing-api/dynamic-product-ads/ads-management#adtemplate).
 
-enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}
+`template_url_spec`  
+_[AdCreativeTemplateURLSpec](/docs/marketing-api/reference/ad-creative-template-url-spec)_
 
-The status of the creative. `WITH_ISSUES` and `IN_PROCESS` are available for 4.0 or higher
+Usado para [anúncios dinâmicos](/docs/marketing-api/dynamic-product-ads) quando você quer usar rastreamento de cliques de terceiros. Consulte [Anúncios dinâmicos, rastreamento de cliques e modelos](/docs/marketing-api/dynamic-product-ads/ads-management#adtemplate).
 
-`template_url`
-
-string
-
-Used for [Dynamic Ads](/docs/marketing-api/dynamic-product-ads) when you want to use third-party click tracking. See [Dynamic Ads, Click Tracking and Templates](/docs/marketing-api/dynamic-product-ads/ads-management#adtemplate).
-
-`template_url_spec`
-
-[AdCreativeTemplateURLSpec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-template-url-spec/)
-
-Used for [Dynamic Ads](/docs/marketing-api/dynamic-product-ads) when you want to use third-party click tracking. See [Dynamic Ads, Click Tracking and Templates](/docs/marketing-api/dynamic-product-ads/ads-management#adtemplate).
-
-`threads_user_id`
-
-numeric string
+`threads_user_id`  
+_string numérica_
 
 threads\_user\_id
 
-`thumbnail_id`
-
-numeric string
+`thumbnail_id`  
+_string numérica_
 
 thumbnail\_id
 
-`thumbnail_url`
+`thumbnail_url`  
+_string_
 
-string
+URL de uma imagem em miniatura para o criativo do anúncio. Forneça as dimensões para isto com `thumbnail_width` e `thumbnail_height`. [Veja o exemplo](/documentation/ads-commerce/marketing-api/reference/ad-creative#thumbnail-example).
 
-URL for a thumbnail image for this ad creative. You can provide dimensions for this with `thumbnail_width` and `thumbnail_height`. [See example](/docs/marketing-api/reference/ad-creative#thumbnail-example).
+`title`  
+_string_
 
-`title`
+O título do anúncio com link, que não pertence a uma página.
 
-string
+`url_tags`  
+_string_
 
-Title for link ad, which does not belong to a page.
+Um conjunto de parâmetros da string de consulta que substituirá ou será anexado a URLs clicados a partir de anúncios de post da Página, mensagem do post e criativos de instalação do app do canvas apenas.
 
-`url_tags`
+`use_page_actor_override`  
+_booliano_
 
-string
+Usado para [anúncios de app](/docs/app-ads). Se `true`, exibimos a página do Facebook associada aos anúncios de app.
 
-A set of query string parameters which will replace or be appended to urls clicked from page post ads, message of the post, and canvas app install creatives only
+`video_id`  
+_string numérica_
 
-`use_page_actor_override`
+O número de identificação de objeto do Facebook para o vídeo no criativo do anúncio.
 
-bool
-
-Used for [App Ads](/docs/app-ads). If `true`, we display the Facebook page associated with the app ads.
-
-`video_id`
-
-numeric string
-
-Facebook object ID for video in this ad creative.
-
-### Bordas
+#### Bordas
 
 Borda
 
 Descrição
 
-[`previews`](/docs/marketing-api/reference/ad-creative/previews/)
+[`previews`](/documentation/ads-commerce/marketing-api/reference/ad-creative/previews)  
+_Borda<AdPreview>_
 
-Edge<AdPreview>
+Os trechos de HTML para visualizar a prévia do criativo.
 
-The HTML Snippets for previewing this creative
+#### Códigos de erro
 
-### Error Codes
-
-Erro
+Código de erro
 
 Descrição
 
 2635
 
-You are calling a deprecated version of the Ads API. Please update to the latest version.
+Você está chamando uma versão obsoleta da API de Anúncios. Atualize para a versão mais recente.
 
 80004
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+Houve muitas chamadas para esta conta de anúncios. Espere um pouco e tente de novo. Para obter mais informações, consulte /docs/graph-api/overview/rate-limiting#ads-management.
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
 613
 
-Calls to this api have exceeded the rate limit.
+As chamadas para esta API ultrapassaram o limite de volume.
 
-2500
+2.500
 
-Error parsing graph query
+Erro ao analisar a consulta da Graph API.
 
 270
 
-This Ads API request is not allowed for apps with development access level (Development access is by default for all apps, please request for upgrade). Make sure that the access token belongs to a user that is both admin of the app and admin of the ad account
+Esta solicitação da API de Anúncios não é permitida para apps com nível de acesso de desenvolvimento (o acesso de desenvolvimento é o padrão para todos os apps; solicite atualização). Verifique se o token de acesso pertence a um usuário que é administrador do app e da conta de anúncios.
 
 190
 
-Invalid OAuth 2.0 Access Token
+Token de acesso OAuth 2.0 inválido
 
 200
 
-Permissions error
+Erro de permissões
 
-[](#)
+## Criação
 
-## Criando
-
-Define creative as part of an ad set or standalone. In either case, we store your ad creative in your ad account's creative library to use in ads. If you try to add an creative that isn't unique, we do not generate it and return the creative ID of the existing ad creative. For example, create a Link Ad with a call to action:
-
-```
-v24.0
-```
-
-You use `link_caption` to pass the call to action object. By doing this, you can customize the call to action caption. To customize the call to action description, pass `link_description` in the call to action object.
-
-Create a [carousel ad](/docs/reference/ads-api/multi-product-ads)
-
-```
-v24.0
-```
-
-### Partnership Ads Posts
-
-As a partnership ads sponsor, you can create ads with posts where your brand is tagged. Create a campaign, ad set, as ads as your normally do. The only difference is in the ad creative.
-
-Set the `sponsor_page_id` field for `facebook_branded_content` and/or the `sponsor_id` field for `instagram_branded_content` in the ad creative. For example:
+Defina o criativo como independente ou como parte de um conjunto de anúncios. Em ambos os casos, ele será armazenado na biblioteca de criativos da sua conta para uso em anúncios. Se você tentar adicionar um criativo que não seja único, ele não será gerado e retornaremos a identificação do criativo existente. Por exemplo, crie um anúncio com link com uma chamada para ação:
 
 ```
 curl \
- -F 'access_token=<TOKEN>' \
- -F 'facebook_branded_content':{'sponsor_page_id=<PAGE_ID>'}\
- // OR
- -F 'instagram_branded_content':{'sponsor_id=<Instagram_user_ID>'}\
- -F 'object_story_id=<OBJECT_STORY_ID>' \
+-F 'name=Sample Creative' \
+-F 'object_story_spec={
+"link_data": {
+"call_to_action": {"type":"SIGN_UP","value":{"link":"<URL>"}},
+"link": "<URL>",
+"message": "try it out"
+},
+"page_id": "<PAGE_ID>"
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Use `link_caption` para passar o objeto de chamada para ação. Ao fazer isso, você poderá personalizar a legenda da chamada para ação. Para personalizar a descrição da chamada para ação, inclua `link_description` no objeto de chamada para ação.
+
+Criar um [anúncio em carrossel](/docs/reference/ads-api/multi-product-ads)
+
+```
+curl \
+-F 'name=Sample Creative' \
+-F 'object_story_spec={
+"link_data": {
+"child_attachments": [
+{
+"description": "$8.99",
+"image_hash": "<IMAGE_HASH>",
+"link": "https:\/\/www.link.com\/product1",
+"name": "Product 1",
+"video_id": "<VIDEO_ID>"
+},
+{
+"description": "$9.99",
+"image_hash": "<IMAGE_HASH>",
+"link": "https:\/\/www.link.com\/product2",
+"name": "Product 2",
+"video_id": "<VIDEO_ID>"
+},
+{
+"description": "$10.99",
+"image_hash": "<IMAGE_HASH>",
+"link": "https:\/\/www.link.com\/product3",
+"name": "Product 3"
+}
+],
+"link": "<URL>"
+},
+"page_id": "<PAGE_ID>"
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+### Posts de anúncios em parceria
+
+Como patrocinador de anúncios em parceria, você pode criar anúncios com posts em que sua marca é marcada. Crie uma campanha, um conjunto de anúncios e anúncios como faria normalmente. A única diferença está no criativo do anúncio.
+
+Defina o campo `sponsor_page_id` para `facebook_branded_content` e/ou o campo `sponsor_id` para `instagram_branded_content` no criativo do anúncio. Por exemplo:
+
+```
+curl \
+-F 'access_token=<TOKEN>' \
+-F 'facebook_branded_content':{'sponsor_page_id=<PAGE_ID>'}\
+// OR
+-F 'instagram_branded_content':{'sponsor_id=<Instagram_user_ID>'}\
+-F 'object_story_id=<OBJECT_STORY_ID>' \
 https://graph.facebook.com/<VERSION>/<ACCOUNT_ID>/adcreatives
 ```
 
-Where `object_story_id` is the post id in the format of: `postOwnerID_postID`.
+Onde `object_story_id` é a identificação da publicação no formato: `postOwnerID_postID`.
 
-### Inline Page Post Creation
+### Criação de publicação da Página inline
 
-Most ad creatives rely on page posts for creative content. While you may create page posts separately then reference them by ID, it is easier to create them in the same call you use to provide ad creative. Specify the page post content with `object_story_spec` which creates an unpublished page post. See [Inline Page Post, Blog](/ads/blog/post/2014/08/28/creative-page-post-api).
+A maioria dos criativos do anúncio usa publicações da Página para incluir conteúdo criativo. Embora seja possível criar publicações de Página separadamente e referenciá-las por ID, é mais fácil criá-las na mesma chamada usada para fornecer o criativo do anúncio. Especifique o conteúdo do post da Página com `object_story_spec`. Isso criará um post sem exibição na Página. Consulte [Publicação da Página inline, Blog](/ads/blog/post/2014/08/28/creative-page-post-api).
 
-You can get the new ID by retrieving `object_story_id` from the ad creative. To get post ids created with `object_story_spec` through [`/promotable_posts`](/docs/graph-api/reference/page/feed/), pass `include_inline=true` in your `HTTP GET`. If `include_inline` value is `false`, we don't return any ids.
+Você pode obter o novo ID recuperando `object_story_id` do criativo do anúncio. Para obter identificações de publicações criadas com `object_story_spec` até [`/promotable_posts`](/docs/graph-api/reference/page/feed), transmita `include_inline=true` na sua `HTTP GET`. Se o valor de `include_inline` for `false`, não retornaremos nenhum ID.
 
-### Get Related Objects
+### Obter objetos relacionados
 
-Many ad creatives require `object_id` for a relevant Facebook object, app ID, or page tab's URL. See [Connection Objects](/docs/reference/ads-api/connectionobjects/) for more information.
+Muitos criativos de anúncio exigem `object_id` para um objeto relevante do Facebook, ID do app ou URL da aba da página. Consulte [Connection Objects](/docs/reference/ads-api/connectionobjects) para mais informações.
 
-### Examples
+### Exemplos
 
-Create a Video Page Like ad:
-
-```
-v24.0
-```
-
-Create an ad from an existing page post
+Crie um anúncio de curtidas na Página de vídeo:
 
 ```
-v24.0
+curl \
+-F 'name=Sample Creative' \
+-F 'object_story_spec={
+"page_id": "<PAGE_ID>",
+"video_data": {
+"call_to_action": {"type":"LIKE_PAGE","value":{"page":"<PAGE_ID>"}},
+"image_url": "<THUMBNAIL_URL>",
+"video_id": "<VIDEO_ID>"
+}
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Create a Photo Ad with [Branded Content](https://www.facebook.com/business/news/branded-content-update) from another page. This is available for photo, video, and link ads.
+Criar um anúncio a partir do post de uma Página existente
 
 ```
-v24.0
+curl \
+-F 'name=Sample Promoted Post' \
+-F 'object_story_id=<POST_ID>' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Adding `url_tags` to an ad
+Crie um anúncio de foto com [conteúdo de marca⁠](https://www.facebook.com/business/news/branded-content-update) de outra página. Esse recurso está disponível para anúncios com foto, vídeo e link.
 
 ```
-v24.0
+curl \
+-F 'name=Sample Creative' \
+-F 'object_story_spec={
+"page_id": "<PAGE_ID>",
+"photo_data": {
+"branded_content_sponsor_page_id": "<SPONSOR_PAGE_ID>",
+"image_hash": "<IMAGE_HASH>"
+}
+}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-### Examples
+Como adicionar `url_tags` a um anúncio
 
 ```
-v24.0
+curl \
+-F 'object_story_id=<POST_ID>' \
+-F 'url_tags=key1=val1&key2=val2' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-You can update an [AdCreative](/docs/marketing-api/reference/ad-creative/) by making a POST request to [`/{ad_creative_id}`](/docs/marketing-api/reference/ad-creative/).
+Não é possível executar essa operação no ponto de extremidade.
 
-### Parâmetros
+## Atualização
+
+### Exemplos
+
+```
+curl \
+-F 'name=New creative name 1517287550' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>
+```
+
+### /{ad\_creative\_id}
+
+É possível atualizar um [AdCreative](/documentation/ads-commerce/marketing-api/reference/ad-creative) fazendo uma solicitação POST a [/{ad\_creative\_id}](/documentation/ads-commerce/marketing-api/reference/ad-creative).
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`account_id`
+`account_id`  
+_string numérica_
 
-numeric string
+Identificação da conta de anúncios à qual o criativo pertence.
 
-Ad account ID for the account this ad creative belongs to.
+`adlabels`  
+_lista<Object>_
 
-`adlabels`
+[Rótulos de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-label) associados a este criativo. Usado para agrupar com objetos de anúncio relacionados.
 
-list<Object>
+`name`  
+_string_
 
-[Ad Labels](/docs/marketing-api/reference/ad-label) associated with this creative. Used to group it with related ad objects.
+O nome do criativo na biblioteca de criativos. O campo recebe uma string com até 100 caracteres.
 
-`name`
+`status`  
+_enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}_
 
-string
+O status do criativo do anúncio. Consulte [Armazenamento e recuperação de objetos do anúncio](/docs/marketing-api/best-practices/storing_adobjects).
 
-The name of the creative in the creative library. This field takes a string of up to 100 characters.
+#### Tipo de retorno
 
-`status`
+Esse ponto de extremidade é compatível com [read-after-write](/docs/graph-api/overview#read-after-write) e lê o nó em que você fez um POST.
 
-enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}
-
-The status of this ad creative. See [Storing and Retrieving Ad Objects](/docs/marketing-api/best-practices/storing_adobjects).
-
-### Return Type
-
-This endpoint supports [read-after-write](/docs/graph-api/overview/#read-after-write) and will read the node to which you POSTed.
-
-Struct {
-
-`success`: bool,
-
+```
+Struct  {
+success: bool,
 }
+```
 
-### Error Codes
+#### Códigos de erro
 
-Erro
+Código de erro
 
 Descrição
 
 200
 
-Permissions error
+Erro de permissões
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
-[](#)
+* * *
 
-## Excluindo
+## Exclusão
 
-### Examples
+### Exemplos
 
 ```
-v24.0
+curl -X DELETE \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/
 ```
 
-You can delete an [AdCreative](/docs/marketing-api/reference/ad-creative/) by making a DELETE request to [`/{ad_creative_id}`](/docs/marketing-api/reference/ad-creative/).
+### /{ad\_creative\_id}
 
-### Parâmetros
+É possível excluir um [AdCreative](/documentation/ads-commerce/marketing-api/reference/ad-creative) fazendo uma solicitação DELETE para [/{ad\_creative\_id}](/documentation/ads-commerce/marketing-api/reference/ad-creative).
+
+#### Parâmetros
 
 Parâmetro
 
 Descrição
 
-`account_id`
+`account_id`  
+_string numérica_
 
-numeric string
+Identificação da conta de anúncios à qual o criativo pertence.
 
-Ad account ID for the account this ad creative belongs to.
+`adlabels`  
+_lista<Object>_
 
-`adlabels`
+[Rótulos de anúncios](/documentation/ads-commerce/marketing-api/reference/ad-label) associados a este criativo. Usado para agrupar com objetos de anúncio relacionados.
 
-list<Object>
+`name`  
+_string_
 
-[Ad Labels](/docs/marketing-api/reference/ad-label) associated with this creative. Used to group it with related ad objects.
+O nome do criativo do anúncio, conforme exibido na biblioteca da conta de anúncios.
 
-`name`
+`status`  
+_enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}_
 
-string
+O status do criativo do anúncio. Consulte [Armazenamento e recuperação de objetos do anúncio](/docs/marketing-api/best-practices/storing_adobjects).
 
-Name of this ad creative as seen in the ad account's library.
+#### Tipo de retorno
 
-`status`
-
-enum {ACTIVE, IN\_PROCESS, WITH\_ISSUES, DELETED}
-
-The status of this ad creative. See [Storing and Retrieving Ad Objects](/docs/marketing-api/best-practices/storing_adobjects).
-
-### Return Type
-
-Struct {
-
-`success`: bool,
-
+```
+Struct  {
+success: bool,
 }
+```
 
-### Error Codes
+#### Códigos de erro
 
-Erro
+Código de erro
 
 Descrição
 
 200
 
-Permissions error
+Erro de permissões
 
 80004
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+Houve muitas chamadas para esta conta de anúncios. Espere um pouco e tente de novo. Para obter mais informações, consulte /docs/graph-api/overview/rate-limiting#ads-management.
 
 100
 
-Invalid parameter
+Parâmetro inválido
 
-[](#)
+* * *
+
+Você achou esta página útil?
+
+![Ícone de polegar para cima](https://static.xx.fbcdn.net/rsrc.php/yR/r/OEXJ0_DJeZv.svg)
+
+![Ícone de polegar para baixo](https://static.xx.fbcdn.net/rsrc.php/yb/r/qKPgNVNeatU.svg)
+
+NESTA PÁGINA
+
+Anúncios sobre temas sociais, eleições e política
+
+Artigos relacionados
+
+Limites
+
+Posicionamento
+
+Leitura
+
+Ler miniatura
+
+Criação
+
+Criação de publicação da Página inline
+
+Obter objetos relacionados
+
+Exemplos
+
+Atualização
+
+Exemplos
+
+/{ad\_creative\_id}
+
+Exclusão
+
+Exemplos
+
+/{ad\_creative\_id}
+
+* * *
+
+* * *
+
+![Meta](https://static.xx.fbcdn.net/rsrc.php/y9/r/tL_v571NdZ0.svg)
+
+[![Facebook](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425860105_925920989121941_6933048753023841367_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=nt_vKjIN5poQ7kNvwECqlVD&_nc_oc=AdpYXh_4PJYc5SS60QF6CDAFsY2j6uiDhTkdbMtUsIahM1FtMDtVZDNBd7zQO2cT-gk&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=h_LwF35e70WrwuPpYgx4zw&_nc_ss=7b289&oh=00_Af7GYR_N609luGvqaIrVIo7gNl5Teatx1Ncn10LiQ8NjMA&oe=6A1583A2)](https://www.facebook.com/MetaforDevelopers)[![Instagram](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425804778_757649995874129_6917476492193301523_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=Q43tMUmFa60Q7kNvwEQ29WL&_nc_oc=AdrqCMMXnZKaY7g_e2Ryh2VQS5eWxsdHc3pJfhAfaLq0pKxjPBYMDs_xcYxdTSx8BSc&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=h_LwF35e70WrwuPpYgx4zw&_nc_ss=7b289&oh=00_Af4zorbetSbdD4yM6AA8bo6Hq3vfCuFoZtJ7MjlYUZdxeg&oe=6A15A5F8)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fmetafordevelopers%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[![X](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/426747931_385023204117867_5811151062540225287_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=5QxHg9KXJlcQ7kNvwGf5sWh&_nc_oc=Adp0eZyoiqD9e8N0jsE_BPwuGyEBJF9FdNP1kV5e7nGOYblernN0YSW6-T0UpyRLNw8&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=h_LwF35e70WrwuPpYgx4zw&_nc_ss=7b289&oh=00_Af7_vGV7Ix3VRx-PDMMfYIFP9m1qMC7Uyl_jnkTUAcEz_Q&oe=6A158C2A)](https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2Fmetafordevs&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[![LinkedIn](https://scontent-gru1-2.xx.fbcdn.net/v/t39.2365-6/467689750_1684384502343829_7561568713040200172_n.svg?_nc_cat=103&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=IVemcCGw2XQQ7kNvwHsrs7b&_nc_oc=AdoZ1z97ahhAAdCrNsa-OKiTqH29dtujNO3kDpmD0BmampdnTCtwjNyVK_p5YRlX4ig&_nc_zt=14&_nc_ht=scontent-gru1-2.xx&_nc_gid=h_LwF35e70WrwuPpYgx4zw&_nc_ss=7b289&oh=00_Af5o_TA4SJ2K83SogB35Rp-rDF1GcFRhRhcthuEvOYTbLw&oe=6A159BBE)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.linkedin.com%2Fshowcase%2Fmeta-for-developers%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[![YouTube](https://scontent-gru2-1.xx.fbcdn.net/v/t39.2365-6/425519002_724756916408357_7491658959807896355_n.svg?_nc_cat=1&ccb=1-7&_nc_sid=aa6a2f&_nc_ohc=v63RBzG2jCcQ7kNvwGZu7Az&_nc_oc=AdpjSrFoVXQqm2jbRJLPbd5ztmqTfrJuvCIh-6YQhZjeqPcEwdu8nfPbaLWLWyrXCUs&_nc_zt=14&_nc_ht=scontent-gru2-1.xx&_nc_gid=h_LwF35e70WrwuPpYgx4zw&_nc_ss=7b289&oh=00_Af7D5lKRKBhB2DwxVKOmSUpToMjcR6OMbKWamEXWrLArhQ&oe=6A1586DF)](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.youtube.com%2FMetaDevelopers%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4) [Tecnologias sociais](/social-technologies/)
+
+* * *
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[Blog](/blog/)[Casos de sucesso](/success-stories/)
+
+* * *
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)[Ferramenta de bug](/support/bugs/)[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)[Relatar um incidente](/incident/report/)
+
+* * *
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)[Termos da plataforma](/terms/dfc_platform_terms/)[Políticas do Desenvolvedor](/devpolicy/)[Política de Privacidade](https://www.facebook.com/about/privacy)[Cookies](https://www.facebook.com/help/cookies)
+
+* * *
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)[Carreiras](https://www.facebook.com/careers)
+
+* * *
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Desenvolva com a Meta
+
+[IA](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fai%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Meta Horizon](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Tecnologias sociais](/social-technologies/)
+
+Notícias
+
+[Meta for Developers](https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Blog](/blog/)
+
+[Casos de sucesso](/success-stories/)
+
+Suporte
+
+[Suporte ao desenvolvedor](/support/)
+
+[Ferramenta de bug](/support/bugs/)
+
+[Status da plataforma](https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Fórum da Comunidade de Desenvolvedores](https://www.facebook.com/groups/fbdevelopers/)
+
+[Relatar um incidente](/incident/report/)
+
+Quem somos
+
+[Sobre](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUD6cURPwkBAYOMB7iWtGyacWa4qD6OrQhG8a0SceO6a7qiXqp3UfntTm7HRuZofpkcqLvlwuHWBfWo2RZyo50Xz-VkvSaT0b_qUYvmYOANvAApPY7wD1Bc7z9N2DCEeNuzck6CHs6FJ2h52xszEkCWIxu4)
+
+[Carreiras](https://www.facebook.com/careers)
+
+Termos e políticas
+
+[Iniciativas de plataforma responsável](/products/responsible-platform-initiatives/)
+
+[Termos da plataforma](/terms/dfc_platform_terms/)
+
+[Políticas do Desenvolvedor](/devpolicy/)
+
+[Política de Privacidade](https://www.facebook.com/about/privacy)
+
+[Cookies](https://www.facebook.com/help/cookies)
+
+Português (Brasil)
