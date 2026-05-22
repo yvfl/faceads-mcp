@@ -10,7 +10,10 @@
   "files": [
     "dist",
     "docs",
-    "README.md"
+    "README.md",
+    "ANDROMEDA.md",
+    "PLAYBOOK.md",
+    "SKILL.md"
   ],
   "scripts": {
     "build": "tsc",

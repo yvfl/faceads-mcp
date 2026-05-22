@@ -6,7 +6,7 @@ MCP Server para Facebook Marketing API - Documentação e Execução.
 
 Este MCP (Model Context Protocol) permite que IAs:
 
-1. **Consultem documentação** da Facebook Marketing API (713+ arquivos)
+1. **Consultem documentação** da Facebook Marketing API (656 arquivos)
 2. **Executem operações** na plataforma Meta Ads (campanhas, insights, audiências)
 
 ## Instalação
@@ -92,6 +92,12 @@ Não é necessário configurar um `account_id` padrão — ele é passado explic
 
 #### Criativos
 - `list_creatives`, `get_creative`, `create_creative`
+- `preview_creative` - Gera preview do criativo em diferentes posicionamentos
+
+#### Assets (Mídia)
+- `upload_image` - Upload de imagem para a conta de anúncios
+- `upload_video` - Upload de vídeo (processamento assíncrono)
+- `get_video_status` - Status de processamento do vídeo
 
 #### Insights e Atribuição
 - `get_account_insights`, `get_campaign_insights`, `get_adset_insights`, `get_ad_insights`
@@ -102,13 +108,27 @@ Não é necessário configurar um `account_id` padrão — ele é passado explic
 #### Audiências
 - `list_custom_audiences`, `create_custom_audience`, `get_reach_estimate`
 
+#### Value Rules (Meta Andromeda)
+- `create_value_rule_set`, `list_value_rule_sets`, `get_value_rule_set`
+- `update_value_rule_set`, `delete_value_rule_set`
+
+#### Budget Schedule
+- `create_budget_schedule`, `get_budget_schedules`
+- `update_budget_schedule`, `delete_budget_schedule`
+
+#### Ad Labels
+- `create_ad_label`, `list_ad_labels`
+
+#### Tracking & Qualidade
+- `get_dataset_quality` - Qualidade do dataset de eventos (CAPI)
+
 #### API Customizada
 - `execute_api` - Chamadas customizadas para endpoints sem tool específica
 
-#### Contexto
+#### Contexto e Guias
 - `get_skill` - Retorna conteúdo do SKILL.md (guia do gestor de tráfego)
 - `get_playbook` - Retorna conteúdo do PLAYBOOK.md (regras de otimização)
-- `get_andromeda` - **NOVO** - Retorna conteúdo do ANDROMEDA.md (guia Meta Andromeda)
+- `get_andromeda` - Retorna conteúdo do ANDROMEDA.md (guia Meta Andromeda)
 
 ### Prompts Pré-configurados
 
@@ -227,7 +247,7 @@ npm run discover        # Descobrir URLs
 │       ├── config.ts     # Configuração
 │       ├── fileLoader.ts # Carregamento de arquivos
 │       └── search.ts     # Sistema de busca
-├── docs/                 # 713+ arquivos de documentação
+├── docs/                 # 656 arquivos de documentação
 ├── scripts/              # Scripts de scraping
 ├── SKILL.md              # Skill para ClawdBots
 ├── ANDROMEDA.md           # Guia oficial Meta Andromeda (estratégia + técnico)
@@ -236,7 +256,7 @@ npm run discover        # Descobrir URLs
 
 ## Documentação Incluída
 
-A pasta `docs/` contém 713+ arquivos de documentação:
+A pasta `docs/` contém 656 arquivos de documentação:
 
 - **insights/** - API de Insights e métricas
 - **audiences/** - Audiências e targeting
@@ -250,8 +270,8 @@ A pasta `docs/` contém 713+ arquivos de documentação:
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `SKILL.md` | Skill para ClawdBots - instruções para usar o MCP como gestor de tráfego |
-| `ANDROMEDA.md` | Guia oficial Meta Andromeda - estratégia + referências técnicas da API |
+| `SKILL.md` | Instruções de skill para agentes IA usarem o MCP como gestor de tráfego |
+| `ANDROMEDA.md` | Guia oficial Meta Andromeda — estratégia + referências técnicas da API |
 | `PLAYBOOK.md` | Regras de negócio, thresholds, fluxos de diagnóstico e otimização |
 
 ## Licença
