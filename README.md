@@ -145,13 +145,20 @@ Não é necessário configurar um `account_id` padrão — ele é passado explic
 
 ### Resources
 
-Documentação disponível via URI scheme:
+Documentação e guias curados acessíveis via URI scheme:
 
 ```
-fb-marketing-docs://docs/{path}
+fb-marketing-docs://docs/{path}      # Docs scrapados de developers.facebook.com
+fb-marketing-docs://guides/{slug}    # Guias curados (skill, playbook, andromeda)
 ```
 
-Exemplo: `fb-marketing-docs://docs/insights/error-codes.md`
+Exemplos:
+- `fb-marketing-docs://docs/reference/ad-account/insights.md`
+- `fb-marketing-docs://guides/skill`
+- `fb-marketing-docs://guides/playbook`
+- `fb-marketing-docs://guides/andromeda`
+
+> Os guias também podem ser obtidos via tools `get_skill`, `get_playbook`, `get_andromeda` — preferir os Resources quando o cliente MCP suportar.
 
 ## Uso
 
