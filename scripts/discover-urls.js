@@ -6,16 +6,27 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const ENTRYPOINT = 'https://developers.facebook.com/docs/marketing-api';
-const URL_PATTERN = /^\/docs\/marketing-api/;
+const ENTRYPOINT = 'https://developers.facebook.com/documentation/ads-commerce/marketing-api';
+const URL_PATTERN = /^\/documentation\/ads-commerce\/marketing-api/;
 const MAX_DEPTH = 3;
-const DELAY_MS = 1000; // Delay entre requisições
+const DELAY_MS = 400;
+const NAV_TIMEOUT_MS = 25000;
+const PAGE_RECYCLE_EVERY = 75; // recria a Page periodicamente p/ evitar leaks/detached frames
+const PROGRESS_FLUSH_EVERY = 25; // salva JSON parcial e flusha log a cada N visitas
+const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+const OUTPUT_PATH = path.join(__dirname, '..', 'discovered-urls.json');
+const ERRORS_PATH = path.join(__dirname, '..', 'discover-errors.json');
+
+function log(msg) {
+  process.stdout.write(msg + '\n');
+}
 
 // Função para extrair links da página atual
 async function extractLinks(page) {
   return page.evaluate((patternSource) => {
     const pattern = new RegExp(patternSource);
-    const links = Array.from(document.querySelectorAll('a[href^="/docs/marketing-api"]'));
+    const links = Array.from(document.querySelectorAll('a[href^="/documentation/ads-commerce/marketing-api"]'));
     return links.map(a => {
       const href = a.getAttribute('href');
       const cleanPath = href.split('#')[0].split('?')[0]; // Remove anchors e query
@@ -28,50 +39,76 @@ async function extractLinks(page) {
   }, URL_PATTERN.source);
 }
 
-// BFS com controle de profundidade
-async function discoverUrls() {
-  console.log('🚀 Iniciando descoberta de URLs...');
-  console.log(`📍 Entrypoint: ${ENTRYPOINT}`);
-  console.log(`📊 Profundidade máxima: ${MAX_DEPTH}`);
-  console.log('');
+async function newConfiguredPage(browser) {
+  const page = await browser.newPage();
+  await page.setUserAgent(USER_AGENT);
+  await page.setViewport({ width: 1920, height: 1080 });
+  // Bloqueia recursos pesados — só precisamos do HTML para extrair <a>
+  await page.setRequestInterception(true);
+  page.on('request', (req) => {
+    const type = req.resourceType();
+    if (type === 'image' || type === 'media' || type === 'font' || type === 'stylesheet') {
+      req.abort();
+    } else {
+      req.continue();
+    }
+  });
+  return page;
+}
 
-  const browser = await puppeteer.launch({ 
+function flushProgress(allLinks, errors) {
+  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(Array.from(allLinks.values()), null, 2));
+  if (errors.length > 0) {
+    fs.writeFileSync(ERRORS_PATH, JSON.stringify(errors, null, 2));
+  }
+}
+
+async function discoverUrls() {
+  log('🚀 Iniciando descoberta de URLs...');
+  log(`📍 Entrypoint: ${ENTRYPOINT}`);
+  log(`📊 Profundidade máxima: ${MAX_DEPTH}`);
+  log('');
+
+  const browser = await puppeteer.launch({
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
-  const page = await browser.newPage();
-  
-  // Configurar user agent
-  await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
-  await page.setViewport({ width: 1920, height: 1080 });
+  let page = await newConfiguredPage(browser);
 
   const visited = new Set();
-  const allLinks = new Map(); // path -> {name, path, link}
+  const allLinks = new Map();
   const errors = [];
   const queue = [{ url: ENTRYPOINT, depth: 0 }];
 
   let processedCount = 0;
+  let sincePageRecycle = 0;
 
   while (queue.length > 0) {
     const { url, depth } = queue.shift();
-    
-    // Normalizar URL para evitar duplicados
     const normalizedUrl = url.split('#')[0].split('?')[0];
-    
+
     if (visited.has(normalizedUrl) || depth > MAX_DEPTH) continue;
     visited.add(normalizedUrl);
 
+    processedCount++;
+    sincePageRecycle++;
+
+    // Recicla a Page periodicamente — evita acúmulo de listeners/frames detached
+    if (sincePageRecycle >= PAGE_RECYCLE_EVERY) {
+      try { await page.close(); } catch {}
+      page = await newConfiguredPage(browser);
+      sincePageRecycle = 0;
+      log(`    🔄 Page reciclada após ${PAGE_RECYCLE_EVERY} navegações`);
+    }
+
     try {
-      processedCount++;
-      console.log(`[${processedCount}] [Depth ${depth}] Navegando: ${normalizedUrl}`);
-      
-      await page.goto(normalizedUrl, { 
-        waitUntil: 'networkidle2', 
-        timeout: 30000 
+      log(`[${processedCount}] [Depth ${depth}] Navegando: ${normalizedUrl}`);
+
+      await page.goto(normalizedUrl, {
+        waitUntil: 'domcontentloaded',
+        timeout: NAV_TIMEOUT_MS
       });
-      
-      // Aguarda um pouco para JS carregar completamente
-      await new Promise(resolve => setTimeout(resolve, DELAY_MS));
+      await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
 
       const links = await extractLinks(page);
       let newLinksCount = 0;
@@ -80,29 +117,39 @@ async function discoverUrls() {
         if (!allLinks.has(link.path)) {
           allLinks.set(link.path, link);
           newLinksCount++;
-          
-          // Adiciona à queue se ainda não atingiu profundidade máxima
           if (depth < MAX_DEPTH && !visited.has(link.link)) {
             queue.push({ url: link.link, depth: depth + 1 });
           }
         }
       }
 
-      console.log(`    ↳ Encontrados: ${links.length} links, Novos: ${newLinksCount}, Total único: ${allLinks.size}, Queue: ${queue.length}`);
-
+      log(`    ↳ Encontrados: ${links.length} links, Novos: ${newLinksCount}, Total único: ${allLinks.size}, Queue: ${queue.length}`);
     } catch (error) {
-      console.error(`    ❌ Erro: ${error.message}`);
+      log(`    ❌ Erro: ${error.message}`);
       errors.push({ url: normalizedUrl, error: error.message });
+
+      // detached frame / target closed → recria a Page e segue
+      if (/detached|Target closed|Session closed/i.test(error.message)) {
+        try { await page.close(); } catch {}
+        page = await newConfiguredPage(browser);
+        sincePageRecycle = 0;
+        log('    🔄 Page recriada após erro de frame detached');
+      }
+    }
+
+    if (processedCount % PROGRESS_FLUSH_EVERY === 0) {
+      flushProgress(allLinks, errors);
     }
   }
 
+  flushProgress(allLinks, errors);
   await browser.close();
 
-  console.log('');
-  console.log('✅ Descoberta finalizada!');
-  console.log(`📊 Páginas visitadas: ${visited.size}`);
-  console.log(`🔗 URLs únicas descobertas: ${allLinks.size}`);
-  console.log(`❌ Erros: ${errors.length}`);
+  log('');
+  log('✅ Descoberta finalizada!');
+  log(`📊 Páginas visitadas: ${visited.size}`);
+  log(`🔗 URLs únicas descobertas: ${allLinks.size}`);
+  log(`❌ Erros: ${errors.length}`);
 
   return {
     links: Array.from(allLinks.values()),
@@ -120,7 +167,7 @@ function compareWithBaseline(discovered) {
   const baselinePath = path.join(__dirname, '..', 'extracted-links.json');
   
   if (!fs.existsSync(baselinePath)) {
-    console.log('⚠️  Baseline (extracted-links.json) não encontrado. Pulando comparação.');
+    log('⚠️  Baseline (extracted-links.json) não encontrado. Pulando comparação.');
     return;
   }
 
@@ -131,52 +178,45 @@ function compareWithBaseline(discovered) {
   const missing = [...baselinePaths].filter(p => !discoveredPaths.has(p));
   const newUrls = [...discoveredPaths].filter(p => !baselinePaths.has(p));
 
-  console.log('');
-  console.log('📊 Comparação com baseline:');
-  console.log(`   Baseline: ${baselinePaths.size} URLs`);
-  console.log(`   Descobertas: ${discoveredPaths.size} URLs`);
-  console.log(`   Faltando no descoberto: ${missing.length}`);
-  console.log(`   Novas (não no baseline): ${newUrls.length}`);
+  log('');
+  log('📊 Comparação com baseline:');
+  log(`   Baseline: ${baselinePaths.size} URLs`);
+  log(`   Descobertas: ${discoveredPaths.size} URLs`);
+  log(`   Faltando no descoberto: ${missing.length}`);
+  log(`   Novas (não no baseline): ${newUrls.length}`);
 
   if (missing.length > 0 && missing.length <= 20) {
-    console.log('');
-    console.log('   URLs faltando:');
+    log('');
+    log('   URLs faltando:');
     missing.slice(0, 20).forEach(p => console.log(`     - ${p}`));
   }
 
   if (newUrls.length > 0 && newUrls.length <= 20) {
-    console.log('');
-    console.log('   URLs novas:');
+    log('');
+    log('   URLs novas:');
     newUrls.slice(0, 20).forEach(p => console.log(`     - ${p}`));
   }
 
   return { missing, newUrls };
 }
 
-// Main
 async function main() {
   const startTime = Date.now();
-  
-  const result = await discoverUrls();
-  
-  // Salvar URLs descobertas
-  const outputPath = path.join(__dirname, '..', 'discovered-urls.json');
-  fs.writeFileSync(outputPath, JSON.stringify(result.links, null, 2));
-  console.log(`💾 Salvo em: ${outputPath}`);
 
-  // Salvar erros se houver
+  const result = await discoverUrls();
+  log(`💾 Salvo em: ${OUTPUT_PATH}`);
   if (result.errors.length > 0) {
-    const errorsPath = path.join(__dirname, '..', 'discover-errors.json');
-    fs.writeFileSync(errorsPath, JSON.stringify(result.errors, null, 2));
-    console.log(`💾 Erros salvos em: ${errorsPath}`);
+    log(`💾 Erros salvos em: ${ERRORS_PATH}`);
   }
 
-  // Comparar com baseline
   compareWithBaseline(result.links);
 
   const elapsed = ((Date.now() - startTime) / 1000 / 60).toFixed(2);
-  console.log('');
-  console.log(`⏱️  Tempo total: ${elapsed} minutos`);
+  log('');
+  log(`⏱️  Tempo total: ${elapsed} minutos`);
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  log(`💥 Erro fatal: ${err.stack || err.message || err}`);
+  process.exit(1);
+});
