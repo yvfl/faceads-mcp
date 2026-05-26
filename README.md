@@ -93,6 +93,12 @@ Não é necessário configurar um `account_id` padrão — ele é passado explic
 #### Criativos
 - `list_creatives`, `get_creative`, `create_creative`
 - `preview_creative` - Gera preview do criativo em diferentes posicionamentos
+- `create_creative` aceita `creative_features_spec` para habilitar Advantage+ Creative / GenAI features (image_uncrop, text_generation, image_background_gen, etc.)
+
+#### Ads em formatos especiais
+- `create_threads_ad_set` - Wrapper de adset com placements de Threads configurados (instagram/stream + threads/threads_stream)
+- `create_click_to_message_ad_set` - Wrapper de adset para Click-to-WhatsApp / Click-to-Messenger / Click-to-Instagram-Direct
+- `create_partnership_ad_creative` - Criativo de Partnership Ad nos modos boost (FB ou IG) ou novo criativo com branded content
 
 #### Assets (Mídia)
 - `upload_image` - Upload de imagem para a conta de anúncios
