@@ -927,17 +927,25 @@ Exemplo correto: key 460 = São Paulo, BR
         platform_customizations: { type: 'object', description: 'Customizações por plataforma (imagem diferente para Instagram vs Facebook)' },
         creative_features_spec: {
           type: 'object',
-          description: 'Advantage+ Creative features. Cada feature aceita {"enroll_status": "OPT_IN"/"OPT_OUT"}.',
+          description: 'Advantage+ Creative / GenAI features. Cada feature aceita {"enroll_status": "OPT_IN" | "OPT_OUT"}. Internamente é envelopado em degrees_of_freedom_spec.creative_features_spec antes de chegar à API.',
           properties: {
-            image_touchups: { type: 'object', description: 'Auto crop/expand' },
-            image_background_gen: { type: 'object', description: 'Backgrounds IA' },
-            image_templates: { type: 'object', description: 'Overlays texto IA' },
-            text_optimizations: { type: 'object', description: 'Texto dinâmico' },
-            enhance_cta: { type: 'object', description: 'CTA aprimorado' },
-            image_uncrop: { type: 'object', description: 'Expansão imagem IA' },
-            video_auto_crop: { type: 'object', description: 'Vídeo auto crop' },
+            adapt_to_placement: { type: 'object', description: 'Auto-ajusta imagem aos placements (4:5, 9:16)' },
+            add_text_overlay: { type: 'object', description: 'Adiciona overlays de catálogo (dinâmico)' },
+            creative_stickers: { type: 'object', description: 'CTA stickers gerados por IA' },
+            description_automation: { type: 'object', description: 'Seleção dinâmica de descrição' },
+            enhance_cta: { type: 'object', description: 'Alinhar frases ao CTA (com customizations.text_extraction.enroll_status opcional)' },
+            image_background_gen: { type: 'object', description: 'Backgrounds gerados por IA para produtos' },
+            image_brightness_and_contrast: { type: 'object', description: 'Auto-ajuste de brilho/contraste' },
+            image_templates: { type: 'object', description: 'Overlays de texto por IA (incompatível com vídeo)' },
+            image_text_translation: { type: 'object', description: 'Traduz texto dentro de imagens' },
+            image_touchups: { type: 'object', description: 'Auto crop/expand para placements (apenas imagens)' },
+            image_uncrop: { type: 'object', description: 'Expansão de imagem por IA para mais placements' },
             media_type_automation: { type: 'object', description: 'Mídia dinâmica' },
-            description_automation: { type: 'object', description: 'Descrições dinâmicas' },
+            text_generation: { type: 'object', description: 'Geração de variações de texto por IA' },
+            text_optimizations: { type: 'object', description: 'Texto dinâmico (legado, prefira text_generation)' },
+            text_translation: { type: 'object', description: 'Auto-traduz texto entre idiomas' },
+            translate_voiceover: { type: 'object', description: 'Tradução de voiceover por IA (apenas vídeo, EN→ES)' },
+            video_auto_crop: { type: 'object', description: 'Auto crop/expand de vídeo para placements' },
           },
         },
       },
@@ -1831,6 +1839,126 @@ Use esta tool quando o contexto envolver estratégia de campanhas no era Androme
       required: [],
     },
   },
+
+  // ==================== THREADS / MESSAGING / PARTNERSHIP HELPERS ====================
+  {
+    name: 'create_threads_ad_set',
+    description: `Cria um ad set já configurado para Threads (placements e plataformas corretos).
+
+Wrapper sobre create_adset que injeta:
+- publisher_platforms = ["instagram", "threads"]
+- instagram_positions = ["stream"]
+- threads_positions = ["threads_stream"]
+
+Os demais parâmetros (campaign_id, budget, optimization_goal, billing_event, targeting extra) seguem o mesmo formato do create_adset normal. Use create_creative depois passando instagram_user_id + threads_user_id no object_story_spec para gerar o criativo.
+
+Refs: docs/ad-creative/threads-ads.md, docs/ad-creative/threads-ads/creation.md`,
+    inputSchema: {
+      type: 'object' as const,
+      properties: {
+        account_id: { type: 'string', description: 'Ad account ID (act_...).' },
+        campaign_id: { type: 'string', description: 'ID da campanha pai.' },
+        name: { type: 'string', description: 'Nome do ad set.' },
+        daily_budget: { type: 'integer', description: 'Orçamento diário em centavos. Use isso OU lifetime_budget.' },
+        lifetime_budget: { type: 'integer', description: 'Orçamento total em centavos.' },
+        optimization_goal: { type: 'string', description: 'Ex: LINK_CLICKS, OFFSITE_CONVERSIONS, REACH.' },
+        billing_event: { type: 'string', description: 'IMPRESSIONS, LINK_CLICKS, etc.' },
+        bid_strategy: { type: 'string', description: 'LOWEST_COST_WITHOUT_CAP, LOWEST_COST_WITH_BID_CAP, COST_CAP.' },
+        start_time: { type: 'string', description: 'ISO 8601.' },
+        end_time: { type: 'string', description: 'ISO 8601.' },
+        status: { type: 'string', description: 'ACTIVE | PAUSED. Default: PAUSED.' },
+        targeting: {
+          type: 'object',
+          description: 'Targeting extra (geo, age, interests). Placements de Threads são injetados automaticamente — não precisa setar publisher_platforms/threads_positions aqui.',
+        },
+        promoted_object: { type: 'object', description: 'Objeto promovido (pixel_id + custom_event_type, app_id, etc).' },
+      },
+      required: ['account_id', 'campaign_id', 'name', 'optimization_goal', 'billing_event'],
+    },
+  },
+  {
+    name: 'create_click_to_message_ad_set',
+    description: `Cria um ad set para Click-to-Message ads (WhatsApp, Messenger ou Instagram Direct).
+
+Wrapper sobre create_adset que injeta destination_type e promoted_object adequados para o destino escolhido. O criativo precisa ser criado em seguida via create_creative com call_to_action apropriado (ex: type=WHATSAPP_MESSAGE, MESSAGE_PAGE, INSTAGRAM_MESSAGE).
+
+Refs: docs/ad-creative/messaging-ads.md, docs/ad-creative/messaging-ads/click-to-whatsapp.md`,
+    inputSchema: {
+      type: 'object' as const,
+      properties: {
+        account_id: { type: 'string', description: 'Ad account ID (act_...).' },
+        campaign_id: { type: 'string', description: 'ID da campanha pai.' },
+        name: { type: 'string', description: 'Nome do ad set.' },
+        destination: {
+          type: 'string',
+          enum: ['WHATSAPP', 'MESSENGER', 'INSTAGRAM_DIRECT'],
+          description: 'Destino da conversa.',
+        },
+        page_id: { type: 'string', description: 'ID da Facebook Page (obrigatório para todos os destinos).' },
+        whatsapp_phone_number: { type: 'string', description: 'Número WhatsApp formato E.164 (apenas se destination=WHATSAPP).' },
+        daily_budget: { type: 'integer', description: 'Orçamento diário em centavos.' },
+        lifetime_budget: { type: 'integer', description: 'Orçamento total em centavos.' },
+        optimization_goal: {
+          type: 'string',
+          description: 'CONVERSATIONS (recomendado), OFFSITE_CONVERSIONS, LINK_CLICKS, IMPRESSIONS, REACH.',
+        },
+        billing_event: { type: 'string', description: 'IMPRESSIONS, LINK_CLICKS.' },
+        start_time: { type: 'string', description: 'ISO 8601.' },
+        end_time: { type: 'string', description: 'ISO 8601.' },
+        status: { type: 'string', description: 'ACTIVE | PAUSED. Default: PAUSED.' },
+        targeting: { type: 'object', description: 'Targeting (geo, age, interests).' },
+      },
+      required: ['account_id', 'campaign_id', 'name', 'destination', 'page_id', 'optimization_goal', 'billing_event'],
+    },
+  },
+  {
+    name: 'create_partnership_ad_creative',
+    description: `Cria um criativo de Partnership Ad — modo "boost de post existente" ou "novo criativo".
+
+**Modo boost_existing_post (Instagram):**
+- object_id = Brand Page ID (Facebook)
+- source_instagram_media_id = IG media ID do criador
+- instagram_boost_post_access_token = partnership ad code do criador
+
+**Modo boost_existing_fb_post:**
+- object_id = Brand Page ID
+- facebook_boost_post_access_token = partnership ad code (Facebook)
+
+**Modo use_new_creative:**
+- object_story_spec + facebook_branded_content.sponsor_page_id + instagram_branded_content.sponsor_id
+
+Refs: docs/ad-creative/partnership-ads/ads-creation.md`,
+    inputSchema: {
+      type: 'object' as const,
+      properties: {
+        account_id: { type: 'string', description: 'Ad account ID (act_...).' },
+        name: { type: 'string', description: 'Nome do criativo.' },
+        mode: {
+          type: 'string',
+          enum: ['boost_existing_post', 'boost_existing_fb_post', 'use_new_creative'],
+          description: 'Modo de criação do partnership ad.',
+        },
+        object_id: { type: 'string', description: 'Brand Page ID (Facebook). Obrigatório nos modos de boost.' },
+        source_instagram_media_id: { type: 'string', description: 'IG media ID. Obrigatório em boost_existing_post.' },
+        instagram_boost_post_access_token: { type: 'string', description: 'Partnership ad code do criador (Instagram).' },
+        facebook_boost_post_access_token: { type: 'string', description: 'Partnership ad code do criador (Facebook).' },
+        object_story_spec: { type: 'object', description: 'Especificação do criativo (modo use_new_creative).' },
+        facebook_branded_content: {
+          type: 'object',
+          description: 'Ex: {"sponsor_page_id": "<ADVERTISER_FB_ID>"}. Modo use_new_creative.',
+        },
+        instagram_branded_content: {
+          type: 'object',
+          description: 'Ex: {"sponsor_id": "<ADVERTISER_IG_ID>"}. Modo use_new_creative.',
+        },
+        creative_features_spec: {
+          type: 'object',
+          description: 'Advantage+ Creative features (mesmo schema de create_creative). Envelopado em degrees_of_freedom_spec.',
+        },
+      },
+      required: ['account_id', 'name', 'mode'],
+    },
+  },
 ];
 
 /**
@@ -2226,6 +2354,16 @@ export async function handleApiTool(
         if (!validation.success) return formatValidationError(validation.error);
         return await handleDeleteBudgetSchedule(client, validation.data);
       }
+
+      // ==================== THREADS / MESSAGING / PARTNERSHIP HELPERS ====================
+      case 'create_threads_ad_set':
+        return await handleCreateThreadsAdSet(client, args as CreateThreadsAdSetArgs);
+
+      case 'create_click_to_message_ad_set':
+        return await handleCreateClickToMessageAdSet(client, args as CreateClickToMessageAdSetArgs);
+
+      case 'create_partnership_ad_creative':
+        return await handleCreatePartnershipAdCreative(client, args as CreatePartnershipAdCreativeArgs);
 
       default:
         return {
@@ -3041,7 +3179,9 @@ async function handleCreateCreative(
     name: args.name,
     object_story_spec: args.object_story_spec,
     object_story_id: args.object_story_id,
-    creative_features_spec: args.creative_features_spec,
+    degrees_of_freedom_spec: args.creative_features_spec
+      ? { creative_features_spec: args.creative_features_spec }
+      : undefined,
     asset_feed_spec: args.asset_feed_spec,
     image_hash: args.image_hash,
     image_url: args.image_url,
@@ -4591,6 +4731,228 @@ async function handleGetAndromeda(): Promise<{
       isError: true,
     };
   }
+}
+
+// ==================== THREADS / MESSAGING / PARTNERSHIP HANDLERS ====================
+
+type CreateThreadsAdSetArgs = {
+  account_id: string;
+  campaign_id: string;
+  name: string;
+  daily_budget?: number;
+  lifetime_budget?: number;
+  optimization_goal: string;
+  billing_event: string;
+  bid_strategy?: string;
+  start_time?: string;
+  end_time?: string;
+  status?: string;
+  targeting?: Record<string, unknown>;
+  promoted_object?: Record<string, unknown>;
+};
+
+async function handleCreateThreadsAdSet(
+  client: MetaClient,
+  args: CreateThreadsAdSetArgs
+): Promise<{ content: Array<{ type: 'text'; text: string }> }> {
+  const accountId = normalizeAccountId(args.account_id);
+  const userTargeting = args.targeting ?? {};
+
+  const targeting = {
+    ...userTargeting,
+    publisher_platforms: ['instagram', 'threads'],
+    instagram_positions: ['stream'],
+    threads_positions: ['threads_stream'],
+  };
+
+  const result = await client.createAdSet(accountId, {
+    name: args.name,
+    campaign_id: args.campaign_id,
+    optimization_goal: args.optimization_goal,
+    billing_event: args.billing_event,
+    bid_strategy: args.bid_strategy,
+    daily_budget: args.daily_budget,
+    lifetime_budget: args.lifetime_budget,
+    start_time: args.start_time,
+    end_time: args.end_time,
+    status: args.status ?? 'PAUSED',
+    targeting,
+    promoted_object: args.promoted_object as never,
+  });
+
+  return {
+    content: [
+      {
+        type: 'text',
+        text: `# Threads Ad Set criado\n\n**ID:** ${result.id}\n**Nome:** ${args.name}\n**Placements:** instagram/stream + threads/threads_stream\n**Status:** ${args.status ?? 'PAUSED'}\n\n**Próximo passo:** criar criativo com create_creative (passe instagram_user_id e threads_user_id no object_story_spec) e depois create_ad.`,
+      },
+    ],
+  };
+}
+
+type CreateClickToMessageAdSetArgs = {
+  account_id: string;
+  campaign_id: string;
+  name: string;
+  destination: 'WHATSAPP' | 'MESSENGER' | 'INSTAGRAM_DIRECT';
+  page_id: string;
+  whatsapp_phone_number?: string;
+  daily_budget?: number;
+  lifetime_budget?: number;
+  optimization_goal: string;
+  billing_event: string;
+  start_time?: string;
+  end_time?: string;
+  status?: string;
+  targeting?: Record<string, unknown>;
+};
+
+async function handleCreateClickToMessageAdSet(
+  client: MetaClient,
+  args: CreateClickToMessageAdSetArgs
+): Promise<{ content: Array<{ type: 'text'; text: string }> }> {
+  if (args.destination === 'WHATSAPP' && !args.whatsapp_phone_number) {
+    return {
+      content: [
+        {
+          type: 'text',
+          text: '# Erro de Validação\n\n`whatsapp_phone_number` é obrigatório quando `destination = WHATSAPP`.',
+        },
+      ],
+    };
+  }
+
+  const accountId = normalizeAccountId(args.account_id);
+
+  const promotedObject: { page_id: string; whatsapp_phone_number?: string } = {
+    page_id: args.page_id,
+  };
+  if (args.destination === 'WHATSAPP' && args.whatsapp_phone_number) {
+    promotedObject.whatsapp_phone_number = args.whatsapp_phone_number;
+  }
+
+  const result = await client.createAdSet(accountId, {
+    name: args.name,
+    campaign_id: args.campaign_id,
+    optimization_goal: args.optimization_goal,
+    billing_event: args.billing_event,
+    daily_budget: args.daily_budget,
+    lifetime_budget: args.lifetime_budget,
+    start_time: args.start_time,
+    end_time: args.end_time,
+    status: args.status ?? 'PAUSED',
+    targeting: args.targeting ?? { geo_locations: { countries: ['BR'] } },
+    destination_type: args.destination,
+    promoted_object: promotedObject as never,
+  });
+
+  const ctaHint =
+    args.destination === 'WHATSAPP'
+      ? 'WHATSAPP_MESSAGE'
+      : args.destination === 'MESSENGER'
+        ? 'MESSAGE_PAGE'
+        : 'INSTAGRAM_MESSAGE';
+
+  return {
+    content: [
+      {
+        type: 'text',
+        text: `# Click-to-Message Ad Set criado\n\n**ID:** ${result.id}\n**Destino:** ${args.destination}\n**Page ID:** ${args.page_id}${args.whatsapp_phone_number ? `\n**WhatsApp:** ${args.whatsapp_phone_number}` : ''}\n**Status:** ${args.status ?? 'PAUSED'}\n\n**Próximo passo:** create_creative com call_to_action.type = \`${ctaHint}\` (ou similar) e depois create_ad.`,
+      },
+    ],
+  };
+}
+
+type CreatePartnershipAdCreativeArgs = {
+  account_id: string;
+  name: string;
+  mode: 'boost_existing_post' | 'boost_existing_fb_post' | 'use_new_creative';
+  object_id?: string;
+  source_instagram_media_id?: string;
+  instagram_boost_post_access_token?: string;
+  facebook_boost_post_access_token?: string;
+  object_story_spec?: Record<string, unknown>;
+  facebook_branded_content?: Record<string, unknown>;
+  instagram_branded_content?: Record<string, unknown>;
+  creative_features_spec?: Record<string, unknown>;
+};
+
+async function handleCreatePartnershipAdCreative(
+  client: MetaClient,
+  args: CreatePartnershipAdCreativeArgs
+): Promise<{ content: Array<{ type: 'text'; text: string }> }> {
+  // Validações específicas por modo
+  if (args.mode === 'boost_existing_post') {
+    if (!args.object_id || !args.source_instagram_media_id) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: '# Erro de Validação\n\nNo modo `boost_existing_post`: `object_id` (Brand Page ID) e `source_instagram_media_id` são obrigatórios.',
+          },
+        ],
+      };
+    }
+  } else if (args.mode === 'boost_existing_fb_post') {
+    if (!args.object_id || !args.facebook_boost_post_access_token) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: '# Erro de Validação\n\nNo modo `boost_existing_fb_post`: `object_id` e `facebook_boost_post_access_token` são obrigatórios.',
+          },
+        ],
+      };
+    }
+  } else if (args.mode === 'use_new_creative') {
+    if (!args.object_story_spec) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: '# Erro de Validação\n\nNo modo `use_new_creative`: `object_story_spec` é obrigatório.',
+          },
+        ],
+      };
+    }
+  }
+
+  const accountId = normalizeAccountId(args.account_id);
+
+  const params: Record<string, unknown> = { name: args.name };
+
+  if (args.mode === 'boost_existing_post') {
+    params.object_id = args.object_id;
+    params.source_instagram_media_id = args.source_instagram_media_id;
+    if (args.instagram_boost_post_access_token) {
+      params.instagram_boost_post_access_token = args.instagram_boost_post_access_token;
+    }
+    if (args.facebook_branded_content) params.facebook_branded_content = args.facebook_branded_content;
+    if (args.instagram_branded_content) params.instagram_branded_content = args.instagram_branded_content;
+  } else if (args.mode === 'boost_existing_fb_post') {
+    params.object_id = args.object_id;
+    params.facebook_boost_post_access_token = args.facebook_boost_post_access_token;
+    if (args.facebook_branded_content) params.facebook_branded_content = args.facebook_branded_content;
+  } else {
+    params.object_story_spec = args.object_story_spec;
+    if (args.facebook_branded_content) params.facebook_branded_content = args.facebook_branded_content;
+    if (args.instagram_branded_content) params.instagram_branded_content = args.instagram_branded_content;
+  }
+
+  if (args.creative_features_spec) {
+    params.degrees_of_freedom_spec = { creative_features_spec: args.creative_features_spec };
+  }
+
+  const result = await client.createCreative(accountId, params as Parameters<typeof client.createCreative>[1]);
+
+  return {
+    content: [
+      {
+        type: 'text',
+        text: `# Partnership Ad Creative criado\n\n**ID:** ${result.id}\n**Modo:** ${args.mode}\n**Nome:** ${args.name}\n\n**Próximo passo:** use este creative_id em create_ad para gerar o anúncio.`,
+      },
+    ],
+  };
 }
 
 /**
