@@ -3,8 +3,9 @@
  * Teste de fumaça do MCP em modo stdio.
  *
  * Sobe dist/index.js, fala JSON-RPC pela stdin/stdout e confere que as tools
- * de documentação, os resources e as validações locais respondem. Não precisa
- * de token: nada aqui chama a Graph API.
+ * de documentação, os resources e as validações locais respondem. Roda com um
+ * token falso só para destravar o gate de configuração: nenhuma verificação
+ * daqui chega a fazer request à Graph API.
  *
  * Uso: npm run smoke
  */
@@ -25,8 +26,10 @@ class McpStdioClient {
 
     this.child = spawn(process.execPath, [SERVER_ENTRY], {
       stdio: ['pipe', 'pipe', 'pipe'],
-      // Sem token: as tools de execução ficam indisponíveis de propósito.
-      env: { ...process.env, META_ACCESS_TOKEN: '' },
+      // Token falso: destrava o gate de configuração para exercitar as
+      // validações locais. Nenhuma verificação daqui chega a fazer request —
+      // todas param na validação antes de montar a chamada à Graph API.
+      env: { ...process.env, META_ACCESS_TOKEN: 'smoke-test-nao-e-um-token-real' },
     });
 
     this.child.stdout.on('data', (chunk) => this.onData(chunk));
@@ -192,7 +195,7 @@ async function main() {
         name: 'smoke poll',
         object_story_spec: {
           page_id: '123',
-          video_data: { poll_spec: { question: 'qual?' } },
+          poll_spec: { question: 'qual?' },
         },
       },
     });
