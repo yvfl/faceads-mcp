@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-09-12T17:01:08.490Z",
+  "generatedAt": "2026-09-12T17:54:15.996Z",
   "entrypoint": "https://developers.facebook.com/documentation/ads-commerce/marketing-api",
   "origin": "https://developers.facebook.com",
   "counts": {
     "nav": 644,
-    "baseline": 624,
-    "total": 897
+    "baseline": 630,
+    "total": 645
   },
   "pages": [
     {
@@ -14,13 +14,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api",
       "file": "index.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/access",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/access",
-      "file": "access.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec",
@@ -338,39 +331,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules-examples/change-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules-examples/change-spec",
-      "file": "ad-rules-examples/change-spec.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules-examples/rebalance-budget",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules-examples/rebalance-budget",
-      "file": "ad-rules-examples/rebalance-budget.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/ad-rules/ad-rules-specs",
       "title": "Especificações de regras de anúncios",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/ad-rules-specs",
       "file": "ad-rules/ad-rules-specs.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules/evaluation-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/evaluation-spec",
-      "file": "ad-rules/evaluation-spec.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules/execution-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/execution-spec",
-      "file": "ad-rules/execution-spec.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/ad-rules/guides/advanced-scheduling",
@@ -441,55 +406,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/overview/execution-spec",
       "file": "ad-rules/overview/execution-spec.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules/overview/scheduled-based-rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/overview/scheduled-based-rules",
-      "file": "ad-rules/overview/scheduled-based-rules.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules/scheduled-based-rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/scheduled-based-rules",
-      "file": "ad-rules/scheduled-based-rules.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/ad-rules/trigger-based-rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/trigger-based-rules",
-      "file": "ad-rules/trigger-based-rules.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adcampaign",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcampaign",
-      "file": "adcampaign.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adcreative",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative",
-      "file": "adcreative.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adgroup",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adgroup",
-      "file": "adgroup.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adimage",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adimage",
-      "file": "adimage.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/ads-in-whatsapp-status",
@@ -567,27 +483,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ads-webhooks/with-issues-ad-objects",
       "file": "ads-webhooks/with-issues-ad-objects.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adset",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adset",
-      "file": "adset.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adset/budget-limits",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adset/budget-limits",
-      "file": "adset/budget-limits.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/adset/pacing",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/adset/pacing",
-      "file": "adset/pacing.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/advantage-campaigns",
@@ -730,32 +625,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/advideo",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo",
-      "file": "advideo.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/app-event-api",
       "title": "API de Eventos do App",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/app-event-api",
       "file": "app-event-api.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/asset-customization-rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/asset-customization-rules",
-      "file": "asset-customization-rules.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/asset-feed",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/asset-feed",
-      "file": "asset-feed.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/asyncrequests",
@@ -777,62 +651,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences",
       "file": "audiences.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api",
-      "file": "audiences-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/custom-audience-terms-of-service",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/custom-audience-terms-of-service",
-      "file": "audiences-api/custom-audience-terms-of-service.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/engagement",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/engagement",
-      "file": "audiences-api/engagement.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/mobile-apps",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/mobile-apps",
-      "file": "audiences-api/mobile-apps.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/offline",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/offline",
-      "file": "audiences-api/offline.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/pixel",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/pixel",
-      "file": "audiences-api/pixel.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences-api/websites",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/websites",
-      "file": "audiences-api/websites.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences/guides",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides",
-      "file": "audiences/guides.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/audiences/guides/audience-rules",
@@ -861,13 +679,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/engagement-custom-audiences",
       "file": "audiences/guides/engagement-custom-audiences.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences/guides/enhanced-website-custom-audiences",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/enhanced-website-custom-audiences",
-      "file": "audiences/guides/enhanced-website-custom-audiences.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/audiences/guides/lookalike-audiences",
@@ -917,13 +728,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/overview",
       "file": "audiences/overview.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences/overview/audience-rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/overview/audience-rules",
-      "file": "audiences/overview/audience-rules.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/audiences/reference",
@@ -1001,13 +805,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-description",
       "file": "audiences/reference/targeting-description.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion",
-      "file": "audiences/reference/targeting-expansion.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience",
@@ -1136,13 +933,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/batch-requests/v2.6",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/batch-requests/v2.6",
-      "file": "batch-requests/v2.6.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/best-practices",
       "title": "Boas práticas e recomendações",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices",
@@ -1164,13 +954,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/best-practices/storing_adobjects",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices/storing_adobjects",
-      "file": "best-practices/storing_adobjects.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/bidding",
       "title": "Guias de lances",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding",
@@ -1178,32 +961,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/bidding-and-optimization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization",
-      "file": "bidding-and-optimization.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/bidding-and-optimization/bid-multiplier",
       "title": "Multiplicadores de lances",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/bid-multiplier",
       "file": "bidding-and-optimization/bid-multiplier.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/bidding-and-optimization/billing-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/billing-events",
-      "file": "bidding-and-optimization/billing-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/bidding-and-optimization/campaign-budget-optimization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/campaign-budget-optimization",
-      "file": "bidding-and-optimization/campaign-budget-optimization.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/bidding/guides",
@@ -1227,13 +989,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/bidding/guides/campaign-budget-optimization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/campaign-budget-optimization",
-      "file": "bidding/guides/campaign-budget-optimization.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/bidding/guides/cost-per-action-ads",
       "title": "Anúncios com custo por ação",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/cost-per-action-ads",
@@ -1246,13 +1001,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/optimized-cost-per-mille",
       "file": "bidding/guides/optimized-cost-per-mille.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/bidding/optimized-cost-per-mille",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/optimized-cost-per-mille",
-      "file": "bidding/optimized-cost-per-mille.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/bidding/overview",
@@ -1281,13 +1029,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/budgets",
       "file": "bidding/overview/budgets.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/bidding/overview/budgetsg",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/budgetsg",
-      "file": "bidding/overview/budgetsg.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/bidding/overview/pacing-and-scheduling",
@@ -1323,13 +1064,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/brand-safety-partners",
       "file": "brand-safety-and-suitability/brand-safety-partners.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-allow-lists",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-allow-lists",
-      "file": "brand-safety-and-suitability/content-allow-lists.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/content-block-lists",
@@ -1374,69 +1108,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/business-asset-management/guides/ad-accounts",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/business-asset-management/guides/ad-accounts",
-      "file": "business-asset-management/guides/ad-accounts.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/business-manager-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/business-manager-api",
-      "file": "business-manager-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/businessmanager",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager",
-      "file": "businessmanager.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/businessmanager/assets",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/assets",
-      "file": "businessmanager/assets.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/businessmanager/bestpractice",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/bestpractice",
-      "file": "businessmanager/bestpractice.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/businessmanager/business-to-business",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/business-to-business",
-      "file": "businessmanager/business-to-business.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/businessmanager/systemuser",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/systemuser",
-      "file": "businessmanager/systemuser.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/buying-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/buying-api",
-      "file": "buying-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/buying-api/targeting",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/buying-api/targeting",
-      "file": "buying-api/targeting.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/call-ads",
       "title": "Guias de anúncios com ligação telefônica",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/call-ads",
@@ -1449,279 +1120,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/call-ads/callback-feature",
       "file": "call-ads/callback-feature.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog",
-      "file": "catalog.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog-batch",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-batch",
-      "file": "catalog-batch.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog-setup",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-setup",
-      "file": "catalog-setup.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/best-practices",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/best-practices",
-      "file": "catalog/best-practices.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/get-started",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/get-started",
-      "file": "catalog/get-started.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/get-started/integrate-via-meta-sdk",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/get-started/integrate-via-meta-sdk",
-      "file": "catalog/get-started/integrate-via-meta-sdk.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/getting-started",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/getting-started",
-      "file": "catalog/getting-started.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides",
-      "file": "catalog/guides.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/cat-signals-quality",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/cat-signals-quality",
-      "file": "catalog/guides/cat-signals-quality.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/catalog-item-types",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/catalog-item-types",
-      "file": "catalog/guides/catalog-item-types.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/commerce-merchant-settings-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/commerce-merchant-settings-api",
-      "file": "catalog/guides/commerce-merchant-settings-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/diagnostics-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/diagnostics-api",
-      "file": "catalog/guides/diagnostics-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/feed-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/feed-api",
-      "file": "catalog/guides/feed-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/generic-feed-files-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/generic-feed-files-api",
-      "file": "catalog/guides/generic-feed-files-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/inventory",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/inventory",
-      "file": "catalog/guides/inventory.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/localized-catalog",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/localized-catalog",
-      "file": "catalog/guides/localized-catalog.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items",
-      "file": "catalog/guides/manage-catalog-items.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items/catalog-batch-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items/catalog-batch-api",
-      "file": "catalog/guides/manage-catalog-items/catalog-batch-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items/catalog-batch-api/migrate-to-items-batch",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/manage-catalog-items/catalog-batch-api/migrate-to-items-batch",
-      "file": "catalog/guides/manage-catalog-items/catalog-batch-api/migrate-to-items-batch.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/metadata-tags",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/metadata-tags",
-      "file": "catalog/guides/metadata-tags.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/microdata-tags",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/microdata-tags",
-      "file": "catalog/guides/microdata-tags.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/offers-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/offers-api",
-      "file": "catalog/guides/offers-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/page-owned-product-catalog-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/page-owned-product-catalog-api",
-      "file": "catalog/guides/page-owned-product-catalog-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/product-categories",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/product-categories",
-      "file": "catalog/guides/product-categories.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/product-deep-links",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/product-deep-links",
-      "file": "catalog/guides/product-deep-links.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/product-variants",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/product-variants",
-      "file": "catalog/guides/product-variants.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/ratings-and-reviews-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/ratings-and-reviews-api",
-      "file": "catalog/guides/ratings-and-reviews-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/scheduled-feeds",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/scheduled-feeds",
-      "file": "catalog/guides/scheduled-feeds.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/guides/supplementary-feeds",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/guides/supplementary-feeds",
-      "file": "catalog/guides/supplementary-feeds.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog-da",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog-da",
-      "file": "catalog/localized-catalog-da.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog-ig",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog-ig",
-      "file": "catalog/localized-catalog-ig.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog-setup",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog-setup",
-      "file": "catalog/localized-catalog-setup.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-da",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-da",
-      "file": "catalog/localized-catalog/localized-catalog-da.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-ig",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-ig",
-      "file": "catalog/localized-catalog/localized-catalog-ig.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-setup",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/localized-catalog/localized-catalog-setup",
-      "file": "catalog/localized-catalog/localized-catalog-setup.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/overview",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/overview",
-      "file": "catalog/overview.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/product-deep-links",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/product-deep-links",
-      "file": "catalog/product-deep-links.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/reference",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/reference",
-      "file": "catalog/reference.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/catalog/support",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog/support",
-      "file": "catalog/support.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/collaborative-ads",
@@ -1850,370 +1248,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api",
-      "file": "conversions-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/app-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/app-events",
-      "file": "conversions-api/app-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/best-practices",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/best-practices",
-      "file": "conversions-api/best-practices.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/business-messaging",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/business-messaging",
-      "file": "conversions-api/business-messaging.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration",
-      "file": "conversions-api/conversion-leads-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/1-connecting-your-crm-with-lead-ads.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/2-getting-started-with-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/2-getting-started-with-integration",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/2-getting-started-with-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/3-implementing-the-crm-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/3-implementing-the-crm-integration",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/3-implementing-the-crm-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/4-verify-your-data",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/4-verify-your-data",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/4-verify-your-data.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/5-configure-your-sales-funnel",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/5-configure-your-sales-funnel",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/5-configure-your-sales-funnel.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/6-follow-up-steps",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/crm-integration/6-follow-up-steps",
-      "file": "conversions-api/conversion-leads-integration/crm-integration/6-follow-up-steps.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/faq",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/faq",
-      "file": "conversions-api/conversion-leads-integration/faq.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/how-to-find-the-lead-id",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/how-to-find-the-lead-id",
-      "file": "conversions-api/conversion-leads-integration/how-to-find-the-lead-id.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/payload-specification",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/payload-specification",
-      "file": "conversions-api/conversion-leads-integration/payload-specification.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/zapier",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/conversion-leads-integration/zapier",
-      "file": "conversions-api/conversion-leads-integration/zapier.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/dataset-quality-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/dataset-quality-api",
-      "file": "conversions-api/dataset-quality-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/dataset-quality-api/offline-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/dataset-quality-api/offline-events",
-      "file": "conversions-api/dataset-quality-api/offline-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/deduplicate-pixel-and-server-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/deduplicate-pixel-and-server-events",
-      "file": "conversions-api/deduplicate-pixel-and-server-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/get-started",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/get-started",
-      "file": "conversions-api/get-started.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides",
-      "file": "conversions-api/guides.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/business-sdk-features",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/business-sdk-features",
-      "file": "conversions-api/guides/business-sdk-features.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/conversions-api-crm-for-platforms",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/conversions-api-crm-for-platforms",
-      "file": "conversions-api/guides/conversions-api-crm-for-platforms.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/crm-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/crm-integration",
-      "file": "conversions-api/guides/crm-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/end-to-end-implementation",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/end-to-end-implementation",
-      "file": "conversions-api/guides/end-to-end-implementation.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway",
-      "file": "conversions-api/guides/gateway.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-aws-app-runner",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-aws-app-runner",
-      "file": "conversions-api/guides/gateway-aws-app-runner.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-control-plane-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-control-plane-api",
-      "file": "conversions-api/guides/gateway-control-plane-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-multiple-accounts",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway-multiple-accounts",
-      "file": "conversions-api/guides/gateway-multiple-accounts.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway/non-web-server-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gateway/non-web-server-events",
-      "file": "conversions-api/guides/gateway/non-web-server-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/gtm-server-side",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/gtm-server-side",
-      "file": "conversions-api/guides/gtm-server-side.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/value-optimization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/value-optimization",
-      "file": "conversions-api/guides/value-optimization.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/guides/zapier-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/guides/zapier-integration",
-      "file": "conversions-api/guides/zapier-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/integration-quality-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/integration-quality-api",
-      "file": "conversions-api/integration-quality-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/offline-events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/offline-events",
-      "file": "conversions-api/offline-events.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library",
-      "file": "conversions-api/parameter-builder-feature-library.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library/client-side-onboarding",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library/client-side-onboarding",
-      "file": "conversions-api/parameter-builder-feature-library/client-side-onboarding.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library/server-side-onboarding",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameter-builder-feature-library/server-side-onboarding",
-      "file": "conversions-api/parameter-builder-feature-library/server-side-onboarding.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters",
-      "file": "conversions-api/parameters.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/app-data",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/app-data",
-      "file": "conversions-api/parameters/app-data.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/custom-data",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/custom-data",
-      "file": "conversions-api/parameters/custom-data.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/customer-information-parameters",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/customer-information-parameters",
-      "file": "conversions-api/parameters/customer-information-parameters.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/fbp-and-fbc",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/fbp-and-fbc",
-      "file": "conversions-api/parameters/fbp-and-fbc.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/main-body",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/main-body",
-      "file": "conversions-api/parameters/main-body.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/original-event",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/original-event",
-      "file": "conversions-api/parameters/original-event.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/parameters/server-event",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/parameters/server-event",
-      "file": "conversions-api/parameters/server-event.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/payload-helper",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/payload-helper",
-      "file": "conversions-api/payload-helper.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/set-up-conversions-api-as-a-platform",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/set-up-conversions-api-as-a-platform",
-      "file": "conversions-api/set-up-conversions-api-as-a-platform.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/setup-quality-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/setup-quality-api",
-      "file": "conversions-api/setup-quality-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/support",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/support",
-      "file": "conversions-api/support.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/using-the-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/using-the-api",
-      "file": "conversions-api/using-the-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/conversions-api/verifying-setup",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/conversions-api/verifying-setup",
-      "file": "conversions-api/verifying-setup.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/cost-per-action-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/cost-per-action-ads",
-      "file": "cost-per-action-ads.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/creative",
       "title": "Criativo do anúncio",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative",
@@ -2291,20 +1325,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/custom-audience-targeting",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/custom-audience-targeting",
-      "file": "custom-audience-targeting.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/custom-audience-website",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/custom-audience-website",
-      "file": "custom-audience-website.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/destination-ads",
       "title": "Guias de anúncios de destino",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/destination-ads",
@@ -2333,95 +1353,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-ad",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ad",
-      "file": "dynamic-ad.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads",
-      "file": "dynamic-ads.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-ads/get-started",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads/get-started",
-      "file": "dynamic-ads/get-started.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-creative/asset-feed-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/asset-feed-spec",
-      "file": "dynamic-creative/asset-feed-spec.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-creative/dynamic-creative-optimization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/dynamic-creative-optimization",
-      "file": "dynamic-creative/dynamic-creative-optimization.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-creative/overview",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/overview",
-      "file": "dynamic-creative/overview.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/dynamic-creative/placement-asset-customization",
       "title": "Personalização de ativos de posicionamento",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/placement-asset-customization",
       "file": "dynamic-creative/placement-asset-customization.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization",
-      "file": "dynamic-creative/segment-asset-customization.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-product-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads",
-      "file": "dynamic-product-ads.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management",
-      "file": "dynamic-product-ads/ads-management.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-product-ads/debugging-tools",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/debugging-tools",
-      "file": "dynamic-product-ads/debugging-tools.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-product-ads/product-audiences",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/product-audiences",
-      "file": "dynamic-product-ads/product-audiences.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/dynamic-product-ads/product-catalog",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/product-catalog",
-      "file": "dynamic-product-ads/product-catalog.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/error-reference",
@@ -2436,41 +1372,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/error-reference/ios-14-error-codes",
       "file": "error-reference/ios-14-error-codes.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/facebook-pixel/conversion-tracking",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel/conversion-tracking",
-      "file": "facebook-pixel/conversion-tracking.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api",
-      "file": "facebook-pixel/server-side-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api/parameters",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api/parameters",
-      "file": "facebook-pixel/server-side-api/parameters.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api/using-the-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel/server-side-api/using-the-api",
-      "file": "facebook-pixel/server-side-api/using-the-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/facebook-pixel/website-custom-audiences",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel/website-custom-audiences",
-      "file": "facebook-pixel/website-custom-audiences.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/flexible-ad-format",
@@ -2513,13 +1414,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview",
       "file": "generatepreview.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/generatepreview/v17.0",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview/v17.0",
-      "file": "generatepreview/v17.0.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/get-started",
@@ -2606,20 +1500,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/guides/advantage-shopping-campaigns/audience-type-url-parameters",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/advantage-shopping-campaigns/audience-type-url-parameters",
-      "file": "guides/advantage-shopping-campaigns/audience-type-url-parameters.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/advantage-shopping-campaigns/cross-channel-conversion",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/advantage-shopping-campaigns/cross-channel-conversion",
-      "file": "guides/advantage-shopping-campaigns/cross-channel-conversion.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/guides/branded-content",
       "title": "Conteúdo de marca",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/branded-content",
@@ -2634,27 +1514,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/guides/carousel-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/carousel-ads",
-      "file": "guides/carousel-ads.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/collection",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/collection",
-      "file": "guides/collection.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/dynamic-ad/store-visits",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/dynamic-ad/store-visits",
-      "file": "guides/dynamic-ad/store-visits.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/guides/event-ads",
       "title": "Anúncios locais e de evento",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/event-ads",
@@ -2667,13 +1526,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/instagramads",
       "file": "guides/instagramads.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/instagramads/ads_management",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/instagramads/ads_management",
-      "file": "guides/instagramads/ads_management.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/guides/instagramads/get-started",
@@ -2704,13 +1556,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/guides/lead-ads/forms-questions",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/forms-questions",
-      "file": "guides/lead-ads/forms-questions.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration",
       "title": "Integração de CRM",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration",
@@ -2737,34 +1582,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lift-studies",
       "file": "guides/lift-studies.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/local-awareness",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/local-awareness",
-      "file": "guides/local-awareness.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/messenger",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/messenger",
-      "file": "guides/messenger.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/multi-product-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/multi-product-ads",
-      "file": "guides/multi-product-ads.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/guides/offer-ads",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/offer-ads",
-      "file": "guides/offer-ads.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/guides/split-testing",
@@ -2837,39 +1654,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/insights-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights-api",
-      "file": "insights-api.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/insights-api/ads-volume",
       "title": "Volume de anúncios",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights-api/ads-volume",
       "file": "insights-api/ads-volume.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/insights-api/getting-started",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights-api/getting-started",
-      "file": "insights-api/getting-started.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/insights/action-breakdowns",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/action-breakdowns",
-      "file": "insights/action-breakdowns.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/insights/async",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/async",
-      "file": "insights/async.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/insights/best-practices",
@@ -2893,13 +1682,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/insights/estimated-in-development",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/estimated-in-development",
-      "file": "insights/estimated-in-development.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/insights/feature-settings",
       "title": "Configurações de recursos",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/feature-settings",
@@ -2914,25 +1696,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/insights/parameters/v2.7",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/parameters/v2.7",
-      "file": "insights/parameters/v2.7.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/lead-ads/enable-quality-features",
       "title": "Recursos de qualidade",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/lead-ads/enable-quality-features",
       "file": "lead-ads/enable-quality-features.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/lookalike-audience-targeting",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/lookalike-audience-targeting",
-      "file": "lookalike-audience-targeting.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/marketing-api-changelog",
@@ -3033,27 +1801,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/offline-conversions",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/offline-conversions",
-      "file": "offline-conversions.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/optimization_simplification",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/optimization_simplification",
-      "file": "optimization_simplification.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/optimizedcpm",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/optimizedcpm",
-      "file": "optimizedcpm.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/out-of-cycle-changes",
       "title": "Índice de alterações fora de ciclo",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/out-of-cycle-changes",
@@ -3096,13 +1843,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/overview/authorization",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/authorization",
-      "file": "overview/authorization.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/overview/data-processing-options",
       "title": "Opções de processamento de dados",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/data-processing-options",
@@ -3138,13 +1878,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/pacing",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/pacing",
-      "file": "pacing.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/product-set-optimization/budget-splits",
       "title": "Divisões de orçamento",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/product-set-optimization/budget-splits",
@@ -3164,13 +1897,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/product-set-optimization/promoted-products-optimization",
       "file": "product-set-optimization/promoted-products-optimization.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reachandfrequency",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency",
-      "file": "reachandfrequency.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/real-estate-ads",
@@ -3206,13 +1932,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/guides",
       "file": "real-estate-ads/guides.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference",
-      "file": "reference.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-account",
@@ -3369,13 +2088,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/advertisable_applications",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/advertisable_applications",
-      "file": "reference/ad-account/advertisable_applications.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/advideos",
       "title": "Anúncios em video",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/advideos",
@@ -3458,13 +2170,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/campaigns",
       "file": "reference/ad-account/campaigns.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/capabilities",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/capabilities",
-      "file": "reference/ad-account/capabilities.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/collaborative_ads_partner_businesses",
@@ -3747,13 +2452,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/timezone-ids",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/timezone-ids",
-      "file": "reference/ad-account/timezone-ids.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-account/tracking",
       "title": "Rastreamento",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/tracking",
@@ -3801,13 +2499,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-activity",
       "file": "reference/ad-activity.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-asset-feed-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-asset-feed-spec",
-      "file": "reference/ad-asset-feed-spec.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-campaign",
@@ -3999,13 +2690,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-campaign/promoted-object",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign/promoted-object",
-      "file": "reference/ad-campaign/promoted-object.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-campaign/publisher_delivery_report",
       "title": "Relatório de veiculação do publisher",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign/publisher_delivery_report",
@@ -4032,41 +2716,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative",
       "file": "reference/ad-creative.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative-feature-details",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-feature-details",
-      "file": "reference/ad-creative-feature-details.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative-features-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-features-spec",
-      "file": "reference/ad-creative-features-spec.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data",
-      "file": "reference/ad-creative-link-data.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data-image-overlay-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data-image-overlay-spec",
-      "file": "reference/ad-creative-link-data-image-overlay-spec.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec",
-      "file": "reference/ad-creative-object-story-spec.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-creative/adlabels",
@@ -4132,13 +2781,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-preview",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-preview",
-      "file": "reference/ad-preview.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-promoted-object",
       "title": "Objeto promovido por anúncio",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-promoted-object",
@@ -4146,46 +2788,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-recommendation",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation",
-      "file": "reference/ad-recommendation.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-report-run",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-report-run",
-      "file": "reference/ad-report-run.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-report-run/insights",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-report-run/insights",
-      "file": "reference/ad-report-run/insights.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-study",
       "title": "Visão geral",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study",
       "file": "reference/ad-study.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-study-cell",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study-cell",
-      "file": "reference/ad-study-cell.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ad-study-objective",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study-objective",
-      "file": "reference/ad-study-objective.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-study/cells",
@@ -4230,13 +2837,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/adcreative",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adcreative",
-      "file": "reference/adcreative.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/adgroup",
       "title": "Visão geral",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup",
@@ -4244,88 +2844,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/adgroup/adlabels",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/adlabels",
-      "file": "reference/adgroup/adlabels.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/adgroup/insights",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/insights",
-      "file": "reference/adgroup/insights.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/adgroup/previews",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/previews",
-      "file": "reference/adgroup/previews.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-action-stats",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-action-stats",
-      "file": "reference/ads-action-stats.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-dataset-capiacr",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-dataset-capiacr",
-      "file": "reference/ads-dataset-capiacr.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-dataset-data-freshness",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-dataset-data-freshness",
-      "file": "reference/ads-dataset-data-freshness.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-dataset-dedup-key-feedback",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-dataset-dedup-key-feedback",
-      "file": "reference/ads-dataset-dedup-key-feedback.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-dataset-event-coverage",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-dataset-event-coverage",
-      "file": "reference/ads-dataset-event-coverage.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-image-crops",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-image-crops",
-      "file": "reference/ads-image-crops.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-insights",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-insights",
-      "file": "reference/ads-insights.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/ads-pixel",
       "title": "Visão geral",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-pixel",
       "file": "reference/ads-pixel.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/ads-pixel-capi-event-alyacr",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-pixel-capi-event-alyacr",
-      "file": "reference/ads-pixel-capi-event-alyacr.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ads-pixel/ads_signal_diagnostic_issues",
@@ -5483,25 +4006,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/conversion-action-query",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/conversion-action-query",
-      "file": "reference/conversion-action-query.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/custom-audience",
       "title": "Visão geral",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-audience",
       "file": "reference/custom-audience.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/custom-audience-session",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-audience-session",
-      "file": "reference/custom-audience-session.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/custom-audience/ad_accounts",
@@ -5574,95 +4083,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/custom-conversion",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-conversion",
-      "file": "reference/custom-conversion.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/generatepreviews",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/generatepreviews",
-      "file": "reference/generatepreviews.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/high-demand-period",
       "title": "Período de alta demanda",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/high-demand-period",
       "file": "reference/high-demand-period.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-carousel",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-carousel",
-      "file": "reference/instagram-carousel.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-carousel/comments",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-carousel/comments",
-      "file": "reference/instagram-carousel/comments.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-comment",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-comment",
-      "file": "reference/instagram-comment.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-comment/replies",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-comment/replies",
-      "file": "reference/instagram-comment/replies.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-media",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-media",
-      "file": "reference/instagram-media.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-media/comments",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-media/comments",
-      "file": "reference/instagram-media/comments.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-user",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-user",
-      "file": "reference/instagram-user.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-user/agencies",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-user/agencies",
-      "file": "reference/instagram-user/agencies.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-user/authorized_adaccounts",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-user/authorized_adaccounts",
-      "file": "reference/instagram-user/authorized_adaccounts.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/instagram-user/upcoming_events",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/instagram-user/upcoming_events",
-      "file": "reference/instagram-user/upcoming_events.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/product-catalog",
@@ -5677,13 +4102,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-catalog/additional_reviews",
       "file": "reference/product-catalog/additional_reviews.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-catalog/agencies",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-catalog/agencies",
-      "file": "reference/product-catalog/agencies.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/product-catalog/assigned_users",
@@ -5966,69 +4384,6 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed",
-      "file": "reference/product-feed.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed-rule",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed-rule",
-      "file": "reference/product-feed-rule.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed-rule-suggestion",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed-rule-suggestion",
-      "file": "reference/product-feed-rule-suggestion.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed-upload/errors",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed-upload/errors",
-      "file": "reference/product-feed-upload/errors.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed/rules",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed/rules",
-      "file": "reference/product-feed/rules.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/product-item",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-item",
-      "file": "reference/product-item.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/reach-estimate",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-estimate",
-      "file": "reference/reach-estimate.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction",
-      "file": "reference/reach-frequency-prediction.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/reference/saved-audience",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/saved-audience",
-      "file": "reference/saved-audience.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/reference/system-user",
       "title": "Visão geral",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/system-user",
@@ -6120,123 +4475,11 @@
       "origin": "nav"
     },
     {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api",
-      "file": "server-side-api.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/guides/zapier-integration",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/guides/zapier-integration",
-      "file": "server-side-api/guides/zapier-integration.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/parameters/fbp-and-fbc",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/parameters/fbp-and-fbc",
-      "file": "server-side-api/parameters/fbp-and-fbc.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/parameters/main-body",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/parameters/main-body",
-      "file": "server-side-api/parameters/main-body.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/parameters/server-event",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/parameters/server-event",
-      "file": "server-side-api/parameters/server-event.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/parameters/user-data",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/parameters/user-data",
-      "file": "server-side-api/parameters/user-data.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/set-up-server-side-as-a-platform",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/set-up-server-side-as-a-platform",
-      "file": "server-side-api/set-up-server-side-as-a-platform.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/server-side-api/using-the-api",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/server-side-api/using-the-api",
-      "file": "server-side-api/using-the-api.md",
-      "origin": "baseline"
-    },
-    {
       "path": "/documentation/ads-commerce/marketing-api/shops-ads",
       "title": "Anúncios das Lojas",
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/shops-ads",
       "file": "shops-ads.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/special-ad-category",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/special-ad-category",
-      "file": "special-ad-category.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/support",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/support",
-      "file": "support.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/system-users",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users",
-      "file": "system-users.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/system-users/create-retrieve-update",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users/create-retrieve-update",
-      "file": "system-users/create-retrieve-update.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/system-users/install-apps-and-generate-tokens",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users/install-apps-and-generate-tokens",
-      "file": "system-users/install-apps-and-generate-tokens.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/targeting-search",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/targeting-search",
-      "file": "targeting-search.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/targeting-search/v2.8",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/targeting-search/v2.8",
-      "file": "targeting-search/v2.8.md",
-      "origin": "baseline"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/targeting-specs",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/targeting-specs",
-      "file": "targeting-specs.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/tracking-specs",
@@ -6265,13 +4508,6 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/troubleshooting",
       "file": "troubleshooting.md",
       "origin": "nav"
-    },
-    {
-      "path": "/documentation/ads-commerce/marketing-api/unpublished-page-posts",
-      "title": "",
-      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/unpublished-page-posts",
-      "file": "unpublished-page-posts.md",
-      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/using-the-api/faq",

@@ -5,8 +5,9 @@
  * O site embute a árvore de navegação inteira como JSON dentro do HTML de
  * qualquer página da seção. Um fetch basta para listar tudo que aparece no
  * menu lateral. A nav não cobre as páginas de "edge" da referência
- * (ex: reference/adgroup/insights), então unimos o resultado com o índice
- * da coleta anterior; o scraper descarta o que não existir mais.
+ * (ex: reference/adgroup/insights), então unimos o resultado com o que a
+ * última coleta baixou com sucesso (url-index.json). O scraper descarta o que
+ * não existir mais, e o path morto sai do índice no ciclo seguinte.
  *
  * Saída: discovered-urls.json
  */
@@ -29,7 +30,7 @@ const ROOT = path.join(__dirname, '..');
 
 const ENTRYPOINT = docPathToUrl(DOC_PREFIX);
 const OUTPUT_PATH = path.join(ROOT, 'discovered-urls.json');
-const LEGACY_INDEX_PATH = path.join(ROOT, 'url-index.json');
+const INDEX_PATH = path.join(ROOT, 'url-index.json');
 
 // Guarda-corpo: se a nav vier truncada (mudança de layout, bloqueio), abortar
 // em vez de gravar um índice curto que faria o scraper apagar metade das docs.
@@ -77,24 +78,21 @@ function safeJsonString(raw) {
 }
 
 /**
- * Paths conhecidos da coleta anterior, para não perder páginas fora da nav.
+ * Paths que a última coleta conseguiu baixar, para não perder as páginas de
+ * edge da referência que não aparecem no menu.
+ *
+ * A base é url-index.json, que só tem o que baixou de verdade — e não o
+ * discovered-urls.json anterior. Assim path que morreu sai do índice depois de
+ * um ciclo, em vez de ficar sendo testado a cada coleta para sempre.
  */
 function loadBaselinePaths() {
   const paths = new Map();
 
-  const previous = readJsonIfExists(OUTPUT_PATH);
-  if (previous && Array.isArray(previous.pages)) {
-    for (const page of previous.pages) {
-      const docPath = normalizeDocPath(page?.path);
-      if (docPath) paths.set(docPath, typeof page.title === 'string' ? page.title : '');
-    }
-  }
-
-  const legacyIndex = readJsonIfExists(LEGACY_INDEX_PATH);
-  if (legacyIndex && legacyIndex.urlToFile && typeof legacyIndex.urlToFile === 'object') {
-    for (const rawPath of Object.keys(legacyIndex.urlToFile)) {
+  const index = readJsonIfExists(INDEX_PATH);
+  if (index && index.urlToFile && typeof index.urlToFile === 'object') {
+    for (const rawPath of Object.keys(index.urlToFile)) {
       const docPath = normalizeDocPath(rawPath);
-      if (docPath && !paths.has(docPath)) paths.set(docPath, '');
+      if (docPath) paths.set(docPath, '');
     }
   }
 
