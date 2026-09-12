@@ -3,3 +3,6 @@ dist
 .env
 .claude/mcp.json
 /src/generated/prisma
+.DS_Store
+discover-errors.json
+scrape-state.json
