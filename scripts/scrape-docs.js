@@ -359,10 +359,25 @@ function finalizePhase(manifest) {
 }
 
 /**
+ * Um arquivo só pode ser apagado pela limpeza se foi a coleta que o criou.
+ * Arquivo curado à mão (AGENTS.md, QUICK_REFERENCE.md) não tem o frontmatter
+ * `source:` apontando para developers.facebook.com e fica de fora.
+ */
+function wasScraped(filePath) {
+  try {
+    const head = fs.readFileSync(filePath, 'utf-8').slice(0, 500);
+    return /^source:\s*"https:\/\/developers\.facebook\.com/m.test(head);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Apaga .md em docs/ que não existem mais na documentação.
  *
- * Arquivo de página que deu erro nesta rodada é preservado: um 500 passageiro
- * da Meta não pode apagar documentação boa que já estava no repo.
+ * Só remove arquivo que a própria coleta gerou. Página que deu erro nesta
+ * rodada também é preservada: um 500 passageiro da Meta não pode apagar
+ * documentação boa que já estava no repo.
  */
 function prunePhase(written, manifest) {
   const removed = [];
@@ -383,7 +398,7 @@ function prunePhase(written, manifest) {
         if (fs.readdirSync(full).length === 0) fs.rmdirSync(full);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
         const relative = path.relative(DOCS_DIR, full);
-        if (!written.has(relative) && !protectedFiles.has(relative)) {
+        if (!written.has(relative) && !protectedFiles.has(relative) && wasScraped(full)) {
           fs.unlinkSync(full);
           removed.push(relative);
         }
