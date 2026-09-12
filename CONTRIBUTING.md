@@ -58,16 +58,30 @@ Não há convenção forçada (sem semantic-release), mas siga o estilo do hist�
 
 ## Atualizar a documentação local (`docs/`)
 
-A pasta `docs/` é resultado de scrape do `developers.facebook.com`. Para atualizar:
+A pasta `docs/` vem de `developers.facebook.com`. O site serve cada página em markdown
+quando o request manda `Accept: text/markdown`, e embute a árvore de navegação como JSON
+no HTML — os dois scripts usam só `fetch`, sem browser.
 
 ```bash
-npm run discover        # ~1h — descobre URLs do entrypoint
-npm run scrape          # ~1h — baixa e converte para markdown
+npm run discover        # ~5s  — monta discovered-urls.json a partir da nav do site
+npm run scrape          # ~30min — baixa em markdown, grava docs/ e url-index.json
+npm run scrape:resume   # refaz só as páginas que deram erro de rede ou 5xx
 ```
 
-Não edite manualmente arquivos sob `docs/` (exceto `AGENTS.md` e `QUICK_REFERENCE.md`, que são curados). Eles serão sobrescritos no próximo scrape.
+O que cada fase faz:
 
-Se o scrape falhar com `detached frame` ou outros erros pontuais, use `npm run retry-errors` ou `npm run scrape:resume`.
+1. **discover** une as URLs da nav com as da coleta anterior, para não perder as páginas
+   de *edge* da referência que não aparecem no menu. Aborta se a nav vier truncada, em vez
+   de gravar um índice curto que apagaria metade das docs.
+2. **scrape** guarda o markdown cru em `.scrape-cache/` (resumível), descarta soft-404
+   (path inexistente devolve 200 com HTML), decodifica entidades, reescreve os links
+   internos para caminhos aceitos por `get_document_by_path` e só regrava o que mudou.
+   Ao final apaga de `docs/` o que saiu da documentação e escreve `scrape-report.json`.
+
+Não edite manualmente arquivos sob `docs/`: eles são sobrescritos na próxima coleta.
+
+Páginas que a Meta devolve com erro 500 ou sem markdown ficam listadas em
+`scrape-report.json`, em `errors` e `skipped`.
 
 ## Estilo de código
 

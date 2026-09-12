@@ -6,3 +6,5 @@ dist
 .DS_Store
 discover-errors.json
 scrape-state.json
+.scrape-cache
+scrape-report.json

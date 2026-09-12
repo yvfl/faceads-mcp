@@ -1,182 +1,197 @@
-import puppeteer from 'puppeteer';
-import fs from 'fs';
-import path from 'path';
+#!/usr/bin/env node
+/**
+ * Descoberta das URLs da documentação da Marketing API — sem browser.
+ *
+ * O site embute a árvore de navegação inteira como JSON dentro do HTML de
+ * qualquer página da seção. Um fetch basta para listar tudo que aparece no
+ * menu lateral. A nav não cobre as páginas de "edge" da referência
+ * (ex: reference/adgroup/insights), então unimos o resultado com o índice
+ * da coleta anterior; o scraper descarta o que não existir mais.
+ *
+ * Saída: discovered-urls.json
+ */
+
+import * as fs from 'fs';
+import * as path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  ORIGIN,
+  DOC_PREFIX,
+  docPathToFile,
+  docPathToUrl,
+  fetchWithRetry,
+  normalizeDocPath,
+  decodeEntities,
+} from './lib/docs-http.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(__dirname, '..');
 
-const ENTRYPOINT = 'https://developers.facebook.com/docs/marketing-api';
-const URL_PATTERN = /^\/docs\/marketing-api/;
-const MAX_DEPTH = 3;
-const DELAY_MS = 1000; // Delay entre requisições
+const ENTRYPOINT = docPathToUrl(DOC_PREFIX);
+const OUTPUT_PATH = path.join(ROOT, 'discovered-urls.json');
+const LEGACY_INDEX_PATH = path.join(ROOT, 'url-index.json');
 
-// Função para extrair links da página atual
-async function extractLinks(page) {
-  return page.evaluate((patternSource) => {
-    const pattern = new RegExp(patternSource);
-    const links = Array.from(document.querySelectorAll('a[href^="/docs/marketing-api"]'));
-    return links.map(a => {
-      const href = a.getAttribute('href');
-      const cleanPath = href.split('#')[0].split('?')[0]; // Remove anchors e query
-      return {
-        name: a.textContent.trim(),
-        path: cleanPath,
-        link: `https://developers.facebook.com${cleanPath}`
-      };
-    }).filter(l => l.path && l.name && pattern.test(l.path));
-  }, URL_PATTERN.source);
+// Guarda-corpo: se a nav vier truncada (mudança de layout, bloqueio), abortar
+// em vez de gravar um índice curto que faria o scraper apagar metade das docs.
+const MIN_EXPECTED_NAV_URLS = 300;
+
+function log(message) {
+  process.stdout.write(`${message}\n`);
 }
 
-// BFS com controle de profundidade
-async function discoverUrls() {
-  console.log('🚀 Iniciando descoberta de URLs...');
-  console.log(`📍 Entrypoint: ${ENTRYPOINT}`);
-  console.log(`📊 Profundidade máxima: ${MAX_DEPTH}`);
-  console.log('');
+/**
+ * Extrai os pares href/text da árvore de navegação embutida no HTML.
+ */
+function extractNavEntries(html) {
+  const entries = new Map();
+  const pattern = /"href"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"text"\s*:\s*"((?:\\.|[^"\\])*)"/g;
 
-  const browser = await puppeteer.launch({ 
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
-  });
-  const page = await browser.newPage();
-  
-  // Configurar user agent
-  await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
-  await page.setViewport({ width: 1920, height: 1080 });
+  let match;
+  while ((match = pattern.exec(html)) !== null) {
+    const href = safeJsonString(match[1]);
+    const text = safeJsonString(match[2]);
+    if (href === null) continue;
 
-  const visited = new Set();
-  const allLinks = new Map(); // path -> {name, path, link}
-  const errors = [];
-  const queue = [{ url: ENTRYPOINT, depth: 0 }];
+    const docPath = normalizeDocPath(href);
+    if (!docPath) continue;
 
-  let processedCount = 0;
-
-  while (queue.length > 0) {
-    const { url, depth } = queue.shift();
-    
-    // Normalizar URL para evitar duplicados
-    const normalizedUrl = url.split('#')[0].split('?')[0];
-    
-    if (visited.has(normalizedUrl) || depth > MAX_DEPTH) continue;
-    visited.add(normalizedUrl);
-
-    try {
-      processedCount++;
-      console.log(`[${processedCount}] [Depth ${depth}] Navegando: ${normalizedUrl}`);
-      
-      await page.goto(normalizedUrl, { 
-        waitUntil: 'networkidle2', 
-        timeout: 30000 
-      });
-      
-      // Aguarda um pouco para JS carregar completamente
-      await new Promise(resolve => setTimeout(resolve, DELAY_MS));
-
-      const links = await extractLinks(page);
-      let newLinksCount = 0;
-
-      for (const link of links) {
-        if (!allLinks.has(link.path)) {
-          allLinks.set(link.path, link);
-          newLinksCount++;
-          
-          // Adiciona à queue se ainda não atingiu profundidade máxima
-          if (depth < MAX_DEPTH && !visited.has(link.link)) {
-            queue.push({ url: link.link, depth: depth + 1 });
-          }
-        }
-      }
-
-      console.log(`    ↳ Encontrados: ${links.length} links, Novos: ${newLinksCount}, Total único: ${allLinks.size}, Queue: ${queue.length}`);
-
-    } catch (error) {
-      console.error(`    ❌ Erro: ${error.message}`);
-      errors.push({ url: normalizedUrl, error: error.message });
+    const title = text ? decodeEntities(text).trim() : '';
+    // Primeira ocorrência vence: a nav repete entradas em breadcrumbs
+    if (!entries.has(docPath)) {
+      entries.set(docPath, title);
     }
   }
 
-  await browser.close();
+  return entries;
+}
 
-  console.log('');
-  console.log('✅ Descoberta finalizada!');
-  console.log(`📊 Páginas visitadas: ${visited.size}`);
-  console.log(`🔗 URLs únicas descobertas: ${allLinks.size}`);
-  console.log(`❌ Erros: ${errors.length}`);
+/**
+ * Converte o miolo de uma string JSON (ainda escapada) em texto.
+ */
+function safeJsonString(raw) {
+  try {
+    return JSON.parse(`"${raw}"`);
+  } catch {
+    return null;
+  }
+}
 
-  return {
-    links: Array.from(allLinks.values()),
-    errors,
-    stats: {
-      pagesVisited: visited.size,
-      uniqueUrls: allLinks.size,
-      errorsCount: errors.length
+/**
+ * Paths conhecidos da coleta anterior, para não perder páginas fora da nav.
+ */
+function loadBaselinePaths() {
+  const paths = new Map();
+
+  const previous = readJsonIfExists(OUTPUT_PATH);
+  if (previous && Array.isArray(previous.pages)) {
+    for (const page of previous.pages) {
+      const docPath = normalizeDocPath(page?.path);
+      if (docPath) paths.set(docPath, typeof page.title === 'string' ? page.title : '');
     }
-  };
+  }
+
+  const legacyIndex = readJsonIfExists(LEGACY_INDEX_PATH);
+  if (legacyIndex && legacyIndex.urlToFile && typeof legacyIndex.urlToFile === 'object') {
+    for (const rawPath of Object.keys(legacyIndex.urlToFile)) {
+      const docPath = normalizeDocPath(rawPath);
+      if (docPath && !paths.has(docPath)) paths.set(docPath, '');
+    }
+  }
+
+  return paths;
 }
 
-// Função para comparar com baseline
-function compareWithBaseline(discovered) {
-  const baselinePath = path.join(__dirname, '..', 'extracted-links.json');
-  
-  if (!fs.existsSync(baselinePath)) {
-    console.log('⚠️  Baseline (extracted-links.json) não encontrado. Pulando comparação.');
-    return;
+function readJsonIfExists(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  } catch (error) {
+    log(`⚠️  Ignorando ${path.basename(filePath)}: ${error.message}`);
+    return null;
   }
-
-  const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'));
-  const baselinePaths = new Set(baseline.map(l => l.path));
-  const discoveredPaths = new Set(discovered.map(l => l.path));
-
-  const missing = [...baselinePaths].filter(p => !discoveredPaths.has(p));
-  const newUrls = [...discoveredPaths].filter(p => !baselinePaths.has(p));
-
-  console.log('');
-  console.log('📊 Comparação com baseline:');
-  console.log(`   Baseline: ${baselinePaths.size} URLs`);
-  console.log(`   Descobertas: ${discoveredPaths.size} URLs`);
-  console.log(`   Faltando no descoberto: ${missing.length}`);
-  console.log(`   Novas (não no baseline): ${newUrls.length}`);
-
-  if (missing.length > 0 && missing.length <= 20) {
-    console.log('');
-    console.log('   URLs faltando:');
-    missing.slice(0, 20).forEach(p => console.log(`     - ${p}`));
-  }
-
-  if (newUrls.length > 0 && newUrls.length <= 20) {
-    console.log('');
-    console.log('   URLs novas:');
-    newUrls.slice(0, 20).forEach(p => console.log(`     - ${p}`));
-  }
-
-  return { missing, newUrls };
 }
 
-// Main
 async function main() {
-  const startTime = Date.now();
-  
-  const result = await discoverUrls();
-  
-  // Salvar URLs descobertas
-  const outputPath = path.join(__dirname, '..', 'discovered-urls.json');
-  fs.writeFileSync(outputPath, JSON.stringify(result.links, null, 2));
-  console.log(`💾 Salvo em: ${outputPath}`);
+  const startedAt = Date.now();
 
-  // Salvar erros se houver
-  if (result.errors.length > 0) {
-    const errorsPath = path.join(__dirname, '..', 'discover-errors.json');
-    fs.writeFileSync(errorsPath, JSON.stringify(result.errors, null, 2));
-    console.log(`💾 Erros salvos em: ${errorsPath}`);
+  log('🔎 Descobrindo URLs da documentação (sem browser)');
+  log(`📍 Entrypoint: ${ENTRYPOINT}`);
+  log('');
+
+  const response = await fetchWithRetry(ENTRYPOINT, { accept: 'text/html' });
+  if (response.status !== 200) {
+    throw new Error(`Entrypoint respondeu HTTP ${response.status}`);
+  }
+  if (!response.contentType.includes('text/html')) {
+    throw new Error(`Entrypoint devolveu ${response.contentType}, esperado text/html`);
   }
 
-  // Comparar com baseline
-  compareWithBaseline(result.links);
+  const navEntries = extractNavEntries(response.body);
+  log(`🌳 Árvore de navegação: ${navEntries.size} URLs`);
 
-  const elapsed = ((Date.now() - startTime) / 1000 / 60).toFixed(2);
-  console.log('');
-  console.log(`⏱️  Tempo total: ${elapsed} minutos`);
+  if (navEntries.size < MIN_EXPECTED_NAV_URLS) {
+    throw new Error(
+      `Só ${navEntries.size} URLs extraídas da nav (mínimo esperado: ${MIN_EXPECTED_NAV_URLS}). ` +
+        'O layout do site provavelmente mudou — revise extractNavEntries antes de regravar o índice.'
+    );
+  }
+
+  const baseline = loadBaselinePaths();
+  log(`📚 Baseline da coleta anterior: ${baseline.size} URLs`);
+
+  const merged = new Map();
+  for (const [docPath, title] of navEntries) {
+    merged.set(docPath, { path: docPath, title, origin: 'nav' });
+  }
+  for (const [docPath, title] of baseline) {
+    if (!merged.has(docPath)) {
+      merged.set(docPath, { path: docPath, title, origin: 'baseline' });
+    }
+  }
+
+  const pages = [...merged.values()]
+    .filter((page) => docPathToFile(page.path) !== null)
+    .sort((a, b) => a.path.localeCompare(b.path))
+    .map((page) => ({
+      path: page.path,
+      title: page.title,
+      url: docPathToUrl(page.path),
+      file: docPathToFile(page.path),
+      origin: page.origin,
+    }));
+
+  const onlyInNav = [...navEntries.keys()].filter((p) => !baseline.has(p));
+  const onlyInBaseline = [...baseline.keys()].filter((p) => !navEntries.has(p));
+
+  log('');
+  log('📊 Comparação com a coleta anterior:');
+  log(`   Novas na nav: ${onlyInNav.length}`);
+  onlyInNav.slice(0, 25).forEach((p) => log(`     + ${p}`));
+  if (onlyInNav.length > 25) log(`     … mais ${onlyInNav.length - 25}`);
+  log(`   Sumiram da nav (mantidas para o scraper testar): ${onlyInBaseline.length}`);
+  onlyInBaseline.slice(0, 25).forEach((p) => log(`     - ${p}`));
+  if (onlyInBaseline.length > 25) log(`     … mais ${onlyInBaseline.length - 25}`);
+
+  const output = {
+    generatedAt: new Date().toISOString(),
+    entrypoint: ENTRYPOINT,
+    origin: ORIGIN,
+    counts: {
+      nav: navEntries.size,
+      baseline: baseline.size,
+      total: pages.length,
+    },
+    pages,
+  };
+
+  fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`);
+
+  log('');
+  log(`💾 ${pages.length} URLs salvas em ${path.relative(ROOT, OUTPUT_PATH)}`);
+  log(`⏱️  ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  process.stderr.write(`💥 ${error.stack || error.message || error}\n`);
+  process.exit(1);
+});
