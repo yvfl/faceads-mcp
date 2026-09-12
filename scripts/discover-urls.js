@@ -81,9 +81,9 @@ function safeJsonString(raw) {
  * Paths que a última coleta conseguiu baixar, para não perder as páginas de
  * edge da referência que não aparecem no menu.
  *
- * A base é url-index.json, que só tem o que baixou de verdade — e não o
- * discovered-urls.json anterior. Assim path que morreu sai do índice depois de
- * um ciclo, em vez de ficar sendo testado a cada coleta para sempre.
+ * A base é url-index.json: o que baixou de verdade mais a lista `unavailable`
+ * (páginas que existem mas falharam). Path morto — sem markdown — sai do
+ * índice depois de um ciclo, em vez de ser testado a cada coleta para sempre.
  */
 function loadBaselinePaths() {
   const paths = new Map();
@@ -92,6 +92,15 @@ function loadBaselinePaths() {
   if (index && index.urlToFile && typeof index.urlToFile === 'object') {
     for (const rawPath of Object.keys(index.urlToFile)) {
       const docPath = normalizeDocPath(rawPath);
+      if (docPath) paths.set(docPath, '');
+    }
+  }
+
+  // Páginas que existem mas falharam na última coleta (HTTP 500 no markdown
+  // da Meta) entram de novo, para serem retentadas a cada ciclo.
+  if (index && Array.isArray(index.unavailable)) {
+    for (const item of index.unavailable) {
+      const docPath = normalizeDocPath(item?.path);
       if (docPath) paths.set(docPath, '');
     }
   }

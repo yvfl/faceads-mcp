@@ -269,7 +269,7 @@ O parâmetro `advantage_audience` é **obrigatório** desde a v24.0:
 
 ### O que saiu na v25.0 e na v26.0
 
-Mudanças que quebram chamadas que antes funcionavam. Todas já estão validadas pelas tools.
+Mudanças que quebram chamadas que antes funcionavam. As tools validam placements, enquete e `advantage_audience`; `applink_treatment` e os campos de delivery estimate só passam pelo `execute_api`, então ali a checagem é sua.
 
 | Mudança | Versão | Vale para todas as versões em |
 |---|---|---|
@@ -286,7 +286,7 @@ Novidades que dá para usar:
 - **Anúncios no status do WhatsApp**: passe `wamo_whatsapp_identity_spec` em `create_creative`. Carrossel aceita até 10 cards e o posicionamento suporta otimização para conversão off-site.
 - **Insights assíncronos**: jobs que falham agora devolvem `error_code`, `error_message`, `error_subcode`, `error_user_title` e `error_user_msg`.
 
-**Prazo de versão:** a v24.0 sai do ar em 06/10/2026 e a v25.0 em 17/02/2027. O default do MCP é v26.0.
+**Prazo de versão:** a v24.0 sai do ar em 06/10/2026. A data da v25.0 ainda não foi publicada ("TBD" no changelog); pelo histórico, cada versão vive cerca de um ano. O default do MCP é v26.0.
 
 **Nome do tier de acesso:** "Ads Management Standard Access" virou **Marketing API Access Tier** em 05/04/2026. "Standard Access" agora é "Limited access" e "Advanced Access" é "Full access". O limite de auto-aprovação caiu de 1.500 para 500 chamadas em 15 dias.
 

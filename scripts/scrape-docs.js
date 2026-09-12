@@ -43,6 +43,9 @@ const RATE_LIMIT_MS = 500;
 const MAX_EXPANSION_ROUNDS = 2;
 // Acima disso a coleta é considerada quebrada e a limpeza de órfãos não roda.
 const MAX_ERROR_RATIO_FOR_PRUNE = 0.05;
+// Abaixo disso a coleta regravou pouco do que já existia — endpoint mudou ou
+// devolveu HTML para tudo — e a limpeza também não roda.
+const MIN_WRITTEN_RATIO_FOR_PRUNE = 0.7;
 
 const args = new Set(process.argv.slice(2));
 const isResume = args.has('--resume');
@@ -350,9 +353,19 @@ function finalizePhase(manifest) {
     index.fileToUrl[entry.file] = docPath;
   }
 
+  // Paths que existem mas falharam (HTTP 500 no renderizador de markdown da
+  // Meta) ficam registrados no índice. A descoberta seguinte os inclui de novo,
+  // então voltam sozinhos quando a Meta consertar — e os arquivos deles em
+  // docs/ continuam protegidos da limpeza enquanto isso.
+  index.unavailable = Object.entries(manifest.pages)
+    .filter(([, entry]) => entry.status === 'error')
+    .map(([docPath, entry]) => ({ path: docPath, reason: entry.reason, detail: entry.detail }))
+    .sort((a, b) => a.path.localeCompare(b.path));
+
   index.stats = {
     totalUrls: Object.keys(index.urlToFile).length,
     totalFiles: Object.keys(index.fileToUrl).length,
+    unavailable: index.unavailable.length,
   };
 
   return { index, stats, written };
@@ -370,6 +383,34 @@ function wasScraped(filePath) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Arquivo marcado à mão como defasado (página que a Meta parou de servir em
+ * markdown, mantida com o conteúdo da coleta anterior). Nunca é apagado pela
+ * limpeza; some só quando a página voltar e for regravada por cima.
+ */
+function isStale(filePath) {
+  try {
+    const head = fs.readFileSync(filePath, 'utf-8').slice(0, 500);
+    return /^stale:\s*true$/m.test(head);
+  } catch {
+    return false;
+  }
+}
+
+function listScrapedFiles() {
+  const found = [];
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile() && entry.name.endsWith('.md') && wasScraped(full)) found.push(full);
+    }
+  }
+  walk(DOCS_DIR);
+  return found;
 }
 
 /**
@@ -398,7 +439,12 @@ function prunePhase(written, manifest) {
         if (fs.readdirSync(full).length === 0) fs.rmdirSync(full);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
         const relative = path.relative(DOCS_DIR, full);
-        if (!written.has(relative) && !protectedFiles.has(relative) && wasScraped(full)) {
+        if (
+          !written.has(relative) &&
+          !protectedFiles.has(relative) &&
+          wasScraped(full) &&
+          !isStale(full)
+        ) {
           fs.unlinkSync(full);
           removed.push(relative);
         }
@@ -451,6 +497,7 @@ async function main() {
 
   log('');
   log('📝 Gravando docs/…');
+  const scrapedBefore = listScrapedFiles().length;
   const { index, stats, written } = finalizePhase(manifest);
 
   // Algumas páginas da Meta existem em HTML mas quebram no renderizador de
@@ -459,17 +506,33 @@ async function main() {
   const totalPages = Object.keys(manifest.pages).length;
   const errorCount = Object.values(manifest.pages).filter((e) => e.status === 'error').length;
   const errorRatio = totalPages > 0 ? errorCount / totalPages : 1;
-  const canPrune = !LIMIT && totalPages > 0 && errorRatio < MAX_ERROR_RATIO_FOR_PRUNE;
+
+  // Segunda guarda: se o endpoint markdown parar de responder, as páginas
+  // viram "skipped" (200 com HTML), não "error" — a taxa de erro fica em zero
+  // e a limpeza apagaria docs/ inteiro. Por isso a coleta também precisa ter
+  // regravado uma fração mínima do que já existia.
+  const writtenRatio = scrapedBefore > 0 ? written.size / scrapedBefore : 1;
+
+  const pruneBlockers = [];
+  if (LIMIT) pruneBlockers.push('coleta parcial (--limit)');
+  if (totalPages === 0) pruneBlockers.push('índice vazio');
+  if (errorRatio >= MAX_ERROR_RATIO_FOR_PRUNE) {
+    pruneBlockers.push(
+      `${errorCount} de ${totalPages} páginas com erro (${(errorRatio * 100).toFixed(1)}%, limite ${(MAX_ERROR_RATIO_FOR_PRUNE * 100).toFixed(0)}%)`
+    );
+  }
+  if (writtenRatio < MIN_WRITTEN_RATIO_FOR_PRUNE) {
+    pruneBlockers.push(
+      `só ${written.size} de ${scrapedBefore} arquivos existentes foram regravados (${(writtenRatio * 100).toFixed(0)}%, mínimo ${(MIN_WRITTEN_RATIO_FOR_PRUNE * 100).toFixed(0)}%)`
+    );
+  }
 
   let removed = [];
-  if (canPrune && !noPrune) {
+  if (pruneBlockers.length === 0 && !noPrune) {
     removed = prunePhase(written, manifest);
   } else if (!noPrune) {
-    log(
-      `⚠️  Limpeza de órfãos pulada — ${errorCount} de ${totalPages} páginas com erro ` +
-        `(${(errorRatio * 100).toFixed(1)}%, limite ${(MAX_ERROR_RATIO_FOR_PRUNE * 100).toFixed(0)}%). ` +
-        'Rode `npm run scrape:resume` antes de confiar no conteúdo de docs/.'
-    );
+    log(`⚠️  Limpeza de órfãos pulada — ${pruneBlockers.join('; ')}.`);
+    log('   Rode `npm run scrape:resume` antes de confiar no conteúdo de docs/.');
   }
 
   fs.writeFileSync(INDEX_PATH, `${JSON.stringify(index, null, 2)}\n`);

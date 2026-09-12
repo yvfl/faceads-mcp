@@ -200,7 +200,7 @@ IA: [Usa create_campaign com objective: "OUTCOME_TRAFFIC"]
 6. create_ad
 ```
 
-> **Importante (v26.0):** Ad sets com `advantage_audience=1` (padrão) requerem `age_min=18` e `age_max=65`. Para controle rígido de idade, use `advantage_audience=0`.
+> **Importante (desde a v24.0):** Ad sets com `advantage_audience=1` (padrão) requerem `age_min=18` e `age_max=65`. Para controle rígido de idade, use `advantage_audience=0`.
 
 ## Desenvolvimento
 

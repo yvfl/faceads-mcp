@@ -2072,9 +2072,22 @@ function validateV26PollComponents(objectStorySpec: unknown): string | null {
 }
 
 /**
- * Lê as special ad categories da campanha pai.
- * Devolve null quando não dá para consultar — nesse caso quem chama segue
- * com o default em vez de bloquear a criação por causa de um GET que falhou.
+ * Categorias em que a v26.0 exige advantage_audience explícito: moradia,
+ * emprego e crédito/serviços financeiros. Política (ISSUES_ELECTIONS_POLITICS)
+ * não entra na regra.
+ */
+const RESTRICTED_TARGETING_CATEGORIES = new Set([
+  'HOUSING',
+  'EMPLOYMENT',
+  'CREDIT',
+  'FINANCIAL_PRODUCTS_SERVICES',
+]);
+
+/**
+ * Lê as special ad categories da campanha pai e devolve só as que têm
+ * targeting restrito. Devolve null quando não dá para consultar — nesse caso
+ * quem chama segue com o default em vez de bloquear a criação por causa de um
+ * GET que falhou.
  */
 async function fetchSpecialAdCategories(
   client: MetaClient,
@@ -2085,7 +2098,8 @@ async function fetchSpecialAdCategories(
     const categories = (campaign as { special_ad_categories?: unknown }).special_ad_categories;
     if (!Array.isArray(categories)) return [];
     return categories.filter(
-      (category): category is string => typeof category === 'string' && category !== 'NONE'
+      (category): category is string =>
+        typeof category === 'string' && RESTRICTED_TARGETING_CATEGORIES.has(category)
     );
   } catch {
     return null;

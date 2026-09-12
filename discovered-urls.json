@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-09-12T17:54:15.996Z",
+  "generatedAt": "2026-09-12T18:12:35.332Z",
   "entrypoint": "https://developers.facebook.com/documentation/ads-commerce/marketing-api",
   "origin": "https://developers.facebook.com",
   "counts": {
     "nav": 644,
-    "baseline": 630,
-    "total": 645
+    "baseline": 649,
+    "total": 651
   },
   "pages": [
     {
@@ -1932,6 +1932,13 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/guides",
       "file": "real-estate-ads/guides.md",
       "origin": "nav"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference",
+      "file": "reference.md",
+      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/ad-account",
@@ -4382,6 +4389,41 @@
       "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-catalog/videos",
       "file": "reference/product-catalog/videos.md",
       "origin": "nav"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed",
+      "file": "reference/product-feed.md",
+      "origin": "baseline"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed/rules",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed/rules",
+      "file": "reference/product-feed/rules.md",
+      "origin": "baseline"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed/uploads",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed/uploads",
+      "file": "reference/product-feed/uploads.md",
+      "origin": "baseline"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-set",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-set",
+      "file": "reference/product-set.md",
+      "origin": "baseline"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction",
+      "title": "",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction",
+      "file": "reference/reach-frequency-prediction.md",
+      "origin": "baseline"
     },
     {
       "path": "/documentation/ads-commerce/marketing-api/reference/system-user",

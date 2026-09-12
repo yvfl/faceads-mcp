@@ -1263,9 +1263,107 @@
     "using-the-api/faq.md": "/documentation/ads-commerce/marketing-api/using-the-api/faq",
     "using-the-api/post-processing.md": "/documentation/ads-commerce/marketing-api/using-the-api/post-processing"
   },
-  "lastUpdated": "2026-09-12T17:52:23.641Z",
+  "lastUpdated": "2026-09-12T18:04:33.854Z",
   "stats": {
     "totalUrls": 630,
-    "totalFiles": 630
-  }
+    "totalFiles": 630,
+    "unavailable": 19
+  },
+  "unavailable": [
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/ad-recommendations",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/ads-webhooks-overview",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/creative-fatigue",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/effective-status",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/in-process-ad-objects",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/setup/get-started",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/subscriptions",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/ads-webhooks/with-issues-ad-objects",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/advantage-catalog-ads/image-templates",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/creative/metadata-tagging",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/insights/feature-settings",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/marketing-api-changelog/version26.0",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/marketing-messages",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed/rules",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-feed/uploads",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/product-set",
+      "reason": "network",
+      "detail": "HTTP 500"
+    },
+    {
+      "path": "/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction",
+      "reason": "network",
+      "detail": "HTTP 500"
+    }
+  ]
 }

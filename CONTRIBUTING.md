@@ -80,8 +80,12 @@ O que cada fase faz:
 
 Não edite manualmente arquivos sob `docs/`: eles são sobrescritos na próxima coleta.
 
-Páginas que a Meta devolve com erro 500 ou sem markdown ficam listadas em
-`scrape-report.json`, em `errors` e `skipped`.
+Páginas que existem no site mas falham no endpoint markdown (HTTP 500) ficam em
+`url-index.json`, na lista `unavailable`. A descoberta seguinte as inclui de novo e a
+limpeza não toca nos arquivos delas. Se uma dessas páginas tiver versão anterior em
+`docs/`, marque o arquivo com `stale: true` no frontmatter e um aviso no topo: ele fica
+protegido até a página voltar. O relatório completo de cada rodada, com os paths sem
+markdown, sai em `scrape-report.json` (não versionado).
 
 ## Estilo de código
 
