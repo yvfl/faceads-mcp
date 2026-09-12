@@ -1,943 +1,1022 @@
 ---
-title: "Introdução - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/get-started"
-scraped_at: "2026-02-01T14:16:04.135Z"
+title: "Get Started with Advantage+ Catalog Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/get-started"
+scraped_at: "2026-09-12T17:42:28.297Z"
 ---
 
-# Introdução aos anúncios de catálogo Advantage+
+# Get Started with Advantage+ Catalog Ads
 
-Com os anúncios de catálogo Advantage+, você pode criar anúncios personalizados direcionados ao público certo com base em um conjunto de produtos.
 
-Os anunciantes que veiculam anúncios sobre moradia, emprego, crédito, temas sociais, eleições e política têm conjuntos diferentes de restrições. Saiba mais em [**Categorias de anúncio especial**](/docs/marketing-api/special-ad-category).
 
-## Antes de começar
+Advantage+ catalog ads enables you to create personalized ads that target to the right audiences based on a set of products.
 
-Para criar uma campanha de anúncios de catálogo Advantage+, você precisará do seguinte:
+**Note:** Advertisers running ads concerning housing, employment, credit, or issues, elections, and politics have different sets of restrictions. See [**Special Ad Categories**](audiences/special-ad-category.md) for more information.
 
--   Uma [Página do Facebook](https://www.facebook.com/pages/create) que represente o anunciante e, opcionalmente, uma [conta do Instagram](/docs/marketing-api/guides/instagramads/setup) se quiser veicular a campanha nessa plataforma.
-    
--   Uma [conta de anúncios](https://www.facebook.com/ads/manager/accounts) com informações de pagamento registradas.
-    
--   Um [catálogo](/docs/marketing-api/dynamic-product-ads/product-catalog), como o catálogo de produtos disponível na sua conta do Gerenciador de Negócios.
-    
+## Before you start
 
-Como alternativa, você pode configurar um [público dinâmico do produto](/docs/marketing-api/dynamic-product-ads/product-audiences). Porém, não é obrigatório envolver inclusões ou exclusões de conjuntos de produtos nas suas configurações de direcionamento.
+To create an Advantage+ catalog ads campaign, you need:  
 
-[](#)
+* A [Facebook Page](https://www.facebook.com/pages/create) representing the advertiser, and optionally, an [Instagram Account](guides/instagramads.md) if running this campaign on Instagram.
+* An [ad account](https://www.facebook.com/ads/manager/accounts) with registered payment information.
+* A [catalog](https://developers.facebook.com/documentation/ads-commerce/catalog), such as a product catalog available in your Meta Business Suite account.
 
-## Etapa 1: criar uma campanha de anúncios
+Optionally, you can set up a [dynamic product audience](audiences/guides/dynamic-product-audiences.md), but you are not required to involve product set inclusions or exclusions in your targeting settings.
 
-Consulte o documento [Ad Campaign](/docs/reference/ads-api/adcampaign) para saber mais sobre a criação de uma campanha de anúncios.
+## Step 1: Create an Ad Campaign
 
-Neste nível, você deve definir sua meta de publicidade no campo `objective`. Os objetivos compatíveis com os anúncios de catálogo Advantage+ são `PRODUCT_CATALOG_SALES`, `CONVERSIONS`, `LINK_CLICKS` ou `APP_INSTALLS`. Se o `objective` fornecido for `CONVERSIONS`, `LINK_CLICKS` ou `APP_INSTALLS`, o campo `promoted_object` não será obrigatório.
+See the [Ad Campaign](reference/ad-campaign-group.md) documentation to learn how to create an ad campaign.
 
-```
-v24.0
-```
+At this level, you must set your advertising goal through the `objective` field. For Advantage+ catalog ads, supported objectives are `PRODUCT_CATALOG_SALES`, `CONVERSIONS`, `LINK_CLICKS`, or `APP_INSTALLS`. If the `objective` you provide is `CONVERSIONS`, `LINK_CLICKS`, or `APP_INSTALLS`, then the `promoted_object` field is not required.
 
-[](#)
-
-## Etapa 2: criar um conjunto de anúncios
-
-Para os anúncios de catálogo Advantage+, é preciso especificar o `product_set_id` no `promoted_object` do seu nível de conjunto de anúncios para promover os produtos do conjunto.
-
-Além disso, você também pode definir o evento de conversão para esse conjunto de produtos determinando o `custom_event_type` no `promoted_object` quando o `optimization_goal` for `OFFSITE_CONVERSIONS`. Isso direciona os anúncios às pessoas que realizaram esse evento no seu app ou site.
-
-Por exemplo, se você definir isso como `ADD_TO_CART`, "Adicionar ao carrinho" será o evento de conversão. Por padrão, `custom_event_type` é definido como `PURCHASE`. Saiba mais sobre eventos e valores-padrão para `custom_event_type` em [Pixel da Meta, Rastreamento de conversão](/docs/meta-pixel/implementation/conversion-tracking).
-
-Se você quiser otimizar para conversões fora do site (incluindo conversões de eventos do app e do Pixel do Facebook) e pagar por impressão:
-
--   defina `optimization_goal` como `OFFSITE_CONVERSIONS`;
-    
--   defina `billing_event` como `IMPRESSIONS`.
-    
-
-Veja mais detalhes sobre as combinações válidas de `optimization_goal` e `billing_event` em [Meta de otimização e eventos de cobrança](/docs/marketing-api/bidding/overview/billing-events#opt_bids).
-
-Este é um exemplo de como criar um conjunto de anúncios cobrado por `IMPRESSIONS` e otimizado para `OFFSITE_CONVERSIONS`:
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Product Catalog Sales Campaign' \
+  -F 'objective=PRODUCT_CATALOG_SALES' \
+  -F 'promoted_object={"product_catalog_id":"<PRODUCT_CATALOG_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-O `DYNAMIC_AUDIENCE_ID` se refere a um [público do produto](/docs/marketing-api/dynamic-product-ads/product-audiences). Como opção, você pode omitir `dynamic_audience_ids` da chamada.
+## Step 2: Create an Ad Set {#adset}
 
-Para casos de uso de comércio eletrônico, é possível omitir `dynamic_audience_ids` da chamada e enviar as informações de direcionamento por comportamento como parte dos parâmetros `product_audience_specs` ou `excluded_product_audience_specs`. Essas especificações são definidas pelos mesmos parâmetros usados para criar um [público do produto](/docs/marketing-api/dynamic-product-ads/product-audiences):
+For Advantage+ catalog ads, you must specify the `product_set_id` in `promoted_object` for your ad set level to promote products from that product set.
 
-#### Parâmetros
+In addition, you can also define your own conversion event for that product set by specifying `custom_event_type` in `promoted_object` when the `optimization_goal` is `OFFSITE_CONVERSIONS`. This targets your ads to people who performed that event in your app or site.
 
-Nome
+For example, if you set this to `ADD_TO_CART`, it means an Add to Cart event is the conversion event. By default `custom_event_type` is set to `PURCHASE`. Learn more about standard events and values for `custom_event_type` at [Meta Pixel Conversion Tracking](https://developers.facebook.com/docs/meta-pixel/implementation/conversion-tracking).
 
-Descrição
+If you want to optimize for offsite conversions, including conversions from both app events and Facebook Pixel, and to be billed on impressions:
 
-`product_set_id`
+* Set the `optimization_goal` to `OFFSITE_CONVERSIONS`
+* Set the `billing_event` to `IMPRESSIONS`
 
-string numérica
+More details on valid `optimization_goal` and `billing_event` combinations can be found in [Optimization Goal and Billing Events](bidding/overview/billing-events.md#opt_bids).
 
-**Obrigatório.**  
-O conjunto de produtos direcionado a esse público.
+Example of creating an ad set that is billed on `IMPRESSIONS` and optimizes for `OFFSITE_CONVERSIONS`:
 
-`inclusions`
-
-Objeto JSON
-
-**Obrigatório.**  
-Um conjunto de eventos a ser direcionado. No mínimo uma inclusão é necessária. Cada inclusão deve ter exatamente um `event`.
-
-`inclusions.retention_seconds`
-
-número inteiro
-
-**Obrigatório.**  
-O número de segundos para manter a conta da Central de Contas no público.
-
-`inclusions.rule`
-
-objeto\[\]
-
-**Obrigatório.**  
-[A regra de público personalizado do site](/docs/reference/ads-api/custom-audience-website#audiencerules) que faz referência a um `event`.
-
-`exclusions`
-
-Objeto JSON
-
-**Opcional.**  
-Um conjunto de eventos que remove uma conta da Central de Contas do direcionamento.
-
-`exclusions.retention_seconds`
-
-número inteiro
-
-**Obrigatório, se a exclusão estiver especificada.**  
-O número de segundos para reter a exclusão.
-
-`exclusions.rule`
-
-objeto\[\]
-
-**Obrigatório, se a exclusão estiver especificada.**  
-[A regra de Público Personalizado do site](/docs/reference/ads-api/custom-audience-website#audiencerules) que faz referência a um `event`.
-
-Cada regra precisa incluir um `event` com o operador `eq` como regra de nível superior ou como parte de uma regra `and` de nível superior.
-
-### Redirecionamento
-
-Neste exemplo, direcionamos o anúncio às pessoas que visualizaram os produtos nos últimos 3 a 5 dias, mas não realizaram a compra. O posicionamento dos anúncios é no feed do celular e no Audience Network. Para criar o público:
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Product Catalog Sales Adset' \
+  -F 'bid_amount=3000' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=OFFSITE_CONVERSIONS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={ "geo_locations": {"countries":["US"]},
+    "dynamic_audience_ids": ["<DYNAMIC_AUDIENCE_ID>"]
+  }' \
+  -F 'promoted_object={"product_set_id":"<PRODUCT_SET_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Venda cruzada ou upsell
-
-Exemplo para anunciar produtos que o usuário não visualizou:
-
-```
-curl \ -F 'name=Case 1 Adset' \ -F 'bid_amount=3000' \ -F 'billing_event=IMPRESSIONS' \ -F 'status=ACTIVE' \ -F 'daily_budget=15000' \ -F 'campaign_id=<CAMPAIGN_ID>' \ -F 'targeting= { \ "geo_locations": { \ "countries":["US"], \ }, \ "interests":[ \ {"id":6003397425735,"name":"Tennis"}, \ ], \ }' \ -F 'promoted_object={"product_set_id”:<PRODUCT_SET_ID>}' \ -F 'access_token=<ACCESS_TOKEN>’ \ https://graph.facebook.com/<API_VERSION>/act_<ACCOUNT_ID>/adsets
-```
-
-Para fazer uma venda cruzada entre conjuntos de produtos:
-
--   forneça ao público do produto regras de evento que estejam relacionadas ao conjunto de produtos A;
-    
--   mostre produtos do conjunto B no anúncio definindo o `product_set_id` como conjunto de produtos B no nível do criativo do anúncio.
-    
-
-Por exemplo, uma empresa quer aumentar as vendas de bolsas do PRODUCT\_SET\_1 direcionando um anúncio para os usuários existentes que demonstraram interesse nos sapatos pertencentes ao PRODUCT\_SET\_2. Defina o `product_set_id` nas `product_audience_specs` como o ID de PRODUCT\_SET\_2 ou sapatos, e o `product_set_id` no `promoted_object` como o ID de PRODUCT\_SET\_1 ou bolsas.
-
-```
-v24.0
-```
-
-Também defina o `product_set_id` no criativo como o ID de PRODUCT\_SET\_1.
-
-```
-v24.0
-```
-
-### Direcionamento a um público amplo
-
-Além de redirecionar e fazer a venda cruzada para clientes existentes, os anúncios de catálogo Advantage+ podem ser usados para direcionar produtos relevantes do seu catálogo a públicos amplos, por meio do direcionamento por idade, gênero e outros fatores demográficos. Usando o direcionamento a públicos amplos combinado a lances para efetuar conversões fora do site, os anúncios de catálogo Advantage+ permitem expandir muito o alcance dos seus anúncios de maneira eficaz.
-
-Faça o seguinte se quiser direcionar para públicos amplos:
-
--   Crie um público usando um direcionamento demográfico básico, como mulheres nos EUA maiores de 18 anos.
-    
--   Inclua `customOptimize` para `OFFSITE_CONVERSIONS` com sinais de intenção mais fortes como `Purchase` ou `InitiateCheckout`.
-    
-
-Neste exemplo, criamos um conjunto de anúncios direcionados para mulheres, de 30 a 65 anos nos EUA, excluindo os clientes que compraram nos últimos 10 dias. Daremos um lance de US$ 8 usando `OFFSITE_CONVERSIONS` para eventos de `PURCHASE`.
-
-```
-v24.0
-```
-
-### Categorias de anúncios de catálogo Advantage+
-
-Os anunciantes que veiculam anúncios sobre moradia, emprego, crédito, temas sociais, eleições e política têm conjuntos diferentes de restrições. Saiba mais em [**Categorias de anúncio especial**](/docs/marketing-api/special-ad-category).
-
-As categorias de anúncios de catálogo Advantage+ apresentam duas novas opções de criativos para a plataforma de anúncios de catálogo Advantage+, que podem ser usadas a fim de personalizar criativos para compradores que tomaram a decisão de compra mais cedo. Com esse recurso, você pode criar um segundo e mais eficiente catálogo de criativos de imagens que representem cada uma das categorias (além do catálogo de imagens de produtos que você já tem). A partir dele, combinaremos as categorias de produtos com as pessoas nos seus anúncios da mesma maneira que combinamos produtos a pessoas.
-
-As categorias de anúncios de catálogo Advantage+ podem ser usadas com qualquer opção de direcionamento no objetivo de tráfego, conversão ou vendas do catálogo. Se você não tiver um representante com uma imagem de alta qualidade para cada categoria ou marca, o Facebook poderá gerar automaticamente uma colagem 2x2 dos principais produtos de cada grupo.
-
-Ao mapear essa nova imagem, é possível usar uma destas três colunas do seu feed para agrupar itens: marca, tipo de produto e Categoria Google do produto.
-
-No catálogo de exemplo abaixo, a coluna **Tipo de produto** tem cinco valores únicos. O anunciante pode fornecer até cinco colagens ou imagens de estilo de vida (uma para cada valor único) no `product_type`. O tipo de produto é um conjunto de critérios de categorização, que é o nome do campo do catálogo usado para definir as categorias. O valor do campo do catálogo é o valor do critério de categorização.
-
-Uma categoria pode ser identificada exclusivamente pelo seguinte:
-
--   ID do catálogo de produtos
-    
--   Critérios de categorização (marca, tipo de produto ou categoria de produto do Google)
-    
--   Valores dos critérios (extraídos do catálogo)
-    
-
-Varejista
-
-Nome do ID
-
-Preço
-
-Tipo de produto
-
-Marca
-
-Categoria
-
-`prod_1`
-
-Camiseta
-
-US$ 25
-
-Roupas
-
-Marca A
-
-Categoria A
-
-`prod_2`
-
-Moletom do FB
-
-US$ 30
-
-Roupas
-
-Marca B
-
-Categoria A
-
-`prod_3`
-
-iPhone 6
-
-US$ 800
-
-Telefone
-
-Marca C
-
-Categoria B
-
-`prod_4`
-
-Samsung Galaxy S5
-
-US$ 750
-
-Telefone
-
-Marca C
-
-Categoria B
-
-`prod_5`
-
-Panela elétrica
-
-US$ 120
-
-Aparelho
-
-Marca C
-
-Categoria C
-
-`prod_6`
-
-Sofá Parker
-
-US$ 500
-
-Aparelho
-
-Marca D
-
-Categoria D
-
-`prod_7`
-
-Filtro solar
-
-US$ 14
-
-Higiene pessoal
-
-Marca E
-
-Categoria E
-
-É possível associar cada categoria (por exemplo, cada grupo de produtos conforme definido por valores exclusivos em uma das colunas especificadas acima) a ativos:
-
--   **Nome**: um nome curto para a categoria (até 40 caracteres).
-    
--   **Descrição**: uma descrição curta para a categoria (até 20 caracteres).
-    
--   **`destination_uri`**: o URL da página de destino quando um usuário clica na categoria.
-    
--   **`image_url`**_(opcional)_: o URL de uma imagem de estilo de vida que represente a categoria. Se nenhuma `image_url` for fornecida, geraremos automaticamente uma colagem dos principais produtos da categoria.
-    
-
-Durante a veiculação dos anúncios, fazemos a correspondência dinâmica entre cada conta da Central de Contas e as categorias às quais é mais provável que ela responda. Fazemos isso usando modelos de machine learning, que potencializam os anúncios de catálogo Advantage+ hoje em dia.
-
-#### API de Gerenciamento de Categorias
-
-As informações das categorias são armazenadas no nível do catálogo. Isso significa que os diferentes anúncios que promovem as categorias do mesmo catálogo compartilhariam ativos, assim como anúncios que promovem produtos compartilhariam os ativos definidos nos catálogos. Oferecemos suporte a diferentes opções de criativos para personalizar os anúncios de categorias.
-
-Veja abaixo as APIs para obter e atualizar as informações das categorias.
-
-##### Leitura
-
-  
-
-**Solicitação**
-
-```
-v24.0
+The `DYNAMIC_AUDIENCE_ID` refers to a [product audience](audiences/guides/dynamic-product-audiences.md). Optionally, you can omit `dynamic_audience_ids` from the call.
+
+For e-commerce use cases, you can omit `dynamic_audience_ids` from the call and instead send the behavioral targeting information as part of `product_audience_specs` or `excluded_product_audience_specs` parameters. These specs are defined by the same parameters you use to create a [product audience](audiences/guides/dynamic-product-audiences.md).
+
+#### Parameters
+| Name | Description |
+| --- | --- |
+| `product_set_id`<br><br>numeric string | **Required.**  <br>The product set to target with this audience. |
+| `inclusions`<br><br>JSON object | **Required.**  <br>A set of events to target. At least one inclusion is required. Each inclusion should have exactly one `event`. |
+| `inclusions.retention_seconds`<br><br>int | **Required.**  <br>The number of seconds to keep the Accounts Center account in the audience. |
+| `inclusions.rule`<br><br>object[] | **Required.**  <br>[Website Custom Audience Rule](audiences/guides/website-custom-audiences.md#audiencerules) referencing one `event`. |
+| `exclusions`<br><br>JSON object | **Optional.**  <br>A set of events that remove an Accounts Center account from targeting. |
+| `exclusions.retention_seconds`<br><br>int | **Required, if exclusion is specified.**  <br>The number seconds to retain the exclusion. |
+| `exclusions.rule`<br><br>object[] | **Required, if exclusion is specified.**  <br>[Website Custom Audience Rule](audiences/guides/website-custom-audiences.md#audiencerules) referencing one `event`. |
+
+**Warning:** Each rule must include an `event` with the `eq` operator either as a top-level rule or as part of a top-level `and` rule.
+
+### Retargeting
+
+In this example, you target people that viewed products in the last 3-5 days, but did not make a purchase. The ads placements are on mobile feed and Audience Network. To create this audience:
+
+```html
+curl \
+  -F 'name=Product Catalog Sales Adset' \
+  -F 'bid_amount=3000' \
+  -F 'billing_event=LINK_CLICKS' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "publisher_platforms": ["facebook","audience_network"],
+    "device_platforms": ["mobile"],
+    "geo_locations": {"countries":["US"]},
+    "product_audience_specs": [
+      {
+        "product_set_id": "<PRODUCT_SET_ID>",
+        "inclusions": [{"retention_seconds":432000,"rule":{"event":{"eq":"ViewContent"}}}],
+        "exclusions": [{"retention_seconds":432000,"rule":{"event":{"eq":"Purchase"}}}]
+      }
+    ],
+    "excluded_product_audience_specs": [
+      {
+        "product_set_id": "<PRODUCT_SET_ID>",
+        "inclusions": [{"retention_seconds":259200,"rule":{"event":{"eq":"ViewContent"}}}]
+      }
+    ]
+  }' \
+  -F 'promoted_object={"product_set_id":<PRODUCT_SET_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Consultamos todos os produtos (com suporte para filtro opcional) e encontramos as principais 1.000 categorias (ordenadas de acordo com o número dos produtos).
+### Cross-sell or upsell {#adset-extended-retargeting}
 
-**Exemplo de resposta**
+Example for advertising products that the user has not looked at:
 
-```
-{ "data": [ { "criteria_value": "clothes", "name": "Awesome clothes", "description": "Check out these awesome clothes!", "destination_uri": "http://www.example.com/clothes", "image_url": "http://www.example.com/clothes.jpg" }, ... { "criteria_value": "shoes", "name": "Awesome shoes", "description": "Check out these awesome shoes!", "destination_uri": "http://www.example.com/shoes", "image_url": "http://www.example.com/shoes.jpg" } ] }
-```
-  
-
-##### Atualização
-
-É possível especificar as informações de várias categorias em dados. Para cada categoria, `categorization_criteria` e `criteria_value` são obrigatórios, mas os campos `name`, `description`, `destination_uri` e `image_url` são opcionais. Ao atualizar as informações de uma categoria pela primeira vez, é preciso especificar o `destination_uri`. Se você quiser pular a veiculação de uma categoria, basta definir o `destination_uri` como vazio.
-
-**Observação:** não há compatibilidade para excluir uma categoria nesse momento.
-
-**Solicitação**
-
-```
-v24.0
-```
-
-### Criação de anúncios
-
-As categorias para a criação de anúncios de catálogo Advantage+ são semelhantes à criação de outros anúncios de catálogo Advantage +, mas a seleção do criativo é um pouco diferente. Você ainda promoverá um conjunto de produtos com anúncios de categoria dinâmicos, mas mostraremos os criativos da categoria.
-
-```
-v24.0
+```html
+curl \
+-F 'name=Case 1 Adset' \
+-F 'bid_amount=3000' \
+-F 'billing_event=IMPRESSIONS' \
+-F 'status=ACTIVE' \
+-F 'daily_budget=15000' \
+-F 'campaign_id=<CAMPAIGN_ID>' \
+-F 'targeting= { \
+            "geo_locations": { \
+            "countries":["US"], \
+             }, \
+            "interests":[ \
+                {"id":6003397425735,"name":"Tennis"}, \
+            ], \
+        }' \
+-F 'promoted_object={"product_set_id":<PRODUCT_SET_ID>}' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/<API_VERSION>/act_<ACCOUNT_ID>/adsets
 ```
 
-Isso cria um criativo do anúncio da categoria renderizado em um formato carrossel:
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/32611764_190903421555492_3327346709360541696_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=qtw6cZhmSC4Q7kNvwHjkh_W&_nc_oc=AdllCh_NtSBapqlsehSeQUZnp46Cov_eQ_-y8mfM1TknBm-zZoQb2aOBTau0-bFb73jKqBVWNX585mKtMfx4tBUq&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=zxE7BgaMV-9P1WM3kyeWAA&oh=00_AfuEnVcp_o9eVQ8_lxpm7dtncf8oSi95KvJemU4A8qHizw&oe=6999B855)
-
-#### Tokens da categoria
-
-Tokens de categoria compatíveis:
-
--   `category.name`: o nome da categoria dentro do conjunto de produtos promovido.
-    
--   `category.description`: a descrição da categoria dentro do conjunto promovido.
-    
--   `category.destination_uri`: o URI de destino da categoria.
-    
--   `category.min_price`: o preço mínimo dessa categoria dentro do conjunto de produtos promovido. Essas informações são extraídas do catálogo.
-    
-
-**Parâmetros**
-
-Nome
-
-Descrição
-
-`categorization_criteria`
-
-Especifica o tipo de categoria a ser usado.  
-**Valores:**
-
--   `brand`
-    
--   `product_type`
-    
--   `google_product_category`
-    
-
-`category_media_source`
-
-Especifica como renderizar o cartão do carrossel da categoria.  
-**Valores:**
-
--   `mixed` (padrão)  
-    Usa a imagem da categoria. Se não houver uma, aplica `products_collage`.
-    
--   `category`  
-    Usa a imagem da categoria. Ignora a categoria se ela não tiver uma imagem.
-    
--   `products_collage`  
-    Gera uma colagem 2x2 de imagens de produtos desta categoria.
-    
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/32599538_174928363210069_7812431166509678592_n.png?_nc_cat=101&ccb=1-7&_nc_sid=e280be&_nc_ohc=EmKzRGLb868Q7kNvwEBqmuC&_nc_oc=AdlB7ShrSOWBT_exK_QceKeyO7iGix-10vEWN-KI-3Yami5DIsJdfA1L4dV48IxcFnbWPHAjfEL5d2yubsbBsu-o&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=zxE7BgaMV-9P1WM3kyeWAA&oh=00_AftfU-GXPjYicr9dyHyjCk_QkyfsHhUfErxL2t4YV9kxzA&oe=6999A99A)
-
--   `products_slideshow`  
-    Renderiza uma apresentação multimídia de produtos a partir desta categoria.
-    
-
-Durante a criação de um criativo do anúncio da categoria, pesquisamos possíveis categorias renderizáveis.
-
-**Nota**: filtramos categorias sem nome ou URL de destino. Também filtraremos categorias sem imagens se `category_media_source = category`.
-
-#### Erros comuns
-
-Haverá uma falha na geração de criativos se houver menos de quatro categorias qualificadas. Por exemplo, para usar categorias de anúncios de catálogo Advantage+ como o criativo de uma determinada campanha, você precisa ter **pelo menos quatro valores únicos** em uma coluna específica no arquivo de feed de dados.
-
-[](#)
-
-## Etapa 3: fornecer um criativo do anúncio
-
-Os modelos de anúncios de catálogo Advantage+ usam [posts da Página inline](/docs/marketing-api/reference/ad-creative#inline_post) para produzir criativos do modelo para Catálogo do Advantage+.
-
-### Criar um modelo de criativo
-
-A criação de um modelo de criativo dos anúncios de catálogo Advantage+ é semelhante à de outros [criativos do anúncio](/docs/marketing-api/reference/ad-creative). A diferença é que você pode adicionar [parâmetros do modelo](#use-product-feed-data-in-your-template) que são renderizados no tempo de execução com base nos dados do seu arquivo de feed de dados.
-
-Crie o modelo com base no objeto `template_data` das `object_story_spec` e use os seguintes campos:
-
-Nome
-
-Descrição
-
-Aceita parâmetros de modelo
-
-`call_to_action`
-
-objeto
-
-[Objeto de chamada para ação](/docs/reference/ads-api/page-posts-with-cta).  
-O campo `value` precisa ser omitido.
-
-Não
-
-`message`
-
-string
-
-Mensagem para seu anúncio, visível no Instagram.
-
-Sim
-
-`link`
-
-string
-
-Link para seu site, usado para gerar a legenda do anúncio.  
-Este campo sempre será substituído por `link` do arquivo de feed de dados, exceto no cartão final de um [anúncio em carrossel](/docs/marketing-api/guides/multi-product-ads#spec). Nesse caso, ele será vinculado a esse link.  
-**Observação:** o URL não pode ser do Facebook.
-
-Não
-
-`name`
-
-string
-
-Nome ou título do anúncio, visível no Instagram.
-
-Sim
-
-`description`
-
-string
-
-Descrição do anúncio, não visível no Instagram.
-
-Sim
-
-`force_single_link`
-
-booliano
-
-**Opcional.**  
-Força a renderização de um formato único de link.  
-Quando estiver definido como `true`, o criativo será um anúncio do post da Página do link mostrando um só produto. Quando for omitido, o resultado será um anúncio em carrossel. O Facebook escolherá o número de cartões para otimizar o desempenho do seu anúncio.
-
-Não
-
-`show_multiple_images`
-
-booliano
-
-Mostra várias imagens de um único produto no carrossel.  
-**Observação:**`force_single_link` e `multi_share_end_card` precisam ser definidos como `true` e `false`, respectivamente.
-
-Não
-
-`multi_share_end_card`
-
-booliano
-
-**Opcional.**  
-O padrão é `true`.  
-Use no formato de carrossel. Se estiver definido como `false`, ele removerá o cartão final que exibe o ícone da página.
-
-Não
-
-`child_attachments`
-
-matriz
-
-Permite que você forneça um ou mais cartões estáticos nos anúncios de catálogo Advantage+ no formato de carrossel.  
-Esses cartões aparecem antes ou depois de todos os anúncios de catálogo Advantage+. Defina o campo `static_card` como `true` para cada cartão estático em `child_attachments`.
-
-Não
-
-`image_layer_specs`
-
-[AdCreativeLinkDataImageLayerSpecs](/docs/graph-api/reference/ad-creative-link-data-image-layer-spec)
-
-Especifica como transformar as imagens quando elas são entregues aos usuários no anúncio.  
-É necessário um [`AdCreativeLinkDataImageOverlaySpec`](/docs/marketing-api/reference/ad-creative-link-data-image-overlay-spec) em cada camada para definir como renderizá-la. Vale lembrar que as camadas são renderizadas na ordem em que aparecem na lista.  
-**Observação**: [`AdCreativeLinkDataImageLayerSpec`](/docs/graph-api/reference/ad-creative-link-data-image-layer-spec) está disponível de forma limitada. Entre em contato com seu representante do Facebook para saber mais.
-
-Não
-
-`image_overlay_spec`
-
-[AdCreativeLinkDataImageOverlaySpec](/docs/marketing-api/reference/ad-creative-link-data-image-overlay-spec)
-
-Determina como apresentar imagens sobrepostas na ilustração de um item dinâmico.
-
-Não
-
-`preferred_image_tags`
-
-matriz
-
-Seleciona qual imagem deve ser usada caso você tenha adicionado tags às imagens.  
-Em todos os itens, a imagem é escolhida desta forma: obtemos em `preferred_image_tags` a primeira tag que tenha pelo menos uma imagem para o item. Depois, renderizamos a primeira imagem para aquela tag. Se nenhuma tag corresponder a uma imagem, exibiremos a primeira imagem.
-
-Não
-
-`preferred_video_tags`
-
-Seleciona qual vídeo deve ser usado caso você tenha adicionado tags aos vídeos.  
-Em todos os itens, o vídeo é escolhido desta forma: obtemos em `preferred_video_tags` a primeira tag que tenha pelo menos um vídeo para o item. Depois, renderizamos o vídeo com melhor desempenho para a tag e o posicionamento. Se nenhuma tag corresponder a um vídeo, exibiremos o primeiro vídeo. Se não houver vídeos, recorreremos à renderização de imagem.  
-**Observação:**`preferred_video_tags` será aplicado somente se o anúncio tiver [mídia dinâmica](/docs/marketing-api/advantage-catalog-ads/dynamic-media/#dynamic-media).
-
-Não
-
-### Exemplos
-
-#### Criar um modelo em carrossel de anúncios de catálogo Advantage+
-
-```
-v24.0
-```
-  
-
-#### Usar um modelo de anúncios de catálogo Advantage+ com sobreposições de imagem
-
-```
-curl \ -F 'name=Advantage+ Catalog Ads Template Creative Sample' \ -F 'object_story_spec={ "page_id": "<PAGE_ID>", "template_data": { "call_to_action": {"type":"SHOP_NOW"}, "description": "Description {{product.description}}", "link": "<LINK>", "message": "Test {{product.name | titleize}}", "name": "Headline {{product.price}}", "image_layer_specs": [ { "layer_type": "image", "image_source": "catalog" }, { "layer_type": "frame_overlay", "blending_mode": "lighten", "frame_image_hash": "<HASH>", "frame_source": "custom", "opacity": 100, "overlay_position": "center", "scale": 100 }, { "layer_type": "text_overlay", "content": { "type": "price", "auto_show_enroll_status": "OPT_IN" }, "opacity": 100, "overlay_position": "top_left", "overlay_shape": "rectangle", "shape_color": "DF0005", "text_color": "FFFFFF", "text_font": "open_sans_bold" } ] } }' \ -F 'product_set_id=<PRODUCT_SET_ID>' \ -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/adcreatives
-```
-  
-
-#### Criar um modelo de anúncios de catálogo Advantage+ para um produto único com uma chamada para ação
-
-```
-v24.0
-```
-  
-
-#### Criar um modelo de anúncios de catálogo Advantage+ em carrossel para um produto único no qual cada imagem venha da matriz de imagens adicionais do catálogo
-
-```
-v24.0
-```
-  
-
-#### Criar um modelo de anúncios de catálogo Advantage+ em carrossel com o primeiro cartão como um cartão estático do cupom
-
-```
-v24.0
-```
-  
-
-#### Criar uma apresentação multimídia em carrossel de um modelo de anúncios de catálogo Advantage+
-
-Renderizamos cada cartão dinâmico no carrossel como uma apresentação multimídia. Cada apresentação multimídia mostrará imagens de um item dinâmico se o item tiver várias imagens. Se o item dinâmico tiver apenas uma imagem, renderizaremos um cartão como imagem estática.
-
-```
-v24.0
+To cross-sell between product sets:
+
+* Provide the product audience with event rules related to product set A.
+* Show products from product set B in the ad by setting the `product_set_id` to product set B at the ad creative level.
+
+For example, a business wants to increase the sale of handbags in PRODUCT_SET_1 by targeting an ad to existing users who have shown interest in shoes that belong in PRODUCT_SET_2. Set the `product_set_id` in `product_audience_specs` to PRODUCT_SET_2's ID or shoes and the `product_set_id` in `promoted_object` to PRODUCT_SET_1's ID or handbags.
+
+```html
+curl \
+  -F 'name=My cross sell ad set' \
+  -F 'bid_amount=3000' \
+  -F 'billing_event=LINK_CLICKS' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "product_audience_specs": [
+      {
+        "product_set_id": "<PRODUCT_SET_2_ID>",
+        "inclusions": [{"retention_seconds":432000,"rule":{"event":{"eq":"ViewContent"}}}],
+        "exclusions": [{"retention_seconds":432000,"rule":{"event":{"eq":"Purchase"}}}]
+      }
+    ],
+    "excluded_product_audience_specs": [
+      {
+        "product_set_id": "<PRODUCT_SET_2_ID>",
+        "inclusions": [{"retention_seconds":259200,"rule":{"event":{"eq":"ViewContent"}}}]
+      }
+    ]
+  }' \
+  -F 'promoted_object={"product_set_id":"<PRODUCT_SET_1_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-A resposta a essas chamadas é o ID de um novo criativo do modelo de anúncios de catálogo Advantage+.
+And set `product_set_id` in the creative as PRODUCT_SET_1's ID.
 
+```html
+curl \
+-F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+-F 'object_story_spec={
+  "page_id": "<PAGE_ID>",
+  "template_data": {
+    "description": "Description {{product.description}}",
+    "link": "<LINK>",
+    "message": "Test {{product.name | titleize}}",
+    "name": "Headline {{product.price}}"
+  }
+}' \
+-F 'product_set_id=<PRODUCT_SET_ID>' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
+
+### Broad audience targeting {#adset-broad-audiences}
+
+In addition to retargeting and cross-selling to existing customers, Advantage+ catalog ads may be used to target broad audiences, utilizing age, gender, and other demographic targeting, with relevant products from your product catalog. By utilizing broadly targeted audiences combined with bidding for offsite conversions, Advantage+ catalog ads let you reach audiences beyond your retargeting and cross-selling segments.
+
+To target broad audiences:
+
+* Create an audience using basic demographic targeting such as women in the US over 18.
+* Include `customOptimize` for `OFFSITE_CONVERSIONS` with stronger intent signals such as `Purchase` or `InitiateCheckout`.
+
+In this example, you create an adset targeted at women age 30-65 in the US, excluding customers who have purchased in the past 10 days. You bid $8, using `OFFSITE_CONVERSIONS` for `PURCHASE` events.
+
+```html
+curl \
+  -F 'name=Broad Audience Targeting' \
+  -F 'bid_amount=800' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "age_max": 65,
+    "age_min": 30,
+    "geo_locations": {"countries":["US"]},
+    "genders": [2],
+    "excluded_product_audience_specs": [
+      {
+        "product_set_id": "<PRODUCT_SET_ID>",
+        "inclusions": [{"retention_seconds":864000,"rule":{"event":{"eq":"Purchase"}}}]
+      }
+    ]
+  }' \
+  -F 'promoted_object={"product_set_id":"<PRODUCT_SET_ID>","custom_event_type":"PURCHASE"}' \
+  -F 'optimization_goal=OFFSITE_CONVERSIONS' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+### Categories for Advantage+ Catalog Ads
+
+**Note:** Advertisers running ads concerning housing, employment, credit, or issues, elections, and politics have different sets of restrictions. See [**Special Ad Categories**](audiences/special-ad-category.md) for more information.
+
+Categories for Advantage+ catalog ads introduces two new creative options for the Advantage+ catalog ads platform, both of which can be used to personalize creative for shoppers who are earlier in their decision journey.  With this feature, you can create what is effectively a second, smaller creative catalog of images that represent each category (in addition to the catalog you already have of product imagery), and we will match product categories to people in your ads the same way we match products to people.  
+
+Categories for Advantage+ catalog ads can be used with any targeting option in the traffic, conversion, or catalog sales objective.  If you don't have a high-quality image representative of each category or brand, Facebook can auto-generate a 2x2 collage of top products for each group of products.  
+
+When mapping this new imagery to existing product catalogs, you can use one of three columns in your feed to group items: brand, product type, and Google product category.
+
+In the example catalog below, the **Product Type** column has five unique values. The advertiser can provide up to five collages or lifestyle images — one for each unique value in `product_type`.  The product type is the category's categorization criteria, which is the catalog field name used to define the categories. The catalog field's value is the category's criteria value.
+
+A category can be uniquely identified by:
+
+* Product catalog ID
+* Categorization criteria (brand, product type, or Google product category)
+* Criteria value (pulled from the catalog)
+
+| Retailer | ID Name | Price | Product Type | Brand | Category |
+| --- | --- | --- | --- | --- | --- |
+| `prod_1` | T-Shirt | USD 25 | Clothes | Brand A | Category A |
+| `prod_2` | FB Hoodie | USD 30 | Clothes | Brand B | Category A |
+| `prod_3` | iPhone 6 | USD 800 | Phone | Brand C | Category B |
+| `prod_4` | Samsung Galaxy S5 | USD 750 | Phone | Brand C | Category B |
+| `prod_5` | Rice cooker | USD 120 | Appliance | Brand C | Category C |
+| `prod_6` | Parker Sofa | USD 500 | Appliance | Brand D | Category D |
+| `prod_7` | Sunscreen | USD 14 | Personal Care | Brand E | Category E |
+
+You can associate each category (for example, each group of products as defined by unique values in one of the columns specified above) with assets:
+
+* **Name** — A user-facing short name of the category (up to 40 characters).
+* **Description** — A user-facing description of the category (up to 20 characters).
+* **`destination_uri`** — The URL of the landing page when a user clicks the category.
+* **`image_url`** — *Optional.* The URL of a life style image representing the category. If no `image_url` is provided, we will autogenerate a collage of top products from that category.
+
+During ads delivery time, we dynamically match each Accounts Center account with the categories they are most likely to respond to based using the same machine learning models that power Advantage+ catalog ads today.  
+
+#### Categories management API
+
+Categories information is stored at the catalog level, meaning that different ads promoting the categories from the same catalog would share assets, the same as ads promoting products would share assets defined in catalogs. We do support different creative options to customize category ads.
+
+Below are the APIs to get and update categories information.
+
+##### Reading
+
+**Request**
+
+```html
+curl -G \
+  -d 'fields=["criteria_value","name","description","destination_uri","image_url"]' \
+  -d 'categorization_criteria=product_type' \
+  -d 'filter={"price_amount":{"gt":1500}}' \ # optional
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/categories
+```
+
+We query for all products (the optional filter is supported) and find the top 1,000 categories (ordered by number of products).
+
+**Sample response**
+
+```html
+{
+  "data": [
+    {
+      "criteria_value": "clothes",
+      "name": "Awesome clothes",
+      "description": "Check out these awesome clothes!",
+      "destination_uri": "http://www.example.com/clothes",
+      "image_url": "http://www.example.com/clothes.jpg"
+    },
+    ...
+    {
+      "criteria_value": "shoes",
+      "name": "Awesome shoes",
+      "description": "Check out these awesome shoes!",
+      "destination_uri": "http://www.example.com/shoes",
+      "image_url": "http://www.example.com/shoes.jpg"
+    }
+  ]
+}
+```
+
+##### Updating
+
+You can specify multiple categories information in data. For each category, `categorization_criteria` and `criteria_value` are required, while the `name`, `description`, `destination_uri`, and `image_url` fields are optional. When updating the information of a category for the first time, you must specify the `destination_uri`. If you want to skip delivery of a category, simply set its `destination_uri` to be empty.
+
+**Note:** Deleting a category is not supported at this time.
+
+**Request**
+
+```html
+curl \
+  -F 'data=[{"categorization_criteria":"product_type","criteria_value":"product_type_value","name":"Name","description":"Description","destination_uri":"http://www.example.com/","image_url":"<IMAGE_URL>"}]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/categories
+```
+
+### Ads creation
+
+Categories for Advantage+ catalog ads ad creation is similar to ad creation for other Advantage+ catalog ads, but the creative selection is slightly different. You are still promoting a product set with dynamic category ads; the difference is that we're showing category creatives instead.
+
+```html
+curl \
+  -F "name=Dynamic Category Ad Creative" \
+  -F 'object_story_spec={"page_id": "<PAGE_ID>", "template_data": {"description": "{{category.description}}", "link": "https://www.example.com/", "message": "<MESSAGE>", "name": "{{category.name}}"}}' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'categorization_criteria=brand' \
+  -F 'category_media_source=MIXED' \ # optional
+  -F access_token=<ACCESS_TOKEN> \
+  https://graph.facebook.com/v25.0/act_<ACCOUNT_ID>/adcreatives
+```
+
+This creates a category ad creative rendered in a carousel format:
+
+#### Category tokens
+
+Supported category tokens:
+
+* `category.name` — The category name within the promoted product set.
+* `category.description` — The category description within the promoted product set.
+* `category.destination_uri` — The category destination URI.
+* `category.min_price` — The minimum price for this category within the promoted product set. This information is pulled from the catalog.
+
+**Parameters**
+
+| Name | Description |
+| --- | --- |
+| `categorization_criteria` | Specifies which category type to use.  <br>**Values:**<br><br>* `brand`<br>* `product_type`<br>* `google_product_category` |
+| `category_media_source` | Specifies how to render the category carousel card.  <br>**Values:**<br><br>* `mixed` (default)  <br>Uses the category's image if exists; otherwise, falls back to `products_collage`.<br>* `category`  <br>Uses the category's image. Skip this category if this category doesn't have a image.<br>* `products_collage`  <br>Generates a 2x2 collage of product images from this category.<br><br>* `products_slideshow`  <br>Renders a slideshow of products from this category. |
+
+During the category ad creative creation, we search for possible renderable categories.
+
+**Note**: We filter out categories without a name or destination URL. We also filter out categories without images if `category_media_source = category`.
+
+#### Common errors
+
+Creative creation fails if there are less than four eligible categories (for example, to use categories for Advantage+ catalog ads as your creative for a given campaign, there must be **at least four unique values** in a given column from your data feed file).  
+
+## Step 3: Provide an Ad Creative
+
+Advantage+ catalog ads templates use [inline page posts](reference/ad-creative.md#inline_post) for creating Advantage+ catalog template creatives.
+
+### Build a template creative
+
+Creating an Advantage+ catalog ads template creative is similar to creating other [ad creatives](reference/ad-creative.md). The difference is that you can add [template parameters](#use-data-feed-file-data-in-your-template) that properly render at runtime based on data in your data feed file.  
+
+Build the template based on the `template_data` object of the `object_story_spec` and use the following fields:
+
+| Name | Description | Accepts Template Parameters |
+| --- | --- | --- |
+| `call_to_action`<br><br>object | [Call to Action object](https://developers.facebook.com/docs/reference/ads-api/page-posts-with-cta).  <br>The `value` field should be omitted. | No |
+| `message`<br><br>string | Message for your ad, visible on Instagram. | Yes |
+| `link`<br><br>string | Link to your website, used to generate the caption of the ad.  <br>This field will always be replaced with the `link` field from your data feed file, except for the end card of [carousel ads](guides/videoads.md#spec), which will link to this.  <br>**Note:** This cannot be a Facebook URL. | No |
+| `name`<br><br>string | Name or title for your ad, visible on Instagram. | Yes |
+| `description`<br><br>string | Description for your ad, not visible on Instagram. | Yes |
+| `force_single_link`<br><br>boolean | **Optional.**  <br>Force to render a single link format.  <br>When set to `true`, the creative will be a link page post ad showing a single product. When left out, the resulting ad will be a carousel ad. Facebook will choose the number of cards to optimize the performance of your ad. | No |
+| `show_multiple_images`<br><br>boolean | Show multiple images in the carousel for a single product.  <br>**Note:** `force_single_link` and `multi_share_end_card` must be set to `true` and `false` respectively. | No |
+| `multi_share_end_card`<br><br>boolean | **Optional.**  <br>Default is `true`.  <br>Use this in carousel format. If set to `false`, it will remove the end card that displays the page icon. | No |
+| `child_attachments`<br><br>array | Enables you to provide one or more static cards in Advantage+ catalog ads for the carousel format.  <br>The static cards appear either before or after all Advantage+ catalog ads. Provide the `static_card` field set to `true` for each  static card under `child_attachments`. | No |
+| `image_layer_specs`<br>[AdCreativeLinkDataImageLayerSpecs](https://developers.facebook.com/docs/graph-api/reference/ad-creative-link-data-image-layer-spec) | Specifies how to transform the images when they are delivered to users in the ad.  <br>One [`AdCreativeLinkDataImageOverlaySpec`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data-image-overlay-spec) is needed for each layer to define how to render the layer. The layers will be rendered in the order they appear in the list.  <br>**Note**: [`AdCreativeLinkDataImageLayerSpec`](https://developers.facebook.com/docs/graph-api/reference/ad-creative-link-data-image-layer-spec) is available on a limited basis. Please contact your Facebook representative for more details. | No |
+| `image_overlay_spec`<br>[AdCreativeLinkDataImageOverlaySpec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data-image-overlay-spec) | Specifies how to render overlays on an image for a dynamic item. | No |
+| `preferred_image_tags`<br><br>array | Selects which image to use, if you have added tags to your images.  <br>For any item, we choose the image as follows: we get the first tag in `preferred_image_tags` that has at least one image for the item, then render the first image for that tag. If no tags correspond to an image, we serve the first image. | No |
+| `preferred_video_tags` | Selects which video to use, if you have added tags to your videos.  <br>For any item, we choose the video as follows: we get the first tag in `preferred_video_tags` that has at least one video for the item, then render the most performant video for that tag and placement. If no tags correspond to a video, we serve the first video. If there are no videos, we fall back to image rendering.  <br>**Note:** `preferred_video_tags` will only be applied if your ad is opted into [allow product video](advantage-catalog-ads/allow-product-video.md). | No |
+
+### Examples
+
+#### Create a carousel Advantage+ catalog ads template
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "description": "Description {{product.description}}",
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Use a Advantage+ catalog ads template with image overlays
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "call_to_action": {"type":"SHOP_NOW"},
+      "description": "Description {{product.description}}",
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}",
+      "image_layer_specs": [
+        {
+          "layer_type": "image",
+          "image_source": "catalog"
+        },
+        {
+          "layer_type": "frame_overlay",
+          "blending_mode": "lighten",
+          "frame_image_hash": "<HASH>",
+          "frame_source": "custom",
+          "opacity": 100,
+          "overlay_position": "center",
+          "scale": 100
+        },
+        {
+          "layer_type": "text_overlay",
+          "content": {
+            "type": "price",
+            "auto_show_enroll_status": "OPT_IN"
+          },
+          "opacity": 100,
+          "overlay_position": "top_left",
+          "overlay_shape": "rectangle",
+          "shape_color": "DF0005",
+          "text_color": "FFFFFF",
+          "text_font": "open_sans_bold"
+        }
+      ]
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Create a single product Advantage+ catalog ads template with a call to action
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "call_to_action": {"type":"SHOP_NOW"},
+      "description": "Description {{product.description}}",
+      "force_single_link": true,
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Create a carousel Advantage+ catalog ads template for a single product where each image comes from additional images array in the catalog
+
+```html
+curl -X POST \
+     -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+     -F 'object_story_spec={
+           "page_id": <PAGE_ID>,
+           "template_data": {
+             "message": "Test {{product.name | titleize}}",
+             "link": "<YOUR_LINK_URL>",
+             "name": "Headline {{product.price}}",
+             "description": "Description {{product.description}}",
+             "multi_share_end_card": false,
+             "force_single_link": true,
+             "show_multiple_images": true,
+           }
+         }' \
+     -F 'product_set_id=<PRODUCT_SET_ID>' \
+     -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Create a carousel Advantage+ catalog ads template with the first card as a coupon static card
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "child_attachments": [
+        {
+          "call_to_action": {"type":"SHOP_NOW"},
+          "description": "30% off",
+          "image_hash": "<IMAGE_HASH>",
+          "link": "https:\/\/www.link.com\/coupon",
+          "name": "Coupon Static Card",
+          "static_card": true
+        },
+        {
+          "call_to_action": {"type":"SHOP_NOW"},
+          "description": "Description {{product.description}}",
+          "name": "Headline {{product.price}}"
+        }
+      ],
+      "link": "<LINK>",
+      "message": "Test Message"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Create a carousel slideshow from an Advantage+ catalog ads template
+
+We render each dynamic card in the carousel as a slideshow. Each slideshow displays images from one dynamic item if the item has multiple images. If the dynamic item only has one image, we render a card as a static image.
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "PAGE_ID",
+    "template_data": {
+      "call_to_action": {"type":"SHOP_NOW"},
+      "description": "Description {{product.description}}",
+      "link": "LINK",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}",
+      "format_option": "carousel_slideshows"
+    }
+  }' \
+  -F 'product_set_id=PRODUCT_SET_ID' \
+  -F 'access_token=ACCESS_TOKEN' \
+  https://graph.facebook.com/v25.0/AD_ACCOUNT_ID/adcreatives
+```
+
+The response to these calls is the ID of a new Advantage+ catalog ads template creative.
+
+```html
 {"id":"creative_id"}
 ```
-  
 
-#### Carregar um catálogo
+#### Upload a catalog
 
-Ao carregar um catálogo, você pode especificar tags de strings alfanuméricas arbitrárias para cada imagem em cada propriedade.
+When uploading a catalog, you can specify arbitrary alphanumeric string tags for each image in each property.
 
-```
-<listing> <hotel_id>hotel_1</hotel_id> ... <image> <url>https://media-cdn.tripadvisor.com/media/photo-o/05/ca/40/af/the-epiphany-a-joie-de.jpg (https://l.facebook.com/l.php?u=https%3A%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fphoto-o%2F05%2Fca%2F40%2Faf%2Fthe-epiphany-a-joie-de.jpg&h=ATPTuLcCa7Vsnmn07cEVa0YseTFl1C2hOax9NezejmXDbR48w3CLdjLlwlpuGCRDQmuafQvk03ybGqfhk-2mBcH7xtuKAsnuuq9xKwBd8DwfuBMZkq3n1qX5MdychRKGy2bo2ax9BZQzgqVDY_AvC1EqE6aAdUEc)</url> <tag>exterior</tag> <tag>first image</tag> <tag>tree</tag> </image> <image> <url>http://www3.hilton.com/resources/media/hi/DFWANHH/en_US/img/shared/full_page_image_gallery/main/HH_exteriorview001_1270x560_FitToBoxSmallDimension_Center.jpg (http://l.facebook.com/l.php?u=http%3A%2F%2Fwww3.hilton.com%2Fresources%2Fmedia%2Fhi%2FDFWANHH%2Fen_US%2Fimg%2Fshared%2Ffull_page_image_gallery%2Fmain%2FHH_exteriorview001_1270x560_FitToBoxSmallDimension_Center.jpg&h=ATPTuLcCa7Vsnmn07cEVa0YseTFl1C2hOax9NezejmXDbR48w3CLdjLlwlpuGCRDQmuafQvk03ybGqfhk-2mBcH7xtuKAsnuuq9xKwBd8DwfuBMZkq3n1qX5MdychRKGy2bo2ax9BZQzgqVDY_AvC1EqE6aAdUEc)</url> <tag>skyline</tag> ... </image> ... </listing>
-```
-  
-
-#### Gerar um criativo do anúncio
-
-Ao gerar um criativo do anúncio, você poderá passar uma matriz de `preferred_image_tags` nas `object_story_spec`.
-
-```
-v24.0
-```
-
-### Habilitar vídeo para anúncios de catálogo Advantage+
-
-As principais etapas para criar anúncios de catálogo Advantage+ ainda são as mesmas. Para habilitar um vídeo, você precisa incluir dados do vídeo e fornecer esses dados dentro do catálogo.
-
-#### Etapa 1: configurar um catálogo
-
-Este exemplo usa um arquivo XML, mas outros formatos devem ser semelhantes.
-
-Quando você adiciona um vídeo ao classificado, os campos `url` e `tag` são compatíveis. No momento, **só há suporte para um vídeo por produto**.
-
-```
-<?xml version="1.0" encoding="utf-8"?> <listings> <title>Test hotel feed</title> <listing> <hotel_id>hotel_1</hotel_id> <name>Test Hotel 1</name> <description>A very nice hotel</description> <brand>Facebook</brand> <address format="simple"> <component name="addr1">180 Hamilton Ave</component> <component name="city">Palo Alto</component> <component name="city_id">12345</component> <component name="region">California</component> <component name="postal_code">94301</component> <component name="country">United States</component> </address> <latitude>37.4435997</latitude> <longitude>-122.1615219</longitude> <neighborhood>Palo Alto</neighborhood> <neighborhood>Silicon Valley</neighborhood> <margin_level>8</margin_level> <base_price>200.5 USD</base_price> <phone>+1 650 666-3311</phone> <star_rating>2.5</star_rating> <guest_rating> <score>7.8</score> <rating_system>tripAdvisor</rating_system> <number_of_reviewers>300</number_of_reviewers> </guest_rating> <guest_rating> <score>9.8</score> <rating_system>Hotels.com</rating_system> <number_of_reviewers>35000</number_of_reviewers> </guest_rating> <image> <url>https://media-cdn.tripadvisor.com/media/photo-o/05/ca/40/af/the-epiphany-a-joie-de.jpg</url> <tag>front view</tag> <tag>first image</tag> </image> <image> <url>http://www.jdvhotels.com/content/uploads/2014/06/72-1200x800.jpg</url> <tag>room</tag> <tag>bed</tag> </image> <loyalty_program>Starwood</loyalty_program> <url>http://www.jdvhotels.com/hotels/california/silicon-valley-hotels/the-epiphany-hotel/</url> <applink property="ios_url" content="example-ios://electronic"/> <applink property="ios_app_store_id" content="42"/> <applink property="ios_app_name" content="Electronic Example iOS"/> * <video> <url>http://example.com/some_video1.mp4</url> <tag>City</tag> <tag>Package</tag> </video>* </listing> </listings>
-```
-  
-
-##### Especificações de vídeo
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/37674036_238263450127548_4678499861123825664_n.png?_nc_cat=109&ccb=1-7&_nc_sid=e280be&_nc_ohc=PKi17k4pYCUQ7kNvwFFIPCu&_nc_oc=Adk7Vs0TJfV2F0VG3szNogdA9mp5NrgHU1D6DWl4KMbGcthY8EQHH8-MEtz4qiDk4B7v04uILzgp7bxCN9Qzi-ww&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=zxE7BgaMV-9P1WM3kyeWAA&oh=00_AftwItPx0zPKxlLvAkhxEauP3qXii73AgB67m4bjeeB4jw&oe=6999B420)
-
-#### Etapa 2: usar a API para consultar metadados de vídeo a fim de solucionar problemas
-
-Você pode usar a API para verificar os dados carregados. A partir da versão 23.0 da API de Marketing, use o campo `videos` para acessar metadados de vídeo. Nas versões anteriores, use `videos_metadata`. Recomendamos atualizar para a versão 23.0 ou superiores e usar o campo `videos`.
-
-##### Solicitação
-
-```
-v24.0
-```
-  
-
-##### Exemplo de resposta
-
-  
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/505150319_1420053019196981_3926505714164127074_n.png?_nc_cat=108&ccb=1-7&_nc_sid=e280be&_nc_ohc=Fq02sG-bXKYQ7kNvwFMmOeh&_nc_oc=AdlU4okHbDbFyfiRAj7eTGqUAyhshjQ7CdSlu7vOlPibfjffYJ88Q3Bg1Z_lM7TMpxegmvObAr9XrE2lXnxGcaTb&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=zxE7BgaMV-9P1WM3kyeWAA&oh=00_AfuG8j-mX_VBrsjtxZURVOJnUxpxxI7RD84Uu_yj2I-YmQ&oe=6999ACB1)
-
-#### Etapa 3: habilitar o vídeo no criativo ou anúncio
-
-Para habilitar conteúdo em vídeo no nível do produto em anúncios, consulte [Create Ads with Dynamic Media](/docs/marketing-api/advantage-catalog-ads/dynamic-media#create-ads-with-dynamic-media).
-
-### Modelos e rastreamento de cliques
-
-Use o campo `template_url_spec` no criativo do anúncio caso você rastreie cliques em links por meio de um rastreador de terceiros antes de fazer o direcionamento para o URL do produto final. Essa ação permite que você adicione um rastreador de cliques de terceiros no nível do anúncio sem precisar codificá-lo no arquivo de feed de dados. Você também pode usar esse campo para criar modelos de deep links.
-
-Neste campo, você pode usar campos dinâmicos, como URL ou ID do produto, e eles devem ter codificação de URL se os valores puderem conter caracteres que tornam o URL inválido.
-
-#### Exemplo
-
-Para criar um modelo de anúncios de catálogo Advantage+ em carrossel com a configuração `template_url_spec`:
-
-```
-v24.0
+```html
+<listing>
+ <hotel_id>hotel_1</hotel_id>
+ ...
+ <image>
+ <url>https://media-cdn.tripadvisor.com/media/photo-o/05/ca/40/af/the-epiphany-a-joie-de.jpg (https://l.facebook.com/l.php?u=https%3A%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fphoto-o%2F05%2Fca%2F40%2Faf%2Fthe-epiphany-a-joie-de.jpg&h=ATPTuLcCa7Vsnmn07cEVa0YseTFl1C2hOax9NezejmXDbR48w3CLdjLlwlpuGCRDQmuafQvk03ybGqfhk-2mBcH7xtuKAsnuuq9xKwBd8DwfuBMZkq3n1qX5MdychRKGy2bo2ax9BZQzgqVDY_AvC1EqE6aAdUEc)</url>
+ <tag>exterior</tag>
+ <tag>first image</tag>
+ <tag>tree</tag>
+ </image>
+ <image>
+ <url>http://www3.hilton.com/resources/media/hi/DFWANHH/en_US/img/shared/full_page_image_gallery/main/HH_exteriorview001_1270x560_FitToBoxSmallDimension_Center.jpg (http://l.facebook.com/l.php?u=http%3A%2F%2Fwww3.hilton.com%2Fresources%2Fmedia%2Fhi%2FDFWANHH%2Fen_US%2Fimg%2Fshared%2Ffull_page_image_gallery%2Fmain%2FHH_exteriorview001_1270x560_FitToBoxSmallDimension_Center.jpg&h=ATPTuLcCa7Vsnmn07cEVa0YseTFl1C2hOax9NezejmXDbR48w3CLdjLlwlpuGCRDQmuafQvk03ybGqfhk-2mBcH7xtuKAsnuuq9xKwBd8DwfuBMZkq3n1qX5MdychRKGy2bo2ax9BZQzgqVDY_AvC1EqE6aAdUEc)</url>
+ <tag>skyline</tag>
+ ...
+ </image>
+ ...
+</listing>
 ```
 
-### Usar dados do arquivo de feed de dados no seu modelo
+#### Create an ad creative
 
-Quando um anúncio é exibido, o Facebook substitui o conteúdo da seção `{{ }}` pelos valores apropriados do arquivo de feed de dados. Os valores de modelos disponíveis são:
+When creating an ad creative, an array of `preferred_image_tags` can be passed in the `object_story_spec`.
 
-Nome
-
-Descrição
-
-`brand`
-
-O valor `brand` do item do arquivo do feed de dados.
-
-`current_price`
-
-O preço de venda formatado se o produto tiver um preço definido. Outra opção é especificar as datas de início e término da promoção de um produto, e `current_price` mostrará o preço de venda enquanto a oferta for válida. Se não houver um preço de venda definido ou se as datas da promoção já tiverem passado, ele mostrará o campo de preço.
-
-`description`
-
-O valor `description` do item do arquivo do feed de dados.
-
-`name`
-
-O valor `title` do item do arquivo do feed de dados.
-
-`price`
-
-A coluna `price` formatada (como `$1,234.56`).
-
-`retailer_id`
-
-O valor `id` do item do arquivo do feed de dados.
-
-`url`
-
-O valor `link` do item do arquivo do feed de dados.
-
-`custom_label_0`
-
-O valor `custom_label_0` do item do seu arquivo do feed de dados.
-
-`custom_label_1`
-
-O valor `custom_label_1` do item do arquivo do feed de dados.
-
-`custom_label_2`
-
-O valor `custom_label_2` do item do arquivo do feed de dados.
-
-`custom_label_3`
-
-O valor `custom_label_3` do item do arquivo do feed de dados.
-
-`custom_label_4`
-
-O valor `custom_label_4` do item do arquivo do feed de dados.
-
-#### Opções
-
-Alguns valores do modelo podem receber opções, em qualquer ordem, no seguinte formato:
-
+```html
+curl \
+ -F 'name=Ad Creative Test'\
+ -F 'object_story_spec={
+     "page_id": '<PAGE_ID>',
+     "template_data": {
+       "preferred_image_tags": ["skyline","exterior"],
+       "preferred_video_tags": ["landscape","city"],
+       "call_to_action": {"type":"BOOK_TRAVEL"},
+       "description": "{{hotel.description}}",
+       "link": "<URL>",
+        "message": "Book your stay in {{hotel.city}}",
+        "name": "{{hotel.name | titleize}}"
+     }
+    }' \
+ -F 'product_set_id=<PRODUCT_SET_ID>' \
+ -F 'access_token=<ACCESS_TOKEN>' \
+ https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
+
+### Enable Video for Advantage+ Catalog Ads
+
+The main steps for creating Advantage+ catalog ads still holds the same. To enable video, you need to include video data and provide that data inside the catalog.
+
+#### Step 1: Set up a catalog
+
+**Warning:** This example uses an XML file; other formats should be similar.
+
+When you add video to the listing, the `url` and `tag` fields are supported. Currently, **only one video is supported for each product**.
+
+```html
+<?xml version="1.0" encoding="utf-8"?>
+<listings>
+  <title>Test hotel feed</title>
+  <listing>
+    <hotel_id>hotel_1</hotel_id>
+    <name>Test Hotel 1</name>
+    <description>A very nice hotel</description>
+    <brand>Facebook</brand>
+    <address format="simple">
+      <component name="addr1">180 Hamilton Ave</component>
+      <component name="city">Palo Alto</component>
+      <component name="city_id">12345</component>
+      <component name="region">California</component>
+      <component name="postal_code">94301</component>
+      <component name="country">United States</component>
+    </address>
+    <latitude>37.4435997</latitude>
+    <longitude>-122.1615219</longitude>
+    <neighborhood>Palo Alto</neighborhood>
+    <neighborhood>Silicon Valley</neighborhood>
+    <margin_level>8</margin_level>
+    <base_price>200.5 USD</base_price>
+    <phone>+1 650 666-3311</phone>
+    <star_rating>2.5</star_rating>
+    <guest_rating>
+      <score>7.8</score>
+      <rating_system>tripAdvisor</rating_system>
+      <number_of_reviewers>300</number_of_reviewers>
+    </guest_rating>
+    <guest_rating>
+      <score>9.8</score>
+      <rating_system>Hotels.com</rating_system>
+      <number_of_reviewers>35000</number_of_reviewers>
+    </guest_rating>
+    <image>
+      <url>https://media-cdn.tripadvisor.com/media/photo-o/05/ca/40/af/the-epiphany-a-joie-de.jpg</url>
+      <tag>front view</tag>
+      <tag>first image</tag>
+    </image>
+    <image>
+      <url>http://www.jdvhotels.com/content/uploads/2014/06/72-1200x800.jpg</url>
+      <tag>room</tag>
+      <tag>bed</tag>
+    </image>
+    <loyalty_program>Starwood</loyalty_program>
+    <url>http://www.jdvhotels.com/hotels/california/silicon-valley-hotels/the-epiphany-hotel/</url>
+    <applink property="ios_url" content="example-ios://electronic"/>
+    <applink property="ios_app_store_id" content="42"/>
+    <applink property="ios_app_name" content="Electronic Example iOS"/>
+*    <video>
+      <url>http://example.com/some_video1.mp4</url>
+      <tag>City</tag>
+      <tag>Package</tag>
+    </video>*
+  </listing>
+</listings>
+```
+
+##### Video specs
+
+#### Step 2: Use the API to get video metadata for troubleshooting
+
+You can use the API to check the uploaded data. For Marketing API v23.0 and above, use the `videos` field to access video metadata. For earlier versions, use `videos_metadata`. We recommend upgrading to v23.0 or above and using the `videos` field.
+
+##### Request
+
+```html
+curl -i -X GET \
+"https://graph.facebook.com/v25.0/1234567890?fields=videos&access_token=<ACCESS TOKEN>"
+```
+
+##### Sample response
+
+#### Step 3: Enable the video in the creative or ad
+
+To enable product-level video content in ads, see the [Create ads with product video](advantage-catalog-ads/allow-product-video.md#create-ads-with-product-video) documentation.
+
+### Click tracking and templates
+
+If you track link clicks through a third-party click tracker before redirecting to the final product URL, you can use the `template_url_spec` field in the ad creative. This allows adding a click tracker template to the ad level without the need to hard code it in your data feed file. You can also use this field to create templates for deep linking.
+
+In this field, you may use dynamic fields such as product URL or ID, and those should be url-encoded if their values can contain characters that make the URL invalid.
+
+#### Example
+
+To create a carousel Advantage+ catalog ads template with the `template_url_spec` setting:
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "description": "Description {{product.description}}",
+      "link": "<URL>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'template_url_spec={
+    "ios": {
+      "app_store_id": "123",
+      "url": "example:\/\/link\/?nav=item.view&id={{product.retailer_id | urlencode}}&referrer=http:\/\/rover.example.com\/rover\/1\/711-198453-24755-9\/16%3Fitemid={{product.retailer_id | urlencode | urlencode}}"
+    },
+    "web": {
+      "url": "http:\/\/clicktrack.com\/cm325?id={{product.retailer_id | urlencode}}&redirect_url={{product.url | urlencode | urlencode}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+### Use data feed file data in your template {#use-data-feed-file-data-in-your-template}
+
+When an ad is displayed, Facebook replaces the content in the `{{ }}` section with the proper values from your data feed file. Available template values are:
+
+| Name | Description |
+| --- | --- |
+| `brand` | The item's `brand` value from your data feed file. |
+| `current_price` | The formatted sale price if the product has a specified sale price. Optionally you can specify sale start and end dates for a product and `current_price` will show the sale price while the item is on sale. If no sale price is specified or the sale dates have passed, this will show the price field. |
+| `description` | The item's `description` value from your data feed file. |
+| `name` | The item's `title` value from your data feed file. |
+| `price` | The formatted `price` column (like `$1,234.56`). |
+| `retailer_id` | The item's `id` value from your data feed file. |
+| `url` | The item's `link` value from your data feed file. |
+| `custom_label_0` | The item's `custom_label_0` value from your data feed file. |
+| `custom_label_1` | The item's `custom_label_1` value from your data feed file. |
+| `custom_label_2` | The item's `custom_label_2` value from your data feed file. |
+| `custom_label_3` | The item's `custom_label_3` value from your data feed file. |
+| `custom_label_4` | The item's `custom_label_4` value from your data feed file. |
+
+#### Options
+
+Some template values may receive options, in any order, in the following format:
+
+```html
 {{field option1 option2 ...}}
 ```
 
-Estas opções estão disponíveis:
+The following options are available:
 
-Opção
+| Option | Description | Supported by |
+| --- | --- | --- |
+| `raw` | Omits the currency symbol | `price`  <br>`current_price` |
+| `strip_zeros` | Omits the cents part in currency if cents are zeros | `price`  <br>`current_price` |
+| `round` | Omits the cent amount of the currency while rounding up the price | All price fields |
 
-Descrição
+#### Transformations
 
-Compatível com
+You can use template values with **transformations**, which adjust your value based on this format:
 
-`raw`
-
-Omite o símbolo de moeda.
-
-`price`  
-`current_price`
-
-`strip_zeros`
-
-Omite a parte dos centavos na moeda se os centavos forem zeros.
-
-`price`  
-`current_price`
-
-`round`
-
-Omite o valor em centavos da moeda ao arredondar o preço para cima.
-
-Todos os campos de preços
-
-#### Transformações
-
-Você pode usar valores de modelos com **transformações**, que ajustam o valor com base neste formato:
-
-```
+```html
 {{field | transform}}
 ```
 
-Use uma destas transformações:
+Use one of these transformations:
 
-Transformações
+| Transformations | Description |
+| --- | --- |
+| `number_format` | Format the number in a default format, using a comma (",") as thousand separator, rounded to the nearest integer (e.g., 1234.56->"1,235"). The value to format must be an unformatted number ("1234", not "1,234"). |
+| `titleize` | Capitalize the words for a better looking title (e.g., "box" -> "Box"). |
+| `urlencode` | Encode the value for URL. |
 
-Descrição
+### Specify desired behavior of ads click from mobile
 
-`number_format`
+When you display a dynamic creative, you can specify the desired behavior when someone clicks on the ad in the native Facebook app. There are two requirements to be able to use deep linking:
 
-Coloca o número no formato-padrão, usando vírgula (",") como separador de milhares e arredondando para o próximo número inteiro (por exemplo., 1234.56->"1,235"). O valor a ser formatado deve ser um número sem formatação ("1234", e não "1,234").
+1. The native mobile app where the user should be sent to supports deep linking ([iOS](https://developers.facebook.com/docs/applinks/ios) or [Android](https://developers.facebook.com/docs/applinks/android)).
+2. The deep link information has been included in the [data feed file](https://developers.facebook.com/documentation/ads-commerce/catalog#deep-linking) or deep link information is available through [App Links](https://developers.facebook.com/docs/applinks).
 
-`titleize`
+If both these requirements are fulfilled, you can use the `applink_treatment` field while creating an ad creative to specify the desired behavior when a user clicks on an ad.
 
-Transforma a primeira letra da palavra em maiúscula para o título ter uma aparência melhor (por exemplo, "caixa" -> "Caixa").
+| Name | Description |
+| --- | --- |
+| `web_only` | Always send the user to the given web URL. |
+| `deeplink_with_web_fallback` | If the app is installed on the user's phone and we have corresponding deep link information, send the user to the app. If one of these conditions is not met, send them to the website. |
+| `deeplink_with_appstore_fallback` | Default when app links are present for the product. If the app is installed on the user's phone and we have corresponding deep link information, send the user to the app. If the app is not installed, send them to the app store for the app. |
 
-`urlencode`
+#### Examples
 
-Codifica o valor do URL.
+Creating a carousel Advantage+ catalog ads template with a call to action that will deep link into a native app if available or fall back to the web:
 
-### Determinar o comportamento desejado do clique em anúncios para dispositivos móveis
-
-Ao exibir um criativo dinâmico, você pode especificar o comportamento desejado quando alguém clica no anúncio no app nativo do Facebook. Para usar o deep link, existem dois requisitos:
-
-1.  O app para dispositivos móveis para o qual o usuário será enviado é compatível com deep links ([iOS](/docs/applinks/ios) ou [Android](/docs/applinks/android)).
-2.  As informações de deep link serão inseridas no [feed de produtos](/docs/marketing-api/dynamic-product-ads/product-catalog#deep-linking) ou estarão disponíveis nos [App Links](/docs/applinks).
-
-Se esses dois requisitos forem atendidos, você poderá usar o campo `applink_treatment` ao gerar um criativo do anúncio para definir o comportamento desejado quando um usuário clica no anúncio.
-
-Nome
-
-Descrição
-
-`web_only`
-
-Sempre envia o usuário ao URL da web em questão.
-
-`deeplink_with_web_fallback`
-
-Se o app estiver instalado no telefone do usuário e tivermos informações de deep link correspondentes, enviaremos o usuário para o app. Se alguma dessas condições não for atendida, enviará para o site.
-
-`deeplink_with_appstore_fallback`
-
-É o padrão quando App Links são apresentados para o produto. Se o app estiver instalado no telefone do usuário e tivermos informações de deep link correspondentes, enviaremos o usuário para o app. Caso o app não esteja instalado, encaminha à loja de apps correspondente.
-
-#### Exemplos
-
-Criação de um modelo de anúncios de catálogo Advantage+ em carrossel com uma chamada para ação que gera um deep link para um app nativo, caso disponível, ou uma ação de fallback para a web:
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'applink_treatment=deeplink_with_web_fallback' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "call_to_action": {"type":"SHOP_NOW"},
+      "description": "Description {{product.description}}",
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Criação de um modelo de anúncios de catálogo Advantage+ em carrossel com tags de URL habilitadas que gera um deep link para um app nativo, caso disponível, ou uma ação de fallback para a app store:
+Creating a carousel Advantage+ catalog ads template with URL tags enabled that will deep link into a native app if available or fall back to app store for the app:
 
-```
-v24.0
-```
-
-### Criar um catálogo localizado para anúncios de catálogo Advantage+
-
-Veja mais informações em [Localized Catalog for Advantage+ Catalog Ads](/docs/marketing-api/catalog/localized-catalog-da).
-
-### Etiquetas de produto automáticas
-
-As [etiquetas de produto automáticas](https://www.facebook.com/business/help/help.instagram.com/1157716325492082) foram criadas para melhorar o desempenho dos anúncios e ajudar as pessoas a encontrar seus produtos com mais facilidade.
-
-Podemos incluir etiquetas de produto de forma automática em anúncios de catálogo Advantage+. Para aceitar as etiquetas de produto automatizadas, defina `automated_product_tags` como `true` em `template_data` em `object_story_spec`. Também é necessário fornecer um ID de conjunto de produtos.
-
-**Exemplo**
-
-```
-v24.0
-```
-
-[](#)
-
-## Etapa 4: criar um anúncio
-
-Por fim, você pode criar um [anúncio](/docs/reference/ads-api/adgroup). O anúncio faz referência a um criativo do anúncio.
-
-#### Exemplo
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'applink_treatment=deeplink_with_appstore_fallback' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "call_to_action": {"type":"SHOP_NOW"},
+      "description": "Description {{product.description}}",
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Parabéns! Você criou seu primeiro Anúncio de Catálogo Advantage+. Agora remova o status pausado para começar a veiculação.
+### Create a localized catalog for Advantage+ catalog ads
 
-Quando publicados como anúncios de Instagram Stories, os anúncios de catálogo Advantage+ são cortados na proporção 1:1, independentemente das dimensões da imagem original.
+See details in [Localized Catalog for Advantage+ Catalog Ads](https://developers.facebook.com/documentation/ads-commerce/catalog/localized-catalog-da).
 
-[](#)
+### Automated product tags
 
-## Próximas etapas
+[Automated product tags](https://www.facebook.com/business/help/help.instagram.com/1157716325492082) are designed to improve your ad performance and help people discover your products from ads more easily.
 
-### Ver uma prévia dos anúncios de catálogo Advantage+
+We may automatically tag products in your Advantage+ catalog ads. To opt-in to automated product tags, set `automated_product_tags` to `true` in the `template_data` of the `object_story_spec`. You must also provide a product set ID.
 
-Você pode gerar prévias do criativo dinâmico por meio da [API de Prévias de Anúncio](/docs/reference/ads-api/generatepreview). Determine o parâmetro `product_item_ids` ou especifique vários `product_item_ids` para ver a prévia de um anúncio em carrossel.
+**Example**
 
-```
-v24.0
-```
-
-#### Parâmetros
-
-Nome
-
-Descrição
-
-`product_item_ids`
-
-Matriz\[string\]
-
-Lista de produtos FBIDs ou de tokens de identificação de produto codificados em Base64 URL.  
-Cada token está no formato `catalog:{catalog_id}:{base64urlencode(retailer_id)}`.
-
-### Obter estatísticas dos anúncios dos produtos
-
-Você pode obter estatísticas por produto fazendo uma chamada `GET` para o ponto de extremidade [insights](/docs/marketing-api/insights-api/getting-started). Adicione o `product_id` ao parâmetro `fields`.
-
-Isso mostra as estatísticas de todos os produtos dos conjuntos de uma conta que foram exibidos nos anúncios de catálogo Advantage+.
-
-#### Exemplo
-
-O exemplo registra `clicks`, `actions` e `impressions` para cada `product_id`.
-
-##### Solicitação
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Sample Creative' \
+  -F 'product_set_id="<PRODUCT_SET_ID>"' \
+  -F 'object_story_spec={
+        "template_data": {
+          "automated_product_tags": true
+          "call_to_action":  {
+            "type": "SHOP_NOW"
+          },
+          "link": "<OFFSITE_LANDING_URL>",
+          "multi_share_end_card": false,
+          "name": "{{product.name}}"
+        },
+        "page_id": "<PAGE_ID>",
+        "instagram_user_id": "<IG_USER_ID>"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-##### Resposta
+## Step 4: Create an Ad
 
+Finally, you can create an [ad](reference/adgroup.md).  The ad references an ad creative.
+
+#### Example
+
+```html
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
-{ "data": [ { "account_id": "123456", "product_id": "60750", "date_start": "2015-02-03", "date_stop": "2015-02-03", "impressions": 880, "clicks": 8, "actions": [ { "action_type": "link_click", "value": 6 }, { "action_type": "offsite_conversion.other", "value": 5 }, { "action_type": "offsite_conversion", "value": 5 } ], "account_name": "My Account" }, ], ... }
+
+Congratulations! You have created your first Advantage+ catalog ad. Feel free to unpause it to start delivery.
+
+**Warning:** When published as an Instagram Stories' ad, Advantage+ catalog ads are cropped to 1:1 regardless of the dimensions of the original image.
+
+## Next steps
+
+### Preview Advantage+ catalog ads
+
+You can generate previews of your dynamic creative with the [Ad Previews endpoint](generatepreview.md). Specify the `product_item_ids` parameter or specify multiple `product_item_ids` to preview a carousel ad.
+
+```html
+curl -X GET \
+  -d 'ad_format="DESKTOP_FEED_STANDARD"' \
+  -d 'product_item_ids=[
+       "<PRODUCT_ITEM_ID>"
+     ]' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
 ```
 
-### Consultar comentários e curtidas
+#### Parameters
 
-Você pode recuperar os comentários, as curtidas e o `product_id` de um post de anúncios de catálogo Advantage+. Faça uma chamada `GET` conforme o exemplo abaixo com o `post_id`. O `post_id` é o `effective_object_story_id` de um [criativo do anúncio](/docs/marketing-api/reference/ad-creative), no formato `PageID_PostID`.
+| Name | Description |
+| --- | --- |
+| `product_item_ids`<br><br>array[string] | List of product FBIDs or Base64 URL-encoded product ID tokens.  <br>Each token is of the form `catalog:{catalog_id}:{base64urlencode(retailer_id)}`. |
 
-**Observação**: não é possível usar este ponto de extremidade para recuperar comentários do Instagram.
+### Fetch product ad statistics
 
+You can fetch statistics per product by making a `GET` call to the [insights](insights.md) endpoint. Add `product_id` to the `fields` parameter.
+
+This shows statistics for all products in an account's product sets displayed in Advantage+ catalog ads.
+
+#### Example
+
+This example reports `clicks`, `actions`, and `impressions` for each `product_id`.  
+
+##### Request
+
+```html
+curl -G \
+  -d 'date_preset=last_week' \
+  -d 'action_breakdowns=["action_type"]' \
+  -d 'breakdowns=["product_id"]' \
+  -d 'fields=account_name,impressions,actions' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/insights
 ```
-curl -G \ -d 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/<API_VERSION>/<POST_ID>/dynamic_posts
+
+##### Response
+
+```html
+{
+ "data": [
+   {
+      "account_id": "123456",
+      "product_id": "60750",
+      "date_start": "2015-02-03",
+      "date_stop": "2015-02-03",
+      "impressions": 880,
+      "clicks": 8,
+      "actions": [
+        {
+          "action_type": "link_click",
+          "value": 6
+        },
+        {
+          "action_type": "offsite_conversion.other",
+          "value": 5
+        },
+        {
+          "action_type": "offsite_conversion",
+          "value": 5
+        }
+      ],
+      "account_name": "My Account"
+    },
+ ],
+...
+}
 ```
 
-Esse ponto de extremidade retorna objetos de [post dinâmico](/docs/graph-api/reference/rtb-dynamic-post).
+### Fetch comments and likes
 
-Depois de consultar posts dinâmicos, você poderá buscar `comments`, `likes`, `product_id` e `child_attachments` para o formato carrossel, se aplicável.
+You can retrieve the comments, likes, and the `product_id` for an Advantage+ catalog ads post. Make a `GET` call as follows with a `post_id`. The `post_id` is the `effective_object_story_id` of an [ad creative](reference/ad-creative.md), in the format of `PageID_PostID`.
 
-Os anúncios de personalização de ativo de posicionamento não serão retornados pela borda `dynamic_posts`.
+**Note**: You cannot use this endpoint to retrieve comments from Instagram.
 
-[](#)
+```html
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/<API_VERSION>/<POST_ID>/dynamic_posts
+```
 
-## Saiba mais
+This endpoint returns [dynamic post](https://developers.facebook.com/docs/graph-api/reference/rtb-dynamic-post) objects.
 
--   [Catálogo](/docs/marketing-api/dynamic-product-ads/product-catalog)
-    
--   [Públicos de produtos dinâmicos](/docs/marketing-api/dynamic-product-ads/product-audiences)
-    
--   [Ad Set](/docs/reference/ads-api/adset/)
-    
--   [Referência para criativos de anúncio](/docs/marketing-api/reference/ad-creative)
-    
--   Curso do Meta Blueprint: [Preparar e configurar o catálogo para anúncios de catálogo Advantage+](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.facebookblueprint.com%2Fstudent%2Fpath%2F219712%3Fcontent_id%3DMRY0h11ihTBfj6p&h=AT1CmJwjaEF0FwPb4ctgDqMtfsehAJDsLUdg7KkZmJIlkA3tGaHXiHxaZT9cuUU0JeGmTBR_l-Y68ALlWobYWEwDq9JqrOSvSmkHmnIYcixLf5OYBf0kKBjFVO4-STNKIC4s4y-Veidd9U4hqnlaxIT9qH3tllFdP1QdvtZJkHM)
-    
--   Curso do Meta Blueprint: [Resolver problemas do catálogo para anúncios de catálogo Advantage+](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.facebookblueprint.com%2Fstudent%2Fpath%2F219711-troubleshoot-meta-advantage-catalog-ads%3Fcontent_id%3DOVVdO3F3aYOmKgT&h=AT1FE6Bq-eY1eJixaiTvflREe7YaJ4JG1mbuQ6kqWpo_vRCRaW2LPnyHuVGTzQjDop6sno1WBnKsGOlff2r9a6JRKgm4d8XuvJWjIDxFrNGy5uR9fYDoo3JdTTri5Q8EK1xcbNe_2b4mBGVygu-PreyJiNknYDYbKK1EUQhp-b4)
-    
--   Treinamento ao vivo do Meta Blueprint: [Resolver problemas do catálogo para anúncios de catálogo Advantage+](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.facebookblueprint.com%2Fstudent%2Fpage%2F549922-troubleshoot-catalog-for-advantage-catalog-ads%3Fcontent_id%3Dsh69r7qh1rswXYa&h=AT2l9IwVoO8R1tx5Sy4mE703ZqLRUNsTP1UpVRJyn_bpUh8SU-ev23dFgPQu7pLfMJx-LShYjETIGLm7XMkKdhTxGvTP9TBaHPDjoYN57NJhSaEHGp_hVMgxogehtLu94UyUzoS1Jtfn7JaGW9imyFZ5srVapob-_r9XBnZb80k)
-    
+Once you get dynamic posts, you can fetch `comments`, `likes`, `product_id`, and `child_attachments` for carousel format, if applicable.
 
-[](#)
+**Note:** Placement Asset Customization ads will not be returned by the `dynamic_posts` edge.
+
+## Learn more
+
+* [Set Up Catalog](https://developers.facebook.com/documentation/ads-commerce/catalog)
+* [Build Audiences](audiences/guides/dynamic-product-audiences.md)
+* [Ad Set Reference](reference/ad-campaign.md)
+* [Ad Creative Reference](reference/ad-creative.md)
+* Meta Blueprint course: [Prepare and Set Up Catalog for Advantage+ Catalog Ads](https://www.facebookblueprint.com/student/path/219712?content_id=MRY0h11ihTBfj6p)
+* Meta Blueprint course: [Troubleshoot Catalog for Advantage+ Catalog Ads](https://www.facebookblueprint.com/student/path/219711-troubleshoot-meta-advantage-catalog-ads?content_id=OVVdO3F3aYOmKgT)
+* Meta Blueprint live training: [Troubleshoot Catalog for Advantage+ Catalog Ads](https://www.facebookblueprint.com/student/page/549922-troubleshoot-catalog-for-advantage-catalog-ads?content_id=sh69r7qh1rswXYa)

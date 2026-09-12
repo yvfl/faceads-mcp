@@ -1,57 +1,62 @@
 ---
-title: "Criação básica de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/basic-ad-creation"
-scraped_at: "2026-02-01T13:51:17.061Z"
+title: "Basic Ad Creation"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation"
+scraped_at: "2026-09-12T17:42:28.339Z"
 ---
 
-# Criação básica de anúncios
+# Basic Ad Creation
 
-Criar anúncios usando a API de Marketing envolve uma abordagem sistemática que inclui configurar campanhas, conjuntos de anúncios e criativos do anúncio. Este documento fornece orientações detalhadas sobre a criação programática desses componentes, além de exemplos de código para ilustrar o processo de implementação.
 
-## Pontos de extremidade para a criação de anúncio
 
-A API de Marketing oferece uma variedade de pontos de extremidade que servem como ferramentas essenciais para que os desenvolvedores criem, gerenciem e analisem campanhas de anúncios. Os principais pontos de extremidade para criação são `campaigns`, `adsets` e `ads`. Entender esses pontos de extremidade e as respectivas funcionalidades é importante para desenvolvedores iniciantes e experientes que buscam otimizar as estratégias de publicidade.
+To create ads with the Marketing API, set up campaigns, ad sets, and ad creatives. This document covers each component with code samples.
 
-### O ponto de extremidade `campaigns`
+## Ad creation endpoints
 
-O [ponto de extremidade `campaigns`](/docs/marketing-api/reference/ad-account/campaigns) é usado para criar e gerenciar as campanhas publicitárias. Ele permite que os usuários definam os objetivos gerais para os esforços de marketing, como reconhecimento da marca ou conversões.
+The Marketing API provides several endpoints to create and manage advertising campaigns. The primary creation endpoints include `campaigns`, `adsets`, and `ads`. This document describes these endpoints and what they do.
 
-**Exemplo de solicitação da API:**
+### The `campaigns` endpoint
 
-```
-v24.0
-```
+Use the [`campaigns` endpoint](reference/ad-account/campaigns.md) to create and manage campaigns. Use this endpoint to set the overall objectives for your marketing efforts, such as brand awareness or conversions.
 
-### O ponto de extremidade `adsets`
+**Example API request:**
 
-O [ponto de extremidade `adsets`](/docs/marketing-api/reference/ad-account/adsets) organiza anúncios dentro de campanhas com base em critérios específicos de direcionamento e alocação de orçamento. Isso permite um controle mais detalhado sobre o direcionamento do público e os gastos.
-
-**Exemplo de solicitação da API:**
-
-```
-v24.0
+```bash
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns \
+  -F 'name=My Campaign' \
+  -F 'objective=LINK_CLICKS' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-### O ponto de extremidade `ads`
+### The `adsets` endpoint
 
-O [ponto de extremidade `ads`](/docs/marketing-api/reference/ad-account/ads) é onde os anúncios reais são criados, permitindo que você defina elementos do criativo e os vincule ao conjunto de anúncios apropriado.
+The [`adsets` endpoint](reference/ad-account/adsets.md) organizes ads within campaigns based on specific targeting criteria and budget allocation. Ad sets allow for more granular control over audience targeting and spending.
 
-**Exemplo de solicitação da API:**
+**Example API request:**
 
+```bash
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets \
+  -F 'name=My Ad Set' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'daily_budget=1000' \
+  -F 'targeting={"geo_locations":{"countries":["US"]}}' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
-v24.0
+
+### The `ads` endpoint
+
+Use the [`ads` endpoint](reference/ad-account/ads.md) to create advertisements, defining ad creatives and linking them to the appropriate ad set.
+
+**Example API request:**
+
+```bash
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads \
+  -F 'name=My Ad' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={"creative_id": "<CREATIVE_ID>"}' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
-
-[](#)
-
-[
-
-→
-
-Avançar
-
-Create an Ad Campaign
-
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
-
-[](#)

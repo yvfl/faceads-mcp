@@ -1,441 +1,311 @@
 ---
-title: "Categoria de anúncio especial - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category"
-scraped_at: "2026-02-01T13:58:30.157Z"
+title: "Special Ad Categories"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category"
+scraped_at: "2026-09-12T17:42:28.315Z"
 ---
 
-# Categorias de anúncio especial
+# Special Ad Categories
 
-Como parte dos nossos esforços contínuos para promover a justiça na nossa plataforma de publicidade, a Meta apresentou uma nova categoria de anúncio especial: "Produtos e serviços financeiros". A partir de 14 de janeiro de 2025, o uso dessa categoria será obrigatório em campanhas de produtos e serviços financeiros para anunciantes sediados nos Estados Unidos ou que veiculam anúncios para públicos nos Estados Unidos. Caso não seja escolhida uma categoria adequada, o anúncio poderá ser rejeitado. Saiba mais sobre a atualização [aqui](https://www.facebook.com/business/help/510724041294968).
 
-Para desenvolvedores de API
 
--   Em outubro de 2024, disponibilizamos uma nova entrada chamada `FINANCIAL_PRODUCTS_SERVICES` no campo de categorias de anúncios especiais. Essa entrada substituirá `CREDIT` a partir de 14 de janeiro de 2025.
-    
--   As restrições de produto e público descritas neste documento para as entradas de categorias de anúncios especiais `HOUSING` e `EMPLOYMENT` também serão aplicadas à nova entrada `FINANCIAL_PRODUCTS_SERVICES`.
-    
--   A partir de 14 de janeiro de 2025, o uso da designação de categoria de anúncios especiais será obrigatório em campanhas de produtos e serviços financeiros para anunciantes localizados nos Estados Unidos ou com direcionamento para públicos nos Estados Unidos. Os anúncios poderão ser rejeitados se o anunciante não escolher uma categoria de anúncio especial adequada.
-    
--   **Nota:** nossa política de anúncios de crédito (um subconjunto de produtos e serviços financeiros) não será alterada e continuará sendo aplicada a anunciantes sediados nos Estados Unidos ou que veiculem anúncios a públicos nos Estados Unidos, Canadá ou determinadas partes da Europa.
-    
+**Warning:** As part of our ongoing efforts to promote fairness on our advertising platform, Meta has introduced a new Special Ad Category "Financial products and services" for advertisers promoting financial products and services. Starting January 14, 2025, using this category is required for financial products and services campaigns for advertisers based in the United States or showing ads to audiences in the United States. Ads may be rejected if an appropriate category is not chosen. Learn more about the update [here](https://www.facebook.com/business/help/510724041294968).
 
-Todas as empresas que usam a API de Marketing precisam identificar se as campanhas novas e editadas pertencem ou não a uma categoria de anúncio especial. Estas são as categoriais disponíveis atualmente: [**moradia**, **emprego**, **produtos e serviços financeiros**](#context) ou [**temas sociais, eleições e política**](#issues-elections-politics).
+For API developers
 
-### Limitações
+* In October 2024, Meta introduced a new input called `FINANCIAL_PRODUCTS_SERVICES` available for the Special Ad Categories field. This input will replace the `CREDIT` input as of January 14, 2025.
+* Audience and product restrictions outlined in this developer document for `HOUSING` and `EMPLOYMENT` Special Ad Categories inputs will also apply to the new `FINANCIAL_PRODUCTS_SERVICES` input.
+* Starting January 14, 2025, using the Special Ad Category designation is required for advertisers running financial products and services campaigns that are based in the United States or showing ads to audiences in the United States. Ads may be rejected if the advertiser does not choose an appropriate Special Ad Category.
+* **Note:** Our policy for credit ads (a subset of financial products and services) does not change, and will continue to apply for advertisers based in the US or showing ads to audiences in the US, Canada, or certain parts of Europe.
 
--   As empresas com anúncios que não pertencem a uma categoria de anúncio especial devem indicar `NONE` ou enviar uma matriz vazia no campo `special_ad_categories`.
-    
--   Ao selecionar qualquer uma das `special_ad_categories`, também é necessário definir um `special_ad_category_country`.
-    
--   As empresas que veiculam anúncios de **moradia**, **emprego** ou **produtos e serviços financeiros** devem cumprir as [restrições de público](#hec-restrictions). As opções de público para anúncios sobre temas sociais, eleições ou política não são afetadas pelo rótulo `special_ad_categories`.
-    
+All businesses using the Marketing API must identify whether or not new and edited campaigns belong to a Special Ad Category. Current available categories are: [**housing**, **employment**, **financial products and services**](#context), or [**issues, elections, and politics**](#issues-elections-politics).
 
-## Ofertas de campanha de anúncios
+### Limitations
 
-Todos os anunciantes precisam especificar as categorias de anúncios especiais ao criar campanhas. O campo de categoria de anúncio especial pode conter pelo menos um dos itens indicados a seguir:
+* Businesses whose ads do not belong to a Special Ad Category must indicate `NONE` or send an empty array in the `special_ad_categories` field.
+* When any `special_ad_categories` are selected, you must also set a `special_ad_category_country`.
+* Businesses running **housing**, **employment**, or **financial products and services** ads must comply with [audience restrictions](#hec-restrictions). Audience options for ads about social issues, elections, or politics are not affected by the `special_ad_categories` label.
 
--   `HOUSING`
-    
--   `FINANCIAL_PRODUCTS_SERVICES`
-    
--   `EMPLOYMENT`
-    
--   `ISSUES_ELECTIONS_POLITICS`
-    
--   `NONE`
-    
+## Ad campaign offerings {#ad-campaign}
 
-Mesmo que a campanha não inclua anúncios sobre moradia, emprego, produtos e serviços financeiros ou temas sociais, eleições e política, os anunciantes ainda precisarão especificar uma categoria ao selecionar `NONE` ou enviar uma matriz vazia.
+All advertisers are required to specify Special Ad Categories in their advertising campaign creations. The Special Ad Category field can contain one or more of the following:
 
-Ao selecionar moradia, emprego ou produtos e serviços financeiros, as opções de direcionamento disponíveis para os anúncios dessas campanhas serão restritas.
+* `HOUSING`
+* `FINANCIAL_PRODUCTS_SERVICES`
+* `EMPLOYMENT`
+* `ISSUES_ELECTIONS_POLITICS`
+* `NONE`
 
-Ao selecionar temas sociais, eleições ou política, será necessário selecionar o país no qual você quer veicular os anúncios. É necessário ter uma autorização para veicular esses anúncios no país especificado.
+Even if the campaign does not contain ads that include housing, employment, financial product and services, or issues, elections, and politics, advertisers must still specify a category by choosing `NONE` or sending us an empty array.
 
-**O campo `special_ad_categories` é obrigatório em todas as campanhas criadas.** Se a campanha não precisar de uma categoria de anúncio especial, você poderá enviar uma matriz vazia ou usar o valor `NONE`.
+If selecting housing, employment, or financial products and services, the set of targeting options available for ads in these campaigns will be restricted.
 
-#### Exemplo de solicitação
+If selecting issues, elections, or politics, you will be asked to select the country in which you want to run these ads. You are required to be authorized to run ads about social issues, elections, or politics in the specified country.
+
+**All campaign creations require the `special_ad_categories` field.** If your campaign does not need a Special Ad Category, you can pass in an empty array or use `NONE` as the value.
+
+#### Example request
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My special category campaign"' \
+  -F 'objective="LINK_CLICKS"' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  -F 'special_ad_categories="[\'EMPLOYMENT\']"'\
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-Saiba mais sobre [Categorias de anúncio especial: Central de Ajuda de Anúncios](https://www.facebook.com/business/help/298000447747885?helpref=faq_content).
+Learn more about [Special Ad Categories, Ads Help Center](https://www.facebook.com/business/help/298000447747885?helpref=faq_content).
 
-Para criar uma campanha com várias categorias:
-
-```
-v24.0
-```
-
-### Transição de campanhas atuais
-
-Em todas as campanha atuais, o valor padrão `NONE` é atribuído ao campo `special_ad_category`. Se você veicular anúncios em uma categoria de anúncio especial, será necessário fazer a atualização a seguir:
-
-1.  Crie a campanha novamente e especifique o campo `special_ad_category`. Consulte [Criar uma nova campanha](#create-campaign) para ver mais informações.
-    
-2.  Atualize as configurações de público e altere o campo `special_ad_category`:
-    
-
--   É preciso atualizar as configurações de público para cumprir as restrições da [categoria de anúncio especial](#targeting). Para fazer isso manualmente, use nossos [pontos de extremidade habituais de direcionamento](/docs/marketing-api/buying-api/targeting). Você também pode especificar o `tune_for_category` no nível do conjunto de anúncios. Com o `tune_for_category`, a conformidade com as novas restrições ocorre de forma imediata:
-    
+To create a campaign with multiple categories:
 
 ```
-v24.0
+curl -X POST \
+-F 'name="My special category campaign"' \
+-F 'objective="LINK_CLICKS"' \
+-F 'status="PAUSED"' \
+-F 'access_token=<ACCESS_TOKEN>' \
+-F 'special_ad_categories="[\'EMPLOYMENT\', \'ISSUES_ELECTIONS_POLITICS\']" '\
+-F 'special_ad_category_country="[\'US\']" '\
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
--   Após a atualização do direcionamento, solicite uma alteração na `special_ad_category` com uma solicitação `POST` para `/<AD_CAMPAIGN_ID>`. Inclua suas informações de categoria:
-    
+### Transition current campaigns
+
+All current campaigns are assigned a default of `NONE` to `special_ad_category`. If you run ads in a Special Ad Category, you need to update as follows:
+
+1. Re-create your campaign and specify `special_ad_category`. See [Create a new campaign](#create-campaign) for details.
+
+2. Update your audience settings and change your `special_ad_category`:
+
+* You must update your audience settings to comply with [Special Ad Category](#targeting) restrictions. You can do this manually, using our [usual targeting end points](audiences/reference/basic-targeting.md). Or, you can specify `tune_for_category` at the ad set level. When you use `tune_for_category`, you are immediately compliant with the new restrictions:
 
 ```
-v24.0
+curl -i -X POST \
+  -F 'tune_for_category=EMPLOYMENT'
+  https://graph.facebook.com/v25.0/<ADSET_ID>
 ```
 
-#### Ajustar para a categoria
-
-Ao usar `tune_for_category`, este será o resultado da campanha e conjuntos de anúncios:
-
-#### Para públicos
-
-Recursos compatíveis
-
-Recursos removidos
-
--   Inclusão de público personalizado
-    
--   Exclusão de público personalizado
-    
-
--   Públicos salvos
-    
--   Públicos semelhantes
-    
-
--   Idade personalizada: em geral, as opções são fixas para incluir as faixas etárias de 18 até mais de 65 anos para anúncios de moradia, emprego, bem como produtos e serviços financeiros. Porém, os anunciantes que veiculam anúncios de oportunidades de crédito na Europa (usando a categoria de produtos e serviços financeiros) podem selecionar uma faixa etária diferente para atender aos requisitos locais e do setor relacionados a essa categoria de anúncio especial.
-    
--   Raio de localização: altera o raio de localização para o mínimo exigido, dependendo da especificação de direcionamento.
-    
--   Seleção de gênero: altera para todos os gêneros.
-    
-
--   Seleção de direcionamento detalhado:  
-    Inclusões de alguns interesses e seleção de localização
-    
--   Exclusão de localização
-    
--   Exclusão de direcionamento detalhado
-    
--   Expansão de direcionamento detalhado
-    
--   Exclusão de interesses
-    
--   Inclusões de alguns interesses
-    
--   Seleção de localização
-    
-
-### Criar uma nova campanha
-
-Para criar uma [Campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) com uma `special_ad_category`, siga o [fluxo padrão de criação de campanhas](/docs/marketing-api/buying-api#campaign) e adicione a `special_ad_category`. Veja um exemplo:
+* After the targeting is updated, request a change in your `special_ad_category` with a `POST` request to `/<AD_CAMPAIGN_ID>`. Include your category information:
 
 ```
-v24.0
+curl -i -X POST \
+  https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>?special_ad_category=EMPLOYMENT
 ```
 
-Para criar uma campanha com `NONE` como `special_ad_category`:
+#### Tune for category
+
+When you use `tune_for_category`, the result for your ad campaign and ad sets is as follows:
+
+#### For audiences
+| Supporting Features | Removed Features |
+| --- | --- |
+| * Custom Audience Inclusion<br>* Custom Audience Exclusion<br>* Custom Audience Expansion<br>* Advantage+ Audience<br>* Detailed Targeting Expansion | * Saved Audiences<br>* Lookalike Audiences |
+| - Custom Age: Options are generally fixed to include ages 18 through 65+ for housing, employment, and financial product and services ads. However, advertisers running credit opportunity ads in Europe (using the financial products and services category) can select a different age range in order to meet their industry and local requirements for this Special Ad Category.<br>- Location Radius: Changes the location radius to required minimum, depending on targeting spec.<br>- Gender Selection: Changes to all genders. | - Detailed Targeting Selection:<br>Certain Interest inclusions, and Location Selection<br>- Location Exclusion<br>- Detailed Targeting Exclusion<br>- Interest Exclusion<br>- Certain Interest Inclusions<br>- Location Selection |
+
+### Create a new campaign {#create-campaign}
+
+To create an [Ad Campaign](reference/ad-campaign-group.md) with a `special_ad_category`, follow the [standard campaign creation flow](get-started.md#campaign) and add `special_ad_category`. Here is an example:
 
 ```
-v24.0
-```
-```
-Consulte a [referência da campanha](/docs/marketing-api/reference/ad-campaign-group) para mais informações.
-```
-
-[](#)
-
-## Temas sociais, eleições e política
-
-**Proibição de anúncios sobre temas sociais, eleições ou política na União Europeia devido ao novo regulamento**
-
-Em resposta ao regulamento de Transparência e Direcionamento dos Anúncios Políticos (TTPA) da União Europeia, a partir de 6 de outubro de 2025, anúncios sobre temas sociais, eleições e política não poderão mais ser veiculados na UE e em territórios associados. [Saiba mais sobre essas atualizações.](https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2Fnews%2F2025%2F07%2Fending-political-electoral-and-social-issue-advertising-in-the-eu%2F&h=AT0rlPsVLLDps4G82wRxvCkRik9DjzMAR-CSOxsuHeVryZthzXOjz5lMlIlZ9JjVAYK21xYFnydkjoB5pE8RRPeYV_yZ2n6CrGNQJuV7-ZCTBPCwqFTov658kbs_2jFHLcpeu0xtCTI_GMeUsunSa_8efZrgjHcJFht_tgY-M0I)
-
-Os anunciantes que veiculam anúncios sobre temas sociais, eleições e política devem especificar `special_ad_categories` ao criar uma campanha. Além disso, é necessário definir o sinalizador `authorization_category` no nível do criativo do anúncio como `POLITICAL` em anúncios sobre política e, a partir de 9 de janeiro de 2024, como `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` em anúncios com mídia criada ou alterada digitalmente.
-
-Você pode criar campanhas inteiras com anúncios sobre temas sociais, eleições e política, em vez de anúncios individuais que mostram esse tipo de conteúdo. Não é mais possível misturar em uma mesma campanha anúncios sobre temas sociais, eleições e política com anúncios não relacionados a esses tópicos. Além disso, não é mais permitido marcar anúncios individuais como sendo de temas sociais, eleições e política.
-
-Para criar uma campanha sobre temas sociais, eleições ou política, envie `ISSUES_ELECTIONS_POLITICS` no campo `special_ad_categories`. Os anunciantes podem combinar essa categoria com outras ao enviar diversos valores no campo.
-
-Ao selecionar qualquer uma das `special_ad_categories`, também é necessário definir um `special_ad_category_country`. Esse é o país no qual você quer veicular anúncios sobre temas sociais, eleições ou política. O campo `special_ads_category_country`:
-
--   deve ser uma matriz de códigos de países ISO Alpha 2;
-    
--   precisa ser um país no qual o usuário e a Página tenham autorização.
-    
-
-Veja os requisitos para veicular campanhas sobre temas sociais, eleições ou política:
-
--   Os anunciantes precisam ter autorização no país no qual querem veicular anúncios.
-    
--   A conta de anúncios precisa estar qualificada para veicular anúncios sobre temas sociais, eleições ou política nesta Página.
-    
-
-Para criar uma campanha sobre temas sociais, eleições ou política:
-
-```
-v24.0
+curl -X POST \
+  -F 'name="My special category campaign"' \
+  -F 'objective="LINK_CLICKS"' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  -F 'special_ad_category=EMPLOYMENT' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-[](#)
-
-## Moradia, emprego e produtos e serviços financeiros
-
-Os anunciantes que veiculam anúncios sobre moradia, emprego e produtos e serviços financeiros devem especificar `special_ad_categories` ao criar uma campanha. Ao selecionar `special_ad_categories`, também é necessário definir um `special_ad_category_country`. O `special_ad_category_country` para anúncios de moradia, emprego e produtos e serviços financeiros:
-
--   será definido por padrão como seu país fiscal, se nenhum valor for inserido;
-    
--   não precisa ser um país no qual o usuário e a página tenham autorização.
-    
-
-**Empresas fora dos Estados Unidos e que alcançam públicos fora dos Estados Unidos, do Canadá e da Europa**, onde essas restrições se aplicam atualmente, também precisam enviar o campo categoria de anúncio especial, mas podem optar por ativar ou desativar as restrições de público. Independentemente de a campanha oferecer oportunidades de moradia, emprego ou produtos e serviços financeiros, essas empresas podem optar pela desativação ao incluir `NONE` no campo categoria de anúncio especial ou pela ativação da categoria de anúncio especial ao indicar que o anúncio é uma oferta de oportunidade de moradia, emprego ou produtos e serviços financeiros.
-
-Saiba mais sobre [conformidade](https://developers.facebook.com/blog/post/2020/01/06/marketing-api-advertisers-must-comply-special-ad-category-march-31/) e [aplicação](#enforcement).
-
-#### Categorias de anúncios especiais para anúncios de produtos e serviços financeiros, emprego e moradia na Europa
-
-Caso queira fazer o alcance para a Europa e veicular anúncios relacionados a oportunidades de produtos e serviços financeiros, emprego e moradia, você precisará declarar as categorias de anúncio especial relevantes. Os anúncios pertencentes às categorias de anúncio especial têm um [conjunto menor de categorias de público disponíveis](/docs/marketing-api/audiences/special-ad-category/#targeting).
-
-### Alterações de nível do anúncio e conjunto de anúncios
-
-Os anunciantes com sede nos Estados Unidos que veiculam anúncios de moradia, emprego e produtos e serviços financeiros ou com alcance para os Estados Unidos, o Canadá ou a Europa têm as seguintes limitações em relação a níveis do conjunto de anúncios e anúncio:
-
--   Os [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/ads-management) que usam [catálogos de classificados de imóveis](/docs/marketing-api/real-estate-ads) precisam cumprir as [restrições da categoria de anúncio especial](#targeting). Ao criar uma campanha, esses anunciantes devem especificar `HOUSING` em `special_ad_category`.
-    
-
-### Alterações no público
-
-Os anunciantes com sede nos Estados Unidos que oferecem oportunidades de moradia, emprego e produtos e serviços financeiros ou com alcance para os Estados Unidos, o Canadá ou a Europa poderão escolher a partir de um conjunto limitado de opções de público. Por exemplo, não estão disponíveis as opções de público que descrevem ou parecem estar relacionadas a classes protegidas, que podem incluir dados demográficos, comportamentos ou interesses.
-
-Estas são as restrições:
-
-#### Faixa etária
-
-Em geral, as opções são fixas para incluir as faixas etárias de 18 até mais de 65 anos para anúncios de moradia, emprego, bem como produtos e serviços financeiros. Porém, os anunciantes que veiculam anúncios de oportunidades de crédito na Europa (usando a categoria de produtos e serviços financeiros) podem selecionar uma faixa etária diferente para atender aos requisitos locais e do setor relacionados a essa categoria de anúncio especial.
-
-#### Gênero
-
-Não é possível fazer o direcionamento por gênero. Você tem duas opções:
-
-1.  **Recomendado**: não especifique os parâmetros `genders`.
-2.  Defina os gêneros usando os valores padrão: o padrão de `genders` é todos os gêneros.
-
-#### Localização
-
--   A exclusão de localização não é compatível.
-    
--   A seleção de localização precisa incluir todas as áreas com raio igual a ou maior que 15 milhas ou 25 quilômetros para EUA e Canadá e com raio de 15 quilômetros para Europa de qualquer cidade, endereço ou marcador indicado.
-    
--   As seguintes categorias de localização não são compatíveis:
-    
-    -   `subcity`
-        
-    -   `neighborhood`
-        
-    -   `metro_area`
-        
-    -   `small_geo_area`
-        
-    -   `subneighborhood`
-        
-    -   `electoral_district`
-        
-    -   `zips`
-        
-    
-
-#### Direcionamento detalhado
-
--   As opções de direcionamento por interesse descritas a seguir não são permitidas:
-    
-    -   Direcionamento por dados demográficos e comportamento
-        
-    -   Exclusão de interesses
-        
-    -   Exclusão de direcionamento detalhado
-        
-    
--   Os interesses de direcionamento aceitos devem constar em uma lista pré-aprovada. Você poderá pesquisar essa lista no futuro com nossa [Pesquisa de direcionamento](/docs/marketing-api/targeting-search).
-    
--   A [expansão de interesses](/docs/marketing-api/targeting-specs/#expansion_9) está desabilitada.
-    
-
-#### Públicos semelhantes
-
-Os públicos semelhantes não estão disponíveis para anúncios de moradia, emprego e produtos e serviços financeiros.
-
-##### Qualificação
-
-É possível verificar se um público personalizado da lista de clientes está qualificado para uso em uma campanha de categoria de anúncio especial com o `is_eligible_for_sac_campaigns` combinado aos parâmetros `special_ad_categories` e `special_ad_category_countries`.
-
-**Exemplo de solicitação**
+To create a campaign with `NONE` as `special_ad_category`:
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My campaign"' \
+  -F 'objective="LINK_CLICKS"' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  -F 'special_ad_category=NONE' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-**Exemplo de resposta**
+See the [Campaign reference](reference/ad-campaign-group.md) for more information.
+
+## Social issues, elections, and politics {#issues-elections-politics}
+
+**Note:** **Prohibiting Ads About Social Issues, Elections, or Politics from Running in the European Union Due to New Regulation**
+
+In response to the European Union's Transparency and Targeting of Political Ads (TTPA) regulation, beginning on October 6, 2025, social issue, electoral, and political ads will no longer be allowed to run in the EU and associated territories. [Learn more about these updates.](https://about.fb.com/news/2025/07/ending-political-electoral-and-social-issue-advertising-in-the-eu/)
+
+Advertisers running ads about social issues, elections, and politics need to specify `special_ad_categories` when creating an ad campaign. In addition, they also have to set the `authorization_category` flag at the ad creative level: use `POLITICAL` for political ads, and beginning January 9, 2024, use `POLITICAL_WITH_DIGITALLY_CREATED_MEDIA` for ads containing media that is digitally created or altered.
+
+You can create entire campaigns with ads about issues, elections, and politics, instead of individual ads displaying this type of content. Inside a single ad campaign, you can no longer mix ads about issues, elections, and politics with ads not related to these topics. In addition, you can no longer mark individual ads as belonging to issues, elections, and politics.
+
+To create an issue, elections, or politics campaign, pass `ISSUES_ELECTIONS_POLITICS` inside the `special_ad_categories` field. Advertisers are allowed to combine this category with others by passing multiple values into the field.
+
+When any `special_ad_categories` are selected, you must also set a `special_ad_category_country`. This is the country in which you want to run ads about social issues, elections, or politics. The `special_ads_category_country`:
+
+- should be an array of ISO Alpha 2 country codes.
+- needs to be a country in which the user and Page are authorized.
+
+To run issue, elections, or politics campaigns:
+
+* Advertisers must be authorized in the country they want to run ads in.
+* The ad account must be eligible to run issue, electoral, or political ads for this Page.
+
+To create an issue, elections, or politics campaign:
 
 ```
-{ “id”: “23850663569120499” “is_eligible_for_sac_campaigns”: false, “__fb_trace_id__”: “B6T80EdcZGN”, “__www_request_id__”: “AcjtQwFivFWy3cTMMlr-DJ3” {
+curl -X POST \
+-F 'name="My special category campaign"' \
+-F 'objective="LINK_CLICKS"' \
+-F 'status="PAUSED"' \
+-F 'access_token=<ACCESS_TOKEN>' \
+-F 'special_ad_categories="[\'ISSUES_ELECTIONS_POLITICS\']" '\
+-F 'special_ad_category_country="[\'US\']" '\
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-### Marcos
+## Housing, employment, and financial products and services {#hec-restrictions}
 
-Desde **4 de dezembro de 2019**, as empresas localizadas nos EUA ou com alcance para usuários nesse país devem identificar as campanhas **novas e editadas** que oferecem oportunidades de moradia, emprego ou crédito para que os anúncios relacionados possam ser veiculados. Desde essa data, as empresas localizadas nos EUA ou com alcance para usuários desse país devem especificar uma `special_ad_category` em campanhas **novas e editadas**, além de usar os critérios de público limitado disponíveis. Isso se aplica a todas as plataformas de compra de anúncios, incluindo a API de Marketing.
+Advertisers running ads about housing, employment, and financial products and services need to specify `special_ad_categories` while creating an ad campaign. When `special_ad_categories` are selected, you should also set a `special_ad_category_country`. The `special_ad_category_country` for housing, employment, and financial products and services ads:
 
-O marco de **anúncios ativos** que oferecem oportunidades de moradia, emprego ou crédito ocorreu em **11 de fevereiro de 2020**.
+* Will default to your listed tax country, if it is not set.
+* Does not need to be a country that the user and Page are authorized in.
 
-Desde **31 de março de 2020**, **todos os anúncios novos e editados** que usam a API de Marketing, **incluindo todas as empresas que não oferecem oportunidades de moradia, emprego ou crédito**, devem especificar `NONE` em `special_ad_category`.
+**Warning:** **Businesses outside the U.S. and reaching audiences outside the U.S., Canada, and Europe**, where these restrictions currently apply, must also pass the Special Ad Category field, but can choose to opt-in or opt-out of audience restrictions. Regardless of whether the campaign offers housing, employment, or financial products and services opportunities, these businesses can either opt-out by indicating `NONE` in the Special Ad Category field or opt-in to Special Ad Category by designating your ad as offering housing, employment, or financial products and services opportunities.
 
-A partir de **3 dezembro de 2020**, os anunciantes com alcance no Canadá e que veicularem anúncios relacionados a oportunidades de crédito, emprego ou moradia precisarão declarar as categorias de anúncio especial relevantes.
+Learn more about [compliance](https://developers.facebook.com/blog/post/2020/01/06/marketing-api-advertisers-must-comply-special-ad-category-march-31/) and [enforcement](#enforcement).
 
-A partir de **7 de dezembro de 2021**, os anunciantes com alcance na Europa e que veicularem anúncios relacionados a oportunidades de crédito, emprego ou moradia precisarão declarar as categorias de anúncio especial relevantes.
+#### Special Ad Categories for housing, employment, and financial products and services ads in Europe
 
-A partir de **21 de janeiro de 2025**, o uso da designação de categoria de anúncios especiais será obrigatório em campanhas de produtos e serviços financeiros para anunciantes localizados nos Estados Unidos ou com direcionamento para públicos nos Estados Unidos. Os anúncios poderão ser rejeitados se o anunciante não escolher uma categoria de anúncio especial adequada. Nossa política de anúncios de crédito (um subconjunto de produtos e serviços financeiros) não será alterada e continuará sendo aplicada a anunciantes sediados nos EUA ou que veiculam anúncios a públicos nos EUA, Canadá ou determinadas partes da Europa.
+If you want to reach Europe and run ads related to housing, employment, and financial products and services opportunities, you will be required to declare the relevant Special Ad Categories. Ads that fall into Special Ad Categories have a smaller [set of available audience categories](audiences/special-ad-category.md#targeting).
 
-[](#)
+### Ad set and ad level changes {#ad-set-changes}
 
-## Solução de problemas
+Advertisers running housing, employment, and financial products and services ads, who are based in the US or running ads reaching the US, Canada, or Europe have the following limitations on the ad set and ad levels:
 
-Se a [campanha, conjunto de anúncios ou anúncio não puder ser veiculada por qualquer motivo, é possível defini-la como `WITH_ISSUES`](/ads/blog/post/2018/11/27/with-issues-status-blog/). Ao ler um objeto, você pode analisar `WITH_ISSUES` para solucionar problemas.
+* [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management) using [Home Listing Catalogs](real-estate-ads.md) must adhere to [Special Ad Category restrictions](#targeting). When creating an ad campaign, these advertisers should specify `HOUSING` under `special_ad_category`.
 
-Fazer uma chamada para um objeto com `"effective_status": "WITH_ISSUES"` retorna um campo denominado `issues_info`, que mostra informações relacionadas aos problemas encontrados. Ao trabalhar com a categoria de anúncio especial, talvez você encontre os seguintes problemas:
+### Audience changes {#targeting}
 
-error\_code
+Advertisers offering housing, employment, and financial products and services opportunities, who are based in the United States or running ads reaching the United States, Canada, or Europe have a limited set of audience options to choose from. For example, audience options describing or appearing to relate to protected classes which may include demographics, behaviors, or interests, are unavailable.
 
-error\_message
+These are the restrictions:
 
-error\_summary
+#### Age
+Options are generally fixed to include ages 18 through 65+ for housing, employment, and financial products and services ads. However, advertisers running credit opportunity ads (using the financial products and services category) in Europe can select a different age range in order to meet their industry and local requirements for this Special Ad Category.
 
-`2859024`
+#### Gender
+Specific gender cannot be chosen. You have two options:
 
-Certificação exigida
+1. **Recommended**: Do not specify `genders` parameters.
+2. Set genders to default values: `genders` defaults to all genders.
 
-Um administrador da empresa precisa ler e aceitar nossa política de não discriminação para que você possa veicular anúncios. Para fazer isso, é preciso acessar Configurações da empresa e, depois, Usuários do sistema. Link da Central de Ajuda: [https://www.facebook.com/business/help/338925176776440](https://www.facebook.com/business/help/338925176776440)
+#### Location
 
-`2909035`
+* Location exclusion is not supported.
+* Location selection must include all areas equal or larger than 15 mile or 25 kilometer radius for the US and Canada, and 15 kilometer radius for Europe of any selected city, address, or dropped pin.
+* The following location categories are not supported:
+    * `subcity`
+    * `neighborhood`
+    * `metro_area`
+    * `small_geo_area`
+    * `subneighborhood`
+    * `electoral_district`
+    * `zips`
 
-A seleção de idade personalizada não está disponível
+#### Detailed targeting
 
-A seleção de idade personalizada não está disponível ao veicular anúncios nesta categoria de anúncio especial. É preciso selecionar a faixa etária de 18 a 65 anos para seu público.
+* The following Interest Targeting options are not permitted:
+    * Behavior and Demographic targeting
+    * Interest exclusion
+    * Detailed targeting exclusion
+* Supported targeting interests have to be part of a previously approved list. You will be able to search this list in the future with our [Targeting Search](audiences/reference/targeting-search.md).
 
-`2909035`
+#### Lookalike audiences
+Lookalike audiences are unavailable for housing, employment, and financial products and services ads.
 
-Os públicos salvos não estão disponíveis
+##### Eligibility {#eligibility}
 
-O uso de públicos salvos não está disponível ao veicular anúncios nesta categoria de anúncio especial. É necessário remover todos os públicos salvos selecionados.
+You can check whether a customer list custom audience is eligible for use in a special ad category campaign with the `is_eligible_for_sac_campaigns` in combination with `special_ad_categories` and `special_ad_category_countries` parameters.
 
-`2909035`
+**Example Request**
 
-Os públicos semelhantes não estão disponíveis
+```html
+curl -X GET /
+https://graph.facebook.com/v25.0/act_<CUSTOM_AUDIENCE_ID>?fields=id,is_eligible_for_sac_campaigns&ad_account_id=<AD_ACCOUNT_ID>&special_ad_categories=HOUSING,EMPLOYMENT&special_ad_category_countries=US,UK
+```
 
-O uso de públicos semelhantes não está disponível ao veicular anúncios nesta categoria de anúncio especial. É necessário remover todos os públicos semelhantes selecionados.
+**Example Response**
 
-`2909035`
+```html
+{
+  "id": "23850663569120499"
+  "is_eligible_for_sac_campaigns": false,
+  "__fb_trace_id__": "B6T80EdcZGN",
+  "__www_request_id__": "AcjtQwFivFWy3cTMMlr-DJ3"
+{
+```
 
-A seleção de raio da localização não está disponível
+### Milestones {#enforcement}
 
-O raio de localização selecionado não está disponível ao veicular anúncios nesta categoria de anúncio especial. É necessário incluir um raio de pelo menos 15 milhas (ou 25 quilômetros) de qualquer cidade, endereço ou marcador selecionados.
+Since **December 4, 2019**, businesses located in the US or reaching users in the US are required to identify **new and edited** ad campaigns that offer housing, employment, or credit opportunities, or their ads are not allowed to run. Since this date, businesses located in the US or reaching users in the US must specify a `special_ad_category` for **new and edited** campaigns and use the limited audience criteria available for such campaigns. This applies across all ad buying surfaces, including the Marketing API.
 
-`2909035`
+**February 11, 2020** is the milestone for **active ads** offering housing, employment, or credit opportunities.
 
-A seleção de direcionamento detalhado não está disponível
+Since **March 31, 2020**, **all new and edited ads** using the Marketing API, **including all businesses that do not offer housing, employment, or credit opportunities**, which must specify `NONE` under `special_ad_category`.
 
-Algumas das opções de direcionamento detalhado selecionadas não estão disponíveis ao veicular anúncios nesta categoria de anúncio especial. Remova-as do seu público.
+Starting **December 3, 2020**, advertisers reaching Canada and running ads related to credit, employment, or housing opportunities are required to declare the relevant Special Ad Categories.
 
-`2909035`
+Starting **December 7, 2021**, advertisers reaching Europe and running ads related to credit, employment, or housing opportunities are required to declare the relevant Special Ad Categories.
 
-A exclusão de localização não está disponível
+Starting **January 21, 2025**, using the Special Ad Category designation is required for advertisers running financial products and services campaigns that are based in the United States or showing ads to audiences in the United States. Ads may be rejected if the advertiser does not choose an appropriate Special Ad Category. Our policy for credit ads (a subset of financial products and services) does not change, and will continue to apply for advertisers based in the US or showing ads to audiences in the US, Canada, or certain parts of Europe.
 
-A exclusão de localizações específicas não está disponível ao veicular anúncios nesta categoria de anúncio especial. Remova todas as exclusões de localização.
+## Troubleshooting {#troubleshoot-special-ad-category}
 
-`2909035`
+A [campaign, ad set, or ad can be set to `WITH_ISSUES`](https://developers.facebook.com/ads/blog/post/2018/11/27/with-issues-status-blog/), if it can't be delivered for any reason. When reading an object, you can dig into `WITH_ISSUES` to troubleshoot any problems with that object.
 
-A seleção de gênero personalizada não está disponível
-
-A seleção personalizada de gênero não está disponível ao veicular anúncios nesta categoria de anúncio especial. Seu público deve incluir todos os gêneros.
-
-`2909035`
-
-A seleção de localização não está disponível
-
-Algumas das seleções de localização não estão disponíveis ao veicular anúncios nesta categoria de anúncio especial. Atualize suas localizações para incluir um raio de pelo menos 15 milhas (ou 25 quilômetros) de qualquer cidade, endereço ou marcador selecionados.
-
-`2909035`
-
-A exclusão de direcionamento detalhado não está disponível
-
-A exclusão de comportamentos, dados demográficos ou interesses não está disponível ao veicular anúncios nesta categoria de anúncio especial. Remova todas as exclusões de direcionamento detalhado.
-
-`2909035`
-
-A expansão de direcionamento não está disponível
-
-O uso da expansão de direcionamento não está disponível ao veicular anúncios nesta categoria de anúncio especial. Para resolver o problema e concluir a criação da campanha, remova a seleção de expansão de direcionamento.
-
-`2909035`
-
-A seleção de interesse não está disponível
-
-Algumas das opções de direcionamento detalhado selecionadas não estão disponíveis ao veicular anúncios nesta categoria de anúncio especial. Remova-as do seu público.
-
-`2909035`
-
-Não é possível usar multiplicadores de lances
-
-Não é possível usar multiplicadores de lances em uma categoria de anúncio especial.
-
-`2909035`
-
-A exclusão de alguns públicos não está disponível
-
-A exclusão de públicos semelhantes não está disponível ao veicular anúncios nesta categoria de anúncio especial. Remova todas as exclusões de públicos semelhantes.
-
-Se precisar de ajuda com a leitura de avisos e erros, consulte nosso [post de blog do desenvolvedor sobre o assunto](https://developers.facebook.com/ads/blog/post/2018/11/27/with-issues-status-blog/).
-
-[](#)
-
-## Aplicação
-
-Além de exigir que os anunciantes identifiquem a categoria da própria campanha, continuamos trabalhando com análise humana e aprendizado de máquina para identificar esses tipos de anúncio. Caso você envie uma `special_ad_category` incorreta, seus anúncios poderão ser pausados até que a campanha seja ajustada.
-
-Ao selecionar `HOUSING`, `EMPLOYMENT` ou `FINANCIAL_PRODUCTS_SERVICES` como `special_ad_category`, todas as restrições de público serão aplicadas com um erro grave.
-
-[](#)
-
-## Contexto
-
-A Meta tem o compromisso de proteger as pessoas contra discriminação, e temos melhorado nossa capacidade de detectar e impedir possíveis abusos. Consideramos uma violação das [nossas políticas](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices) a discriminação ao alcançar injustamente ou excluir grupos específicos de pessoas.
-
-Como parte de um [acordo de reparação histórica](https://www.facebook.com/business/news/helping-prevent-discrimination-in-ads-that-offer-housing-employment-or-credit-opportunities), fizemos alterações na forma como gerenciamos anúncios de moradia, emprego e crédito. As categorias de anúncio especial foram criadas para apoiar esse compromisso.
-
-[](#)
-
-## Veja também
-
--   [Como escolher uma categoria de anúncio especial: Central de Ajuda de Anúncios](https://www.facebook.com/business/help/298000447747885?helpref=faq_content)
-    
--   [Sobre públicos para categorias de anúncio especial: Central de Ajuda de Anúncios](https://www.facebook.com/business/help/2220749868045706)
-    
--   Notícias para desenvolvedores: [como solucionar problemas relacionados à veiculação de anúncios com o status WITH\_ISSUES](https://developers.facebook.com/ads/blog/post/2018/11/27/with-issues-status-blog/)
-    
--   [Documentação sobre direcionamento](/docs/marketing-api/buying-api/targeting)
-    
--   [Posicionamento e direcionamento avançados](/docs/marketing-api/targeting-specs/)
-    
--   [Pesquisa de direcionamento](/docs/marketing-api/targeting-search)
-    
--   [Políticas de Publicidade do Facebook](https://www.facebook.com/policies/ads)
-    
--   Newsroom: [segunda atualização sobre nossa auditoria de direitos civis](https://l.facebook.com/l.php?u=https%3A%2F%2Fnewsroom.fb.com%2Fnews%2F2019%2F06%2Fsecond-update-civil-rights-audit%2F&h=AT1ssy4uZDpwEE-Dk95mCznMePbDRzpFho1KecOtLzmenhN6Yt02GUCBBXKw0RN_UFOX3p7CyH9WoSw8IQnphLICU0gUTVslxH0gyszQ3nIndNgG324diyC-dhh_-HI8VnCOv-VdnwBCSBv54dtvWyk6GXV5YvTLQnkfD1ZU_NM)
-    
-
-[](#)
+A call to an object with `"effective_status": "WITH_ISSUES"` returns a field called `issues_info`, with information related to the issues found. While working with Special Ad Category, you may see the following issues:
+
+| `error_code` | `error_message` | `error_summary` |
+| --- | --- | --- |
+| `2859024` | Certification Required | A business admin must review and accept our non-discrimination policy before you can run ads. They can find it by going to Business Settings, then System Users. Help Center link: [https://www.facebook.com/business/help/338925176776440](https://www.facebook.com/business/help/338925176776440) |
+| `2909035` | Custom Age Selection Is Not Available | Custom age selection is unavailable when running ads in this Special Ad Category. You must select the age range 18-65+ for your audience. |
+| `2909035` | Saved Audiences Are Not Available | Using Saved Audiences is unavailable when running ads in this Special Ad Category. You must remove all selected Saved Audiences. |
+| `2909035` | Lookalike Audiences Are Not Available | Using Lookalike Audiences is unavailable when running ads in this Special Ad Category. You must remove all selected Lookalike Audiences. |
+| `2909035` | Location Radius Selection Is Not Available | The location radius you selected is unavailable when running ads in this Special Ad Category. You must include a radius of at least 15 miles (or 25 kilometers) from any selected city, address, or dropped pin. |
+| `2909035` | Detailed Targeting Selection Not Available | Some of the detailed targeting options you selected aren't available when running ads in this Special Ad Category. You must remove them from your audience. |
+| `2909035` | Location Exclusion Is Not Available | Excluding specific locations is unavailable when running ads in this Special Ad Category. You must remove all location exclusions. |
+| `2909035` | Custom Gender Selection Is Not Available | Custom gender selection is unavailable when running ads in this Special Ad Category. Your audience must include all genders. |
+| `2909035` | Location Selection Is Not Available | Some of your location selections are unavailable when running ads in this Special Ad Category. Update your locations to include at least a 15-mile (or 25-kilometer) radius from any selected city, address, or dropped pin. |
+| `2909035` | Detailed Targeting Exclusion Is Not Available | Excluding behaviors, demographics, or interests is unavailable when running ads in this Special Ad Category. You must remove all detailed targeting exclusions. |
+| `2909035` | Interest Selection Is Not Available | Some of the detailed targeting options you selected aren't available when running ads in this Special Ad Category. You must remove them from your audience. |
+| `2909035` | Cannot Use Bid Multipliers | You cannot use bid multipliers under a Special Ad Category. |
+| `2909035` | Excluding Certain Audiences Is Not Available | Excluding Lookalike Audiences is unavailable when running ads in this Special Ad Category. You must remove all Lookalike Audience exclusions. |
+
+For help reading warnings and errors see our [developer blog post about the subject](https://developers.facebook.com/ads/blog/post/2018/11/27/with-issues-status-blog/).
+
+## Enforcing {#enforcement}
+
+In addition to requiring advertisers to self-identify their campaign category, Meta continues using human reviewers and machine-learning to identify these kinds of ads. If you send us an incorrect `special_ad_category`, there is a risk your ads will be paused until the campaign is adjusted.
+
+If you select `HOUSING`, `EMPLOYMENT`, or `FINANCIAL_PRODUCTS_SERVICES` as `special_ad_category`, all audience restrictions will be enforced with a hard error.
+
+## Context {#context}
+
+Meta is committed to protecting people from discrimination, and Meta is continually improving its ability to detect and deter potential abuse. It's against [Meta's policies](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices) to discriminate by wrongfully reaching or excluding specific groups of people.
+
+As part of a [historic settlement agreement](https://www.facebook.com/business/news/helping-prevent-discrimination-in-ads-that-offer-housing-employment-or-credit-opportunities), Meta made changes to the way it manages housing, employment, and credit ads. Special Ad Categories were created to support that commitment.
+
+## See also {#resources}
+
+* [Choosing a Special Ad Category, Ads Help Center](https://www.facebook.com/business/help/298000447747885?helpref=faq_content)
+* [About Audiences for Special Ad Categories, Ads Help Center](https://www.facebook.com/business/help/2220749868045706)
+* News for Developers: [Troubleshoot Ad Delivery with WITH_ISSUES Status
+](https://developers.facebook.com/ads/blog/post/2018/11/27/with-issues-status-blog/)
+* [Targeting Documentation](audiences/reference/basic-targeting.md)
+* [Advanced Targeting and Placement](audiences/reference/advanced-targeting.md)
+* [Targeting Search](audiences/reference/targeting-search.md)
+* [Facebook Advertising Policies](https://www.facebook.com/policies/ads)
+* Newsroom: [A Second Update on Our Civil Rights Audit](https://newsroom.fb.com/news/2019/06/second-update-civil-rights-audit/)

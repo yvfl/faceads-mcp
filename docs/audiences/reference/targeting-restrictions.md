@@ -1,71 +1,30 @@
 ---
-title: "Restrições de direcionamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-restrictions"
-scraped_at: "2026-02-01T14:28:46.936Z"
+title: "Targeting Restrictions"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-restrictions"
+scraped_at: "2026-09-12T17:42:28.314Z"
 ---
 
-# Restrições de direcionamento
+# Targeting Restrictions
 
-Haverá conjuntos distintos de restrições para os anunciantes que veicularem anúncios de moradia, emprego e crédito a partir dos Estados Unidos ou direcionados a esse país. Consulte [**Categoria de anúncio especial**](/docs/marketing-api/special-ad-category/).
 
-Limitações do direcionamento de um anúncio:
 
-Área
+**Note:** Advertisers running housing, employment, and credit ads, who are based in the United States or running ads targeted to the United States have different sets of restrictions. See [**Special Ad Category**](audiences/special-ad-category.md).
 
-Limite
+Limitations on ad targeting:
 
-Idade mínima do usuário
-
-13 anos
-
-Idade máxima do usuário?
-
-65 anos
-
-Idiomas direcionados por anúncio
-
-90 (recomendado: 50)
-
-Interesses direcionados
-
-Sem limite (recomendado: 100)
-
-Instituições de ensino direcionadas
-
-200 (recomendado: 100)
-
-Espaços de trabalho direcionados
-
-200 (recomendado: 100)
-
-Formações acadêmicas direcionadas
-
-200 (recomendado: 100)
-
-Cidades direcionadas
-
-250
-
-Regiões segmentadas
-
-200
-
-custom\_locations
-
-200
-
-geo\_markets
-
-210
-
-Conexões direcionadas
-
-50
-
-Ano de graduação mais recente segmentado
-
-1980
-
-Direcionamento por código postal
-
-50.000. O limite anterior era de 2.500 códigos postais. Para usar mais do que essa quantidade, criamos um objeto que representa um conjunto de códigos postais. Veja esse objeto em `targeting_spec` do conjunto de anúncios.
+| Area | Limit |
+| --- | --- |
+| Minimum age of a user to target ad | 13 years old |
+| Maximum age of a user to target ad | 65 years old |
+| Languages targeted per ad | 90 (50 recommended) |
+| Interests targeted | No limit (100 recommended) |
+| Colleges targeted | 200 (100 recommended) |
+| Workplaces targeted | 200 (100 recommended) |
+| Majors targeted | 200 (100 recommended) |
+| Cities targeted | 250 |
+| Regions targeted | 200 |
+| `custom_locations` | 200 |
+| `geo_markets` | 210 |
+| Connections targeted | 50 |
+| Latest graduation year targeted | 1980 |
+| Targeting by zip code | 50,000. Past limit was 2500 zip codes. If you use more than 50,000 zip codes, Meta creates an object that represents a set of zip codes. You can view this object in the ad set's `targeting_spec`. |

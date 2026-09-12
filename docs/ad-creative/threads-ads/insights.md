@@ -1,36 +1,42 @@
 ---
-title: "Insights sobre anúncios do Threads - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/threads-ads/insights"
-scraped_at: "2026-02-01T14:12:58.685Z"
+title: "Get Threads Ads Insights"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/insights"
+scraped_at: "2026-09-12T17:42:28.286Z"
 ---
 
-# Gerar insights sobre anúncios do Threads
+# Get Threads Ads Insights
 
-Para gerar estatísticas sobre seus anúncios do Threads, use a [API de Insights](/docs/marketing-api/insights) da conta de anúncios.
 
-```
-v24.0
-```
 
-### Limitações
+For stats on your Threads ads, use the [Insights API](insights.md) from ad account to ads.
 
--   Estamos mantendo um volume intencionalmente baixo para anúncios no Threads à medida que fazemos testes e descobertas e, por isso, esperamos que a veiculação de anúncios seja baixa. Caso sua campanha seja veiculada no Threads, você observará isso nos seus relatórios de detalhamento de posicionamento.
-    
-
-## Detalhamentos
-
-Se estiver veiculando uma campanha no Instagram, no Facebook e no Threads, adicione `breakdowns=publisher_platform, platform_position` para ver as estatísticas de cada posicionamento separadamente:
-
-```
-v24.0
+```bash
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CAMPAIGN_ID>/insights
 ```
 
-O resultado do Threads aparece assim:
+## Limitations
+
+* Meta keeps the volume of Threads ads intentionally low while this placement is in an early testing phase, therefore expect that delivery to Threads will be low. You will see this reflected in your placement breakdown reporting if your campaign delivers on Threads.
+
+## Breakdowns
+If you are running a campaign on Instagram, Facebook, and Threads, add `breakdowns=publisher_platform, platform_position` to see the stats of the placements separately:
+
+```bash
+curl -X GET \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  -d 'fields=impressions' \
+  -d 'breakdowns=publisher_platform, platform_position' \
+"https://graph.facebook.com/v25.0/<AD_SET_ID>/insights"
+```
+
+The result looks like this for Threads:
 
 ```
 {
 "data": [
-  
+
     {
       "impressions": "168",
       "date_start": "2024-03-26",
@@ -45,16 +51,12 @@ O resultado do Threads aparece assim:
 }
 ```
 
-Ao pedir o detalhamento por `publisher_platform, platform_position` em insights sobre uma campanha de anúncios, a única opção para a plataforma do Threads é `threads_feed`.
+When requesting breakdown by `publisher_platform, platform_position` for insights on an ad campaign, the only option for the Threads platform is `threads_feed`.
 
-Existem outras combinações de detalhamento que permitem o uso de `publisher_platform, platform_position`. Para rastrear o desempenho de anúncios com posicionamentos no Threads por meio de ferramentas externas, use a macro `url_tags`[`SITE_SOURCE_NAME`](/docs/marketing-api/guides/instagramads/ad_creative#tag) para diferenciar os posicionamentos.
+There are other breakdown combinations which include `publisher_platform, platform_position` that you can use. To track performance of ads with Threads placements with external tools, use the `url_tags` macro [`SITE_SOURCE_NAME`](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/carousel-ads#tag) to distinguish different placements.
 
-[](#)
+## Tracking tags
 
-## Tags de rastreamento
+View tags are not publicly available. When view tags by an approved vendor are permitted on Facebook mobile campaigns, they are also allowed for Threads ads. You can use the [ad creative](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative) `url_tag` field with Threads ads.
 
-As tags de visualização não estão disponíveis publicamente. Se permitirmos tags de visualização de um fornecedor aprovado em campanhas do Facebook para dispositivos móveis, também as permitiremos em anúncios do Threads. Use o campo [criativo do anúncio](/docs/marketing-api/adcreative)`url_tag` com anúncios do Threads.
-
-É possível usar tags de rastreamento de terceiros nos anúncios do Threads, mas a veiculação de anúncios não é otimizada para essas ferramentas. Para garantir que a ferramenta de rastreamento de terceiros possa rastrear os anúncios do Threads da forma correta, use o campo [criativo do anúncio](/docs/marketing-api/adcreative)`url_tag` com `utm_source=threads`.
-
-[](#)
+You can use third-party tracking tags for Threads ads, however note that ad delivery is not optimized for third-party tracking tools. To make sure that the third-party tracking tool can track Threads ads properly, use the [ad creative](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative) `url_tag` field with `utm_source=threads`.

@@ -1,132 +1,72 @@
 ---
-title: "Reequilibrar o orçamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/guides/rebalance-budget"
-scraped_at: "2026-02-01T13:56:37.648Z"
+title: "Rebalance Budget Ad Rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/rebalance-budget"
+scraped_at: "2026-09-12T17:42:28.290Z"
 ---
 
-# Regras de anúncios para reequilíbrio de orçamento
+# Rebalance Budget Ad Rules
 
-Para criar regras de reequilíbrio de orçamento baseadas em ROI, é importante compreender cada componente. ROI significa "retorno sobre o investimento".
 
-Nesta página, você aprenderá sobre cada componente na regra de reequilíbrio e o impacto dos parâmetros no funcionamento da regra.
 
-## Especificação de cronograma
+To create ROI-Based Budget Rebalancing rules, it is important to understand each individual component. ROI stands for Return On Investment.
 
-Para regras de reequilíbrio, recomenda-se utilizar uma programação `DAILY` ou `CUSTOM`, pois a ação não deve ocorrer com frequência.
+In this page, you learn about each component in the rebalance rule, and how each parameter affects the way the rule runs.
 
-[](#)
+## Schedule spec
+For rebalancing rules, use either a `DAILY` or `CUSTOM` schedule, as the action should not be frequently occurring.
 
-## Especificação de avaliação
+## Evaluation spec
+The rule combines the evaluation criteria with the `rebalance_spec` to determine the lists of objects affected by rebalancing.
 
-Os critérios de avaliação funcionam perfeitamente com o `rebalance_spec` para determinar as listas de objetos afetados pelo reequilíbrio.
+For all rebalance types, the list of objects that pass evaluation is the source of budgets. The list of recipients varies depending on the rebalance type specified, but for most of them (for example, `EVEN`) the recipients are the objects that did not pass evaluation.
 
-Para todos os tipos de reequilíbrio, a lista de objetos que passam na avaliação é a fonte dos orçamentos. A lista de destinatários varia dependendo do tipo de reequilíbrio especificado; para a maioria deles (por exemplo, `EVEN`), os destinatários são os objetos que não passaram na avaliação.
+For example, if your `EVEN` type rule criteria is `cost_per_mobile_app_install` > `2.50`, this means that all ad sets that have a cost per mobile app install greater than 2.50 will be paused, and their budgets moved to all ad sets that have a cost per mobile app install less than or equal to 2.50.
 
-Por exemplo, se o critério de regra de tipo `EVEN` for `cost_per_mobile_app_install` > `2.50`, isso significará que todos os conjuntos de anúncios que tenham custo por instalação de app para celular superior a 2,50 serão pausados, e seus orçamentos movidos para todos os conjuntos de anúncios que tenham custo inferior a ou igual a 2,50.
+## Execution spec
+The `rebalance_spec` determines exactly how the recipients get their budget. There are five parameters:
 
-[](#)
+| Field | Description |
+| --- | --- |
+| `type` | **Required.**<br><br>Determines how the rule allocates the budgets. If the value is not `EVEN`, a `target_field` is required as well to perform the ranking.<br><br>**Supported Values:** `EVEN`, `PROPORTIONAL`, `NO_PAUSE_PROPORTIONAL`, `MATCHED_ONLY_PROPORTIONAL` |
+| `target_field` | **Optional.**<br><br>Specifies the Insights metric used to rank the recipients. This is required if `type` is not `EVEN`, or if `target_count` also exists in the spec.<br><br>**Supported Values:** An Insights field, such as `cpa` or `impressions` |
+| `target_count` | **Optional.**<br><br>Specifies the number (K) of recipients. The combination of this, `type`, and `target_field` determines the top K recipients that receive the budget. This is useful when you do not wish to move the budget to every possible recipient. If K is larger than the number of recipients, the rule rebalances to all of them. If this is specified, `target_field` is required.<br><br>**Supported Values:** A positive integer, such as `5` |
+| `is_cross_campaign` | **Optional.**<br><br>Specifies whether or not you allow budgets to be allocated across ad campaigns. If this is not specified or `false`, the rule only moves budgets within ad campaigns. If this is `true`, the rule evaluates and executes all ad sets together, which can result in budgets shifting between ad campaigns.<br><br>**Supported Values:** A boolean value, such as `true` or `false` |
+| `is_inverse` | **Optional.**<br><br>Specifies whether or not recipients should be ranked from high to low of the inverse of their `target_field` values. This is useful if you want to rank the lowest actual values highest.<br><br>**Supported Values:** A boolean value, such as `true` or `false` |
 
-## Especificação de execução
+## Specific nuances
+There are some specific nuances regarding this action:
 
-A `rebalance_spec` determina exatamente como os destinatários obtêm o orçamento. Existem cinco parâmetros:
+### Daily and lifetime budgets
 
-Campo
+If the ad sets to be rebalanced contain both Daily and Lifetime budgets, the rule separates the ad sets into the two buckets. This means that ad sets only move their Daily budgets to other ad sets that have Daily budgets. The same happens with Lifetime budgets.
 
-Descrição
+For ad sets with Lifetime budgets, the rule takes their leftover budget - the difference between their Lifetime budget and Lifetime spend - when determining the amount of budget they can allocate. This ensures that the total budget on the ad campaign level is unchanged.
 
-`type`
+### `rebalance_spec` types
 
-**Obrigatório.**
+For `EVEN` and `PROPORTIONAL` types, the rule pauses the matched objects (the donors of the budget to the recipients). When the rule pauses these objects, it does not adjust their budgets in any way, because:
 
-Determina como os orçamentos são atribuídos. Se o valor não for `EVEN`, um `target_field` também será obrigatório para realizar a classificação.
+- You don't need to worry about their delivery, since they are paused
+- It does not make sense to have no budget on any ad set
 
-  
+This means that if you re-enable the ad set afterwards, it retains the same budget it had before. This can be seen when interacting with the paused object and fetching its budget data.
 
-**Valores compatíveis:**`EVEN`, `PROPORTIONAL`, `NO_PAUSE_PROPORTIONAL`, `MATCHED_ONLY_PROPORTIONAL`.
+For `NO_PAUSE_PROPORTIONAL` type, the rule does not pause the matched objects. It determines how much budget to adjust by looking at all the objects (donors and recipients) together and ranking their performance. This guarantees that budget is only moved from donors to recipients. This setup avoids a situation where rebalancing results in a well-performing ad set donating instead to an underperforming ad set simply due to how much budget it has. The [Example](#example) section demonstrates this behavior.
 
-`target_field`
+For `MATCHED_ONLY_PROPORTIONAL` type, the rule only looks at the matched objects. Again, the rule does not pause them. It ranks them among themselves and redistributes their budgets based on how they perform against each other. This means that the rule takes the total budget from all the donors and proportionally shares that with the same list of donors. The [Example](#example) section demonstrates this behavior.
 
-**Opcional.**
+For types ending in `PROPORTIONAL`, the rule distributes more budgets to ad sets that are performing better based on the `target_field` defined. For example, if the metric is `reach` and you have two recipient ad sets that have 10 and 20 `reach`, the rule allocates 33.3% and 66.6% of the budget pool to these ad sets, respectively. If the type is `EVEN`, they would each get 50%.
 
-Especifica a métrica Insights usada para classificar os destinatários. Isso será obrigatório se `type` não for `EVEN` ou se `target_count` também existir na especificação.
+### `is_inverse` flag
+The `is_inverse` flag is useful for metrics such as `cost_per_mobile_app_install`, where a lower metric number means a higher performing ad set. The example below reemphasizes this: ad sets with a lower such value get a higher portion of the budget allocation.
 
-  
+### Example
+Here's an example of a rebalance rule that:
 
-**Valores compatíveis:** um campo Insights, como `cpa` ou `impressions`.
+- Pauses all under-performing ad sets in the ad account
+- Shifts their budgets to the rest
 
-`target_count`
-
-**Opcional.**
-
-Especifica o número (K) de destinatários. A combinação desse número, `type` e `target_field` determina os principais K destinatários que recebem o orçamento. É útil usar esse recurso quando não se deseja transferir o orçamento para todos os destinatários possíveis. Se K for maior que o número de destinatários, a regra será reequilibrada para todos. Se esse campo for especificado, `target_field` será obrigatório.
-
-  
-
-**Valores compatíveis:** um número inteiro positivo, como `5`.
-
-`is_cross_campaign`
-
-**Opcional.**
-
-Especifica se você permite ou não que orçamentos sejam alocados em campanhas de anúncios. Se esse campo não for especificado ou for `false`, moveremos somente orçamentos nas campanhas de anúncios. Se esse campo for `true`, avaliaremos e executaremos todos os conjuntos de anúncios juntos, o que pode resultar na mudança de orçamentos entre as campanhas.
-
-  
-
-**Valores compatíveis:** um valor booliano, como `true` ou `false`.
-
-`is_inverse`
-
-**Opcional.**
-
-Especifica se os destinatários devem ou não ser classificados do nível alto a baixo do inverso dos valores `target_field`. Esse recurso é útil caso você queira classificar os valores reais dos mais baixos para os mais altos.
-
-  
-
-**Valores compatíveis:** um valor booliano, como `true` ou `false`.
-
-[](#)
-
-## Nuances específicas
-
-Existem algumas nuances específicas com relação a essa ação:
-
-### Orçamentos diários e totais
-
-Se os conjuntos de anúncios a serem reequilibrados tiverem orçamentos diários e totais, separamos os conjuntos de anúncios em dois grupos. Isso significa que os conjuntos de anúncios só movem orçamentos diários para outros que tenham orçamentos diários. O mesmo acontece com os orçamentos totais.
-
-Nos conjuntos de anúncios com orçamentos totais, consideramos o orçamento restante deles (a diferença entre o orçamento total e o gasto total) para determinar o valor que pode ser alocado. Isso garante que o orçamento total no nível da campanha de anúncios permaneça inalterado.
-
-### Tipos de `rebalance_spec`
-
-Para tipos `EVEN` e `PROPORTIONAL`, pausamos os objetos correspondentes (os doadores do orçamento para os destinatários). Quando pausamos esses objetos, não ajustamos seus orçamentos de forma alguma, porque:
-
--   Não precisamos nos preocupar com a entrega, já que eles estão pausados
-    
--   Não faz sentido não ter orçamento em nenhum conjunto de anúncios
-    
-
-Isso significa que, depois de habilitar novamente o conjunto de anúncios, ele manterá o mesmo orçamento que tinha antes. Isso pode ser observado ao interagir com o objeto pausado e obter seus dados de orçamento.
-
-Para o tipo `NO_PAUSE_PROPORTIONAL`, não pausamos os objetos correspondentes. Determinamos quanto do orçamento deve ser ajustado analisando todos os objetos (doadores e destinatários) juntos e classificando seu desempenho. Isso garante que o orçamento só seja transferido de doadores para destinatários. Essa configuração evita uma situação em que o reequilíbrio resulta em uma doação de um conjunto de anúncios com bom desempenho para um conjunto de anúncios com baixo desempenho simplesmente devido à quantidade de orçamento. Para obter mais informações, veja o exemplo abaixo.
-
-Para o tipo `MATCHED_ONLY_PROPORTIONAL`, analisamos somente os objetos correspondentes, ou seja, nós não os pausamos. Nós os classificamos entre si e redistribuímos seus orçamentos com base no desempenho deles em relação aos outros. Isso significa que tiramos o orçamento total de todos os doadores e dividimos proporcionalmente com a mesma lista de doadores. Para obter mais informações, veja o exemplo abaixo.
-
-Para tipos que terminam em `PROPORTIONAL`, distribuímos mais orçamentos para conjuntos de anúncios que têm um melhor desempenho com base no `target_field` definido. Por exemplo, se a métrica for `reach`, e eu tiver dois conjuntos de anúncios de destinatários que têm `reach` 10 e 20, alocaremos 33,3% e 66,6% do montante do orçamento para esses conjuntos de anúncios, respectivamente. Se o tipo for `EVEN`, eles obterão 50% cada.
-
-### Sinalização `is_inverse`
-
-A sinalização `is_inverse` é útil para métricas, como `cost_per_mobile_app_install`, em que um número de métrica menor significa um conjunto de anúncios com desempenho melhor. Isso pode ser confirmado novamente no exemplo abaixo e significa que os conjuntos de anúncios com valor menor recebem uma porção maior da alocação do orçamento.
-
-### Exemplo
-
-Veja a seguir um exemplo de uma regra de reequilíbrio que:
-
--   pausa todos os conjuntos de anúncios com desempenho baixo na conta de anúncios;
-    
--   muda seus orçamentos para o resto.
-    
-
-Definimos um desempenho baixo quando tem um alto `cost_per_mobile_app_install` estável. Alocamos proporcionalmente o orçamento de todos os conjuntos de anúncios com baixo desempenho para os 10 melhores conjuntos na conta de anúncios. Essa regra é executada às 8h todos os dias, quando os dados totais são analisados.
+You define under-performing as stably having a high `cost_per_mobile_app_install`. You proportionally allocate the budget from all under-performing ad sets to the best 10 ad sets in the ad account. This rule runs at 8AM every day, while looking at lifetime data.
 
 ```
 curl \
@@ -183,12 +123,10 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Esta regra:
+Here, the rule:
 
--   pausa e reequilibra diariamente de maneira uniforme o orçamento de todos os conjuntos de anúncios que alcançaram uma porcentagem alta do tamanho do público;
-    
--   não permite que os orçamentos mudem entre campanhas de anúncios.
-    
+- Pauses and evenly rebalances the budget of all ad sets every day that have reached a high percentage of their audience size
+- But do not allow budgets to shift across ad campaigns
 
 ```
 curl \
@@ -237,16 +175,13 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Este é um exemplo utilizando o tipo `NO_PAUSE_PROPORTIONAL`. Nesse caso, o orçamento é realocado a partir de conjuntos de anúncios dentro de campanhas de anúncios com uma quantidade baixa de visualizações do vídeo. No entanto, os conjuntos de anúncios não são pausados e ficam com um montante proporcional do orçamento.
+Here's an example leveraging the `NO_PAUSE_PROPORTIONAL` type. In this case, the rule reallocates the budget from ad sets within ad campaigns that have a low amount of video views. However, in this case ad sets are not paused, and are left with a proportional amount of budget.
 
-Veja a seguir um exemplo na forma de números do que acontece:
+Here's a numeric example of what happens:
 
--   Digamos que você tenha conjuntos de anúncios `1-5` com `video_view` de `1-5`, orçamento diário de `3000` cada e a regra descrita abaixo.
-    
--   Primeiro, consideramos o orçamento `6000` a partir dos conjuntos de anúncios `1` e `2` e determinamos como distribuir isso proporcionalmente. Nesse caso, cada conjunto de anúncios tem proporções de `1/15` até `5/15`.
-    
--   Como resultado, os conjuntos de anúncios acabam tendo valores de `400`, `800`, `4200`, `4600` e `5000` respectivamente. Com isso, os destinatários (conjuntos de anúncios `1`, `2` e `3`) têm a garantia de sempre aumentar seu orçamento.
-    
+- Considering, you have ad sets `1-5` with `video_view` of `1-5`, `3000` daily budget each, and the below rule.
+- First, the rule takes the `6000` budget from ad sets `1` and `2`, and determines proportionally how to distribute that. In this case, each ad set has ratios of `1/15` up to `5/15`.
+- As a result, ad sets end up having values of `400`, `800`, `4200`, `4600`, and `5000` respectively. This guarantees that the recipients (ad sets `1`, `2`, and `3`) always increase their budget.
 
 ```
 curl \
@@ -291,11 +226,11 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Por fim, veja a seguir um exemplo que utiliza `MATCHED_ONLY_PROPORCIONAL`. Nesse caso, você não precisa se preocupar com objetos não correspondentes. O foco está em conjuntos de anúncios que estejam em conformidade com os filtros da regra. É possível usar o mesmo exemplo acima, sem necessidade de determinar as duas listas com base no desempenho inferior dos conjuntos de anúncios.
+Finally, here's an example that leverages `MATCHED_ONLY_PROPORTIONAL`. In this case, you don't need to worry about unmatched objects. The focus is on ad sets that satisfy the rule's filters. You can use the same example above, except now there is no need to determine the two lists based on how underperforming ad sets are.
 
-Com o mesmo exemplo em números descrito acima, acabávamos usando todos os orçamentos no conjunto (`15000`) e distribuindo proporcionalmente. Como resultado, os conjuntos de anúncios `1-5` acabariam com um orçamento `1000-5000`.
+With the same numeric example above, the rule uses all the budgets in the pool (`15000`) and distributes it proportionally. As a result, ad sets `1-5` would end up with `1000-5000` budget.
 
-A principal desvantagem desse `type` é que não há garantia de que conjuntos de anúncios com melhor desempenho não acabem perdendo orçamento, especialmente em casos de valores de orçamento desequilibrados. Todo o resto sendo igual, se o conjunto de anúncios `5` tivesse começado com o orçamento `18000`, ele acabaria perdendo `8000` do orçamento.
+The main downside to this `type` is that there is no guarantee that better performing ad sets won't end up losing budget, especially in cases of unbalanced budget values. All else being the same, if ad set `5` had started with `18000` budget, it would end up losing `8000` of its budget.
 
 ```
 curl \
@@ -334,5 +269,3 @@ curl \
 -F "access_token=<ACCESS_TOKEN>" \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
-
-[](#)

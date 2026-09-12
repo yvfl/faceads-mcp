@@ -1,658 +1,390 @@
 ---
-title: "Anúncios do Reels - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/creative/reels-ads"
-scraped_at: "2026-02-01T13:54:18.481Z"
+title: "Reels Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads"
+scraped_at: "2026-09-12T17:42:28.332Z"
 ---
 
-# Anúncios do Reels
+# Reels Ads
 
-Crie um anúncio da Meta com foco nos posicionamentos de Reels disponíveis e aprenda as boas práticas para operações de anúncios.
 
-## Pré-requisitos
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
--   Ter criado anteriormente um app do Facebook
-    
--   Ter familiaridade com APIs de Marketing e ter o Login do Facebook habilitado
-    
+**No code changes are needed.**
 
-Se você não atende a esses pré-requisitos, consulte nossa [documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-apis/get-started).
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
 
-### Teste no sandbox
+Create a Meta ad with a focus on available reels placements and learn best practices around our ads operations.
 
-A Meta oferece um ambiente de teste, que não veicula anúncios, mas permite:
+## Prerequisites
 
--   Adicionar a API de Marketing como um produto no seu app da Meta na seção Ferramentas para criar e editar anúncios usando nossas APIs sem incorrer em custos
-    
--   Criar uma conta de anúncios para usar a API de Marketing
-    
+- You have previously created a Facebook app
+- You are familiar with Marketing APIs and have enabled Facebook Login
 
-Leia nossas [boas práticas para testes](https://developers.facebook.com/docs/marketing-api/best-practices/#testing).
+If you do not meet those prerequisites, please refer to our [developer documentation](get-started.md).
 
-[](#)
+### Sandbox Testing {#sandbox}
 
-## Etapa 1: acessar o ativo
+Meta offers a testing environment, which doesn't actually deliver ads, but allows you to:
 
-Um [token de acesso](https://developers.facebook.com/docs/facebook-login/guides/access-tokens/) é uma string opaca que identifica um usuário, um app ou uma Página. Esse identificador pode ser usado pelo app para fazer chamadas da Graph API. É possível ver quando ele expira e por qual app ele foi gerado. As chamadas da API de Marketing em apps da Meta precisam incluir um token de acesso.
+- Add Marketing API as a product within your Meta app in the Tools section to create and edit ads using our APIs without incurring costs
+- Create an ad account to use the Marketing API
 
-Obtenha um token de acesso com as permissões necessárias:
+Read through our [testing best practices](best-practices.md#testing).
 
--   `ads_management`: faz alterações nas contas de anúncios selecionadas
-    
--   `ads_read`: lê os dados de anúncios
-    
--   `read_insights`: lê insights de desempenho
-    
+## Step 1: Access Asset {#step1}
 
-Use tokens de acesso ao sistema pois eles têm prazos de validade mais longos.
+An [access token](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens) is an opaque string that identifies a user, app, or Page and can be used by the app to make graph API calls. You can see when it expires and which app generated it. Marketing API calls on Meta apps need to include an access token.
 
-### Camada adicional de autorização
+Get an access token with necessary permissions:
 
-É necessário criar um app de empresa para acessar os pontos de extremidade da API de Marketing. Os apps de empresa estão sujeitos a uma camada adicional de autorização da Graph API chamada de níveis de acesso. Durante o processo de análise, seu app também deverá solicitar permissões e recursos específicos. Conclua a verificação da empresa se você pretende disponibilizar o app para usuários que não tenham função no app ou na empresa relacionada.
+- `ads_management`: make changes in selected ad accounts
 
-Se o app estiver gerenciando contas de anúncios de outras pessoas, você precisará de:
+- `ads_read`: read out ads data
 
--   `ads_read` com acesso avançado
-    
+- `read_insights`: read out performance insights
 
-e/ou
+Use system access tokens as they have longer expiration times.
 
--   `ads_management` com acesso avançado
-    
+### Additional Authorization Layer
 
-[](#)
+To access Marketing API endpoints, you need to create a Business app. They are subject to an additional layer of Graph API authorization called access levels. During App Review, your app must also request specific permissions and features. You must complete Business Verification if your app will be used by app users who do not have a role on the app itself, or a role in a Business that has claimed the app.
 
-## Etapa 2: obter a conta de anúncios
+If your app is managing other people's ad accounts, you need:
 
-Obtenha a(s) conta(s) de anúncios dos seus anunciantes e permita que eles selecionem uma para criação de anúncios.
+- Advanced Access `ads_read`
 
-Você pode ver todas as contas de anúncios às quais a empresa tem acesso por meio da API de Gerenciamento de Anúncios, que retorna todas as contas de anúncios de uma empresa. Observe que você precisará da permissão `business_management` no nível de app e usuário. Consulte as [APIs de Gerenciamento de Ativos de Negócios](https://developers.facebook.com/docs/marketing-api/business-asset-management).
+and/or
 
-#### Exemplo de chamada
+- Advanced Access `ads_management`
+
+## Step 2: Fetch Ad Account
+
+Fetch your advertisers ad account(s) and allow them to select the one for ads creation.
+
+Through our Business Management API, you can see all the ad accounts their business has access to. This returns all ad accounts owned by a business. Note that you will need the `business_management` permission at app and user level. Refer to [Business Asset Management APIs](https://developers.facebook.com/documentation/ads-commerce/marketing-api/business-asset-management).
+
+#### Sample Call
 
 ```
-v24.0
+curl -G \
+-d "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<BUSINESS_ID>/owned_ad_accounts"
 ```
 
-[](#)
+## Step 3: Create Campaign
 
-## Etapa 3: criar uma campanha
+A campaign is the highest level organizational structure within an ad account and should represent a single objective for an advertiser. These objects contain your advertising objective and one or more ad sets. This helps you optimize and measure results for each advertising objective. Learn more about creating, reading, updating and deleting a campaign [here](reference/ad-campaign-group.md).
 
-A campanha é o nível mais alto da estrutura organizacional da conta de anúncios e deve representar um objetivo único para o anunciante. Estes objetos contêm seu objetivo de publicidade e um ou mais conjuntos de anúncios. Isso ajuda você a otimizar e a medir os resultados para cada objetivo de publicidade. Saiba mais sobre como criar, ler, atualizar e excluir uma campanha [aqui](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group).
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My campaign"' \
+  -F 'objective="OUTCOME_TRAFFIC"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-[](#)
+## Step 4: Target Definition
 
-## Etapa 4: definir o direcionamento
+To enable advertisers to reach specific groups, specific these parameters in your API requests:
 
-Para permitir que os anunciantes alcancem grupos específicos, especifique estes parâmetros nas suas solicitações de API:
+- demographics (age, gender, location)
+- interests
+- behaviors
 
--   Dados demográficos (idade, gênero, localização)
-    
--   interesses
-    
--   comportamentos
-    
+Then potential customers who are [most likely to be interested](audiences/reference/basic-targeting.md) in your products or services will be reached.
 
-Com isso, seu anúncio alcançará clientes em potencial [que tenham maior probabilidade de se interessar](https://developers.facebook.com/docs/marketing-api/audiences/reference/basic-targeting/) pelos seus produtos ou serviços.
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X POST \
+  -F 'access_token=YOUR_ACCESS_TOKEN' \
+  -F 'name=My Custom Audience' \
+  -F 'subtype=CUSTOM' \
+  -F 'description=People who live in New York, aged 25-40, interested in technology' \
+  -F 'customer_file_source=USER_PROVIDED_ONLY' \
+  -F 'targeting_spec={
+        "geo_locations": {
+          "countries": ["US"],
+          "regions": [{"key": "4081"}]  # New York region key
+        },
+        "age_min": 25,
+        "age_max": 40,
+        "interests": [{"id": "6003139266461", "name": "Technology"}]
+      }' \
+  https://graph.facebook.com/v25.0/act_YOUR_AD_ACCOUNT_ID/customaudiences
 ```
 
-[](#)
+## Step 5: Create Ad Set
 
-## Etapa 5: criar um conjunto de anúncios
+Ad sets can have one or more ads. Ads within an ad set should have the same targeting, budget, billing, optimization goal, and duration.
 
-Conjuntos de anúncios podem conter um ou mais anúncios. Os anúncios contidos em um conjunto devem ter o mesmo direcionamento, orçamento, a mesma cobrança, meta de otimização e duração.
+You can set the budget, schedule, targeting, bid strategy, and placement options. Ad sets allow for fine-tuning how and where ads are delivered to specific audience segments, optimizing performance, and achieving marketing goals.
 
-Você pode definir o orçamento, a programação, o direcionamento, a estratégia de lance e as opções de posicionamento. Os conjuntos de anúncios permitem ajustar como e onde os anúncios são veiculados para segmentos de público específicos, otimizando o desempenho e alcançando objetivos de marketing.
+Key parameters:
 
-Principais parâmetros:
+- audience targeting criteria
+- daily or lifetime budgets
+- scheduling options to control when ads are shown
 
--   Critérios para direcionamento de público
-    
--   Orçamentos diários ou vitalícios
-    
--   Opções de programação para controlar quando os anúncios serão exibidos
-    
+More comprehensive details [here](reference/ad-campaign.md).
 
-Veja mais detalhes [aqui](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign).
+You can pick a manual placement that includes Instagram and Facebook reels ads, or default to automatic placements. If you do not specify anything for a particular placement field, it considers all possible default positions for that field.
 
-Você pode escolher um posicionamento manual que inclua anúncios do Instagram e do Facebook Reels ou usar os posicionamentos automáticos. Se você não especificar um determinado campo de posicionamento, todas as posições-padrão possíveis serão consideradas para esse campo.
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X POST \
+  -F 'access_token=YOUR_ACCESS_TOKEN' \
+  -F 'name=Reels Ad Set' \
+  -F 'campaign_id=YOUR_CAMPAIGN_ID' \
+  -F 'daily_budget=5000' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=REACH' \
+  -F 'start_time=2024-07-10T10:00:00-0700' \
+  -F 'end_time=2024-07-20T10:00:00-0700' \
+  -F 'targeting={"geo_locations":{"countries":["US"]},"age_min":18,"age_max":65}' \
+  -F 'promoted_object={"page_id":"YOUR_PAGE_ID"}' \
+  -F 'status=PAUSED' \
+  -F 'instagram_user_id=<IG_USER_ID>' \
+  -F 'publisher_platforms=["instagram"]' \
+  -F 'instagram_positions=["reels"]' \
+  https://graph.facebook.com/v25.0/act_YOUR_AD_ACCOUNT_ID/adsets
 ```
 
-### Direcionamento de posicionamentos: posições disponíveis no Reels, objetivos compatíveis e objetivos de otimização
-
-`publisher_platforms`
-
-`facebook_position` ou `instagram position`
-
-Objetivos compatíveis
-
-`optimization_goal`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_APP_PROMOTION`
-
-`LINK_CLICKS`
-
-`OFFSITE_CONVERSIONS`
-
-`APP_INSTALLS`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_AWARENESS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`AD_RECALL_LIFT`
-
-`THRUPLAY`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_LEADS`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`LINK_CLICKS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`LEAD_GENERATION`
-
-`QUALITY_LEAD`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_TRAFFIC`
-
-`LINK_CLICKS`
-
-`LANDING_PAGE_VIEWS`
-
-`REACH`
-
-`CONVERSATIONS`
-
-`IMPRESSIONS`
-
-`VISIT_INSTAGRAM_PROFILE`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_ENGAGEMENT`
-
-`CONVERSATIONS`
-
-`LINK_CLICKS`
-
-`THRUPLAY`
-
-`POST_ENGAGEMENT`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`REMINDERS_SET`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`instagram`
-
-`reels`, `profile_reels`
-
-`OUTCOME_SALES`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`LINK_CLICKS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`CONVERSATIONS`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_APP_PROMOTION`
-
-`LINK_CLICKS`
-
-`OFFSITE_CONVERSIONS`
-
-`APP_INSTALLS`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_AWARENESS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`AD_RECALL_LIFT`
-
-`THRUPLAY`
-
-`TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_LEADS`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`LINK_CLICKS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`LEAD_GENERATION`
-
-`QUALITY_LEAD`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_TRAFFIC`
-
-`LINK_CLICKS`
-
-`LANDING_PAGE_VIEWS`
-
-`REACH`
-
-`CONVERSATIONS`
-
-`IMPRESSIONS`
-
-`QUALITY_CALL`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_ENGAGEMENT`
-
-`CONVERSATIONS`
-
-`LINK_CLICKS`
-
-`THRUPLAY`
-
-`TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`
-
-`POST_ENGAGEMENT`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`EVENT_RESPONSES`
-
-`QUALITY_CALL`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`PAGE_LIKES`
-
-`facebook`
-
-`facebook_reels`
-
-`OUTCOME_SALES`
-
-`OFFSITE_CONVERSIONS`
-
-`LANDING_PAGE_VIEWS`
-
-`LINK_CLICKS`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`CONVERSATIONS`
-
-`QUALITY_CALL`
-
-### Limitações
-
-Combinação de objetivo compatível + `optimization_goal`
-
-Qualificado para Reels do Facebook?
-
-Qualificado para Reels do Instagram?
-
-`OUTCOME_AWARENESS` + `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`
-
-✅
-
-❌
-
-`OUTCOME_TRAFFIC` + `VISIT_INSTAGRAM_PROFILE`
-
-❌
-
-✅
-
-`OUTCOME_TRAFFIC` + `QUALITY_CALL`
-
-✅
-
-❌
-
-`OUTCOME_ENGAGEMENT` + `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`
-
-✅
-
-❌
-
-`OUTCOME_ENGAGEMENT` + `EVENT_RESPONSES`
-
-✅
-
-❌
-
-`OUTCOME_ENGAGEMENT` + `REMINDERS_SET`
-
-❌
-
-✅
-
-`OUTCOME_ENGAGEMENT` + `QUALITY_CALL`
-
-✅
-
-❌
-
-`OUTCOME_ENGAGEMENT` + `PAGE_LIKES`
-
-✅
-
-❌
-
-`OUTCOME_SALES` + `QUALITY_CALL`
-
-✅
-
-❌
-
-[](#)
-
-## Etapa 6: selecionar o criativo
-
-Os criativos são os componentes visuais e textuais do anúncio e são compatíveis com os seguintes formatos de anúncio:
-
--   Imagens
-    
--   Vídeos
-    
--   Carrosséis
-    
--   Designs de anúncios personalizados
-    
-
-Automatize os elementos de design e otimize o desempenho usando nosso [processo criativo](https://developers.facebook.com/docs/marketing-api/reference/ad-creative).
-
-### Reutilize um reel existente como criativo do anúncio
-
-Os usuários podem fornecer um novo ativo ou reaproveitar um reel existente na sua conta do Instagram como criativo do anúncio.
-
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=2965954720222121&version=1766997773)![](https://lookaside.fbsbx.com/elementpath/media/?media_id=1220375362367167&version=1766997773)
-
-Você pode criar anúncios a partir de Reels orgânicos existentes do Instagram ou do Facebook que sejam elegíveis para serem promovidos, desde que preencham estas condições:
-
--   Tenham menos de 90 segundos
-    
--   Tenham uma taxa de proporção vertical em tela cheia (9:16)
-    
--   Não tenham música com direitos autorais, GIFs, figurinhas interativas ou filtros de câmera de terceiros
-    
--   Não tenham sido compartilhados no Facebook
-    
-
-Para reutilizar um reel orgânico do Instagram como criativo do anúncio em uma nova campanha de anúncios:
-
-1.  Obtenha a identificação da conta comercial do Instagram, que precisa estar conectada a uma Página do Facebook
-    
-    -   `GET/{ad_account_id}/connected_instagram_accounts`**ou**
-        
-    -   `GET/{business_id}/instagram_business_accounts`
-        
-2.  Encontre o reel que deseja promover
-    
-    -   `GET/{ig-business-account-user-id}/media`
-        
-3.  Forneça o criativo do anúncio
-    
-    -   Em vez de indicar `instagram_actor_id` na especificação do criativo, defina `instagram_user_id` como a identificação do usuário do Instagram
-        
-    -   Especifique `source_instagram_media_id` como identificação de mídia
-        
-    -   Opcionalmente, atualize `call_to_action` para sua promoção
-        
-
-[Utilize o campo `boost_eligibility_info`](https://developers.facebook.com/docs/instagram/ads-api/guides/use-posts-as-ads/) como um modo conveniente de verificar se uma mídia pode ser turbinada como anúncio e `boost_ads_list` para acompanhar informações anteriores de anúncios turbinados.
-
-#### Exemplo de chamada
+### Placement Targeting: Reels Available Positions, Compatible Objectives, and Optimization Goals
+
+| `publisher_platforms` | `facebook_position` or `instagram position` | Compatible Objectives | `optimization_goal` |
+| --- | --- | --- | --- |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_APP_PROMOTION` | `LINK_CLICKS`<br><br>`OFFSITE_CONVERSIONS`<br><br>`APP_INSTALLS` |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_AWARENESS` | `REACH`<br><br>`IMPRESSIONS`<br><br>`AD_RECALL_LIFT`<br><br>`THRUPLAY` |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_LEADS` | `OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`LINK_CLICKS`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`LEAD_GENERATION`<br><br>`QUALITY_LEAD` |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_TRAFFIC` | `LINK_CLICKS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`REACH`<br><br>`CONVERSATIONS`<br><br>`IMPRESSIONS`<br><br>`VISIT_INSTAGRAM_PROFILE` |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_ENGAGEMENT` | `CONVERSATIONS`<br><br>`LINK_CLICKS`<br><br>`THRUPLAY`<br><br>`POST_ENGAGEMENT`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`REMINDERS_SET`<br><br>`OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS` |
+| `instagram ` | `reels`, `profile_reels` | `OUTCOME_SALES` | `OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`LINK_CLICKS`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`CONVERSATIONS` |
+| `facebook` | `facebook_reels` | `OUTCOME_APP_PROMOTION` | `LINK_CLICKS`<br><br>`OFFSITE_CONVERSIONS`<br><br>`APP_INSTALLS` |
+| `facebook` | `facebook_reels` | `OUTCOME_AWARENESS` | `REACH`<br><br>`IMPRESSIONS`<br><br>`AD_RECALL_LIFT`<br><br>`THRUPLAY`<br><br>`TWO_SECOND_CONTINUOUS_VIDEO_VIEWS` |
+| `facebook` | `facebook_reels` | `OUTCOME_LEADS` | `OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`LINK_CLICKS`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`LEAD_GENERATION`<br><br>`QUALITY_LEAD` |
+| `facebook` | `facebook_reels` | `OUTCOME_TRAFFIC` | `LINK_CLICKS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`REACH`<br><br>`CONVERSATIONS`<br><br>`IMPRESSIONS`<br><br>`QUALITY_CALL` |
+| `facebook` | `facebook_reels` | `OUTCOME_ENGAGEMENT` | `CONVERSATIONS`<br><br>`LINK_CLICKS`<br><br>`THRUPLAY`<br><br>`TWO_SECOND_CONTINUOUS_VIDEO_VIEWS`<br><br>`POST_ENGAGEMENT`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`EVENT_RESPONSES`<br><br>`QUALITY_CALL`<br><br>`OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`PAGE_LIKES` |
+| `facebook` | `facebook_reels` | `OUTCOME_SALES` | `OFFSITE_CONVERSIONS`<br><br>`LANDING_PAGE_VIEWS`<br><br>`LINK_CLICKS`<br><br>`REACH`<br><br>`IMPRESSIONS`<br><br>`CONVERSATIONS`<br><br>`QUALITY_CALL` |
+
+### Limitations
+
+| Compatible Objective +<br>`optimization_goal` Combination | FB Reels Eligible? | IG Reels Eligible? |
+| --- | --- | --- |
+| `OUTCOME_AWARENESS` + `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS` | ✅<br> | ❌<br> |
+| `OUTCOME_TRAFFIC` + `VISIT_INSTAGRAM_PROFILE` | ❌ | ✅ |
+| `OUTCOME_TRAFFIC` + `QUALITY_CALL` | ✅ | ❌ |
+| `OUTCOME_ENGAGEMENT` + `TWO_SECOND_CONTINUOUS_VIDEO_VIEWS` | ✅ | ❌ |
+| `OUTCOME_ENGAGEMENT` + `EVENT_RESPONSES` | ✅ | ❌ |
+| `OUTCOME_ENGAGEMENT` + `REMINDERS_SET` | ❌ | ✅ |
+| `OUTCOME_ENGAGEMENT` + `QUALITY_CALL` | ✅ | ❌ |
+| `OUTCOME_ENGAGEMENT` + `PAGE_LIKES` | ✅ | ❌ |
+| `OUTCOME_SALES` + `QUALITY_CALL` | ✅ | ❌ |
+
+## Step 6: Select Creative
+
+Ad creatives are the visual and textual components of ads, which support the following ad formats:
+
+- images
+- videos
+- carousels
+- enabling customized ad designs
+
+Automate design elements and optimize performance using our [creative process](reference/ad-creative.md).
+
+### Repurpose an Existing Reel as the Ad Creative
+
+Users can provide a new asset or repurpose an existing reel from their Instagram account as the ad creative.
+
+You can create ads from existing, organic Instagram or Facebook reels that are eligible to be promoted, provided they are:
+
+- Less than 90 seconds
+- Have a full-screen (9:16) vertical aspect ratio
+- Free of copyrighted music, GIFs, interactive stickers or camera filters from a third party
+- Not shared to Facebook
+
+To repurpose an organic Instagram reel as the ad creative for a new ad campaign:
+
+1.  Obtain the Instagram Business account ID, which needs to be connected to a Facebook Page
+- `GET/{ad_account_id}/connected_instagram_accounts`
+**or**
+- `GET/{business_id}/instagram_business_accounts`
+
+2. Find the Reel You Want to Promote
+- `GET/{ig-business-account-user-id}/media`
+
+3. Provide Ad Creative
+- Instead of specifying `instagram_user_id` in the creative spec, set `instagram_user_id` as the Instagram user ID
+- Specify `source_instagram_media_id` as the media ID
+- Optionally, update `call_to_action` for your promotion
+
+[Leverage `boost_eligibility_info`](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads)  as a convenient way to determine whether media is eligible to be boosted as an ad and `boost_ads_list` to trace related past boost Instagram ad information.
+
+#### Sample Call
 
 ```
-v24.0
+curl -i -X POST \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT>/adcreatives?object_id=<PAGE_ID>
+&instagram_user_id=<IG_USER_ID>
+&source_instagram_media_id=<IG_ORGANIC_MEDIA_ID>
+&call_to_action="{'type':'LEARN_MORE','value':{'link': '<YOUR_LINK>'}}"
+&access_token=<API_ACCESS_TOKEN>
 ```
 
-### Caixa de ferramentas criativas de IA generativa
+###  Gen AI Creative Toolbox
 
-Você pode [automatizar a geração de elementos de anúncios diversos e envolventes](https://developers.facebook.com/docs/marketing-api/creative/generative-ai-features/), como imagens, vídeos e texto. Essas ferramentas baseadas em IA ajudam a otimizar o desempenho dos anúncios, adaptando o conteúdo às preferências do público e aumentando a variedade dos criativos. A criação de anúncios resultará em maior engajamento e campanhas melhores.
+You can [automate the generation of diverse and engaging ad elements](creative/generative-ai-features.md), such as: images, videos, and text. These AI-driven tools help optimize ad performance by tailoring content to audience preferences and enhancing creative variety. Ad creation will result in higher engagement and better campaigns.
 
-[](#)
+## Step 7: Preview Ad
 
-## Etapa 7: ver uma prévia do anúncio
+[Preview the ad](https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview/v21.0) in the Facebook and Instagram Reels formats tabulated below using:
 
-[Veja uma prévia do anúncio](https://developers.facebook.com/docs/marketing-api/generatepreview/v21.0) nos formatos Facebook Reels e Instagram Reels tabulados abaixo usando:
+- Ad ID
+- Ad Creative ID
+- Ad Creative spec
 
--   A identificação do anúncio
-    
--   A identificação do criativo do anúncio
-    
--   A especificação do criativo do anúncio
-    
+| PUBLISHING PLATFORM | Ad Format |
+| --- | --- |
+| Facebook | `DESKTOP_FEED_STANDARD`, `FACEBOOK_STORY_MOBILE`, `INSTANT_ARTICLE_STANDARD`, `INSTREAM_VIDEO_DESKTOP`, `INSTREAM_VIDEO_MOBILE`, `MARKETPLACE_DESKTOP`, `MARKETPLACE_MOBILE`, `MOBILE_FEED_BASIC`, `MOBILE_FEED_STANDARD`, `RIGHT_COLUMN_STANDARD`, `SUGGESTED_VIDEO_DESKTOP`, `SUGGESTED_VIDEO_MOBILE`, `WATCH_FEED_MOBILE`, `FACEBOOK_REELS_BANNER`, `FACEBOOK_REELS_BANNER_DESKTOP`, `FACEBOOK_REELS_MOBILE`, `FACEBOOK_REELS_POSTLOOP`, `FACEBOOK_REELS_STICKER`, `FACEBOOK_STORY_STICKER_MOBILE`, `WATCH_FEED_HOME` |
+| Instagram | `INSTAGRAM_STANDARD`, `INSTAGRAM_STORY`, `INSTAGRAM_EXPLORE_CONTEXTUAL`, `INSTAGRAM_EXPLORE_IMMERSIVE`, `INSTAGRAM_EXPLORE_GRID_HOME`, `INSTAGRAM_FEED_WEB`, `INSTAGRAM_FEED_WEB_M_SITE`, `INSTAGRAM_PROFILE_FEED`, `INSTAGRAM_REELS`, `INSTAGRAM_REELS_OVERLAY`, `INSTAGRAM_SEARCH_CHAIN`, `INSTAGRAM_SEARCH_GRID`, `INSTAGRAM_STORY_CAMERA_TRAY`, `INSTAGRAM_STORY_WEB`, `INSTAGRAM_STORY_WEB_M_SITE` |
 
-PLATAFORMA DE PUBLICAÇÃO
-
-Formato do anúncio
-
-Facebook
-
-`DESKTOP_FEED_STANDARD`, `FACEBOOK_STORY_MOBILE`, `INSTANT_ARTICLE_STANDARD`, `INSTREAM_VIDEO_DESKTOP`, `INSTREAM_VIDEO_MOBILE`, `MARKETPLACE_DESKTOP`, `MARKETPLACE_MOBILE`, `MOBILE_FEED_BASIC`, `MOBILE_FEED_STANDARD`, `RIGHT_COLUMN_STANDARD`, `SUGGESTED_VIDEO_DESKTOP`, `SUGGESTED_VIDEO_MOBILE`, `WATCH_FEED_MOBILE`, `FACEBOOK_REELS_BANNER`, `FACEBOOK_REELS_BANNER_DESKTOP`, `FACEBOOK_REELS_MOBILE`, `FACEBOOK_REELS_POSTLOOP`, `FACEBOOK_REELS_STICKER`, `FACEBOOK_STORY_STICKER_MOBILE`, `WATCH_FEED_HOME`
-
-Instagram
-
-`INSTAGRAM_STANDARD`, `INSTAGRAM_STORY`, `INSTAGRAM_EXPLORE_CONTEXTUAL`, `INSTAGRAM_EXPLORE_IMMERSIVE`, `INSTAGRAM_EXPLORE_GRID_HOME`, `INSTAGRAM_FEED_WEB`, `INSTAGRAM_FEED_WEB_M_SITE`, `INSTAGRAM_PROFILE_FEED`, `INSTAGRAM_REELS`, `INSTAGRAM_REELS_OVERLAY`, `INSTAGRAM_SEARCH_CHAIN`, `INSTAGRAM_SEARCH_GRID`, `INSTAGRAM_STORY_CAMERA_TRAY`, `INSTAGRAM_STORY_WEB`, `INSTAGRAM_STORY_WEB_M_SITE`
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X POST \
+  'https://graph.facebook.com/v25.0/act_{ad_account_id}/adpreviews' \
+  -F 'access_token={your_access_token}' \
+  -F 'creative={
+        "object_story_spec": {
+            "instagram_user_id": "<IG_USER_ID>",
+            "video_data": {
+                "video_id": "{video_id}",
+                "title": "Check out our new product!",
+                "description": "Exciting new features and benefits.",
+                "call_to_action": {
+                    "type": "LEARN_MORE",
+                    "value": {
+                        "link": "https://www.example.com/product"
+                    }
+                }
+            }
+        }
+    }' \
+  -F 'ad_format=INSTAGRAM_REELS'
 ```
 
-[](#)
+## Step 8: Schedule Ad Delivery
 
-## Etapa 8: programar a veiculação dos anúncios
+To [book an ad](reference/adgroup.md) using the marketing API, create an ad group object and link your ad set object to the Ad Creative. Use `/act_{ad_account_id}/ads` to submit your Ad object, and validate the response to confirm successful booking. This step finalizes your ad setup, making it ready for delivery based on the configurations provided.
 
-Para [reservar um anúncio](https://developers.facebook.com/docs/marketing-api/reference/adgroup) usando a API de Marketing, crie um objeto de grupo de anúncios e vincule seu objeto do conjunto de anúncios ao criativo do anúncio. Use `/act_{ad_account_id}/ads` para enviar seu objeto de anúncio e valide a resposta para confirmar que a reserva foi bem-sucedida. Essa etapa finaliza a configuração do seu anúncio, deixando-o pronto para veiculação com base nas configurações fornecidas.
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-[](#)
+## Step 9: Review Performance
 
-## Etapa 9: analisar o desempenho
+Use the [Insights API](insights.md) to fetch metrics from ad account to ads:
 
-Use a [API de Insights](https://developers.facebook.com/docs/marketing-api/insights/) para obter métricas da conta de anúncios para anúncios:
+- `act_<AD_ACCOUNT_ID>/insights`
+- `<CAMPAIGN_ID>/insights`
+- `<ADSET_ID>/insights`
+- `<AD_ID>/insights`
 
--   `act_<AD_ACCOUNT_ID>/insights`
-    
--   `<CAMPAIGN_ID>/insights`
-    
--   `<ADSET_ID>/insights`
-    
--   `<AD_ID>/insights`
-    
+When running a campaign on Instagram and Facebook, add `breakdowns=publisher_platform` to see the stats of Facebook and Instagram placements separately, as shown in the sample call below. When breaking down insights by Placement level, it will be possible to see how ads perform via Instagram and Facebook Reels placement.
 
-Se você estiver veiculando uma campanha no Instagram e no Facebook, adicione `breakdowns=publisher_platform` para visualizar as estatísticas de posicionamento do Facebook e do Instagram separadamente, conforme o exemplo de chamada abaixo. Ao detalhar insights por nível de posicionamento, será possível ver o desempenho dos anúncios pelos posicionamentos dos Facebook e Instagram Reels.
-
-#### Exemplo de chamada
+#### Sample Call
 
 ```
-v24.0
+curl -X GET \
+  'https://graph.facebook.com/v25.0/{ad_account_id}/insights' \
+  -F 'access_token={your_access_token}' \
+  -F 'level=campaign' \
+  -F 'fields=campaign_name,impressions,clicks,spend' \
+  -F 'breakdowns=publisher_platform,platform_position' \
+  -F 'filtering=[{"field":"platform_position","operator":"IN","value":["instagram_reels"]}]' \
+  -F 'time_range={"since":"2024-06-01","until":"2024-06-30"}'
 ```
 
-### Considerações importantes
+### Important Considerations
 
-#### Novos objetivos compatíveis com validação de objetivo de experiências com anúncios orientados para resultados (ODAX, na sigla em inglês)
+#### New Objectives Supported in ODAX (Outcome-Driven Ads Experiences Objective Validation)
 
--   `OUTCOME_APP_PROMOTION`
-    
--   `OUTCOME_AWARENESS`
-    
--   `OUTCOME_ENGAGEMENT`
-    
--   `OUTCOME_LEADS`
-    
--   `OUTCOME_SALES`
-    
--   `OUTCOME_TRAFFIC`
-    
+- `OUTCOME_APP_PROMOTION`
+- `OUTCOME_AWARENESS`
+- `OUTCOME_ENGAGEMENT`
+- `OUTCOME_LEADS`
+- `OUTCOME_SALES`
+- `OUTCOME_TRAFFIC`
 
-### Limites de volume
+### Rate Limits
 
-A API de Marketing tem a própria [lógica de limitação de volume](https://developers.facebook.com/docs/marketing-apis/rate-limiting/) e está excluída de todos os limites de volume da Graph API. O recurso que afeta a cota de limitação de volume da API de Marketing é o Acesso Padrão ao Gerenciamento de Anúncios. Por padrão, você obtém **Acesso Padrão** quando adiciona o produto da API de Marketing ao seu Painel de Apps, que fornece acesso de desenvolvedor à API de Marketing. Para aumentar a cota de limitação de volume, atualize para **acesso avançado**.
+The Marketing API has its own [rate limiting logic](overview/rate-limiting.md) and is excluded from all the Graph API rate limitations. The feature that impacts the Marketing API rate limit quota is Marketing API Access Tier. By default, you get **Standard Access** when you add the Marketing API product to your App Dashboard, which provides you development access to the Marketing API. To increase the rate limiting quota, upgrade to **Advanced Access.**
 
-### Noções básicas sobre criativos
+### Creative Essentials
 
-Anúncios no Reels transformam a atenção em ação, turbinando resultados. Quando criados da maneira certa, são ainda mais eficazes.
+Reels ads turn attention into action, supercharging results. When you build them the right way, they are even more effective.
 
-**1\. Crie no formato 9:16 para deixar seu vídeo cativante:** Reels é um formato imersivo em tela cheia. Para ajudar seu criativo a se encaixar aqui, considere começar com um vídeo e redimensioná-lo para 9:16.
+**1. Build in 9:16 video to make your video captivating:** Reels is a full-screen, immersive video format. To help your creative feel at home here, consider leading with video and resizing it to 9:16.
 
-**2\. Crie nas zonas de segurança para que sua mensagem fique clara:** trabalhe dentro das zonas de segurança para que suas sobreposições de figurinha de texto, chamadas para ação ou mensagens principais não sejam obscurecidas pela interface do usuário do Reels. Mantenha 35% da parte inferior do criativo em 9:16 sem textos, logotipos e outros elementos importantes.
+**2. Build in safe zones so that your messages are clear:** Work within the safe zones so your text sticker overlays, calls to action or key messages aren't obscured by the Reels user interface. Keep the bottom 35% of your 9:16 creative free of text, logos, and other key elements.
 
-**3\. Utilize o som para deixar seu vídeo mais divertido:** áudio, seja música, sobreposição de voz ou efeitos sonoros, é um grande impulsionador de engajamento e entretenimento no Reels.
+**3. Build for sound on to make your video entertaining:** Audio – whether that's music, voiceover or sound effects – is a key driver of engagement and entertainment on Reels.
 
-[](#)
+## Allow product video with catalog product video
 
-## Mídia dinâmica com vídeo de produto do catálogo
+Use catalog product video for your Reels placements to enhance your catalog and ad experience. With allow product video, you can deliver video assets from your catalog along with the existing product images in your Advantage+ catalog ads campaigns.
 
-Use o vídeo de produto do catálogo nos posicionamentos do Reels para melhorar seu catálogo e a experiência de anúncios. Com a mídia dinâmica, você pode veicular ativos de vídeo do seu catálogo juntamente com as imagens de produtos existentes nas suas campanhas de anúncios de catálogo Advantage+. A mídia dinâmica permite que você estenda seu alcance para o Instagram Reels e Facebook Reels. Além disso, consolida várias campanhas de vídeo em uma única campanha de anúncios dinâmicos. Você pode usar anúncios de mídia dinâmica em diferentes posicionamentos, mas nosso foco é usar anúncios de mídia dinâmica nos posicionamentos do Reels aqui.
+Allow product video allows you to extend your reach to Instagram Reels and Facebook Reels. In addition, it consolidates multiple video campaigns into a single dynamic ad campaign. You can use ads with allow product video enabled across different placements, but we focus on using these ads in Reels placements here.
 
-Os anúncios de mídia dinâmica mostrarão imagens ou vídeos dos itens do seu catálogo com base no que cada pessoa que visualizar seu anúncio provavelmente achará interessante. A mídia dinâmica usa automação e classificação de produtos para fornecer não apenas os produtos mais relevantes, mas também os ativos com maior desempenho para públicos em todos os posicionamentos.
+Ads with allow product video enabled will show either images or videos of your catalog items based on what each person viewing your ad is likely to find engaging. Allow product video uses automation and product ranking to deliver not only the most relevant products, but also the highest-performing assets to audiences across placements.
 
-### Por que usar vídeos de produtos do catálogo?
+### Why use catalog product video?
 
-Os vídeos de produtos do catálogo são aceitos em todos os verticais do catálogo, e os anúncios de mídia dinâmica estão abertos a todos os anunciantes. O vídeo de produtos do catálogo é uma boa opção para anunciantes que gostariam de melhorar as suas [campanhas de anúncios de catálogo Advantage+](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/get-started) com criativos de vídeo mais inspiradores.
+Catalog product video is supported across all catalog verticals, and ads with allow product video enabled are open to all advertisers. Catalog product video is a good fit for advertisers who would like to enhance their [Advantage+ catalog ads campaigns](advantage-catalog-ads/get-started.md) with more inspirational video creatives.
 
-### Requisitos
+### Requirements
 
-Para criar anúncios de mídia dinâmica que são veiculados no Reels, você precisará de um catálogo de produtos com produtos existentes e pelo menos um vídeo para cada item do produto em um formato URL de vídeo para download. Para obter mais informações, veja [Mídia dinâmica](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/dynamic-media/).
+To create ads with allow product video enabled that deliver on Reels, you will need a product catalog with existing products and at least one video for each product item in a downloadable video URL format. For more information, see [Allow product video](advantage-catalog-ads/allow-product-video.md).
 
-### Etapa 1: [configure](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/dynamic-media/#add-videos-to-your-catalog) o catálogo de vídeos de produtos do catálogo
+### Step 1: [Configure](advantage-catalog-ads/allow-product-video.md#add-videos-to-your-catalog) the catalog for catalog product videos
 
--   Certifique-se de que pelo menos um vídeo por produto tenha uma taxa de proporção de 9:16 para ter o melhor desempenho no Reels
-    
-    -   Os anúncios de mídia dinâmica selecionarão automaticamente um vídeo 9:16 para os posicionamentos do Reels
-        
-    -   Se um vídeo 9:16 não estiver disponível, o primeiro vídeo será usado
-        
-    
--   Certifique-se de que os vídeos fornecidos para o seu catálogo estejam hospedados em URLs para download
-    
--   O áudio é bem-vindo e pode ter um impacto positivo no seu anúncio, mas não é necessário
-    
--   Você pode adicionar tags aos vídeos do seu catálogo para serem usadas `preferred_video_tags` no anúncio
-    
+- Ensure that at least one video per product is a 9:16 aspect ratio for the best performance on Reels
+    - Ads with allow product video enabled will automatically select a 9:16 video for the Reels placements
+    - If a 9:16 video is not available, the first video will be used
+- Ensure that the videos provided for your catalog are hosted on downloadable URLs
+- Audio is welcome and may have a positive impact on your ad, but is not required
+- You may add tags to your catalog videos to use `preferred_video_tags` on the ad
 
-### Etapa 2: crie uma campanha de anúncios compatível com posicionamentos do Reels e anúncios de catálogo Advantage+
+### Step 2: Create an ad campaign compatible with Reels placements and Advantage+ catalog ads
 
--   [Criação de campanha do Reels](https://developers.facebook.com/docs/marketing-api/guides/instagramads/get-started/#campaign)
-    
--   [Criação de campanha de anúncios de catálogo Advantage+](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/get-started#step-1--create-an-ad-campaign)
-    
-    -   Certifique-se de que o objetivo da sua campanha de anúncios seja `OUTCOME_SALES`, `LINK_CLICKS`, `APP_INSTALLS` ou `CONVERSIONS`
-        
-    
+- [Reels campaign creation](guides/instagramads/get-started.md#campaign)
+- [Advantage+ catalog ads campaign creation](advantage-catalog-ads/get-started.md#step-1--create-an-ad-campaign)
+    - Ensure that your ad campaign objective is `OUTCOME_SALES`, `LINK_CLICKS`, `APP_INSTALLS`, or `CONVERSIONS`
 
-### Etapa 3: crie um conjunto de anúncios direcionando os posicionamentos do Reels com um conjunto de produtos
+### Step 3: Create an adset targeting Reels Placements with a product set
+- [Advantage+ Catalog adset creation](advantage-catalog-ads/get-started.md#adset)
+- [Reels placement adset creation](guides/instagramads/get-started.md#adset)
+- Set an optimization goal that aligns with your objective at the campaign level that adheres to our [validation rules](bidding/overview.md#opt-goal-validation)
+- Set the appropriate targeting options, budget, billing event, and schedule
+- Ensure that `publisher_platforms` is set for `["instagram","facebook"]`, `facebook_positions` and `instagram_positions` are set for reels
+- Set your desired `product_set_id` in `promoted_object` for your ad set to promote products from that product set
 
--   [Criação de conjunto de anúncios de catálogo Advantage+](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/get-started#adset)
-    
--   [Criação de conjunto de anúncios de posicionamento do Reels](https://developers.facebook.com/docs/marketing-api/guides/instagramads/get-started/#adset)
-    
--   Defina uma meta de otimização que se alinhe ao seu objetivo no nível da campanha e respeite as nossas [regras de validação](https://developers.facebook.com/docs/marketing-api/bidding/overview#opt-goal-validation)
-    
--   Defina as opções adequadas de direcionamento, orçamento, evento de cobrança e programação
-    
--   Certifique-se de que `publisher_platforms` esteja definido como `["instagram","facebook"]`, e que `facebook_positions` e `instagram_positions` estejam definidos como reels
-    
--   Defina seu `product_set_id` desejado no `promoted_object` para seu conjunto de anúncios a fim de promover produtos a partir desse conjunto de produtos
-    
+### Step 4: [Create an ad with allow product video enabled](advantage-catalog-ads/allow-product-video.md#create-ads-with-product-video)
 
-### Etapa 4: [crie um anúncio de mídia dinâmica](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/dynamic-media/#create-ads-with-dynamic-media)
-
--   Certifique-se de que esteja criando um anúncio em carrossel ou um anúncio em formato de vídeo único. Anúncios de coleção com vídeos de produtos do catálogo ainda não são aceitos nos posicionamentos do Reels. Os anúncios em carrossel contêm uma série de produtos diferentes de um conjunto. O vídeo único mostrará um produto de cada vez do conjunto de produtos especificado
-    
--   [Mais informações sobre vídeos de produtos de catálogo](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/dynamic-media/faq)
-    
-
-[](#)
+- Ensure that you are creating either a carousel ad or a single video format ad. Collection ads featuring catalog product videos are not yet supported on Reels placements. Carousel ads contain a series of different products from a set. Single video will show one product at a time from the specified product set
+- [More information on catalog product videos](advantage-catalog-ads/allow-product-video/faq.md)

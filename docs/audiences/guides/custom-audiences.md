@@ -1,138 +1,98 @@
 ---
-title: "Públicos personalizados de arquivos de clientes - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences"
-scraped_at: "2026-02-01T13:57:36.856Z"
+title: "Customer File Custom Audiences"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/custom-audiences"
+scraped_at: "2026-09-12T17:42:28.304Z"
 ---
 
-# Públicos personalizados de arquivos de clientes
+# Customer File Custom Audiences
 
-Beginning September 2, 2025, we will start to roll out more proactive restrictions on custom audiences that may suggest information not permitted under our terms. For example, any custom audience or lookalike audience suggesting specific health conditions (e.g., "arthritis", "diabetes") or financial status (e.g., "credit score", "high income") will be flagged and prevented from being used to run ad campaigns.
+
+
+**Warning:** Beginning September 2, 2025, we will start to roll out more proactive restrictions on custom audiences that may suggest information not permitted under our terms. For example, any custom audience or lookalike audience suggesting specific health conditions (e.g., "arthritis", "diabetes") or financial status (e.g., "credit score", "high income") will be flagged and prevented from being used to run ad campaigns.
 
 **What these restrictions mean for your campaigns:**
 
--   You won't be able to use flagged custom audiences when creating new campaigns.
--   If you have an active campaign using flagged custom audiences, you should edit or pause it and choose a different audience to avoid performance and delivery issues.
+* You won't be able to use flagged custom audiences when creating new campaigns.
+* If you have an active campaign using flagged custom audiences, you should edit or pause it and choose a different audience to avoid performance and delivery issues.
 
 **For API developers:**
 
--   Beginning September 2, 2025, `operation_statu`s will return `471` to signal if your custom audiences have been flagged.
+* Beginning September 2, 2025, `operation_statu`s will return `471` to signal if your custom audiences have been flagged.
 
 More information on this update and how to resolve flagged custom audiences can be found [here](https://www.facebook.com/business/help/1055828013359808).
 
-A API de Marketing permite criar públicos personalizados com base em informações do cliente. Isso inclui endereço de email, telefone, nome, data de nascimento, gênero, localização, [IDs dos usuários do app](/docs/graph-api/reference/user), [IDs dos usuários no escopo da Página](/docs/app-events/bots-for-messenger), Identificador de Publicidade da Apple (IDFA) ou [ID de publicidade do Android](https://l.facebook.com/l.php?u=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay-services%2Fid.html&h=AT0FdspcAarh4bTWbpzSlnbDg7GRcdWKSB5oZUTBJCsnFwTUzyV3JIeC9Ek6vnAizvYfsyyJQLmJQbibxnT_fl1eQ_VQ5q20L_nr3ZlW9AG6rBvAOg_KecdjeIjvUv7cHqgjERUdm1CAj5S2iLqRPcUPFfxR0nlsj9tt_aaoVvw).
+The Marketing API allows you to build target Custom Audiences from customer information. This includes email addresses, phone numbers, names, dates of birth, gender, locations, [App User IDs](https://developers.facebook.com/docs/graph-api/reference/user), [Page Scoped User IDs](https://developers.facebook.com/docs/app-events/bots-for-messenger), Apple's Advertising Identifier (IDFA), or [Android Advertising ID](https://developer.android.com/google/play-services/id.html).
 
-Como proprietário dos dados da sua empresa, você é responsável pela criação e pelo gerenciamento dessas informações. Isso inclui as informações dos sistemas de gestão do relacionamento com o cliente (CRM). Para criar públicos, é necessário compartilhar seus dados em um formato com hash, de modo a manter a privacidade. Consulte [Como fazer hashing e normalizar dados](#hash). A Meta os compara aos nossos dados com hash para verificar se devemos adicionar alguém que está no Facebook ao público do seu anúncio.
+**Warning:** As the owner of your business's data, you are responsible for creating and managing this data. This includes information from your Customer Relationship Management (CRM) systems. To create audiences, you must share your data in a hashed format to maintain privacy. See [Hashing and Normalizing Data](#hash). Meta compares this with our hashed data to see if we should add someone on Facebook to your ad's audience.
 
-Você pode adicionar um número ilimitado de registros a um público, com o máximo de 10 mil por vez. As alterações nos públicos personalizados não são aplicadas de maneira automática. Geralmente, isso leva até 24 horas. O número de registros cuja remoção for solicitada e/ou o número de públicos personalizados na sua conta aumentará o tempo necessário para processar a solicitação.
+You can add an unlimited number of records to an audience, but only up to 10000 at a time. Changes to your Custom Audiences don't happen immediately and usually take up to 24 hours. The number of records you request to remove and/or the number of Custom Audiences your account contains will increase the amount of time it takes to process this request.
 
-Para melhorar a forma como os anunciantes criam e gerenciam públicos, os públicos personalizados de arquivo de cliente que não são usados em nenhum conjunto de anúncios ativo por mais de dois anos são sinalizados para exclusão periodicamente. Forneça instruções para que possamos realizar as ações necessárias. Assim que um público for sinalizado e movido para o estágio "Público prestes a expirar", você poderá usá-lo em um conjunto de anúncios ativos, e isso será entendido como uma instrução para que ele seja retido. Caso você decida não usar o público, isso será considerado uma instrução para que ele seja excluído. Para mais informações, consulte a documentação de [visão geral sobre públicos personalizados](/docs/marketing-api/audiences/overview#custom-audiences-deletion).
+To improve how advertisers create and manage their audiences, Customer File Custom Audiences that have not been used in any active ad sets in over two years will be flagged for deletion on a rolling basis. You will need to provide us with your instructions before we take any action. Once audiences are moved to the "Expiring Audience" stage and flagged, you will need to provide your instructions by either using the flagged audience in an active ad set, which we will consider an instruction to retain the audience, or by deciding not to use the flagged audience in an active ad set, which we will consider an instruction to delete the audience. For more information, see the [Custom Audiences Overview](audiences/overview.md#custom-audiences-deletion) documentation.
 
-Caso você compartilhe eventos de conversão por meio da [**API de Conversões**](/docs/marketing-api/conversions-api), será possível criar um [público personalizado do site](/docs/marketing-api/audiences/guides/website-custom-audiences) sem precisar carregar dados adicionais. No entanto, ainda será possível carregar informações compatíveis para criar um público personalizado de arquivos de clientes.
+**Warning:** If you share conversion events using the [**Conversions API**](https://developers.facebook.com/documentation/ads-commerce/conversions-api), you can create a [website custom audience](audiences/guides/website-custom-audiences.md) without additional data uploads. However, you can continue uploading supported customer information to create a Customer File Custom Audience.
 
-## Criar um público personalizado
+## Build a custom audience {#build}
 
-### Etapa 1: criar um [público personalizado](/docs/marketing-api/reference/custom-audience/) vazio
+### Step 1: Create an empty [Custom Audience](reference/custom-audience.md)
 
-Especifique `subtype=CUSTOM` e `customer_file_source` na sua chamada de API.
+Specify `subtype=CUSTOM` and `customer_file_source` in your API call.
 
+```html
+curl -X POST \
+  -F 'name="My new Custom Audience"' \
+  -F 'subtype="CUSTOM"' \
+  -F 'description="People who purchased on my website"' \
+  -F 'customer_file_source="USER_PROVIDED_ONLY"' \
+  -F 'audience_labels=["HIGH_VALUE_CUSTOMERS"]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences
 ```
-v24.0
-```
 
-#### Parâmetros
+#### Parameters
 
-Nome
+| Name | Description |
+| --- | --- |
+| `customer_file_source`  <br>enum string | Describes how the customer information in your Custom Audience was originally collected.  <br>**Values:**<br><br>* `USER_PROVIDED_ONLY`  <br>Advertisers collected information directly from customers<br>* `PARTNER_PROVIDED_ONLY`  <br>Advertisers sourced information directly from partners (e.g., agencies or data providers)<br>* `BOTH_USER_AND_PARTNER_PROVIDED`  <br>Advertisers collected information directly from customers and it was also sourced from partners (e.g., agencies) |
+| `name`  <br>string | Custom Audience name |
+| `description`  <br>string | Custom Audience description |
+| `subtype`  <br>string | Type of Custom Audience |
+| `audience_labels`  <br>string | Choose a label that describes this audience. Labels may be used to find audiences for your ads more effectively. [About audience labels](https://www.facebook.com/business/help/706325895111530).<br><br>**Engaged audiences:**<br><br>* `QUALIFIED_LEADS` — Leads that meet your qualification criteria.<br>* `DISQUALIFIED_LEADS` — Leads that don't meet your qualification criteria.<br>* `APP_USERS` — People that are currently using your app.<br>* `TRIAL_USERS` — People who started a trial of your product.<br>* `ENGAGED_USERS` — People that showed interest but are not customers.<br><br>**Customers:**<br><br>* `HIGH_VALUE_CUSTOMERS` — Customers you consider valuable to your business.<br>* `LOW_VALUE_CUSTOMERS` — Customers who are of low or negative value to your business.<br>* `AT_RISK` — Customers who are showing signs of disengaging or churning.<br>* `DISENGAGED` — Customers who have not made a purchase recently or stopped subscribing.<br>* `CUSTOMERS` — Your existing customers. |
 
-Descrição
+### Step 2: Specify a list of users
 
-`customer_file_source`  
-string de enumeração
+Use a `POST` API call to the `/{audience_id}/users` endpoint to specify the list of users you want to add to your Custom Audience.
 
-Descreve como as informações do cliente no seu público personalizado foram coletadas originalmente.  
-**Valores:**
+#### Parameters
 
--   `USER_PROVIDED_ONLY`  
-    Os anunciantes coletaram informações diretamente de clientes.
-    
--   `PARTNER_PROVIDED_ONLY`  
-    Os anunciantes extraíram informações diretamente de parceiros (por exemplo, agências ou provedores de dados).
-    
--   `BOTH_USER_AND_PARTNER_PROVIDED`  
-    Os anunciantes coletaram informações diretamente de clientes, além de extraí-las de parceiros (por exemplo, agências).
-    
-
-`name`  
-string
-
-Nome do público personalizado
-
-`description`  
-string
-
-Descrição do público personalizado.
-
-`subtype`  
-string
-
-Tipo de público personalizado.
-
-### Etapa 2: especificar uma lista de usuários
-
-Use uma chamada de API `POST` ao ponto de extremidade `/{audience_id}/users` para especificar a lista de usuários que você quer adicionar ao público personalizado.
-
-#### Parâmetros
-
-Nome
-
-Descrição
-
-`session`  
-objeto JSON
-
-**Obrigatório.**  
-Use o parâmetro `session` para rastrear o carregamento de um lote específico de usuários.  
-Caso você tenha um carregamento com mais de 10 mil usuários, será preciso dividi-lo em lotes, já que esse é o máximo por solicitação.
-
-  
-
-**Exemplo**
-
-```
+| Name | Description |
+| --- | --- |
+| `session`  <br>JSON Object | **Required**  <br>Use the `session` parameter to track if a specific batch of users has been uploaded.  <br>If you have an upload with more than 10,000 users, you need to split it into separate batches;  each request can take up to 10,000 users.<br><br>**Example**<br><br>```
 {
-  "session_id":9778993, 
-  "batch_seq":10, 
-  "last_batch_flag":true, 
-  "estimated_num_total":99996 
+  "session_id":9778993,
+  "batch_seq":10,
+  "last_batch_flag":true,
+  "estimated_num_total":99996
 }
-```
-
-`payload`  
-objeto JSON
-
-**Obrigatório.**  
-Inclui `schema` e `data`.
-
-**Exemplo**
-
-```
-{ 
-  "schema":"EMAIL_SHA256", 
+``` |
+| `payload`  <br>JSON Object | **Required**  <br>Includes `schema` and `data`.<br><br>**Example**<br><br>```
+{
+  "schema":"EMAIL_SHA256",
   "data":
     [
-      ["<HASHED_DATA>"], 
-      ["<HASHED_DATA>"], 
-      ["<HASHED_DATA>"] 
+      ["<HASHED_DATA>"],
+      ["<HASHED_DATA>"],
+      ["<HASHED_DATA>"]
     ]
 }
-```
+``` |
 
-#### Opções de processamento de dados para usuários nos EUA
+#### Data processing options for US users
 
-Se você quiser habilitar o Uso Limitado de Dados para pessoas na Califórnia por meio de públicos personalizados de lista de clientes a partir de 1º de junho de 2023, carregue novos públicos ou [atualize os existentes](/docs/marketing-api/audiences/guides/custom-audiences) com a sinalização de Uso Limitado de Dados. Atualize e mantenha os status de Uso Limitado de Dados dos seus públicos e das pessoas, conforme necessário.
+**Note:** If you want to enable Limited Data Use for people in California via customer list custom audiences on or after June 1, 2023, you must upload new audiences or [update your existing audiences](audiences/guides/custom-audiences.md) with the Limited Data Use flag. Regularly update and maintain your audiences and people’s Limited Data Use statuses as needed.
 
-Uma sinalização de Uso Limitado de Dados aplicada a um usuário em um público não será transferida automaticamente para públicos diferentes. Da mesma forma que os anunciantes devem gerenciar cada um dos públicos personalizados de lista de clientes separadamente pelos critérios selecionados, a sinalização de Uso Limitado de Dados precisa ser aplicada de modo específico a cada público usado para publicidade.
+Please note that a Limited Data Use flag applied to a user in one audience will not automatically carry over to different audiences. In the same way advertisers must manage each of their existing customer list custom audiences separately by the criteria they select, the Limited Data Use flag must be applied separately to each audience they leverage for their advertising.
 
-Para NÃO habilitar o `LDU` de forma explícita para o registro, você pode enviar uma matriz de `data_processing_options` vazia ou remover o campo na carga. Exemplo de uma matriz vazia:
+To explicitly NOT enable `LDU` for the record, you can either send an empty `data_processing_options` array or remove the field in the payload. Example of an empty array:
 
 ```
 {
@@ -152,7 +112,7 @@ Para NÃO habilitar o `LDU` de forma explícita para o registro, você pode envi
 }
 ```
 
-Para habilitar o `LDU` de forma explícita e fazer com que a Meta realize a geolocalização (ao não incluir o estado nem o país do registro), especifique uma matriz contendo `LDU` para cada registro:
+To explicitly enable `LDU`, and have Meta perform geolocation (by not including state and country of the given record), specify an array containing `LDU` for each record:
 
 ```
 {
@@ -172,7 +132,7 @@ Para habilitar o `LDU` de forma explícita e fazer com que a Meta realize a geol
 }
 ```
 
-Para habilitar o Uso Limitado de Dados e especificar manualmente a localização:
+To enable LDU and manually specify the location:
 
 ```
 {
@@ -196,202 +156,121 @@ Para habilitar o Uso Limitado de Dados e especificar manualmente a localização
 }
 ```
 
-[](#)
 
-#### Campos de `session`
+#### `session` fields
 
-Nome
+| Name | Description |
+| --- | --- |
+| `session_id`  <br>positive 64-bit integer | **Required**  <br>Identifier used to track the session. This number **must** be generated by the advertiser and unique within a specific ad account. |
+| `batch_seq`  <br>positive integer | **Required**  <br>Number to identify the request listed in the current session. This number **must** be sequential and start from `1`. |
+| `last_batch_flag`  <br>boolean | **Required**  <br><br>Indicate to our systems that all batches for the ongoing Replace session have been provided. When set to `true`, the current request is the last one from the current session, and we don't accept any further batches for that session. If you don't send this flag, we automatically terminate the session 90 minutes after we receive your first batch. Any batch received after 90 minutes is also discarded.<br>**You must mark the last request to let Meta know that this is the last batch.** |
+| `estimated_num_total`  <br>integer | **Optional**  <br>Estimated total number of users to be uploaded in this session. This field is used to improve this session's processing. |
 
-Descrição
+#### Response
 
-`session_id`  
-número inteiro positivo de 64 bits
+A successful response includes a JSON object with the following fields:
 
-**Obrigatório.**  
-Identificador usado para acompanhar a sessão. Esse número **precisa** ser gerado pelo anunciante e exclusivo para determinada conta de anúncios.
+| Name | Description |
+| --- | --- |
+| `audience_id`  <br>numeric string | Audience identifier |
+| `session_id`  <br>integer | Session ID you passed in |
+| `num_received`  <br>integer | Total number of users received in this session so far |
+| `num_invalid_entries`  <br>integer | Number of entries sent with incorrect hashing. Those entries did not return a match and are not added to the custom audience. This is not an exact number, but it represents the number range of users that did not match. |
+| `invalid_entry_samples`  <br>JSON Array of String or  Map {string: string} | Up to 100 samples of invalid entries found in the current request |
 
-`batch_seq`  
-número inteiro positivo
+Learn more about [sharing your Custom Audience with business objects](reference/custom-audience/adaccounts.md).
 
-**Obrigatório.**  
-Número para identificar a solicitação listada na sessão atual. Ele **precisa** ser sequencial e começar com `1`.
+### Error codes
 
-`last_batch_flag`  
-booliano
+These are errors that may be received when creating custom audiences.
 
-**Obrigatório**
+| Error Code | Error Subcode | Description | Resolution |
+| --- | --- | --- | --- |
+| 1 |  | Please reduce the amount of data you're asking for, then retry your request | This relates to the limit of data to return in an API response. While there is no specific maximum limit, the best practice is to use a limit of 20 with pagination. |
+| 100 | 1713098 | Invalid rule JSON format | Check the JSON format and parameters for issues, and retry the call. |
+| 200 | 1870050 | Permissions error | Check that the ad account is linked to the Meta Business Suite account. |
+| 200 | 1870090 | Custom Audience Terms Not Accepted | Follow the Terms of Service guidelines for custom audiences, specifically for the business the account is acting on behalf of or a shared ad account.<br>To sign the contracts for the original business, a user has to switch to an ad account not acting on behalf of or owned by the business they need to accept. |
 
-Indica aos nossos sistemas que foram fornecidos todos os lotes para a sessão de substituição em andamento. Quando for definido como `true`, isso significa que a solicitação atual é a última, e não serão aceitos mais lotes na sessão. Caso a sinalização não seja definida, encerraremos a sessão automaticamente 90 minutos após o recebimento do primeiro lote. Os lotes recebidos depois disso serão descartados. **É necessário marcar a última solicitação para que a Meta saiba que o lote em questão é o último.**
-
-`estimated_num_total`  
-número inteiro
-
-**Opcional.**  
-O total estimado de usuários que serão carregados na sessão. Esse campo é usado para melhorar o processamento da sessão.
-
-#### Resposta
-
-Se for bem-sucedida, a resposta incluirá um objeto JSON com os seguintes campos:
-
-Nome
-
-Descrição
-
-`audience_id`  
-string numérica
-
-Identificador do público.
-
-`session_id`  
-número inteiro
-
-O ID da sessão informado por você.
-
-`num_received`  
-número inteiro
-
-Número total de usuários recebidos nesta sessão até o momento
-
-`num_invalid_entries`  
-número inteiro
-
-O número de entradas enviadas com hash incorreto. Essas entradas não retornaram uma correspondência nem foram adicionadas ao público personalizado. Não é um número exato, mas representa a faixa de número dos usuários que não tiveram correspondência.
-
-`invalid_entry_samples`  
-matriz JSON de string ou mapa {string: string}
-
-Até 100 exemplos de entradas inválidas na solicitação atual.
-
-Saiba mais sobre como [compartilhar o público personalizado com objetos para empresas](/docs/marketing-api/reference/custom-audience/adaccounts).
-
-### Códigos de erro
-
-Veja a seguir os erros que podem ser recebidos quando você criar públicos personalizados.
-
-Código de erro
-
-Subcódigo de erro
-
-Descrição
-
-Resolução
-
-1
-
-Reduza a quantidade de dados que você está solicitando e tente novamente
-
-Isso está relacionado ao limite de dados que são retornados em uma resposta da API. Apesar de não haver limite máximo, uma boa prática é usar o limite de 20 com paginação.
-
-100
-
-1713098
-
-Formato JSON de regra inválido
-
-Verifique se há problemas no formato e nos parâmetros JSON e tente fazer a chamada novamente.
-
-200
-
-1870050
-
-Erro de permissões
-
-Verifique se a conta de anúncios está vinculada à conta do Gerenciador de Negócios.
-
-200
-
-1870090
-
-Termos do público personalizado não aceitos
-
-Siga as diretrizes dos Termos de Serviço para públicos personalizados, especificamente para empresas cuja conta atua em nome de uma conta de anúncios compartilhada. Para assinar os contratos da empresa original, o usuário deve mudar para uma conta de anúncios que não atue "em nome de" ou que seja de propriedade da empresa que precisa aceitar.
-
-[](#)
-
-## Remover membros de um público personalizado
-
-Use uma chamada de API `DELETE` ao ponto de extremidade `/{audience_id}/users` para especificar a lista de usuários que você quer remover do público personalizado.
+## Remove members from a custom audience {#remove}
+Use a `DELETE` API call to the `/{audience_id}/users` endpoint to specify the list of users you want to remove from your Custom Audience.
 
 ```
 curl -X DELETE \
-  --data-urlencode 'payload={ 
-    "schema": "EMAIL_SHA256", 
-    "data": [ 
-      "<HASHED_DATA>", 
-      "<HASHED_DATA>", 
-      "<HASHED_DATA>" 
-    ] 
+  --data-urlencode 'payload={
+    "schema": "EMAIL_SHA256",
+    "data": [
+      "<HASHED_DATA>",
+      "<HASHED_DATA>",
+      "<HASHED_DATA>"
+    ]
   }' \
   -d 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-Outra possibilidade é adicionar o parâmetro `method` e defini-lo como `DELETE` na solicitação `POST` usada para adicionar membros do público.
+Or, you can add the `method` parameter and set it to `DELETE` in the `POST` request used to add audience members.
 
-Você pode remover pessoas de uma lista com `EXTERN_ID`, se disponível.
+You can remove people from a list with `EXTERN_ID`, if available.
 
 ```
 curl -X DELETE \
-  --data-urlencode 'payload={ 
-    "schema": "EXTERN_ID", 
-    "data": [ 
-      "<ID>", 
-      "<ID>", 
-      "<ID>" 
-    ] 
+  --data-urlencode 'payload={
+    "schema": "EXTERN_ID",
+    "data": [
+      "<ID>",
+      "<ID>",
+      "<ID>"
+    ]
   }' \
   -d 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-Você pode remover uma lista de pessoas de todos os públicos personalizados na conta de anúncios por meio desse ponto de extremidade.
+You can remove a list of people from all custom audiences across your ad account using this endpoint.
 
-Pode haver motivos para as informações não serem processadas. Por exemplo, se a conta de anúncios não pertencer a um portfólio empresarial, se você não tiver aceitado os [Termos de Público personalizado](https://www.facebook.com/legal/terms/customaudience) ou se as informações não corresponderem a um usuário.
+There may be some reasons why this information is not processed. For example, if the ad account is not owned by a business portfolio, you have not yet accepted the [Custom Audience Terms](https://www.facebook.com/legal/terms/customaudience), or the information does not match with a user.
 
-Para remover uma conta da Central de Contas, inclua os mesmos campos necessários na [atualização de usuário](/docs/marketing-api/reference/custom-audience/users) e faça uma chamada `HTTP DELETE` a:
+To remove an Accounts Center account, include the same fields as in [user update](reference/custom-audience/users.md) and make a `HTTP DELETE` call to:
 
 ```
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/usersofanyaudience
 ```
 
-[](#)
+## Multi-key matching {#multikey}
 
-## Correspondência com várias chaves
+To increase the match rate for your records, provide multiple keys in an array of individual keys; for example, [`EXTERN_ID`, `LN`, `FN`, `EMAIL`]. While you don't need to hash `EXTERN_ID`, you must hash all personally identifying information, such as emails and names. For details, see [Hashing and Normalizing Data](#hash).
 
-Para aumentar a taxa de correspondência dos seus registros, forneça diversas chaves em uma matriz de chaves individuais, por exemplo, \[`EXTERN_ID`, `LN`, `FN`, `EMAIL`\]. Embora não seja necessário aplicar hash a `EXTERN_ID`, esse processo deverá ser feito com todas as informações de identificação pessoal, como emails e nomes. Consulte [Hashing e normalização para várias chaves](#hash) para ver mais informações.
+You can provide some or all multi-keys for a record.
 
-Você pode fornecer algumas chaves ou todas elas para um registro. Para mais detalhes, consulte [Correspondência com várias chaves de ID externo](#example_create_extern).
-
-#### Adicionar usuários com correspondências de várias chaves
+#### Add users with multi-key matches
 
 ```
 curl \
-  -F 'payload={ 
-    "schema": [ 
-      "FN", 
-      "LN", 
-      "EMAIL" 
-    ], 
-    "data": [ 
-      [ 
-        "<HASH>", 
-        "<HASH>", 
-        "<HASH>" 
-      ], 
-      [ 
-        "<HASH>", 
-        "<HASH>", 
-        "<HASH>" 
-      ] 
-    ] 
+  -F 'payload={
+    "schema": [
+      "FN",
+      "LN",
+      "EMAIL"
+    ],
+    "data": [
+      [
+        "<HASH>",
+        "<HASH>",
+        "<HASH>"
+      ],
+      [
+        "<HASH>",
+        "<HASH>",
+        "<HASH>"
+      ]
+    ]
   }' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-### Uso de `PAGEUID`
-
-Se você usar a chave `PAGEUID`, será necessário incluir uma lista de identificações de Página. Você pode nos enviar somente um `PAGEUID`, que deve ser uma matriz com um elemento.
+### Using `PAGEUID` {#PAGEUID}
+If you use the `PAGEUID` key, you must also include a list of page IDs. You can only send us one `PAGEUID`, which should be an array with one element.
 
 ```
 curl -X POST \
@@ -428,139 +307,56 @@ curl -X POST \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-### Hashing e normalização para várias chaves
+### Hashing and normalization for multi-key {#hash}
 
-É necessário aplicar hash aos dados como `SHA256`. Não aceitamos outros mecanismos de hashing. Isso é obrigatório para todos os dados, exceto [Identificadores Externos](#external_identifiers), [IDs dos usuários do app](/docs/graph-api/reference/user), [IDs dos usuários no escopo da Página](/docs/app-events/bots-for-messenger) e identificações dos anunciantes da plataforma móvel.
+You must hash data as `SHA256`; we don't support other hashing mechanisms. This is required for all data except [External Identifiers](#external_identifiers), [App User IDs](https://developers.facebook.com/docs/graph-api/reference/user), [Page Scoped User IDs](https://developers.facebook.com/docs/app-events/bots-for-messenger) and Mobile Advertiser IDs.
 
-Antes de aplicar hash, normalize seus dados para que possamos lidar com eles. **Apenas Nome (`FN`) e Sobrenome (`LN`) aceitam caracteres especiais e alfabetos não romanos. Para melhores resultados de correspondência, forneça a transliteração no alfabeto romano sem caracteres especiais.**
+Before you hash your data, normalize it so we can handle it. **Only First name (`FN`) and Last Name (`LN`) support special characters and non-Roman alphabets. For the best match results, provide the Roman alphabet translation with no special characters.**
 
-[Baixe este arquivo CSV](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.8562-6/314008612_2367937923355843_814664035015443172_n.csv?_nc_cat=101&ccb=1-7&_nc_sid=b8d81d&_nc_ohc=zs3tu_5vdSYQ7kNvwHD3LFg&_nc_oc=AdkIWpifKCuFVJqe5yFdZfUovb7u19EEYStxqBhreMVZCkJXgJYKIdR-_wKFAzH-dB7Eh8xx6OHFQgAnglCqV3wC&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=StvMkz_xdCNqdnYkTe7-Pg&oh=00_Aft6TlOvf2-QUqMfdB5Ukk03w6i935ItlAJY7njMpm6fng&oe=698522E4)
+**Warning:** Please download this CSV file for examples of properly normalized and hashed data for the parameters below.
 
-para ver exemplos de dados com hash adequadamente normalizados e convertidos para os parâmetros abaixo.
+Download (Right-click > Save Link As)
 
-  
-  
-[Baixar (Clique com o botão direito do mouse > Salvar link como)](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.8562-6/314008612_2367937923355843_814664035015443172_n.csv?_nc_cat=101&ccb=1-7&_nc_sid=b8d81d&_nc_ohc=zs3tu_5vdSYQ7kNvwHD3LFg&_nc_oc=AdkIWpifKCuFVJqe5yFdZfUovb7u19EEYStxqBhreMVZCkJXgJYKIdR-_wKFAzH-dB7Eh8xx6OHFQgAnglCqV3wC&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=StvMkz_xdCNqdnYkTe7-Pg&oh=00_Aft6TlOvf2-QUqMfdB5Ukk03w6i935ItlAJY7njMpm6fng&oe=698522E4)
+| Key | Guidelines |
+| --- | --- |
+| `EMAIL`  <br>criteria: email addresses | **Hashing required**  <br>Trim leading and trailing white space, and convert all characters to lowercase. |
+| `PHONE`  <br>criteria: phone numbers | **Hashing required**  <br>Remove symbols, letters, and any leading zeroes. You should prefix the country code if the `COUNTRY` field is not specified. |
+| `GEN`  <br>criteria: gender | **Hashing required**  <br>Use these values: `m` for male, `f` for female. |
+| `DOBY`  <br>criteria: birth year | **Hashing required**  <br>Use the *YYYY* format: 1900 to the current year. |
+| `DOBM`  <br>criteria: birth month | **Hashing required**  <br>Use the *MM* format: `01` to `12`. |
+| `DOBD`  <br>criteria: birthday | **Hashing required**  <br>Use the *DD* format: `01` to `31`. |
+| `LN` and `FN`  <br>criteria: last and first names | **Hashing required**  <br>Use `a`-`z` only. Lowercase only, no punctuation. Special characters in UTF-8 format. |
+| `FI`  <br>criteria: first name initial | **Hashing required**  <br>Use `a`-`z` only. Lowercase only. Special characters in UTF-8 format. |
+| `ST`  <br>criteria: US states | **Hashing required**  <br>Use the [2-character ANSI abbreviation code](https://en.wikipedia.org/wiki/Federal_Information_Processing_Standard_state_code), lowercase. Normalize states outside the US in lowercase, with no punctuation, no special characters, and no white space. |
+| `CT`  <br>criteria: city | **Hashing required**  <br>Use `a`-`z` only. Lowercase only, with no punctuation, no special characters, and no white space. |
+| `ZIP`  <br>criteria: zip code | **Hashing required**  <br>Use lowercase, and no white space. For the US, use only the first 5 digits. For the UK, use the Area/District/Sector format. |
+| `COUNTRY`  <br>criteria: country code | **Hashing required**<br><br>Use lowercase, 2-letter country codes in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). |
+| `MADID`  <br>criteria: mobile advertiser ID | **Do not hash**<br><br>Use all lowercase, and keep hyphens. |
 
-Chave
+## Hashing {#example_sha256}
 
-Diretrizes
+Provide `SHA256` values for normalized keys and `HEX` representations of this value, using lowercase for A through F. The hash function in PHP converts normalized emails and phone numbers.
 
-`EMAIL`  
-critério: endereços de email
+| Example | Result |
+| --- | --- |
+| `hash("sha256", "mary@example.com")` | f1904cf1a9d73a55fa5de0ac823c4403ded71afd4c3248d00bdcd0866552bb79 |
+| `hash("sha256", "15559876543")` | 1ef970831d7963307784fa8688e8fce101a15685d62aa765fed23f3a2c576a4e |
 
-**Hashing obrigatório.**  
-Recorte os espaços em branco à esquerda e à direita e converta todos os caracteres em letras minúsculas.
+## External identifiers {#external_identifiers}
 
-`PHONE`  
-critério: telefones
+You can match people for an audience with your own identifiers, known as External Identifiers (`EXTERN_ID`). This can be any unique ID from the advertiser, such as loyalty membership IDs, user IDs, and external cookie IDs.
 
-**Hashing obrigatório.**  
-Remova símbolos, letras e zeros à esquerda. Adicione o código do país como prefixo caso o campo `COUNTRY` não esteja especificado.
+**Warning:** While you don't need to hash this ID, you must hash all Personally Identifying Information (PII) that you send with the `EXTERN_ID`s.
 
-`GEN`  
-critério: gênero
+For better matching, you should also use the exact format when you send the IDs. For example, if you choose to hash using SHA256, make sure to use the same hashed value.
 
-**Hashing obrigatório.**  
-Use os seguintes valores: `m` para masculino e `f` para feminino.
+You can use these IDs as individual keys to delete people from Custom Audiences or create new Custom Audiences. This way you don't need to re-upload any other matching keys. If you tag someone with hashed personal information and `EXTERN_ID`, we give `EXTERN_ID` lower precedence when we match them with people on Facebook.
 
-`DOBY`  
-critério: ano de nascimento
+**Note:** The data retention period for `EXTERN_ID` is 90 days.
 
-**Hashing obrigatório.**  
-Use o formato _AAAA_ de 1900 até o ano atual.
+You can reuse the `EXTERN_ID` mapping to build customer file custom audiences within a single ad account.
 
-`DOBM`  
-critério: mês de nascimento
-
-**Hashing obrigatório.**  
-Use o formato _MM_ de `01` a `12`.
-
-`DOBD`  
-critério: aniversário
-
-**Hashing obrigatório.**  
-Use o formato _DD_ de `01` a `31`.
-
-`LN` e `FN`  
-critério: nome e sobrenome
-
-**Hashing obrigatório**  
-Use somente `a` a `z`. Apenas minúsculas, sem pontuação. Caracteres especiais no formato UTF-8.
-
-`FI`  
-critério: inicial do nome
-
-**Hashing obrigatório**  
-Use somente `a` a `z`. Apenas minúsculas. Caracteres especiais no formato UTF-8.
-
-`ST`  
-critérios: estados dos EUA
-
-**Hashing obrigatório**  
-Use o [código de abreviação ANSI de dois caracteres](https://l.facebook.com/l.php?u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FFederal_Information_Processing_Standard_state_code&h=AT1tCC53NVJ6ayVFdMffGZ1L8vX82DdCc9pTbc6A7k-O8Q69kuk7zBipZubBzb1vv3t2jEcXmBOgXQejrn87k8MWgxBzUvPbiyC7oBiSEqwFfwbLldJ4I2OWKVx47g50nkgJPd1dbsQS081d3JQd11ZFnA1KY0283D4aWQRhwbE), em minúsculas. Padronize os estados fora dos EUA em minúsculas sem pontuação, caracteres especiais nem espaços em branco.
-
-`CT`  
-Critério: cidade
-
-**Hashing obrigatório**  
-Use somente `a` a `z`. Apenas minúsculas sem pontuação, caracteres especiais nem espaços em branco.
-
-`ZIP`  
-critério: código postal
-
-**Hashing obrigatório**  
-Use minúsculas sem espaços em branco. Para os EUA, use apenas os 5 primeiros dígitos. Para o Reino Unido, use o formato área/distrito/setor.
-
-`COUNTRY`  
-critério: código do país
-
-**Hashing obrigatório**
-
-Use os códigos de país com duas letras minúsculas no padrão [ISO 3166-1 alfa-2](https://l.facebook.com/l.php?u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FISO_3166-1_alpha-2&h=AT2hrK-wylgfHe8FGp-yVx5Uf79wFRr2e0FjldpPV5q0_ByfEchOT2t1_rEowflcLt2sg8TBXCSoxCenjtVPmZlOyhLZcJkl432_lNs4xYDz1_SodQl9-oFcq4Lt00L1dJKQPR57KX5M1f42F3fEz6j25CJWdYkH3LnFvs4xRTs).
-
-`MADID`  
-critério: identificação do anunciante da plataforma móvel
-
-**Não converter em hash**
-
-Use apenas letras minúsculas e mantenha os hifens.
-
-[](#)
-
-## Uso de hash
-
-Forneça valores `SHA256` para as chaves normalizadas e representações `HEX` desse valor em letras minúsculas de A a F. A função hash em PHP converte emails e telefones normalizados.
-
-Exemplo
-
-Resultado
-
-`hash("sha256", "mary@example.com")`
-
-f1904cf1a9d73a55fa5de0ac823c4403ded71afd4c3248d00bdcd0866552bb79
-
-`hash("sha256", "15559876543")`
-
-1ef970831d7963307784fa8688e8fce101a15685d62aa765fed23f3a2c576a4e
-
-[](#)
-
-## Identificadores Externos
-
-Você pode fazer a correspondência de pessoas para um público com os próprios identificadores, conhecidos como Identificadores Externos (`EXTERN_ID`). Pode ser qualquer identificação única do anunciante, como IDs de membro de programa de fidelidade, IDs dos usuários e IDs de cookies externos.
-
-Embora não seja necessário aplicar hash à identificação, esse processo deverá ser feito com todas as informações de identificação pessoal (PII) enviadas com os `EXTERN_ID`s.
-
-Para melhorar a correspondência, use exatamente o mesmo formato ao enviar os IDs. Por exemplo, se escolher aplicar hash usando SHA256, use o mesmo valor com hash.
-
-Você pode usar esses IDs como chaves pessoais para [criar](#example_create_extern) públicos personalizados ou [excluir](#example_delete) pessoas deles. Dessa forma, você não precisa carregar novamente nenhuma outra chave correspondente. Se você marcar alguém com informações pessoais convertidas em hash e `EXTERN_ID`, o `EXTERN_ID` terá prioridade menor na correspondência com pessoas no Facebook.
-
-O período de retenção de dados de `EXTERN_ID` é de 90 dias.
-
-É possível reutilizar o mapeamento de `EXTERN_ID` para gerar públicos personalizados a partir de arquivos de clientes em uma mesma conta de anúncios.
-
-Se você tiver um público com campos `EXTERN_ID` na sua conta de anúncios, crie um novo público somente com esses identificadores.
+If you have an audience of `EXTERN_ID` fields in your ad account, create a new audience with just these identifiers.
 
 ```
 curl \
@@ -569,382 +365,212 @@ curl \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-Você também pode adicionar pessoas com marcações de `EXTERN_ID` e correspondência com várias chaves.
+You can also add people tagged `EXTERN_ID` and with multi-key matching.
 
 ```
 curl \
-  -F 'payload={ 
-    "schema": [ 
-      "EXTERN_ID", 
-      "FN", 
-      "EMAIL", 
-      "LN" 
-    ], 
-    "data": [ 
-      [ 
-        "<ID>", 
-        "<HASH>", 
-        "<HASH>", 
-        "<HASH>" 
-      ], 
-      [ 
-        "<ID>", 
-        "<HASH>", 
-        "<HASH>", 
-        "<HASH>" 
-      ], 
-      [ 
-        "<ID>", 
-        "<HASH>", 
-        "<HASH>", 
-        "<HASH>" 
-      ] 
-    ] 
+  -F 'payload={
+    "schema": [
+      "EXTERN_ID",
+      "FN",
+      "EMAIL",
+      "LN"
+    ],
+    "data": [
+      [
+        "<ID>",
+        "<HASH>",
+        "<HASH>",
+        "<HASH>"
+      ],
+      [
+        "<ID>",
+        "<HASH>",
+        "<HASH>",
+        "<HASH>"
+      ],
+      [
+        "<ID>",
+        "<HASH>",
+        "<HASH>",
+        "<HASH>"
+      ]
+    ]
   }' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<VERSION>/<CUSTOM_AUDIENCE_ID>/users
 ```
 
-Aceitamos parâmetros `EXTERN_ID` para [contas de anúncios](https://developers.facebook.com/docs/marketing-api/reference/) individuais. Não é possível usar valores de uma conta de anúncios em outras, mesmo que elas pertençam à mesma entidade.
+**Warning:** We support `EXTERN_ID` parameters for individual [ad accounts](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference). We cannot use values from one ad account for any other ad accounts, even if the accounts belong to the same entity.
 
-[](#)
+## Replace users API {#replace-api}
 
-## API de Substituição de Usuários
+The `/<CUSTOM_AUDIENCE_ID>/usersreplace` endpoint allows you to perform 2 actions with one API call:
 
-O ponto de extremidade `/<CUSTOM_AUDIENCE_ID>/usersreplace` permite que você realize duas ações com uma chamada de API:
+* Completely remove existing users from a specific audience.
+* Replace those users with a new set of users.
 
--   Remover completamente os usuários existentes de um público específico;
-    
--   Substituí-los por um novo conjunto de usuários.
-    
+Using the `/<CUSTOM_AUDIENCE_ID>/usersreplace` endpoint allows you to automatically delete all existing users rather than having to upload a list of users you want to delete. **This endpoint does not reset your ad set's [learning phase](https://www.facebook.com/business/help/112167992830700) when an audience is part of active ad sets unlike POST or DELETE API calls to the [`/<CUSTOM_AUDIENCE_ID>/users` endpoint](reference/custom-audience/users.md).**
 
-O ponto de extremidade `/<CUSTOM_AUDIENCE_ID>/usersreplace` permite que você remova automaticamente todos os usuários existentes em vez de carregar uma lista com todos os usuários a serem excluídos. **Ele não redefinirá a [fase de aprendizado](https://www.facebook.com/business/help/112167992830700) do seu conjunto de anúncios quando um público estiver em conjuntos ativos, ao contrário das chamadas de API POST ou DELETE ao [ponto de extremidade `/<CUSTOM_AUDIENCE_ID>/users`](/docs/marketing-api/reference/custom-audience/users/).**
+The Replace Users API only works with audiences that meet the following requirements:
 
-A API de Substituição de Usuários funciona apenas com públicos que atendem aos requisitos a seguir:
+* The number of users in place before running a replace process must be smaller than 100 million. If your audience is larger than 100 million, we suggest leveraging the [`/<CUSTOM_AUDIENCE_ID>/users` endpoint](reference/custom-audience/users.md) to add and remove users.
+* Subtype must be set to `CUSTOM`.
+* You cannot replace a value-based customer file custom audience with a non-value-based customer file custom audience, or vice-versa.
 
--   O número de usuários no local antes da execução do processo de substituição deve ser menor que 100 milhões. Se o público for maior que esse valor, sugerimos usar o [ponto de extremidade `/<CUSTOM_AUDIENCE_ID>/users`](/docs/marketing-api/reference/custom-audience/users/) para adicionar e remover usuários.
-    
--   O subtipo deve ser definido como `CUSTOM`.
-    
--   Não é possível substituir um público personalizado de arquivo de cliente baseado em valor por outro que não tenha como base um valor e vice-versa.
-    
+### Get started
 
-### Primeiros passos
+Before you start a replace process, do the following:
 
-Antes de você começar o processo de substituição, recomendamos o seguinte:
+* Make sure your audience's `operation_status` is `Normal`.
+**Warning:** You cannot perform a replace operation if there is one already being executed.
 
--   Verifique se o `operation_status` do público é `Normal`.
-    
+* Don't add or remove users via `/<CUSTOM_AUDIENCE_ID>/users` during an ongoing replace operation via `/<CUSTOM_AUDIENCE_ID>/usersreplace`. If you try performing a second replace operation before the first is completed, you will receive a message indicating a replace operation is already in progress.
 
-Não é possível executar mais de uma operação de substituição ao mesmo tempo.
+* The maximum duration window for 1 replace session is 90 minutes. The API will reject any batches for a session received after 90 minutes from the time the session started. If you need to send batches for a duration longer than 90 minutes, wait until the replace operation for that session is done, then use the `/<CUSTOM_AUDIENCE>/users` endpoint's add operation for the rest of your uploads.
 
--   Não adicione nem remova usuários usando `/<CUSTOM_AUDIENCE_ID>/users` durante uma operação de substituição por meio de `/<CUSTOM_AUDIENCE_ID>/usersreplace`. Caso tente fazer uma segunda operação de substituição antes que a primeira seja concluída, você receberá uma mensagem indicando que já existe uma operação em andamento.
-    
--   A janela de duração máxima de uma sessão de substituição é de 90 minutos. A API rejeitará os lotes da sessão recebidos após esse período. Se for necessário enviar lotes durante mais de 90 minutos, recomendamos esperar até que a operação de substituição da sessão tenha sido finalizada e, depois, usar a operação de adição do ponto de extremidade `/<CUSTOM_AUDIENCE>/users` para os carregamentos restantes.
-    
--   Assim que seu público estiver pronto, especifique a lista de usuários que você quer substituir pelo público personalizado por meio de uma chamada `POST` a `/<CUSTOM_AUDIENCE_ID>/usersreplace`.
-    
-    -   Após iniciar o processo de substituição, o `operation_status` do seu público mudará para `replace_in_progress`.
-        
-    -   Caso a operação de substituição não tenha sido concluída, o `operation_status` do público mudará para `replace_error`.
-        
-    -   Uma resposta 471 para operation\_status indica que o público personalizado foi sinalizado por motivos de integridade.
-        
-    
+* When using multi-batch uploads with session IDs, the schema defined in the first batch must be maintained consistently across all subsequent batches in that session, and changing the schema mid-session will result in errors.
 
-### Exemplo de solicitação
+* Once your audience is ready, specify the list of users you want to replace with your custom audience using a `POST` call to `/<CUSTOM_AUDIENCE_ID>/usersreplace`.
+    * Once you start the replacement progress, your audience's `operation_status` switches to `replace_in_progress`.
+    * If your replacement operation is incomplete, your audience's `operation_status` switches to `replace_error`.
+    * If an `operation_status` of 471 is returned, the custom audience has been flagged for integrity reasons.
 
-```
-v24.0
-```
+### Sample request
 
-### Parâmetros de chamada
-
-Os seguintes parâmetros podem ser incluídos na sua chamada `POST` a `/<CUSTOM_AUDIENCE_ID>/usersreplace`:
-
-Nome
-
-Descrição
-
-`session`
-
-objeto JSON
-
-**Obrigatório.**  
-Usado para rastrear o carregamento de um lote específico de usuários. É necessário incluir um ID de sessão e informações do lote. Consulte [Campos de session](#session-fields).  
-Você pode adicionar até 10 mil pessoas a um público por vez. Caso queira adicionar mais que isso, divida a sessão em vários lotes com um ID de sessão.
-
-Exemplo:
-
-```
-{ 'session_id':9778993, 'batch_seq':10, 'last_batch_flag':true, 'estimated_num_total':99996 }
+```html
+curl POST \
+  --data '{
+    "session": {
+      "session_id":9778993,
+      "batch_seq":10,
+      "last_batch_flag":true,
+      "estimated_num_total":99996
+    },
+    "payload": {
+      "schema": ["EMAIL","DATA_PROCESSING_OPTIONS"],
+      "data": [
+        ["<HASHED_DATA>"], ["<HASHED_DATA>"]
+      ]
+    },
+  }'
+https://graph.facebook.com/v25.0/<CUSTOM_AUDIENCE_ID>/usersreplace?access_token=<ACCESS_TOKEN>
 ```
 
-`payload`
-
-objeto JSON
-
-**Obrigatório.**  
-Usado para fornecer as informações que você quer carregar no público. Precisa incluir `schema` e `data`. Consulte [Campos de carga](#payload-fields) para saber mais.
-
-Exemplo:
-
-```
-{ "schema":"EMAIL", "data":[ ["<HASHED_EMAIL>"], ["<HASHED_EMAIL>"], ["<HASHED_EMAIL>"] ] }
-```
-
-#### Campos de objeto de `session`
-
-Nome
-
-Descrição
-
-`session_id`
-
-número inteiro de 64 bits
-
-**Obrigatório.**  
-Usado para acompanhar a sessão. Você precisa gerar esse identificador, e o número deve ser único dentro da mesma conta de anúncios.
-
-`batch_seq`
-
-número inteiro
-
-**Obrigatório. Precisa começar com `1`.**  
-Uma nova sessão de substituição começa quando recebemos uma `batch_seq` de `1`. Recomendamos não enviar lotes duplicados com uma sequência de `1` para determinado `session_id`.  
-É importante identificar o primeiro lote, pois os lotes restantes da sessão podem ser duplicatas ou outro número (com exceção de `1`, usado para marcar o início da sessão). Todos os lotes não iniciais de uma sessão devem ser enviados após o primeiro. Considere o primeiro lote como gatilho/etapa prévia para a operação de substituição.
-
-`last_batch_flag`
-
-Booliano
-
-**Opcional.**  
-Indica que foram fornecidos todos os lotes para a sessão de substituição em andamento. Quando for definido como true, não serão aceitos mais lotes na sessão. Caso a sinalização não seja definida, a sessão será encerrada automaticamente 90 minutos após o recebimento do primeiro lote. Os lotes recebidos depois disso serão descartados.
-
-`estimated_num_total`
-
-número inteiro
-
-**Opcional.**  
-O total estimado de usuários que serão carregados na sessão. Usado pelo nosso sistema para aprimorar o processamento de uma sessão.
-
-#### Campos de objeto de `payload`
-
-Nome
-
-Descrição
-
-`schema`
-
-string ou matriz de string JSON
-
-**Obrigatório.**  
-Especifique o tipo de informação que você fornecerá. Pode ser uma chave única ou várias chaves desta lista:
-
--   `EMAIL`
-    
--   `PHONE`
-    
--   `GEN`
-    
--   `DOBY`
-    
--   `DOBM`
-    
--   `DOBD`
-    
--   `LN`
-    
--   `FN`
-    
--   `FI`
-    
--   `CT`
-    
--   `ST`
-    
--   `ZIP`
-    
--   `COUNTRY`
-    
--   `MADID`
-    
--   `["hash1", "hash2", ...]`
-    
-
-Exemplo:
-
-```
-["PHONE", "LN”, “FN”, “ZIP”, “DOBYM"]
-```
-
-`data`
-
-matriz JSON
-
-**Obrigatório.**  
-Lista de dados que correspondem ao esquema.
-
-Exemplos:
-
--   Se o esquema for `"EMAIL"`, os dados deverão ser uma lista de hashes `sha256` de email.
-    
--   Se o esquema for uma lista de hashes (como no último exemplo), os dados deverão ser como `"phone_hash_value"` e `"LN_FN_ZIP_DOBYM"`.
-    
-
-Ao fazer a solicitação `POST`, você receberá uma resposta com os seguintes campos:
-
-Nome
-
-Descrição
-
-`account_id`
-
-número inteiro
-
-O identificador da conta.
-
-`session_id`
-
-número inteiro
-
-O ID da sessão fornecido anteriormente.
-
-`num_received`
-
-número inteiro
-
-O total de usuários recebidos na sessão até o momento.
-
-`num_invalid_entries`
-
-número inteiro
-
-O total de usuários com formato inválido ou que não puderam ser decodificados. Verifique novamente seus dados se esse número não for zero.
-
-`invalid_entry_samples`
-
-matriz de strings JSON
-
-Até 100 exemplos de entradas inválidas na solicitação atual. Verifique seus dados novamente.
-
-### Erros comuns da API de Substituição de Usuários
-
-Todos os erros retornados do ponto de extremidade `/{custom-sudience-id}/usersreplace` têm o código de erro **2650**. Veja alguns dos subcódigos de erros mais comuns, além de orientações sobre como corrigir cada problema.
-
-Subcódigo de erro
-
-Descrição
-
-O que fazer
-
-1870145
-
-Atualização de público em andamento
-
-Não é possível substituir um público personalizado da lista de clientes que estiver em processo de atualização. Aguarde até que a disponibilidade do público seja "Normal" e tente novamente.
-
-1870158
-
-A sessão de substituição atingiu o tempo-limite
-
-O limite de 90 minutos foi atingido para a sessão de substituição em lote. O público personalizado da lista de clientes será substituído pelo que foi carregado até o momento. Para fazer mais inclusões aos públicos personalizados, aguarde até que o processo de substituição seja finalizado e, depois, use a operação `ADD`.
-
-1870147
-
-Carregamento de lote inválido para substituição
-
-O primeiro `batch_seq` não foi detectado. Você precisa iniciar o `batch_seq` com o número inteiro `1`.
-
-1870159
-
-Sessão de substituição concluída
-
-A operação de substituição foi concluída porque você carregou um lote com `last_batch_flag==true`. Para incluir lotes adicionais aos públicos personalizados, aguarde até que o processo de substituição seja finalizado e, depois, use a operação `ADD`.
-
-1870148
-
-Ocorreu um erro
-
-A lista de clientes não foi completamente atualizada. Se o público tiver tamanho significativamente diferente do esperado, tente novamente.
-
-1870144
-
-Tamanho do público personalizado do arquivo de dados não compatível com substituição
-
-Não é possível substituir o público de um cliente por uma lista com 100 milhões de clientes ou mais.
-
-[](#)
-
-## Perguntas frequentes
-
-[What is the recommended maximum value of "limit" that should be used in the /customaudiences endpoint?](#faq_4122136041349361)
+### Call parameters
+
+You can include the following parameters in your `POST` call to `/<CUSTOM_AUDIENCE_ID>/usersreplace`:
+
+| Name | Description |
+| --- | --- |
+| `session`<br><br>JSON object | **Required.**  <br>Used to track if a specific batch of users has been uploaded. Must include a session ID and batch information. See [Session Fields](#session-fields).  <br>You can add up to 10,000 people to an audience at a given time. If you have more than 10,000 people, split your session into multiple batches, which should all have 1 session ID.<br><br>Example:<br><br>```html
+{
+  'session_id':9778993,
+  'batch_seq':10,
+  'last_batch_flag':true,
+  'estimated_num_total':99996
+}
+``` |
+| `payload`  <br><br>JSON object | **Required.**  <br>Used to provide the information you want to be uploaded to your audience. Must include `schema` and `data`. See [Payload Fields](#payload-fields) for more information.<br><br>Example:<br><br>```html
+{
+  "schema":"EMAIL",
+  "data":[
+    ["<HASHED_EMAIL>"],
+    ["<HASHED_EMAIL>"],
+    ["<HASHED_EMAIL>"]
+  ]
+}
+``` |
+
+#### `session` object fields {#session-fields}
+
+| Name | Description |
+| --- | --- |
+| `session_id`<br><br>64-bit integer | **Required.**  <br>Used to track the session. You must generate this identifier and the number must be unique within the same ad account. |
+| `batch_seq`<br><br>integer | **Required. Must start at `1`.**  <br>A new replace session starts when we receive a `batch_seq` of `1`. Avoid sending duplicate batches with a sequence of `1` for a given `session_id`.  <br>Labeling the first batch is important; the rest of the batches of a session can be duplicates or any number except `1` because we use this parameter to identify the start of the session. All non-first batches for a session should be sent after the first batch. Consider the first batch as a trigger/pre-step for the replace operation. |
+| `last_batch_flag`<br><br>Boolean | **Optional.**  <br>Indicates all batches for the ongoing replace session have been provided. When set to true, no further batches are accepted for that session. If you do not set this flag, the session is automatically terminated 90 minutes after the first batch is received. Any batch received after 90 minutes is also discarded. |
+| `estimated_num_total`<br><br>integer | **Optional.**  <br>Estimated total number of users to be uploaded in this session. Used by our system to improve a session's processing. |
+
+#### `payload` object fields {#payload-fields}
+
+| Name | Description |
+| --- | --- |
+| `schema`<br><br>string or JSON string array | **Required.**  <br>Specify what type of information you will provide. It can be a single key or multi-key from this list:<br><br>- `EMAIL`<br>- `PHONE`<br>- `GEN`<br>- `DOBY`<br>- `DOBM`<br>- `DOBD`<br>- `LN`<br>- `FN`<br>- `FI`<br>- `CT`<br>- `ST`<br>- `ZIP`<br>- `COUNTRY`<br>- `MADID`<br>- `["hash1", "hash2", ...]`<br><br>Example:<br><br>```html
+["PHONE", "LN", "FN", "ZIP", "DOBYM"]
+``` |
+| `data`<br><br>JSON array | **Required.**  <br>List of data corresponding to the schema.<br><br>Examples:<br><br>- If the schema is `"EMAIL"`, the data should be a list of email `sha256` hashes.<br>- If the schema is a list of hashes as in the previous example, the data should be like `"phone_hash_value"`, `"LN_FN_ZIP_DOBYM"`. |
+
+Once you make your `POST` request, you get a response with the following fields:
+
+| Name | Description |
+| --- | --- |
+| `account_id`<br><br>integer | Account identifier. |
+| `session_id`<br><br>integer | Session ID you have previously provided. |
+| `num_received`<br><br>integer | Total number of users received in this session so far. |
+| `num_invalid_entries`<br><br>integer | Total number of users with an invalid format or unable to be decoded. If this number is not zero, recheck your data. |
+| `invalid_entry_samples`<br><br>JSON string array | Up to 100 samples of invalid entries in current request. Recheck your data. |
+
+### Replace users API common errors
+
+All errors returned from the `/{custom-sudience-id}/usersreplace` endpoint have the error code **2650**. Here are some of the most common error subcodes returned, as well as guidance on how to resolve them.
+
+| Error SubCode | Description | What To Do |
+| --- | --- | --- |
+| 1870145 | Audience Update In Progress | You can't replace a customer list custom audience that is in the process of being updated. Wait for the audience availability to become "Normal" and try again. |
+| 1870158 | Replace Session Timed Out | You've reached the 90-minute time limit for your replace batch session. Your customer list custom audience will be replaced with what you've uploaded so far. To add more to the custom audience, wait until the replace process is finished, and then use the `ADD` operation. |
+| 1870147 | Invalid Upload Batch for Replace | The first `batch_seq` was not detected. You must start your `batch_seq` at integer `1`. |
+| 1870159 | Replace Session Finished | This replace operation is already finished because you uploaded a batch with `last_batch_flag==true`. To add additional batches to the custom audience, wait until the replace process is finished, and then use the `ADD` operation. |
+| 1870148 | Something Went Wrong | Your customer list was not fully updated. If your audience size is significantly different than expected, consider trying again. |
+| 1870144 | DFCA Size Not Supported For Replace | You can't replace a customer list customer audience that has a size of 100 million or more. |
+
+## FAQ
+
+**What is the recommended maximum value of "limit" that should be used in the /customaudiences endpoint?**
 
 The `limit` field is the maximum number of objects that may be returned in an API call. There is no specific maximum value of the `limit` parameter when querying the custom audience endpoints.
 
-However, the best practice is to use a limit of 20 with pagination. See the [Paginated Results documentation](/docs/graph-api/results) for more information.
+However, the best practice is to use a limit of 20 with pagination. See the [Paginated Results documentation](https://developers.facebook.com/docs/graph-api/results) for more information.
 
-[Link permanente](#faq_4122136041349361)
-
-[What are the limits on the number of custom audiences we can have in an account?](#faq_745805084468770)
+**What are the limits on the number of custom audiences we can have in an account?**
 
 The limits we have on the number of custom audiences in an account:
 
--   Standard Data File Custom Audiences: 500
--   Custom Audiences from your website: 10000
--   Mobile App Custom Audiences: 200
--   Lookalike Audiences: 500
+* Standard Data File Custom Audiences: 500
+* Custom Audiences from your website: 10000
+* Mobile App Custom Audiences: 200
+* Lookalike Audiences: 500
 
-[Link permanente](#faq_745805084468770)
-
-[Is hashing required for Mobile Advertiser IDs (MADID)?](#faq_712932687771706)
+**Is hashing required for Mobile Advertiser IDs (MADID)?**
 
 No.
 
-[Link permanente](#faq_712932687771706)
-
-[Are there any restrictions on an audience based on the Customer File Source (i.e., USER\_PROVIDED\_ONLY, PARTNER\_PROVIDED\_ONLY, BOTH\_USER\_AND\_PARTNER\_PROVIDED)?](#faq_1229608728755431)
+**Are there any restrictions on an audience based on the Customer File Source (i.e., USER_PROVIDED_ONLY, PARTNER_PROVIDED_ONLY, BOTH_USER_AND_PARTNER_PROVIDED)?**
 
 Currently, there are no restrictions on the `customer_file_source` field when creating a custom audience using the Marketing API.
 
-[Link permanente](#faq_1229608728755431)
-
-[How do you resolve the "Custom Audience Terms Not Accepted" error?](#faq_1295351912013535)
+**How do you resolve the "Custom Audience Terms Not Accepted" error? **
 
 The "Custom Audience Terms Not Accepted" error typically occurs when attempting to create or use a custom audience on Meta's advertising platform without accepting the necessary terms and conditions or when accepting the terms and conditions for an ad account on behalf of or shared with different businesses.
 
-Please see the [Custom Audiences Terms of Service](/docs/marketing-api/audiences/reference/custom-audience-terms-of-service) document for more information on accepting the terms of service while checking the special use cases of shared ad accounts or on behalf of ad accounts.
+Please see the [Custom Audiences Terms of Service](audiences/reference/custom-audience-terms-of-service.md) document for more information on accepting the terms of service while checking the special use cases of shared ad accounts or on behalf of ad accounts.
 
-[Link permanente](#faq_1295351912013535)
+## Resources {#types}
 
-[](#)
+There are other types of audiences you can build and target, or share:
 
-## Recursos
+* **[Custom Audiences From Your Website](audiences/guides/website-custom-audiences.md)** — Create an audience based on people who visited a specific page or made action on your website. Build an audience based on data from [Meta Pixel](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/pixel) on your site.
 
-Você pode criar e direcionar ou compartilhar outros tipos de público:
+* **[Custom Audiences From Your Mobile App](audiences/guides/mobile-app-custom-audiences.md)** — Create an audience based on people who use your mobile app. Build an audience based on data from [App Events](https://developers.facebook.com/docs/app-events).
 
--   **[Públicos personalizados do site](/docs/reference/ads-api/custom-audience-website)**: crie um público com base nas pessoas que visitaram uma página específica ou realizaram ações no site. Crie um público com base em dados do [Pixel da Meta](/docs/marketing-api/audiences-api/pixel) no seu site.
-    
--   **[Públicos personalizados do app para celular](/docs/marketing-api/audiences-api/mobile-apps)**: crie um público com base nas pessoas que usam seu app para celular. Gere um público com base em dados de [eventos do app](/docs/app-events).
-    
--   **[Públicos semelhantes](/docs/reference/ads-api/lookalike-audience-targeting)**: identifique pessoas que você já conhece e anuncie para usuários semelhantes no app do Facebook.
-    
--   **[Públicos personalizados offline](/docs/marketing-api/audiences-api/offline)**: crie um público com base nas pessoas que visitaram sua loja, ligaram para o atendimento ao cliente ou fizeram outras ações offline.
-    
--   **[Anúncios de coleção](/docs/marketing-api/guides/collection#audience)**: crie um público com todas as pessoas que tiveram engajamento com seu Canvas.
-    
+* **[Lookalike Audiences](audiences/guides/lookalike-audiences.md)** — Identify people you already know and advertise to similar people on the Facebook app.
 
-[](#)
+* **[Offline Custom Audiences](audiences/guides/offline-custom-audiences.md)** — Create an audience based on people who visited your store, made calls to your customer service, or took action through other offline means.
 
-## Veja também
+* **[Canvas Engagement Audiences](creative/collection-ads.md#audience)** — Create an audience that contains anyone who engaged with your Canvas.  
 
--   [Público personalizado](/docs/marketing-api/reference/custom-audience)
-    
--   [Usuários de público personalizado](/docs/marketing-api/reference/custom-audience/users)
-    
--   [Sessões de público personalizado](/docs/marketing-api/reference/custom-audience-session/)
-    
--   [Termos de Serviço para público personalizado](/docs/marketing-api/audiences-api/custom-audience-terms-of-service)
-    
+## See also
 
-[](#)
+* [Custom Audience](reference/custom-audience.md)
+* [Custom Audience Users](reference/custom-audience/users.md)
+* [Custom Audience Session](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-audience-session)
+* [Custom Audience Terms Of Service](audiences/reference/custom-audience-terms-of-service.md)

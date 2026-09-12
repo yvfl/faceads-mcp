@@ -1,59 +1,54 @@
 ---
-title: "Anúncios de custo por mil otimizado - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/guides/optimized-cost-per-mille"
-scraped_at: "2026-02-01T14:24:11.488Z"
+title: "Optimized Cost Per Mille Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/optimized-cost-per-mille"
+scraped_at: "2026-09-12T17:42:28.321Z"
 ---
 
-# Anúncios de custo por mil otimizado
+# Optimized Cost Per Mille Ads
 
-Com o custo por mil otimizado, você pode priorizar suas metas de marketing e veicular automaticamente os anúncios em direção a essas metas da maneira mais eficaz possível. Especifique metas em valores absolutos, como, por exemplo, quanto vale para você o cumprimento de uma meta específica. Esses valores **não são lances**. Eles devem representar o valor que você dá a um resultado.
 
-Uma alternativa ao oCPM é o [custo por ação](/docs/marketing-api/cost-per-action-ads), que permite que você especifique eventos de conversão e seja cobrado pela quantidade de conversões. Os anúncios de CPM e CPM otimizado são diferentes, já que cobram por impressões exibidas no site.
+Optimized Cost Per Mille allows you to prioritize your marketing goals, then automatically deliver ads toward those goals. Specify goals in absolute values, such as how much you value the fulfillment of a particular goal. These goal values are *not bids*. Each goal value should be the value you place on an outcome.
 
-## Como funciona
+An alternative to optimized CPM is [Cost Per Action](bidding/guides/cost-per-action-ads.md), which lets you specify conversion events and get charged by the number of conversions. CPM and optimized CPM ads are different, since they charge per impression served on the site.
 
-Fazemos automaticamente um lance em seu nome, de acordo com o orçamento de campanha definido. Os lances dinâmicos permitem que você capture as impressões mais importantes para suas metas, e é provável que o ROI total de uma campanha ultrapasse o ROI de uma campanha de CPC ou o de uma campanha de CPM tradicional.
+## How it works
 
-Otimize as campanhas definindo a [`optimization_goal`](/docs/marketing-api/adset) do conjunto de anúncios.
+The ad system automatically bids on your behalf, constrained by your defined campaign budget. The dynamic bids enable you to bid for impressions most likely to convert for your goals, and you should expect total ROI for a campaign to exceed that of a CPC or a traditional CPM campaign.
 
-**O CPM otimizado para instalações do app para celular só é disponibilizado caso o app tenha relatado um evento de instalação nos últimos 28 dias pelo SDK do Facebook ou por um Parceiro de Métricas para Aplicativos.**
+Optimize your campaigns by defining the [ad set's `optimization_goal`](reference/ad-campaign.md).
 
-[](#)
+**Optimized CPM for Mobile App Installs is only available if the application has reported an install event in the last 28 days via the Facebook SDK or a mobile measurement partner.**
 
-## Como criar um anúncio de CPM otimizado
+## Create an optimized CPM ad {#create}
 
-O objeto do [conjunto de anúncios](/docs/reference/ads-api/adset) contém informações de lance. Para criar um anúncio de CPM otimizado:
+The [ad set](reference/ad-campaign.md) object contains bid information. To create an optimized CPM ad:
 
+```bash
+curl \
+  -F 'name=My Ad Set for optimized CPM' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'bid_amount=150' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'daily_budget=1000' \
+  -F 'targeting={"geo_locations":{"countries":["US"]}}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
-v24.0
-```
 
-Estes campos devem cumprir com as seguintes restrições:
+When you create the ad set, these fields must follow the restrictions below:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `billing_event` | You must set to `IMPRESSIONS`. |
+| `optimization_goal` | Set to what action you want to optimize. |
+| `bid_amount` | Value you place on the optimization goal, specified in cents. |
 
-Descrição
+See [Validation best practices](https://developers.facebook.com/docs/reference/ads-api/validation) for ad units that support optimized CPM bidding.
 
-`billing_event`
+## Budget and pricing {#budget}
 
-Você deve definir como `IMPRESSIONS`.
+An Optimized CPM campaign must have a budget. The ad system bids on each impression on your behalf, bidding high when the impression is likely to work for your goals, and bidding low when the impression is unlikely to work for your goals.
 
-`optimization_goal`
-
-Defina a ação para a qual você deseja otimizar.
-
-`bid_amount`
-
-Valor que você dá à meta de otimização, especificado em centavos.
-
-Consulte as [Boas práticas de validação](/docs/reference/ads-api/validation) para ver as unidades de anúncio compatíveis com lances de oCPM.
-
-[](#)
-
-## Orçamento e preços
-
-Uma campanha de CPM otimizado deve conter um orçamento. O sistema de anúncios faz lances em cada impressão em seu nome, dando lances altos quando a impressão pode funcionar para suas metas, e dando lances baixos caso seja improvável que ela funcione para as metas.
-
-Lembre-se de que essa dinâmica permite que você capture as impressões mais importantes para suas metas, e é provável que o ROI total de uma campanha ultrapasse o ROI de uma campanha de CPC ou o de uma campanha de CPM tradicional. Observe que as estatísticas de cada meta são fornecidas no Gerenciador de Anúncios e na API; assim, você pode verificar o desempenho do anúncio e avaliar o sucesso de uma campanha, com base nas suas metas.
-
-[](#)
+This dynamic bidding selects the highest-value impressions for your goals, and you should expect the total ROI on the campaign to surpass your traditional CPC or CPM campaign. Note that Ads Manager and the API provide stats for each goal, so you can check your ad's performance and gauge the success of a campaign, based on your goals.

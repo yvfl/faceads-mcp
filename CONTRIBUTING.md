@@ -31,7 +31,7 @@ Para conectar o build local em um cliente MCP (ex: Cursor, Claude Desktop), apon
 - `src/meta-client.ts` — cliente HTTP da Graph API
 - `src/resources.ts` — recursos MCP (URI scheme)
 - `src/prompts.ts` — prompts pré-configurados
-- `docs/` — 656 markdowns scrapados de developers.facebook.com (regerados via `npm run scrape`)
+- `docs/` — 643 markdowns da documentação da Meta (regerados via `npm run scrape`) mais alguns arquivos curados (AGENTS.md, QUICK_REFERENCE.md)
 - `scripts/` — scrapers e ferramentas de manutenção
 
 ## Fluxo de PR

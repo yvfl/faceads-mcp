@@ -1,29 +1,26 @@
 ---
-title: "Custom Audience Ad Accounts"
-source: "https://developers.facebook.com/docs/marketing-api/reference/custom-audience/adaccounts"
-scraped_at: "2026-02-01T14:26:21.532Z"
+title: "GET Custom Audience Ad Accounts"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-audience/adaccounts"
+scraped_at: "2026-09-12T17:42:28.394Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # GET Custom Audience Ad Accounts
 
-[](#)
 
-## Leitura
+
+## Reading
 
 Custom audience ad accounts
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bcustom-audience-id%7D%2Fadaccounts&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{custom-audience-id}/adaccounts HTTP/1.1
+GET /v25.0/{custom-audience-id}/adaccounts HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -43,6 +40,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -54,6 +53,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -68,6 +69,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -81,72 +84,59 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bcustom-audience-id%7D%2Fadaccounts&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `permissions`<br><br>*string* | Optional permission filter for the shared ad account IDs. Values can be `targeting` for getting account IDs with only targeting permissions, or `targeting_and_insights` to get account IDs with both targeting and insights permissions.If not set, it will return all shared ad account IDs.<br> |
 
-`permissions`
+#### Fields
 
-string
-
-Optional permission filter for the shared ad account IDs. Values can be `targeting` for getting account IDs with only targeting permissions, or `targeting_and_insights` to get account IDs with both targeting and insights permissions.If not set, it will return all shared ad account IDs.
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós [CustomAudienceAdAccount](/docs/marketing-api/reference/custom-audience-ad-account/).
+A list of [CustomAudienceAdAccount](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-audience-ad-account) nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
 
-Descrição
-
-100
-
-Invalid parameter
-
-[](#)
-
-## Criando
+## Creating
 
 To share audiences with other ad accounts, a business must claim the owner ad account and recipient ad accounts.
 
 The recipient ad account can include or exclude the shared custom audience in targeting spec. Optionally, the recipient ad account can also have the access to view the audience insights with the insights tool. If the optional permissions parameter is not set, the default is `targeting_and_insights`.
 
-You can share audiences with other ad accounts via the [`ad_accounts`](https://developers.facebook.com/docs/marketing-api/reference/custom-audience/ad_accounts/#Creating) edge.
+You can share audiences with other ad accounts via the [`ad_accounts`](reference/custom-audience/ad_accounts.md#Creating) edge.
 
-The destination account cannot modify the audience or use it as a seed audience to create lookalikes.
+**Warning:** The destination account cannot modify the audience or use it as a seed audience to create lookalikes.
 
-Não é possível executar esta operação neste ponto de extremidade.
+You can't perform this operation on this endpoint.
 
-[](#)
+## Updating
 
-## Atualizando
+You can't perform this operation on this endpoint.
 
-Não é possível executar esta operação neste ponto de extremidade.
+## Deleting
 
-[](#)
+You **can** also unshare an audience with an ad account by specifying [`delete`](reference/custom-audience/ad_accounts.md#Deleting) to the same endpoint with the `ad_accounts` field set to the ad account you want to remove access. Any existing ads running from these accounts using this audience will be stopped and cannot be restarted.
 
-## Excluindo
-
-You **can** also unshare an audience with an ad account by specifying [`delete`](https://developers.facebook.com/docs/marketing-api/reference/custom-audience/ad_accounts/#Deleting) to the same endpoint with the `ad_accounts` field set to the ad account you want to remove access. Any existing ads running from these accounts using this audience will be stopped and cannot be restarted.
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

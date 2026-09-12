@@ -1,33 +1,31 @@
 ---
-title: "Anúncios de imóveis - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/real-estate-ads"
-scraped_at: "2026-02-01T14:17:26.424Z"
+title: "Real Estate Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads"
+scraped_at: "2026-09-12T17:42:28.355Z"
 ---
 
-# Anúncios de imóveis
+# Real Estate Ads
 
-Use os anúncios de imóveis do Facebook para impulsionar os sinais de intenção em todos os dispositivos, promovendo automaticamente os classificados relevantes do seu inventário com um criativo único na plataforma. Além disso, use [esta lista](https://www.facebook.com/business/help/224411658455245) para conhecer nossos parceiros de classificado do Facebook Marketplace e entre em contato com eles para promover seu inventário. No momento, esse recurso está disponível apenas em alguns países.
 
-Para usar os anúncios de imóveis do Facebook, você precisa de um catálogo apropriado que inclua propriedades para anunciar, como apartamentos, condomínios, casas, terrenos, entre outros. Cada propriedade tem informações para criar anúncios personalizados. Você pode atualizar os catálogos regularmente usando diferentes opções. Caso você faça carregamentos em lote, também poderá usar uma opção de carregamento parcial que permite criar ou atualizar itens que foram alterados. Veja [Carregamento em lote](/docs/marketing-api/dynamic-product-ads/product-catalog#direct-upload-product-feed). Essa opção está disponível para todos os Anúncios de Catálogo Advantage+.
 
-## Conteúdo da documentação
+Use Facebook's real estate ads to leverage cross-device intent signals to automatically promote relevant listings from your inventory with a unique creative on Facebook. For Facebook Marketplace, use [this list](https://www.facebook.com/business/help/224411658455245) of our Marketplace listing partners and contact them to arrange for your inventory to be on Marketplace. (Currently, this feature is only available in certain countries.)
 
-### [Introdução](/docs/marketing-api/real-estate-ads/get-started)
+To use Facebook's real estate ads, you need an appropriate real estate catalog that lists properties (apartments, condos, homes, land, and so on) to advertise. Each property has information to create customized ads. You can regularly update catalogs through various options. If you use batch uploads, you can also use a partial upload option that enables you to create or update items that changed; see [Batch Upload](https://developers.facebook.com/documentation/ads-commerce/catalog#direct-upload-product-feed). This is available for all Advantage+ catalog ads.
 
-Veja uma lista de etapas para começar a usar anúncios de imóveis.
+## Documentation Contents
 
-### [Guias](/docs/marketing-api/real-estate-ads/guides)
+### [Get Started](real-estate-ads/get-started.md)
 
-Use guias baseados em casos para ajudar você a executar ações específicas.
+A list of steps on how to get started with real estate ads.
 
-### [Suporte](/docs/marketing-api/real-estate-ads/support)
+### [Guides](real-estate-ads/guides.md)
 
-Confira dicas, resolução de problemas comuns e perguntas frequentes.
+Use case-based guides to help you perform specific actions.
 
-* * *
+### [Support](https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/support)
 
-O Facebook tem o compromisso de proteger as pessoas contra discriminação, e temos melhorado continuamente a nossa capacidade de detectar e deter potenciais abusos. A discriminação ao direcionar injustamente ou excluir grupos específicos de pessoas é uma violação das [nossas políticas](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices). Como parte de um [acordo de compensação histórica](https://l.facebook.com/l.php?u=https%3A%2F%2Fnewsroom.fb.com%2Fnews%2F2019%2F03%2Fprotecting-against-discrimination-in-ads%2F&h=AT2I6G0SCODjSArDv-ZR6_YDzcVTvnr2efiRS6uf1yxp7SwfLJ4X_qzUzG3wbsWgBR8ZPp2oVMTCAXQUxx0uPOdSQePJwhPlGI7lx8mjehS0u7a8hl0CMOtedl6dphfch6DBNn1ghoI0grNfnX5KI7CPU8_vV4_mG5WxZvI-QWE), estamos fazendo mudanças na forma como gerenciamos os anúncios de imóveis.
+Solutions to common problems, troubleshooting tips, and FAQs.
 
-Os anunciantes precisam especificar `HOUSING` como uma `special_ad_category` para campanhas publicitárias que comercializam imóveis. Ao fazer isso, o conjunto de opções de direcionamento disponíveis para anúncios nessas campanhas será restringido. Os [Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/ads-management) que usam catálogos de classificado de imóveis precisam respeitar essas restrições. Leia [Categoria de anúncio especial](/docs/marketing-api/special-ad-category) para saber mais.
+**Note:** Facebook is committed to protecting people from discrimination, and we are continually improving our ability to detect and deter potential abuse. It's already against [our policies](https://www.facebook.com/policies/ads/prohibited_content/discriminatory_practices) to discriminate by wrongfully targeting or excluding specific groups of people. As part of a [historic settlement agreement](https://newsroom.fb.com/news/2019/03/protecting-against-discrimination-in-ads/), we are making changes to the way we manage housing ads.
 
-[](#)
+Advertisers must specify `HOUSING` as a `special_ad_category` for ad campaigns that market housing. In doing so, the set of targeting options available for ads in these campaigns will be restricted. [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management) using Home Listing Catalogs must adhere to these restrictions. See [Special Ad Category](audiences/special-ad-category.md) for more information.

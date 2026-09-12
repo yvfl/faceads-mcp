@@ -1,32 +1,27 @@
 ---
-title: "Descrição do direcionamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-description"
-scraped_at: "2026-02-01T14:28:25.711Z"
+title: "Targeting description"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-description"
+scraped_at: "2026-09-12T17:42:28.313Z"
 ---
 
-[Voltar para Português (Brasil)](/docs/marketing-api/audiences/reference/targeting-description/?translation)
+# Targeting description
 
-Este documento foi atualizado.  
-A tradução para Português (Brasil) não foi concluída ainda.
 
-Atualização em inglês: 7 de nov de 2025  
-Atualização em Português (Brasil): 16 de jul de 2024
 
-# Targeting Description
+Get human-readable descriptions for a set of targeting specs. To read targeting descriptions for specific [`ads`](reference/adgroup.md) make an `HTTP GET` to `https://graph.facebook.com/{AD_ID}/targetingsentencelines`.
 
-Get a human-readable descriptions for a set of targeting specs. To read targeting descriptions for specific [`ads`](/docs/reference/ads-api/adgroup/) make an `HTTP GET` to `https://graph.facebook.com/{AD_ID}/targetingsentencelines`.
-
-## Targeting Description for Existing Ads
-
+## Targeting description for existing ads
 To get `targetingsentencelines` connection of an existing ad:
 
-```
-v24.0
+```bash
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>/targetingsentencelines
 ```
 
 The response:
 
-```
+```json
 {
     "id": "<AD_ID>/targetingsentencelines",
     "targetingsentencelines": [
@@ -54,37 +49,32 @@ The response:
 
 Responses contain these fields:
 
-Name
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: string | ID of `targetingsentencelines`. |
+| `targetingsentencelines`<br><br>type: array of JSON objects | Human-readable description of the targeting spec. Each object contains `content` or targeting type, and `children` or targeting spec. This field only takes [effective placements](audiences/reference/placement-targeting.md#effective_placement) into consideration. |
 
-Description
+## Targeting description for ad accounts
 
-`id`
-
-type: string
-
-ID of `targetingsentencelines`.
-
-`targetingsentencelines`
-
-type: array of JSON objects
-
-Human-readable description of the targeting spec. Each object contains `content` or targeting type, and `children` or targeting spec. This field only takes [effective placements](/docs/marketing-api/audiences/reference/placement-targeting#effective_placement) into consideration.
-
-[](#)
-
-## Targeting Description for Ad Accounts
-
-You can also get targeting descriptions a targeting spec with a `HTTP GET` for an ads account at `https://graph.facebook.com/{AD_ACCOUNT_ID}/targetingsentencelines`.
+You can also get targeting descriptions for a targeting spec with an `HTTP GET` for an ads account at `https://graph.facebook.com/{AD_ACCOUNT_ID}/targetingsentencelines`.
 
 For example, to get targeting descriptions for people who live in the US or Japan and are males between the age of 20-24:
 
-```
-v24.0
+```bash
+curl -G \
+  --data-urlencode 'targeting_spec={
+    "age_max": 24,
+    "age_min": 20,
+    "genders": [1],
+    "geo_locations": {"countries":["US","JP"]}
+  }' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/targetingsentencelines
 ```
 
 Response:
 
-```
+```json
 {
     "params": {
         "genders": [1],
@@ -119,42 +109,14 @@ Response:
 
 Additional parameters include:
 
-Name
-
-Description
-
-`targeting_spec`
-
-type: JSON object
-
-**Required.**
-
-Get targeting description for this targeting specs.
-
-`hide_targeting_spec_from_return`
-
-type: bool
-
-**Optional.**
-
-Whether response has requested `targeting_spec` included. Default `false`.
+| Name | Description |
+| --- | --- |
+| `targeting_spec`<br><br>type: JSON object | **Required.**<br><br>Get the targeting description for this targeting spec. |
+| `hide_targeting_spec_from_return`<br><br>type: bool | **Optional.**<br><br>Whether response has requested `targeting_spec` included. Default `false`. |
 
 Responses have these fields:
 
-Name
-
-Description
-
-`targetingsentencelines`
-
-type: array of JSON objects
-
-The human-readable description of targeting spec. Each object has `content` or targeting type and `children` or targeting spec.
-
-`params`
-
-type: JSON object
-
-The targeting spec you provided.
-
-[](#)
+| Name | Description |
+| --- | --- |
+| `targetingsentencelines`<br><br>type: array of JSON objects | The human-readable description of targeting spec. Each object has `content` or targeting type and `children` or targeting spec. |
+| `params`<br><br>type: JSON object | The targeting spec you provided. |

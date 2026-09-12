@@ -1,285 +1,160 @@
 ---
-title: "Solicitações em lote e assíncronas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/asyncrequests"
-scraped_at: "2026-02-01T14:03:05.178Z"
+title: "Asynchronous and Batch Requests"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/asyncrequests"
+scraped_at: "2026-09-12T17:42:28.303Z"
 ---
 
-# Solicitações em lote e assíncronas
+# Asynchronous and Batch Requests
 
-Use solicitações assíncronas para criar anúncios e enviar diversas solicitações de anúncio sem necessidade de bloqueio. Especifique uma URL para chamada após a conclusão das solicitações ou verifique o status da solicitação. Veja a [referência sobre anúncios](/docs/reference/ads-api/adgroup/#create).
 
-A forma mais eficaz de gerenciar anúncios é por meio de [solicitações em lote](/docs/reference/api/batch/). Use essa informação para desempenhar algumas das solicitações mais comuns.
 
-## Solicitações assíncronas
+Use asynchronous requests to create ads and send numerous ads requests without having to block. Either specify a URL to call after requests complete or check the status of the request. See [Ad reference](reference/adgroup.md#create).
 
-Por exemplo, obtenha o status do conjunto de solicitações assíncronas:
+To manage ads, use [batched requests](https://developers.facebook.com/docs/reference/api/batch). Use them to perform some of the more common requests.
 
-```
-v24.0
-```
+## Asynchronous requests {#aoverview}
 
-Isso retorna o status geral do conjunto de solicitações assíncronas como um objeto JSON. Nem todos os campos aparecem por padrão. Se você quiser que a consulta inclua campos não padrão, especifique esses campos em `fields`, como `fields=id,owner_id,name,total_count,success_count,error_count,is_completed`.
-
-Nome
-
-Descrição
-
-`id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O `id` do conjunto atual de solicitações assíncronas.
-
-`owner_id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-A qual objeto pertence esse conjunto de solicitações assíncronas. Para solicitações assíncronas de anúncios, `owner_id` será a identificação da conta.
-
-`name`
-
-tipo: cadeia de caracteres
-
-**Exibido por padrão.**
-
-O nome desse conjunto de solicitações assíncronas.
-
-`is_completed`
-
-tipo: booliano
-
-**Exibido por padrão.**
-
-As solicitações assíncronas desse conjunto foram concluídas.
-
-`total_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O total de solicitações desse conjunto.
-
-`initial_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações ainda não exibidas.
-
-`in_progress_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações em andamento.
-
-`success_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações concluídas com sucesso.
-
-`error_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações concluídas com falha.
-
-`canceled_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações canceladas pelo usuário.
-
-`notification_uri`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-O URI de notificação desse conjunto de solicitações assíncronas.
-
-`notification_mode`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-O modo de recebimento de notificações. Os valores válidos incluem o seguinte:
-
--   `OFF` – sem notificações
-    
--   `ON_COMPLETE` – enviar notificação quando todo o conjunto for concluído
-    
-
-Depois de obter o status geral do conjunto de solicitações assíncronas, verifique os detalhes de cada solicitação:
+For example, get the status of the asynchronous request set:
 
 ```
-v24.0
+curl -G \
+  -d 'fields=name,success_count,error_count,is_completed' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_SET_ID>
 ```
 
-Isso retorna o status e os detalhes de cada solicitação do conjunto de solicitações assíncronas. Para a criação de anúncio assíncrona, faça uma solicitação para cada anúncio. O parâmetro status é usado para filtrar solicitações por status e pode ser uma combinação dos valores a seguir:
+This returns the overall status for the async request set as a JSON object. Not all fields appear by default. If you want your query to include non-default fields, specify them in `fields`, such as `fields=id,owner_id,name,total_count,success_count,error_count,is_completed`.
 
--   `initial` – não processado ainda.
-    
--   `in_progress` – solicitação em processamento.
-    
--   `success` – solicitação concluída com sucesso.
-    
--   `error` – solicitação concluída com falha
-    
--   `canceled` – solicitação cancelada pelo usuário.
-    
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: int | **Shown by default.**<br><br>The `id` of current async request set. |
+| `owner_id`<br><br>type: int | **Shown by default.**<br><br>Which object owns this async request set. For async requests on ads, `owner_id` is the account id. |
+| `name`<br><br>type: string | **Shown by default.**<br><br>Name of this async request set. |
+| `is_completed`<br><br>type: boolean | **Shown by default.**<br><br>Indicates whether all async requests in this set are complete. |
+| `total_count`<br><br>type: int | **Not shown by default.**<br><br>Total requests count of this request set. |
+| `initial_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests not yet served. |
+| `in_progress_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests in progress. |
+| `success_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests finished and successful. |
+| `error_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests finished and failed. |
+| `canceled_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests canceled by user |
+| `notification_uri`<br><br>type: string | **Not shown by default.**<br><br>Notification URI for this async request set. |
+| `notification_mode`<br><br>type: string | **Not shown by default.**<br><br>Way to receive notification. Valid values include:<br><br>- `OFF` – No notifications<br>- `ON_COMPLETE` – Send notification when whole set finished. |
 
-A resposta é uma matriz JSON com campos-padrão. Para incluir campos não padrão, especifique o campo em `fields`, como `fields=id,scope_object_id,status,result,input,async_request_set`.
-
-Nome
-
-Descrição
-
-`id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O ID da solicitação assíncrona.
-
-`scope_object_id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O ID principal do objeto criado pela solicitação. Se você criar um anúncio, esta será a identificação do conjunto desse novo anúncio.
-
-`status`
-
-tipo: cadeia de caracteres
-
-**Exibido por padrão.**
-
-O status dessa solicitação assíncrona. Opções:
-
--   `Initial` – não processado ainda.
-    
--   `In_progress` – solicitação em processamento.
-    
--   `Success` – solicitação concluída com sucesso.
-    
--   `Error` – solicitação concluída com falha
-    
--   `Canceled` – solicitação cancelada pelo usuário
-    
-
-`result`
-
-tipo: matriz
-
-**Não exibido por padrão.**
-
-Se a solicitação for finalizada, ela exibirá o resultado da solicitação.  
-Quando há sucesso, o resultado é igual a uma solicitação não assíncrona. Por exemplo, se você criar um anúncio, o resultado para cada solicitação é a identificação do novo anúncio. Em caso de erro, será matriz do seguinte:
-
--   `error_code` – código de erro retornado
-    
--   `error_message` – mensagem de erro
-    
-
-`input`
-
-tipo: objeto
-
-**Não exibido por padrão.**
-
-A entrada original dessa solicitação assíncrona. Se você criar um anúncio, a entrada será `adgroup_spec`.
-
-`async_request_set`
-
-tipo: objeto
-
-**Não exibido por padrão.**
-
-O conjunto de solicitações assíncronas que contém essa solicitação em particular.
-
-### Obter detalhes da solicitação
-
-Para obter os detalhes de uma solicitação assíncrona, faça a seguinte chamada:
+After you get the overall status of the async request set, get details of each request:
 
 ```
-v24.0
+curl -G \
+  -d 'fields=id,status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_SET_ID>/requests
 ```
 
-Isso retorna um objeto JSON com os campos listados acima.
+This returns status and details of each request inside the async request set. For async ad creation, make one request to create one ad. The status param is used to filter requests by its own status and can be any combination of following values:
 
-### Listar os conjuntos de solicitações de uma conta
+*  `initial` – Not processed yet.
+*  `in_progress` – Request is processing
+*  `success` – Request finished and succeeds.
+*  `error` – Request finished and failed
+*  `canceled` – Request canceled by user
 
-É possível criar diversos conjuntos de solicitações assíncronas de anúncio. Para consultar todos os conjuntos desse tipo de uma conta de anúncios:
+The response is a JSON array with default fields. To include any non-default field, specify it in `fields`, such as `fields=id,scope_object_id,status,result,input,async_request_set`.
 
-```
-v24.0
-```
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: int | **Shown by default.**<br><br>Individual async request ID |
+| `scope_object_id`<br><br>type: int | **Shown by default.**<br><br>Parent id of object this request creates. If you create an ad, this is ad set ID for the new ad. |
+| `status`<br><br>type: string | **Shown by default.**<br><br>Status of this async request. Options:<br><br>- `Initial` – Not processed yet<br>- `In_progress` – Request is processing<br>- `Success` – Request finished and succeeds<br>- `Error` – Request finished and failed<br>- `Canceled` – Request is canceled by user |
+| `result`<br><br>type: array | **Not shown by default.**<br><br>If request is finished, shows result of the request.  <br>On success, the result is the same as a<br>non-async request. For example, if you create an ad, the result for each request is the ID of the new ad.<br>For errors, it will be array of:<br><br>- `error_code` – Error code returned<br>- `error_message` – Error message |
+| `input`<br><br>type: object | **Not shown by default.**<br><br>Original input for this async request. If you create an ad, the input is `adgroup_spec`. |
+| `async_request_set`<br><br>type: object | **Not shown by default.**<br><br>Async request set that contains this individual request. |
 
-Isso retorna uma matriz JSON de objetos do conjunto de solicitações assíncronas. Cada objeto é igual ao especificado na [seção conjunto de solicitações assíncronas](#async_request_set). Filtre os resultados com `is_completed`. Se `is_completed=true`, somente os conjuntos de solicitações assíncronas concluídos serão exibidos.
+### Get request details
 
-### Listar as solicitações de um conjunto de anúncios
-
-Você pode fazer uma chamada assíncrona para criar anúncios em conjuntos diferentes. Para ver o status de cada conjunto de anúncios, obtenha todas as solicitações de criação de anúncio de um conjunto:
-
-```
-v24.0
-```
-
-Isso retorna uma matriz JSON de objetos de solicitação assíncrona. Os campos de status, filtros e solicitações assíncronas são iguais à API `https://graph.facebook.com/&lt;API_VERSION>/&lt;REQUEST_SET_ID>/requests`.
-
-### Atualizar conjuntos de solicitações
-
-É possível alterar `name`, `notification_uri` e `notification_mode` de um conjunto de solicitações assíncronas.
+To get details of a specific async request, make this call:
 
 ```
-v24.0
+curl -G \
+  -d 'fields=id,status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_SET_ID>/requests
 ```
 
-O retorno será `true` se a atualização for bem-sucedida. A alteração de `notification_uri` e `notification_mode` só pode ser feita antes do envio da notificação.
+This returns a JSON object with fields listed above.
 
-### Cancelar solicitação
+### List request sets for an account
 
-É possível cancelar uma solicitação assíncrona, mas isso só pode ser feito se a solicitação ainda não tiver sido processada.
-
-```
-v24.0
-```
-
-O retorno será `true` se o cancelamento for bem-sucedido. Também é possível cancelar solicitações ainda não processadas no conjunto de solicitações assíncronas:
+You can create multiple async ad request sets. To query all async ad request sets for an ad account:
 
 ```
-v24.0
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/asyncadrequestsets
 ```
 
-O retorno será `true` se o cancelamento for bem-sucedido.
+This returns a JSON array of async request set objects. Each object is the same
+as specified in [async request set section](reference/ad-campaign/asyncadrequests.md). You can filter results with `is_completed`. If `is_completed=true`, you see only completed async request set.
 
-### Exemplos de solicitações assíncronas
+### List requests for an ad set
 
-Obter o status de uma solicitação assíncrona específica:
+You can make an async call to create ads in different ad sets. To get the status for each ad set, get all ad creation requests for one ad set:
 
 ```
-v24.0
+curl -G \
+  -d 'fields=id,status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_SET_ID>/asyncadrequests
 ```
 
-Valores de retorno:
+This returns a JSON array of async request objects. The status, fields filter, and async request fields are the same as `https://graph.facebook.com/<API_VERSION>/<REQUEST_SET_ID>/requests` API.
+
+### Update request sets
+
+You can change `name`, `notification_uri` and `notification_mode` for an async request set.
+
+```
+curl \
+  -F 'name=New Name' \
+  -F 'notification_mode=OFF' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_SET_ID>
+```
+
+This returns `true` on successful update. You can only change `notification_uri` and `notification_mode` before the notification is sent.
+
+### Cancel request
+
+You can cancel an async request, but the request can only be cancelled if it is not processed yet.
+
+```
+curl -X DELETE \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_ID>
+```
+
+Returns `true` on successful cancellation. You can also cancel unprocessed requests in the async request set:
+
+```
+curl -X DELETE \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<REQUEST_SET_ID>
+```
+
+Returns `true` on successful cancellation.
+
+### Async examples {#examples}
+
+Getting status of a specific async request:
+
+```
+//pretty=true for command line readable output
+curl -G \
+-d "id=6012384857989" \
+-d "pretty=true" \
+-d "access_token=_____" \
+"https://graph.facebook.com/v25.0/"
+```
+
+Return values:
 
 ```
 {
@@ -290,13 +165,18 @@ Valores de retorno:
 }
 ```
 
-Obter os resultados de solicitações:
+Get results of requests:
 
 ```
-v24.0
+curl -G \
+-d "id=6012384857989" \
+-d "pretty=true" \
+-d "fields=result" \
+-d "access_token=_____" \
+"https://graph.facebook.com/v25.0/requests"
 ```
 
-Retorna:
+Returns:
 
 ```
 {
@@ -323,13 +203,17 @@ Retorna:
 }
 ```
 
-Obter a lista dos conjuntos de solicitações de uma conta de anúncios:
+Get list of request sets for an ad account:
 
 ```
-v24.0
+curl -G \
+-d "is_completed=1" \
+-d "pretty=true" \
+-d "access_token=___" \
+"https://graph.facebook.com/v25.0/act_71597454/asyncadrequestsets"
 ```
 
-Retorna:
+Returns:
 
 ```
 {
@@ -350,13 +234,17 @@ Retorna:
 }
 ```
 
-Obter uma lista das solicitações de uma campanha:
+Getting a list of requests for a campaign:
 
 ```
-v24.0
+curl -G \
+-d "status=SUCCESS,ERROR" \
+-d "pretty=true" \
+-d "access_token=___" \
+"https://graph.facebook.com/v25.0/6008248529789/asyncadrequests"
 ```
 
-Valores de retorno:
+Return values:
 
 ```
 {
@@ -376,23 +264,20 @@ Valores de retorno:
 }
 ```
 
-[](#)
+## Batch requests {#boverview}
+With [batched requests](https://developers.facebook.com/docs/reference/api/batch), combine a number of Graph API calls into the one HTTP request. Marketing API splits this request into its constituent requests. Batched requests reduce the number of HTTP requests you send to the Marketing API. You can also make parallel batch requests using separate processing threads.
 
-## Solicitações em lote
+**Note:** Each [batched request](https://developers.facebook.com/docs/reference/api/batch) can contain a maximum of 50 requests. For [ad](reference/adgroup.md) creation, include 10 or fewer [ads](reference/adgroup.md) per batch.
 
-Com [solicitações em lote](/docs/reference/api/batch/), combine um número de chamadas da Graph API a uma solicitação HTTP. A API de Marketing dividiu essa solicitação em solicitações menores. Isso faz com que as [solicitações em lote](/docs/reference/api/batch/) sejam a maneira mais eficiente de interagir com a API de Marketing. Para incrementar essa eficiência, é possível realizar solicitações em lote paralelas usando tópicos de processamento separados.
+Batch requests for [ads](reference/adgroup.md), [adcreatives](https://developers.facebook.com/docs/reference/ads-api/adcreative), and [ad sets](reference/ad-campaign.md) are similar, so this guide doesn't discuss them separately. For more information, see [Graph API batch requests](https://developers.facebook.com/docs/reference/api/batch) and [ETags](#etags).
 
-Cada [solicitação em lote](/docs/reference/api/batch/) pode conter um máximo de 50 solicitações. Para a criação de [anúncio](/docs/reference/ads-api/adgroup/), é preciso ter 10 ou menos [anúncios](/docs/reference/ads-api/adgroup/) por lote.
+### Create ads {#adgroup}
 
-Solicitações em lote para [anúncios](/docs/reference/ads-api/adgroup/), [criativos de anúncio](/docs/reference/ads-api/adcreative/) e [conjuntos de anúncio](/docs/reference/ads-api/adset/) são semelhantes e por isso não são discutidas separadamente aqui. Para mais informações, consulte [solicitações em lote da Graph API](https://developers.facebook.com/docs/reference/api/batch/) e [ETags](/docs/reference/ads-api/etags-reference/).
-
-### Criar anúncios
-
-É possível fornecer o criativo e outros objetos de anúncio em uma solicitação em lote. Por exemplo: você pode criar três [anúncios](/docs/reference/ads-api/adgroup/) usando um [criativo de anúncio](/docs/reference/ads-api/adcreative/) e três [especificações de direcionamento](/docs/reference/ads-api/targeting-specs/) diferentes. Primeiro, defina o [criativo do anúncio](/docs/reference/ads-api/adcreative/). Depois, consulte-o ao criar cada [anúncio](/docs/reference/ads-api/adgroup/):
+You can provide adcreative and other ad objects in a batched request. For example, you can create three [ads](reference/adgroup.md) using one [adcreative](https://developers.facebook.com/docs/reference/ads-api/adcreative) and three different [targeting specs](audiences/reference/advanced-targeting.md). Define your [Ad Creative](https://developers.facebook.com/docs/reference/ads-api/adcreative) first then reference it when you create each [ad](reference/adgroup.md):
 
 ```
-curl -F 'access_token=______' 
-  -F 'test1=@./test1.jpg'  
+curl -F 'access_token=______'
+  -F 'test1=@./test1.jpg'
   -F 'batch=[
              {
               "method": "POST",
@@ -425,16 +310,16 @@ curl -F 'access_token=______'
             ]' https://graph.facebook.com/
 ```
 
-A resposta inclui códigos individuais de resposta para cada solicitação e a resposta-padrão da Graph API. Para mais detalhes, veja [Como fazer várias solicitações de API](/docs/graph-api/making-multiple-requests).
+The response includes individual response codes for each request and the standard Graph API response. For details, see [Making Multiple API Requests](https://developers.facebook.com/docs/graph-api/making-multiple-requests).
 
-O processo de [solicitação em lote](/docs/reference/api/batch/) usa o [formato de expressão JSONPath](https://l.facebook.com/l.php?u=https%3A%2F%2Fcode.google.com%2Fp%2Fjsonpath%2F&h=AT3Nqdd65abX6ENwys_l0UeHvpzDJPzYJTVqmqEhPi0owWbB03duVuEs7a1cVLh39_Shm4HJ1Md5_ts2hmL6WqIimR0iHKXfv_hNy6Cf3jK46sYiIpD2ULz3C3AHs4Wlg4Q-aG5dlzhN3-PmO5d3HKzX77sU9zOC5-XsTuCWLr0) como referência a solicitações anteriores.
+The [batched request](https://developers.facebook.com/docs/reference/api/batch) process uses the [JSONPath expression format](http://code.google.com/p/jsonpath/) to reference the previous requests.
 
-### Atualizar anúncios
+### Update ads
 
-É possível atualizar anúncios por meio de solicitações em lote. Para atualizar lances em três [anúncios](/docs/reference/ads-api/adgroup/):
+You can update ads with batch requests. To updates bids for three [ads](reference/adgroup.md):
 
 ```
-curl -F 'access_token=____' 
+curl -F 'access_token=____'
   -F 'batch=[
              {
               "method": "POST",
@@ -454,16 +339,16 @@ curl -F 'access_token=____'
             ]' https://graph.facebook.com
 ```
 
-Se incluir `redownload=1` na URL relativa, você obterá os detalhes completos do anúncio, incluindo a identificação. Isso ajuda a identificar quais anúncios foram atualizados.
+If you include `redownload=1` in the relative URL, you get full ad details including the ad ID. This helps identify which ads you updated.
 
-Para atualizar o criativo do anúncio, especifique todo o criativo ou forneça uma nova identificação correspondente. Isso acontece porque os [criativos de anúncios](/docs/reference/ads-api/adcreative/) não podem ser editados depois que forem criados, exceto pelo nome e status de execução.
+To update ad creative, specify the entire creative, or provide a new creative ID. This is because [Ad Creatives](https://developers.facebook.com/docs/reference/ads-api/adcreative) cannot be edited after they have been created except for name and run status.
 
-### Ler anúncios
+### Read ads
 
-Se você tiver uma grande quantidade de [anúncios](/docs/reference/ads-api/adgroup/), divida a solicitação em várias dentro de uma [solicitação em lote](/docs/reference/api/batch/):
+If you have a large number of [ads](reference/adgroup.md), split the request over multiple requests within a [batched request](https://developers.facebook.com/docs/reference/api/batch):
 
 ```
-curl -F 'access_token=____' 
+curl -F 'access_token=____'
   -F 'batch=[
              {
               "method": "GET",
@@ -480,14 +365,14 @@ curl -F 'access_token=____'
             ]' https://graph.facebook.com
 ```
 
-`6003356308839` e `6004164369439` são identificações do [anúncio](/docs/reference/ads-api/adgroup/), ao passo que `6003356307839` e `6004164259439` são identificações do [conjunto de anúncios](/docs/reference/ads-api/adset/).
+`6003356308839` and `6004164369439` are [ad](reference/adgroup.md) ids and `6003356307839` and `6004164259439` are [ad set](reference/ad-campaign.md) ids.
 
-### Insights sobre Anúncios
+### Ad insights {#adinsights}
 
-Se você tiver uma grande quantidade de [Insights sobre Anúncios](/docs/marketing-api/insights/), divida a solicitação em várias dentro de uma [solicitação em lote](/docs/reference/api/batch/):
+If you have a large number of [Ad Insights](insights.md) split the request over multiple requests within a [batched request](https://developers.facebook.com/docs/reference/api/batch):
 
 ```
-curl -F 'access_token=____' 
+curl -F 'access_token=____'
   -F 'batch=[
              {
               "method": "GET",
@@ -504,16 +389,16 @@ curl -F 'access_token=____'
             ]' https://graph.facebook.com
 ```
 
-No exemplo, `6003356308839` e `6004164369439` são identificações do [anúncio](/docs/reference/ads-api/adgroup/), ao passo que `6003356307839` e `6004164259439` são identificações do [conjunto de anúncios](/docs/reference/ads-api/adset/).
+In this example `6003356308839` and `6004164369439` are [ad](reference/adgroup.md) ids and `6003356307839` and `6004164259439` are [ad set](reference/ad-campaign.md) ids.
 
-Em [contas de anúncio](/docs/reference/ads-api/adaccount/) com um grande número de [anúncios](/docs/reference/ads-api/adgroup/), o uso de `act_<account_ID>/adgroupstats` não é recomendado, pois pode causar o encerramento da solicitação.
+For [Ad accounts](reference/ad-account.md) with a large number of [ads](reference/adgroup.md), do not use `act_<account_ID>/adgroupstats` because it causes the request to time out.
 
-### Solicitações em lote para estimativa de alcance
+### Batch requests for reach estimate
 
-É possível solicitar até 50 [estimativas de alcance](/docs/reference/ads-api/reachestimate/) em uma única [solicitação em lote](/docs/reference/api/batch/). No exemplo a seguir, a estimativa de alcance é solicitada para duas [especificações de direcionamento](/docs/reference/ads-api/targeting-specs/) diferentes:
+You can request up to 50 [reach estimates](audiences/reference/basic-targeting.md) in a single [batched request](https://developers.facebook.com/docs/reference/api/batch). The following example shows the reach estimate being requested for 2 different [targeting specs](audiences/reference/advanced-targeting.md):
 
 ```
-curl -F 'access_token=____' 
+curl -F 'access_token=____'
   -F 'batch=[
              {
               "method": "GET",
@@ -526,34 +411,33 @@ curl -F 'access_token=____'
             ]' https://graph.facebook.com
 ```
 
-[](#)
+## Batch API {#batchapioverview}
 
-## API em Lote
+Batch API enables you to batch requests and send them asynchronously. Group several Graph API calls into one HTTP request, and execute them asynchronously without having to block. You can also specify dependencies between related operations.
 
-A API em lote permite fazer solicitações em lote e enviá-las de maneira assíncrona. Agrupe várias chamadas da Graph API em uma única solicitação HTTP e as execute de forma assíncrona sem a necessidade de bloquear. Você pode também especificar dependências entre operações relacionadas.
+Facebook processes each independent operation in parallel processes and your dependent operations sequentially. Each API call can have a maximum of 1000 requests.
 
-O Facebook processa cada operação independente de maneira paralela e as operações dependentes de forma sequencial. Cada chamada de API pode ter até 1.000 solicitações.
+### Make a batch API call
 
-### Fazer uma chamada da API em lote
-
-Para fazer uma chamada da API em Lote:
+To make a Batch API call:
 
 ```
-v24.0
+curl \
+-F "access_token=___" \
+-F "name=asyncbatchreqs" \
+-F "adbatch=<an array of requests>"\
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/async_batch_requests"
 ```
 
-Forneça uma matriz de solicitações `HTTP POST` como matrizes `JSON`. Cada solicitação tem o seguinte:
+Provide an array of `HTTP POST` requests as `JSON` arrays. Each request has:
 
--   `name`
-    
--   `relative_url` - porção da URL após graph.facebook.com
-    
--   `body`
-    
+* `name`
+* `relative_url` - portion of URL after graph.facebook.com
+* `body`
 
-A API retorna um ID que você usa para consultar o progresso das solicitações.
+The API returns an id you use to query the progress of requests.
 
-Por exemplo, crie uma campanha com um conjunto de anúncios no formato JSONPath para incluir as solicitações anteriores:
+For example, create a campaign with an ad set with JSONPath Format to reference the previous requests:
 
 ```
 curl \
@@ -574,245 +458,89 @@ curl \
 https://graph.facebook.com/<API_VERSION>/act_123456/async_batch_requests
 ```
 
-Para obter o status de um conjunto de solicitações:
+To get a request set status:
 
 ```
-v24.0
+curl –G \
+-d "access_token=___" \
+-d "fields=<comma separated list of fields>" \
+"https://graph.facebook.com/v25.0/<REQUEST_SET_ID>"
 ```
 
-Isso retorna o status geral do conjunto de solicitações assíncronas como objetos JSON. Nem todos os campos são retornados por padrão. Para incluí-los, especifique `fields`, por exemplo, `fields=id,owner_id,name,total_count,success_count,error_count,is_completed`.
+This returns overall status for async request sets as JSON objects. Not all fields are returned by default. To include them, specify the `fields`, such as `fields=id,owner_id,name,total_count,success_count,error_count,is_completed`
 
-Nome
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: int | **Shown by default.**<br><br>`id` of current async request set. |
+| `owner_id`<br><br>type: int | **Shown by default.**<br><br>Object that owns this async request set. If you create ads, `owner_id` is the ad account id. |
+| `name`<br><br>type: string | **Shown by default.**<br><br>Name of this async request set |
+| `is_completed`<br><br>type: boolean | **Shown by default.**<br><br>All async requests in set complete |
+| `total_count`<br><br>type: int | **Not shown by default.**<br><br>Total requests count for this request set |
+| `initial_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests not served yet |
+| `in_progress_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests in progress |
+| `success_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests finished and successful |
+| `error_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests finished and failed |
+| `canceled_count`<br><br>type: int | **Not shown by default.**<br><br>Number of requests canceled by user |
+| `notification_uri`<br><br>type: string | **Not shown by default.**<br><br>Notification URI for this async request set. |
+| `notification_mode`<br><br>type: string | **Not shown by default.**<br><br>Ways to receive notification. Valid values:<br><br>- `OFF` – No notifications<br>- `ON_COMPLETE` – Sends a notification when the whole set is complete. |
+| `notification_result`<br><br>type: string | **Not shown by default.**<br><br>Result of sending notification. |
+| `notification_status`<br><br>type: string | **Not shown by default.**<br><br>Notification status: `not_sent`, `sending`, or `sent` |
 
-Descrição
-
-`id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O `id` do conjunto atual de solicitações assíncronas.
-
-`owner_id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O objeto ao qual pertence o conjunto de solicitações assíncronas. Se você criar anúncios, `owner_id` será a identificação da conta de anúncios.
-
-`name`
-
-tipo: cadeia de caracteres
-
-**Exibido por padrão.**
-
-O nome desse conjunto de solicitações assíncronas.
-
-`is_completed`
-
-tipo: booliano
-
-**Exibido por padrão.**
-
-Todas as solicitações assíncronas no conjunto foram concluídas.
-
-`total_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O total de solicitações nesse conjunto de solicitações.
-
-`initial_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações ainda não exibidas.
-
-`in_progress_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações em andamento.
-
-`success_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações concluídas com sucesso.
-
-`error_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações concluídas com falha.
-
-`canceled_count`
-
-tipo: int
-
-**Não exibido por padrão.**
-
-O número de solicitações canceladas pelo usuário.
-
-`notification_uri`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-O URI de notificação desse conjunto de solicitações assíncronas.
-
-`notification_mode`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-Os modos de recebimento de notificações. Valores válidos:
-
--   `OFF` – sem notificações
-    
--   `ON_COMPLETE` – enviar notificação quando todo o conjunto for concluído
-    
-
-`notification_result`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-O resultado do envio da notificação.
-
-`notification_status`
-
-tipo: cadeia de caracteres
-
-**Não exibido por padrão.**
-
-Status da notificação: `not_sent`, `sending` ou `sent`.
-
-Depois de obter o status geral, verifique os detalhes de cada solicitação:
+After you get overall status, you can get details for each request:
 
 ```
-v24.0
+curl –G \
+-d "access_token=___" \
+-d "fields=<comma separated list of fields>" \
+"https://graph.facebook.com/v25.0/<REQUEST_SET_ID>/requests"
 ```
 
-Isso retorna detalhes como uma matriz JSON. Para incluir campos não padrão, especifique o campo em `fields`, como `fields=id,scope_object_id,status,result,input,async_request_set`.
+This returns details as a JSON array. To include non-default fields, specify it in `fields`, such as `fields=id,scope_object_id,status,result,input,async_request_set`.
 
-Nome
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: int | **Shown by default.**<br><br>ID of  individual async request |
+| `scope_object_id`<br><br>type: int | **Shown by default.**<br><br>Parent ID of the object this request creates. If you create ads, this is ad set ID for the new ad. |
+| `status`<br><br>type: string | **Shown by default.**<br><br>Status of this async request:<br><br>- `Initial` – Not processed yet<br>- `In_progress` – Request is processing<br>- `Success` – Request finished and successful<br>- `Error` – Request finished and failed<br>- `Canceled` – Request canceled by user |
+| `result`<br><br>type: array | **Not shown by default.**<br><br>If request finishes, show result.<br>For success, the result is same as<br>non-async API. For example, if you create an ad<br>creation, result is new ad ID.<br>For errors:<br><br>- `error_code` – Error code returned<br>- `error_message` – Error message |
+| `input`<br><br>type: object | **Not shown by default.**<br><br>Original input for this request. If you create an ad, the input is `adgroup_spec`. |
+| `async_request_set`<br><br>type: object | **Not shown by default.**<br><br>Async request set containing this request. |
 
-Descrição
+### List batch API requests for ad account
 
-`id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O ID da solicitação assíncrona.
-
-`scope_object_id`
-
-tipo: int
-
-**Exibido por padrão.**
-
-O ID principal do objeto criado pela solicitação. Se você criar anúncios, esta será a identificação do conjunto desse novo anúncio.
-
-`status`
-
-tipo: cadeia de caracteres
-
-**Exibido por padrão.**
-
-Status dessa solicitação assíncrona:
-
--   `Initial` – não processado ainda.
-    
--   `In_progress` – solicitação em processamento.
-    
--   `Success` – solicitação concluída com sucesso
-    
--   `Error` – solicitação concluída com falha
-    
--   `Canceled` – solicitação cancelada pelo usuário
-    
-
-`result`
-
-tipo: matriz
-
-**Não exibido por padrão.**
-
-Se a solicitação for concluída, o resultado é exibido. Para obter sucesso, o resultado é igual à API não assíncrona. Por exemplo, se você criar um anúncio, o resultado será uma nova identificação do anúncio. Em caso de erro:
-
--   `error_code` – código de erro retornado
-    
--   `error_message` – mensagem de erro
-    
-
-`input`
-
-tipo: objeto
-
-**Não exibido por padrão.**
-
-A entrada original dessa solicitação. Se você criar um anúncio, a entrada será `adgroup_spec`.
-
-`async_request_set`
-
-tipo: objeto
-
-**Não exibido por padrão.**
-
-O conjunto de solicitações assíncronas que contém essa solicitação.
-
-### Listar solicitações da API em lote de uma conta de anúncios
-
-É possível criar diversos conjuntos de solicitações da API em lote. Para consultar todos os conjuntos de solicitações de uma conta de anúncios:
+You can create multiple Batch API request sets. To query all request sets under an
+ad account:
 
 ```
-v24.0
+curl –G \
+-d "access_token=___" \
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/async_requests"
 ```
 
-[](#)
+## ETags {#etags}
 
-## ETags
+Marketing API supports [Etags](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.19). This helps you tell if the data you query has changed since you last checked. How this works:
 
-A API de Marketing é compatível com [Etags](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.w3.org%2FProtocols%2Frfc2616%2Frfc2616-sec14.html%23sec14.19&h=AT1ecn3eihiM28gSWU5pf6AQalwI6RpFJnb0KDciZPozDdTTk8s8NlzLbsL5_0tAUqmg0ru_623kCYuYLIcC1NeKSfub3rQdRsvm9_i6lo5WwOT8uv6gveBIkLqwOEPCc8MPtUtWhDvCIQA999fiThs7EcO7kBjYvApqnN4ajCI). Isso ajuda você a saber se houve alteração nos dados consultados desde a última verificação. Como funciona:
+1. When you make a call, the response header includes an ETag with a value that is the hash of the data returned in the API call. Save this ETag value for use in the next step.
+2. Next time you make the same API call, include the __If-None-Match__ request header with the ETag value you saved.
+3. If the data has not changed, the response status code is `304 – Not Modified` and no data is returned.
+4. If the data has changed since the last query, the data is returned as usual with a new ETag. Save the new ETag value and use it for subsequent calls.
 
-1.  Quando você faz uma chamada, o cabeçalho da resposta inclui uma ETag cujo valor é o hash dos dados retornados na chamada de API. Salve o valor dessa ETag para uso na próxima etapa.
-2.  Na próxima vez que você fizer essa chamada de API, inclua o cabeçalho da solicitação **If-None-Match** com o valor salvo da ETag.
-3.  Se não houver alteração nos dados, o código de status da resposta será `304 – Not Modified` e nenhum dado será retornado.
-4.  Se os dados foram alterados desde a última consulta, eles serão retornados normalmente com uma nova ETag. Salve o novo valor da ETag para uso em chamadas futuras.
+While ETags help reduce data traffic, `If-None-Match GET` still counts against rate limits for your app.
 
-As ETags ajudam a reduzir o tráfego de dados, mas o `If-None-Match GET` ainda deduz o limite de volume para seu aplicativo.
+The ETag is calculated using the entire response from the API call including its formatting. The formatting of the response may be impacted by the user agent string. Therefore, you should keep your user agent consistent between calls made from the same client.
 
-A ETag é calculada usando toda a resposta da chamada de API, incluindo a formatação. O formato da resposta pode ser afetado pela cadeia de caracteres do agente do usuário. Por isso, mantenha o agente do usuário consistente entre chamadas feitas a partir do mesmo cliente.
+### ETags examples {#etag}
 
-### Exemplos de ETags
+To check if the user's adaccounts have changed.
 
-Para verificar se houve alteração nas contas de anúncios do usuário.
-
-**Etapa 1**: determinar a ETag dos dados atuais
+__Step 1__: Determine the ETag for the current data
 
 ```
 curl -i "https://graph.beta.facebook.com/me/adaccounts?access_token=___"
 ```
 
-A resposta será a seguinte:
+The response will be as follows:
 
 ```
 HTTP/1.1 200 OK
@@ -832,15 +560,15 @@ Content-Length: 3273
 {"data":[{"id":"act.......
 ```
 
-No exemplo, a ETag é `"7776cdb01f44354af8bfa4db0c56eebcb1378975"`. Vale lembrar que esse valor inclui aspas (`"`).
+In this example the ETag is `"7776cdb01f44354af8bfa4db0c56eebcb1378975"`, note that the ETag includes the quotes (`"`).
 
-**Etapa 2**: determinar se houve alterações nos dados
+__Step 2__: Determine if there have been any changes to the data
 
 ```
 curl -i -H "If-None-Match: \"7776cdb01f44354af8bfa4db0c56eebcb1378975\"" "https://graph.beta.facebook.com/me/adaccounts?access_token=___"
 ```
 
-Se não houver alteração, a resposta será a seguinte:
+If nothing has changed the response will be as follows:
 
 ```
 HTTP/1.1 304 Not Modified
@@ -857,38 +585,38 @@ Date: Mon, 16 Jan 2012 12:09:17 GMT
 Content-Length: 0
 ```
 
-Observe a resposta `304 Not Modified`. Se houvesse alteração nos dados, uma resposta normal de API teria sido retornada.
+Note the `304 Not Modified` response. If the data had changed a normal API response would be returned.
 
-Um exemplo de lote para verificar se houve alteração nos anúncios do usuário.
+A batch example to check if the user's ads have changed.
 
-**Etapa 1**: determinar a ETag dos dados atuais
+__Step 1__: Determine the ETag for the current data
 
 ```
-curl -i "curl -F 'access_token=___' -F 'batch=[ 
-  {"method":"GET", "relative_url": "?ids=6003356308839,6004164369439" }, 
+curl -i "curl -F 'access_token=___' -F 'batch=[
+  {"method":"GET", "relative_url": "?ids=6003356308839,6004164369439" },
   {"method":"GET", "relative_url": "act_12345678/ads?campaign_ids=[6003356307839, 6004164259439]"}]'
  https://graph.facebook.com"
 ```
 
-A resposta terá valores de ETag como no exemplo a seguir:
+The response will contain ETag values as follows:
 
 ```
-...{"name":"ETag","value":"\"21d371640127490b2ed0387e8af3f0f8c9eff012\""}...      
+...{"name":"ETag","value":"\"21d371640127490b2ed0387e8af3f0f8c9eff012\""}...
 ...{"name":"ETag","value":"\"410e53bb257f116e8716e4ebcc76df1c567b87f4\""}...
 ```
 
-Neste exemplo, as ETags são `"21d371640127490b2ed0387e8af3f0f8c9eff012"` e `"410e53bb257f116e8716e4ebcc76df1c567b87f4"`. Vale lembrar que esse valor inclui aspas (`"`).
+In this example the ETags are `"21d371640127490b2ed0387e8af3f0f8c9eff012"` and `"410e53bb257f116e8716e4ebcc76df1c567b87f4"` note that the ETag includes the quotes (`"`).
 
-**Etapa 2**: determinar se houve alterações nos dados
+__Step 2__: Determine if there have been any changes to the data:
 
 ```
 curl -F 'access_token=___' -F 'batch=[
   {"method":"GET", "headers":["If-None-Match: \"21d371640127490b2ed0387e8af3f0f8c9eff012\""], "relative_url": "?ids=6003356308839,6004164369439" },
-  {"method":"GET",  "headers":["If-None-Match: \"410e53bb257f116e8716e4ebcc76df1c567b87f4\""], "relative_url": "act_12345678/ads?campaign_ids=[6003356307839, 6004164259439]"}]' 
+  {"method":"GET",  "headers":["If-None-Match: \"410e53bb257f116e8716e4ebcc76df1c567b87f4\""], "relative_url": "act_12345678/ads?campaign_ids=[6003356307839, 6004164259439]"}]'
 https://graph.facebook.com
 ```
 
-Se não houver alteração, a resposta será a seguinte:
+If nothing has changed the response is:
 
 ```
 [{
@@ -907,6 +635,4 @@ Se não houver alteração, a resposta será a seguinte:
 }]
 ```
 
-Observe a resposta `304 Not Modified`. Se houver alteração nos dados, retornaremos uma resposta normal de API.
-
-[](#)
+Note the `304 Not Modified` response. If the data changed, Marketing API returns a normal API response.

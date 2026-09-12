@@ -1,53 +1,51 @@
 ---
-title: "Multiplicadores de lances - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding-and-optimization/bid-multiplier"
-scraped_at: "2026-02-01T13:55:54.464Z"
+title: "Bid Multipliers"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/bid-multiplier"
+scraped_at: "2026-09-12T17:42:28.318Z"
 ---
 
-# Multiplicadores de lances
+# Bid Multipliers
 
-Os multiplicadores de lances serão descontinuados em breve. Agora você pode substituir alguns dos seus multiplicadores de lances existentes por **regras de valor** na API de Marketing para lances aprimorados, adaptados às necessidades da sua empresa. [Sobre as regras de valor](https://www.facebook.com/business/help/535014515741813)
 
-Os multiplicadores de lances permitem que você implemente uma estratégia de lances que leva em conta o público em um único conjunto de anúncios, atribuindo diferentes pesos a diferentes segmentos de público no seu [**conjunto de parâmetros de multiplicador de lances**](#bid_multiplier_parameter_set). Para dar lances de forma diferente para segmentos de público diferentes **sem multiplicadores de lances**, você normalmente criaria vários conjuntos de anúncios, com cada conjunto direcionado a um segmento de público específico. Usando multiplicadores de lances, é possível criar um único conjunto de anúncios com direcionamento amplo e, em seguida, anexar um **conjunto de parâmetros de multiplicador de lances** para especificar os ajustes de lance para cada segmento de público. Os multiplicadores de lances podem reduzir em grande escala o número de conjuntos de anúncios e segmentos de direcionamento necessários para executar sua estratégia de lances.
 
-Os anunciantes que veiculam anúncios de crédito, emprego ou moradia que são sediados nos Estados Unidos ou direcionam anúncios para o país têm restrições diferentes e um subconjunto de categorias de público com o objetivo de ajustar os lances. Não é possível ajustar lances em campanhas de anúncios de crédito, emprego ou moradia nas categorias de público [`age`](#age), [`gender`](#gender), [`locale`](#locale), [`home_location`](#home_location), [`user_bucket`](#user_bucket) e [`custom_audience`](#custom_audience) de público semelhante (um público personalizado com origem em um público semelhante). Consulte [**Categoria de anúncio especial**](/docs/marketing-api/special-ad-category).
+**Warning:** Bid multipliers are going away soon. You can now replace some of your existing bid multipliers with **value rules** in the Marketing API. [About value rules](https://www.facebook.com/business/help/535014515741813)
 
-Desde 30 de janeiro de 2023, anúncios que usam um multiplicador de lances com categorias de dados de terceiros, como `booking_window`, `custom_audience` (incluindo públicos personalizados semelhantes), `length_of_stay`, `travel_start_date`, `travel_start_day_of_week`, `user_recency` e `user_bucket`, não serão mais veiculados aos usuários que recusaram o recurso.
+Bid multipliers allow you to employ an audience-aware bidding strategy within a single ad set, by assigning different weights to different audience segments within your [**bid multiplier parameter set**](#bid_multiplier_parameter_set). To bid differently for different audience segments **without bid multipliers**, you would typically create multiple ad sets, with each ad set targeting one specific audience segment. Using bid multipliers, you can create a single ad set with broad targeting, then attach a **bid multiplier parameter set** to specify bid adjustments for each audience segment. Bid multipliers can greatly reduce the number of ad sets and targeting segments needed to execute your bidding strategy.
 
-## Multiplicadores de lances e regras de valor
+**Note:** Advertisers running housing, employment, and credit ads, who are based in the United States or are running ads targeted to the United States have different sets of restrictions and a subset of audience categories are available for adjusting bids. Housing, employment, and credit campaigns are restricted from adjusting bids for audience categories of [`age`](#age), [`gender`](#gender), [`locale`](#locale), [`home_location`](#home_location), [`user_bucket`](#user_bucket), and lookalike [`custom_audience`](#custom_audience) (a custom audience derived from a lookalike audience).  See [**Special Ad Category**](audiences/special-ad-category.md).
 
-A API de multiplicadores de lances será descontinuada em 2027. Para se preparar para essa mudança, agora você pode substituir alguns casos de uso de multiplicadores de lances pelas [**regras de valor**](https://www.facebook.com/business/help/535014515741813) seguindo as orientações da próxima seção, [Substituição de multiplicadores de lances por regras de valor](#value_rules).
+**Warning:** Beginning January 30, 2023, ads that use a bid multiplier with third-party data categories (`booking_window`, `custom_audience` (including lookalike custom audiences), `length_of_stay`, `travel_start_date`, `travel_start_day_of_week`, `user_recency`, `user_bucket`) will no longer be delivered to users who have opted out.
 
-Nem todos os conjuntos de anúncios que usam multiplicadores de lances podem ser migrados para regras de valor no momento. Consulte a seção [Limitações das regras de valor](#value_rules_limits) para ver a lista completa de casos de uso de multiplicadores de lances que não são compatíveis com as regras de valor no momento e para obter orientações sobre como lidar com esses casos de uso.
+## Bid multipliers and value rules {#bid_multipliers_value_rules}
 
-As **regras de valor** permitem que você ajuste os lances para determinados públicos, posicionamentos e locais de conversão. O sistema da Meta otimizará para resultados com base nas regras que você aplicar no nível do conjunto de anúncios. Em comparação com os multiplicadores de lances, as regras de valor oferecem ajustes de lance aprimorados e mais flexibilidade, além de facilitar a criação e o gerenciamento.
+The bid multipliers API is going away in 2027. To prepare for this change, you can now replace some bid multiplier use cases with [**value rules**](https://www.facebook.com/business/help/535014515741813) by following the guidance in the next section, [Replace Bid Multipliers with Value Rules](#value_rules).
 
-Assim como os multiplicadores de lances, as regras de valor podem ser gerenciadas usando a API de Marketing da Meta. A [documentação da API de regras de valor](/docs/marketing-api/bidding/value-rules) contém instruções sobre como usar a API. Além disso, as regras de valor podem ser gerenciadas no [**Gerenciador de Anúncios**](https://adsmanager.facebook.com/) usando uma interface simples. Para usuários do **Gerenciador de Anúncios**, as regras de valor também oferecem recursos de relatórios aprimorados, com detalhamentos de desempenho baseados nas regras aplicadas.
+**Warning:** Not all ad sets using bid multipliers can be migrated to value rules at the moment. Refer to the [Value Rules Limitations](#value_rules_limits) section for the full list of bid multipliers use cases not currently supported by value rules, and for guidance on how to handle these use cases.
 
-[](#)
+**Value rules** allow you to adjust bidding for certain audiences, placements, and conversion locations. Meta's system will optimize for outcomes based on the rules you apply on the ad set level. Compared to bid multipliers, value rules offer enhanced bid adjustments, more flexibility and easier creation and management.
 
-## Substituição de multiplicadores de lances por regras de valor
+Similar to bid multipliers, value rules can be managed using Meta's Marketing API. The [value rules API documentation](bidding/value-rules.md) contains instructions for using this API. In addition, value rules can be managed in [**Ads Manager**](https://adsmanager.facebook.com) using a simple interface. For users of **Ads Manager**, value rules also offer enhanced reporting capabilities, with performance breakdowns based on rules applied.
 
-As **regras de valor** oferecem suporte a muitas das capacidades de segmentação de público e ajuste de lance fornecidas por multiplicadores de lance. Ao seguir as orientações abaixo, muitos conjuntos de anúncios que usam multiplicadores de lances podem ser migrados facilmente para as regras de valor. As seções a seguir também destacam áreas em que as regras de valor funcionam de maneira diferente dos multiplicadores de lances e oferecem conselhos sobre como fazer a tradução entre os dois produtos.
+## Replace bid multipliers with value rules {#value_rules}
 
-Esta seção considera que você já tem alguma familiaridade com os conceitos e o uso de multiplicadores de lances. Consulte a seção [**Como usar multiplicadores de lances**](#howto) para saber mais sobre isso.
+**Value rules** support many of the audience segmentation and bid adjustment capabilities offered by bid multipliers. By following the guidance below, many ad sets currently using bid multipliers can be migrated to value rules without interrupting ads delivery. The following sections also highlight areas where value rules work differently from bid multipliers, and offers advice on how to translate between the two products.
 
-### Como criar conjuntos de regras de valor
+This section assumes some familiarity with bid multipliers concepts and usage. See the [**How to Use Bid Multipliers**](#howto) section for more details about using bid multipliers.
 
-Esta seção demonstra como criar regras de valor do zero. Se você tiver interesse em migrar diretamente seus conjuntos de anúncios existentes que usam multiplicadores de lances para regras de valor, pule para a seção [API de tradução](#value_rules_translate) para ver instruções sobre como usar nossas APIs de migração automatizada.
+### Create value rule sets {#value_rules_create}
 
-Diferentemente dos multiplicadores de lances, que exigem que cada conjunto de anúncios seja configurado com sua própria configuração de [**conjunto de parâmetros de multiplicador de lances**](#bid_multiplier_parameter_set), as **regras de valor** permitem criar **conjuntos de regras de valor** na sua conta de anúncios. Depois de criado, cada **conjunto de regras de valor** pode ser anexado a qualquer número de conjuntos de anúncios.
+This section demonstrates how to create value rules from scratch. If you are interested in directly migrating your existing ad sets using bid multipliers to value rules, you can skip to the [translation API](#value_rules_translate) section for instructions on how to use our automated migration APIs.
 
-A primeira etapa para usar regras de valor é criar um **conjunto de regras de valor**. Isso pode ser feito usando o Gerenciador de Anúncios ou a API de Marketing.
+Unlike bid multipliers, which require each ad set to be configured with its own [**bid multiplier parameter set**](#bid_multiplier_parameter_set), **value rules** allow you to create **value rule sets** in your ad account. Once created, each **value rule set** can be attached to any number of ad sets.
 
--   Para criar conjuntos de regras de valor usando o Gerenciador de Anúncios, acesse a [página de configurações de publicidade das regras de valor](https://adsmanager.facebook.com/adsmanager/manage/advertising_settings/value_adjustment_rule)
-    
--   Para criar conjuntos de regras de valor usando a API de Marketing, consulte a [documentação da API de regras de valor](/docs/marketing-api/bidding/value-rules)
-    
+The first step to using value rules is creating a **value rule set**. This can be done using either Ads Manager or through the Marketing API.
 
-O seguinte exemplo de chamada de API, retirado da [documentação da API de regras de valor](/docs/marketing-api/bidding/value-rules#create-a-value-rule-set), mostra como criar um **conjunto de regras de valor** usando a API de Marketing.
+* To create value rule sets using Ads Manager, visit the [value rules advertising settings page](https://adsmanager.facebook.com/adsmanager/manage/advertising_settings/value_adjustment_rule)
+* To create value rule sets using the Marketing API, refer to the [value rules API documentation](bidding/value-rules.md)
 
-```
+The following example API call, taken from the [value rules API documentation](bidding/value-rules.md#create-a-value-rule-set), shows how to create a **value rule set** using the Marketing API.
+
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/value_rule_set \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -103,15 +101,15 @@ curl -X POST \
   }'
 ```
 
-A resposta a essa chamada de API incluirá a **identificação do conjunto de regras de valor**. Salve essa identificação, pois ela será necessária para a próxima etapa.
+The response to this API call will include a **value rule set ID**. Save this ID as it will be needed for the next step.
 
-### Como atribuir regras de valor a conjuntos de anúncios
+### Attach value rules to ad sets {#value_rules_attach}
 
-Depois que um **conjunto de regras de valor** é criado, ele deve ser anexado a um conjunto de anúncios para ajustar os lances para esse conjunto de anúncios. Para vincular um conjunto de regras de valor a um conjunto de anúncios, use o Gerenciador de Anúncios para editar o conjunto de anúncios. No editor de conjuntos de anúncios, a configuração de regras de valor está localizada na seção **Conversão**. Marque a caixa "Aplicar um conjunto de regras" e selecione o conjunto de regras no menu suspenso abaixo.
+After a **value rule set** has been created, it must be attached to an ad set in order to adjust bids for that ad set. To attach a value rule set to an ad set, use Ads Manager to edit the ad set. Within the ad set editor, the value rules setting is located in the **Conversion** section. Check the "Apply a rule set" box, then select the rule set from the dropdown below.
 
-Como alternativa, as regras de valor podem ser anexadas a conjuntos de anúncios usando a API de Marketing.
+Alternatively, value rules can be attached to ad sets using the Marketing API.
 
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID> \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -122,15 +120,15 @@ curl -X POST \
   }'
 ```
 
-O `VALUE_RULE_SET_ID` é a identificação retornada pela chamada de API para criar o conjunto de regras de valor.
+The `VALUE_RULE_SET_ID` is the ID returned by the API call to create the value rule set.
 
-Um conjunto de anúncios pode usar multiplicadores de lances ou regras de valor, mas não ambos. Se a chamada de API acima for invocada para um conjunto de anúncios que já usa multiplicadores de lances, será retornado um erro. A próxima seção mostra como um conjunto de anúncios que usa multiplicadores de lances pode ser migrado para regras de valor sem interrupção da veiculação de anúncios.
+Note that a given ad set can use either bid multipliers or value rules, but not both. If the above API call is invoked for an ad set that already uses bid multipliers, an error will be returned. The next section shows how an ad set using bid multipliers can be migrated to value rules without interruption of ads delivery.
 
-### Como migrar conjuntos de anúncios de multiplicadores de lances para regras de valor
+### Migrate ad sets from bid multipliers to value rules {#value_rules_migrate}
 
-Um conjunto de anúncios não pode usar multiplicadores de lances e regras de valor ao mesmo tempo. Para migrar um conjunto de anúncios de multiplicadores de lances para regras de valor, o **conjunto de parâmetros de multiplicadores de lances** precisará ser excluído no momento da vinculação das regras de valor ao conjunto de anúncios. A chamada de API a seguir mostra como modificar um conjunto de anúncios, anexando simultaneamente um **conjunto de regras de valor** enquanto exclui seu **conjunto de parâmetros de multiplicador de lance**.
+An ad set cannot use bid multipliers and value rules simultaneously. To migrate an ad set from bid multipliers to value rules, delete the **bid multiplier parameter set** when attaching value rules to the ad set. The following API call shows how to modify an ad set, simultaneously attaching a **value rule set** while deleting its **bid multiplier parameter set**.
 
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID> \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -142,13 +140,13 @@ curl -X POST \
   }'
 ```
 
-Observe o objeto vazio `{}` passado como valor para o campo `bid_adjustments`. Esse argumento faz com que o **conjunto de parâmetros de multiplicador de lances** seja excluído. Esse método de exclusão de multiplicadores de lances só é compatível ao anexar regras de valor. A menos que esteja anexando regras de valor, não é possível excluir multiplicadores de lances.
+Note the empty object `{}` passed in as the value for the `bid_adjustments` field. This argument causes the **bid multiplier parameter set** to be deleted. Note that this method of deleting bid multipliers is only supported when attaching value rules. Unless attaching value rules, deleting bid multipliers is not supported.
 
-Depois que um conjunto de anúncios tiver sido migrado para as regras de valor, a exclusão do **conjunto de parâmetros de multiplicador de lances** não poderá ser revertida. Portanto, pode ser prudente primeiro [recuperar o parâmetro de multiplicador de lances](#read) no conjunto de anúncios antes de migrá-lo para as regras de valor. Salve esse conjunto de parâmetros de multiplicador de lances **recuperado** nos seus sistemas para migrar o conjunto de anúncios de volta para os multiplicadores de lances, se necessário.
+Once an ad set has been migrated to value rules, the deletion of its **bid multipliers parameter set** cannot be reversed. Thus, it may be prudent to first [retrieve the bid multiplier parameter set](#read) on the ad set prior to migrating it to value rules. Saving this retrieved **bid multiplier parameter set** on your systems will allow you to migrate the ad set back to bid multipliers if needed.
 
-Para migrar um conjunto de anúncios usando regras de valor de volta para multiplicadores de lances, primeiro remova o **conjunto de regras de valor** do conjunto de anúncios (o conjunto de regras de valor permanece na sua conta de anúncios e não é excluído). Isso pode ser feito usando o Gerenciador de Anúncios ou por meio da chamada de API a seguir.
+To migrate an ad set using value rules back to bid multipliers, first detach the **value rule set** from the ad set (the value rule set remains in your ad account and is not deleted). This can be done using either Ads Manager, or through the following API call.
 
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID> \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -158,121 +156,80 @@ curl -X POST \
   }'
 ```
 
-Em seguida, use a [API de criação/atualização de multiplicadores de lances](#update) para aplicar novamente o **conjunto de parâmetros de multiplicador de lances** ao conjunto de anúncios.
+Next, use the [bid multipliers create/update API](#update) to re-apply the **bid multiplier parameter set** to the ad set.
 
-### Conceitos das regras de valor
+### Value rules concepts {#value_rules_concepts}
 
-[A documentação da API de regras de valor](https://developers.facebook.com/docs/marketing-api/bidding/value-rules#create-a-value-rule-set) contém detalhes completos sobre a estrutura e a semântica de avaliação dos **conjuntos de regras de valor**. Esta seção serve como uma breve introdução aos conjuntos de regras de valor para usuários de multiplicadores de lances.
+[Value rules API documentation](bidding/value-rules.md#create-a-value-rule-set) contains full details on the structure and evaluation semantics of **value rule sets**. This section serves as a short introduction to value rule sets for users of bid multipliers.
 
--   Um **conjunto de regras de valor** é uma coleção de segmentos de público e ajustes de lance associados, semelhante a um **conjunto de parâmetros de multiplicador de lances**. Diferentemente dos conjuntos de parâmetros de multiplicador de lances, que devem ser criados para cada conjunto de anúncios, um conjunto de regras de valor é salvo na sua conta de anúncios e pode ser anexado a vários conjuntos de anúncios. Cada conta de anúncios pode ter até 20 conjuntos de regras de valor.
-    
--   Um **conjunto de regras de valor** contém de 1 a 10 regras. Cada **regra** contém um conjunto de **critérios**, especificando o segmento de público da regra, bem como um valor de **ajuste de lance** para o segmento de público.
-    
--   Os multiplicadores de lances permitem um agrupamento complexo de categorias de público de modo a delimitar o segmento de público para cada ajuste de peso. Os **conjuntos de regras de valor** usam uma estrutura mais simples, sem agrupamentos. Todos os ajustes de lance são especificados em até 10 **regras** do conjunto de regras de valor. Para oferecer suporte à segmentação avançada de público, as **regras** permitem vários **critérios** por regra.
-    
--   As **regras** em um conjunto de regras de valor são listadas em ordem de prioridade. As regras que aparecem primeiro na lista têm maior prioridade do que as que vêm depois. Se um usuário corresponder aos critérios de mais de uma regra, o ajuste de lance aplicado para esse usuário virá da regra correspondente mais antiga.
-    
--   Cada **regra** em um conjunto de regras de valor contém de 1 a 4 **critérios**. Os critérios das regras de valor se enquadram em vários tipos, de modo semelhante às categorias de público dos multiplicadores de lances. Nem todas as categorias de público de multiplicadores de lances são compatíveis com as regras de valor. Consulte a tabela abaixo para ver uma lista de **tipos de critérios** de regras de valor e as categorias de público do multiplicador de lances correspondentes.
-    
--   Dois **critérios** dentro da mesma regra não podem ter o mesmo **tipo de critério**.
-    
--   Cada **critério** de regras de valor contém um ou mais **valores de critérios**. Os possíveis **valores de critérios** dependem do **tipo de critério**. Por exemplo, um critério do tipo `AGE` aceita valores de critérios como `18-24` e `65+`. É possível adicionar vários valores de critérios a um critério. Os critérios serão correspondentes se o usuário corresponder a qualquer um dos valores de critérios.
-    
--   Ao contrário dos multiplicadores de lances, as regras de valor não permitem personalizar o peso padrão. O ajuste de lance padrão dos conjuntos de regras de valor é sempre **1.0**. Em vez disso, as regras de valor oferecem suporte para aumentar e diminuir o lance. As regras de valor oferecem suporte para diminuir o lance em **até 90%** e aumentar em **até 1000%**.
-    
--   É necessário um nome ao criar um **conjunto de regras de valor**. Os nomes também são necessários para cada **regra** no conjunto de regras de valor. Isso permite identificar facilmente os conjuntos de regras de valor ao anexá-los a conjuntos de anúncios, além da segmentação por regras em áreas de relatórios.
-    
+* A **value rule set** is a collection of audience segments and associated bid adjustments, similar to a **bid multiplier parameter set**. Unlike bid multiplier parameter sets, which must be created for each ad set, a value rule set is saved to your ad account, and can be attached to multiple ad sets. Each ad account can have up to 20 value rule sets.
+* A **value rule set** contains 1 to 10 rules. Each **rule** contains a set of **criteria**, specifying the audience segment for the rule, as well as a **bid adjustment** value for the audience segment.
+* Bid multipliers allow for complex nesting of audience categories in order to narrow down the audience segment for each weight adjustment. **Value rule sets** use a simpler structure without any nesting. All bid adjustments are specified within the (up to) 10 **rules** of the value rule set. To support advanced audience segmentation, value **rules** support multiple **criteria** per rule.
+* **Rules** in a value rule set are listed in order of priority. Rules earlier in the list have higher priority than rules later in the list. If a user matches the criteria for more than 1 rule, the applied bid adjustment for that user will come from the earliest matching rule.
+* Each **rule** in a value rule set contains 1 to 4 **criteria**. Value rule criteria fall into several types, similar to bid multiplier audience categories. Not all bid multiplier audience categories are supported in value rules. Refer to the table below for a list of value rule **criteria types** and their corresponding bid multiplier audience categories.
+* Two **criteria** within the same rule must not have the same **criteria type**.
+* Each value rule **criteria** contains 1 or more **criteria values**. The possible **criteria values** depend on the **criteria type**. For example, a criteria of type `AGE` supports criteria values such as `18-24` and `65+`. Multiple criteria values can be added to a criteria. The criteria matches if the user matches any of its criteria values.
+* Unlike bid multipliers, value rules do not support customizing the default weight. The default bid adjustment of value rule sets is always **1.0**. Instead, value rules support both increasing and decreasing the bid. Value rules support decreasing the bid by **up to 90%**, and increasing the bid by **up to 1000%**.
+* A name is required when creating a **value rule set**. Names are also required for each **rule** in the value rule set. This allows for the easy identification of value rule sets when attaching them to ad sets, and segmentation by rules within reporting surfaces.
 
-**Tipos de critérios de regras de valor**
+**Value rule criteria types**
+| Value rule criteria type | Bid multiplier audience category |
+| --- | --- |
+| `AGE` | [`age`](#age) |
+| `DEVICE_PLATFORM` | [`device_platform`](#device_platform) |
+| `GENDER` | [`gender`](#gender) |
+| `LOCATION` | [`home_location`](#home_location) |
+| `OMNI_CHANNEL` | Not available in bid multipliers |
+| `PLACEMENT` | [`position_type`](#position_type), [`publisher_platform`](#publisher_platform) |
+| `OS_TYPE` | [`user_os`](#user_os) |
 
-Tipo de critério de regra de valor
+Note that both `publisher_platform` and `position_type` audience categories from bid multipliers map to the `PLACEMENT` criteria type in value rules. Refer to the [publisher_platform](#publisher_platform) and [position_type](#position_type) sections for details on how to translate these audience categories to value rules.
 
-Categoria de público de multiplicadores de lances
+In addition to the criteria types corresponding to bid multiplier audience categories, value rules support a new criteria type, `OMNI_CHANNEL`, which can be used to specify the conversion location of the ad. Example **criteria values** for the `OMNI_CHANNEL` criteria type include `WEBSITE` and `APP`.
 
-`AGE`
+### Value rules limitations {#value_rules_limits}
 
-[`age`](#age)
+* Value rules support the following criteria types: age, device platform, gender, location, omni-channel, placement, and OS type. Bid multiplier audience categories which do not map to one of the aforementioned criteria types are not supported by value rules.
+* Each ad account may have a maximum of 20 rule sets. Each rule set may have a maximum of 10 rules. Each rule may have a maximum of 4 criteria.
+* Currently, only ad sets using the `LOWEST_COST_WITHOUT_CAP` (also known as auto-bid) and `COST_CAP` (also known as Cost per result goal) bid strategy are supported by value rules. Other manual bidding strategies such as ROAS goal, or bid cap are not supported by value rules.
+* Housing, employment, and credit campaigns are restricted from using value rule criteria types `AGE` and `GENDER`, as well as certain location types for criteria type `LOCATION`. See [**Special Ad Category**](audiences/special-ad-category.md).
+* If you have campaigns using campaign budget optimization (CBO), using value rules with ad sets in these CBO campaigns requires special consideration (see below).
 
-`DEVICE_PLATFORM`
+If you have an ad set that cannot be migrated to value rules due to one of the above limitations, please find specific guidance for each scenario below.
 
-[`device_platform`](#device_platform)
+#### Using value rules with campaign budget optimization
 
-`GENDER`
+For campaigns using campaign budget optimization (CBO), we recommend that you attach the same value rule set to all ad sets in the campaign. Using different value rule sets for ad sets in a CBO campaign, or enabling value rules for only some ad sets in a CBO campaign, may lead to unexpected delivery outcomes.
 
-[`gender`](#gender)
+When migrating an ad set in a CBO campaign from bid multipliers to value rules, care must be taken to ensure the migration process does not disrupt CBO delivery. For this reason, if the bid multiplier parameter set for a CBO ad set has a default weight (the weight that is applied when none of the audience segments match) not equal to 1.0, the migration request will be rejected. A bid multiplier parameter set with a default weight equal to 1.0 can be migrated to value rules. If a default weight is not explicitly specified in the bid multiplier parameter set, the implicit default weight is 1.0, which means that the bid multiplier parameter set can be migrated to value rules.
 
-`LOCATION`
+#### Custom audience bid multipliers
 
-[`home_location`](#home_location)
+In early 2026, value rules will support a new criteria type called Audience Labels. Some bidding strategies currently based on custom audiences will be supported by Audience Labels. This value rules feature is currently in closed beta, and will become generally available shortly.
 
-`OMNI_CHANNEL`
+#### Bid multiplier usage with maximize value of conversions performance goal
 
-Não está disponível em multiplicadores de lances
+Value rules will soon support ad sets with the maximize value of conversions performance goal (known as `RETURN_ON_AD_SPEND` in the API). Please wait for our announcement of this feature before migrating ad sets using value optimization from bid multipliers to value rules.
 
-`PLACEMENT`
+#### Bid multiplier usage with bid cap bidding strategy
 
-[`position_type`](#position_type), [`publisher_platform`](#publisher_platform)
+We do not plan to support bid cap bidding strategy with value rules. Please consider migrating your bid cap ad sets to cost per result goal. Once migrated to cost per result goal, the ad set can be migrated to value rules once cost per result goal bidding becomes available in value rules some time in 2026.
 
-`OS_TYPE`
+#### Bid multiplier with unsupported audience category
 
-[`user_os`](#user_os)
+Other than Audience Labels, which will serve some of the same functions as the Custom Audience category in bid multipliers, we do not plan to add any more criteria types to value rules. If your bid multiplier parameter set make use of one of the unsupported audience categories, such as user bucket or locale, value rules will not be able to express the same audience segmentation. Please consider whether your bidding strategy can be simplified such that audience segmentation based on unsupported audience categories can be eliminated. If this is possible, then value rules can be used to implement your simplified bidding strategy.
 
-As categorias de público `position_type` e `publisher_platform` dos multiplicadores de lances correspondem ao tipo de critério `PLACEMENT` nas regras de valor. Consulte as seções [publisher\_platform](#publisher_platform) e [position\_type](#position_type) para saber como traduzir essas categorias de público em regras de valor.
+### Translate bid multipliers to value rules {#value_rules_translate}
 
-Além dos tipos de critérios correspondentes a categorias de público de multiplicadores de lances, as regras de valor oferecem suporte a um novo tipo de critério, `OMNI_CHANNEL`, que pode ser usado para especificar a localização da conversão do anúncio. Os exemplos de **valores de critérios** para o tipo de critério `OMNI_CHANNEL` incluem `WEBSITE` e `APP`.
+To help you migrate from bid multipliers to value rules, we have created a translation API that automatically produces a value rule set containing segmentation and adjustments equivalent to your existing bid multiplier parameter set. Instructions for using the translation API can be found below. We are gradually rolling out the translation API to advertisers using bid multipliers over the coming days. If the below instructions do not work for you, please wait a few days for our rollout to complete.
 
-### Limitações das regras de valor
+Due to [value rules limitations](#value_rules_limits), not all bid multiplier parameter sets can be automatically translated to value rule sets. If the translation API cannot provide an automatic translation for your use case, you may still be able to create a value rule set that covers a portion of the functionality of your bid multiplier parameter set. Refer to the [manual translation](#value_rules_translate_manual) section below for instructions on performing the translation process yourself.
 
--   As regras de valor são compatíveis com os seguintes tipos de critérios: idade, plataforma do dispositivo, gênero, localização, omnichannel, posicionamento e tipo de SO. As categorias de público do multiplicador de lances que não correspondem a um dos tipos de critérios mencionados não são compatíveis com as regras de valor.
-    
--   Cada conta de anúncios pode ter no máximo 20 conjuntos de regras. Cada conjunto de regras pode ter no máximo 10 regras. Cada regra pode ter no máximo 4 critérios.
-    
--   No momento, apenas os conjuntos de anúncios que usam a estratégia de lances `LOWEST_COST_WITHOUT_CAP` (também conhecida como lances automáticos) são compatíveis com as regras de valor. As estratégias de lance manual, como a meta de custo por resultado, a meta de ROAS ou o limite de lance, não são compatíveis com as regras de valor.
-    
--   Os conjuntos de anúncios que usam a meta de desempenho `RETURN_ON_AD_SPEND` (também conhecida como a meta de desempenho Maximizar o valor das conversões) não são compatíveis com as regras de valor.
-    
--   Em campanhas de moradia, emprego e crédito, não é permitido o uso dos tipos de critérios de regras de valor `AGE` e `GENDER`, bem como de determinados tipos de localização para o tipo de critério `LOCATION`. Consulte [**Categoria de anúncio especial**](/docs/marketing-api/special-ad-category).
-    
--   Os conjuntos de anúncios em campanhas que usam a otimização do orçamento da campanha (CBO) não devem migrar de multiplicadores de lances para regras de valor. O suporte aprimorado para campanhas de CBO está chegando em breve para as regras de valor.
-    
+#### Translation API
 
-Se você tiver um conjunto de anúncios que não possa ser migrado para regras de valor devido a uma das limitações acima, consulte orientações específicas para cada cenário abaixo.
+To translate the bid multiplier parameter set in an existing ad set to a value rule set, make the following API request:
 
-#### Uso do multiplicador de lances com a otimização do orçamento da campanha
-
-Em 2026, implementaremos suporte aprimorado para o uso de regras de valor com orçamentos de campanha. Aguarde um anúncio sobre esse recurso antes de migrar conjuntos de anúncios com orçamento de campanha de multiplicadores de lances para regras de valor.
-
-#### Multiplicadores de lances de público personalizado
-
-No início de 2026, as regras de valor oferecerão suporte a um novo tipo de critério chamado rótulos de público. Algumas estratégias de lances atualmente baseadas em públicos personalizados serão compatíveis com os rótulos de público. Esse recurso de regras de valor está atualmente na versão beta fechada e será disponibilizado para todos em breve.
-
-#### Uso do multiplicador de lances com a meta de desempenho Maximizar o valor das conversões
-
-Em breve, as regras de valor serão compatíveis com conjuntos de anúncios com a meta de desempenho Maximizar o valor das conversões (conhecida como `RETURN_ON_AD_SPEND` na API). Aguarde nosso anúncio desse recurso antes de migrar conjuntos de anúncios que usam otimização de valor de multiplicadores de lances para regras de valor.
-
-#### Uso do multiplicador de lances com a estratégia de lances da meta de custo por resultado
-
-Em 2026, as regras de valor serão compatíveis com a estratégia da meta de custo por resultado. Aguarde nosso anúncio desse recurso antes de migrar conjuntos de anúncios que usam a estratégia da meta de custo por resultado de multiplicadores de lances para regras de valor.
-
-#### Uso do multiplicador de lances com a estratégia de lances de limite de lance
-
-Não planejamos tornar as regras de valor compatíveis com a estratégia de limite de lance. Considere migrar seus conjuntos de anúncios de limite de lance para a meta de custo por resultado. Depois de migrar para a meta de custo por resultado, o conjunto de anúncios poderá ser migrado para as regras de valor assim que a estratégia da meta de custo por resultado ficar disponível nas regras de valor, em algum momento de 2026.
-
-#### Multiplicador de lances com categoria de público incompatível
-
-Além dos rótulos de público, que terão algumas das mesmas funções que a categoria de público personalizado nos multiplicadores de lances, não planejamos adicionar mais tipos de critérios às regras de valor. Se o conjunto de parâmetros do multiplicador de lances fizer uso de uma das categorias de público incompatíveis, como grupo de usuários ou idioma, as regras de valor não conseguirão expressar a mesma segmentação de público. Considere se a sua estratégia de lances pode ser simplificada para que a segmentação de público baseada em categorias de público incompatíveis possa ser eliminada. Se isso for possível, as regras de valor podem ser usadas para implementar sua estratégia de lances simplificada.
-
-### Como traduzir multiplicadores de lances em regras de valor
-
-Para ajudar você a migrar dos multiplicadores de lances para as regras de valor, criamos uma API de tradução que produz automaticamente um conjunto de regras de valor com segmentação e ajustes equivalentes ao seu conjunto de parâmetros de multiplicadores de lances existentes. As instruções para usar a API de tradução estão abaixo. Estaremos implementando aos poucos a API de tradução para anunciantes que usam multiplicadores de lances nos próximos dias. Se as instruções abaixo não funcionarem para você, aguarde alguns dias até que o lançamento seja concluído.
-
-Devido às [limitações das regras de valor](#value_rules_limits), nem todos os conjuntos de parâmetros de multiplicadores de lances podem ser traduzidos automaticamente para conjuntos de regras de valor. Se a API de tradução não conseguir fornecer uma tradução automática para seu caso de uso, você ainda poderá criar um conjunto de regras de valor que cubra uma parte da funcionalidade do seu conjunto de parâmetros de multiplicadores de lances. Consulte a seção [Tradução manual](#value_rules_translate_manual) abaixo para ver instruções sobre como realizar o processo de tradução por conta própria.
-
-#### API de tradução
-
-Para traduzir o conjunto de parâmetros de multiplicadores de lances de um conjunto de anúncios existente em um conjunto de regras de valor, faça a seguinte solicitação à API:
-
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/value_rule_set_translation \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -284,11 +241,11 @@ curl -X POST \
   }'
 ```
 
-O `AD_SET_ID` é a identificação do conjunto de anúncios que contém seu conjunto de parâmetros de multiplicadores de lances existente, e o `AD_ACCOUNT_ID` é a identificação da conta de anúncios que é dona desse conjunto de anúncios.
+The `AD_SET_ID` is the ID of the ad set containing your existing bid multiplier parameter set, and the `AD_ACCOUNT_ID` is the ad account which owns that ad set.
 
-Se a solicitação for bem-sucedida, a API de tradução retornará um resultado semelhante ao seguinte:
+If successful, the translation API will return a result similar to the following:
 
-```
+```json
 {
   "success": true,
   "value_rule_set": {
@@ -316,11 +273,11 @@ Se a solicitação for bem-sucedida, a API de tradução retornará um resultado
 }
 ```
 
-O resultado da tradução está sob a chave `value_rule_set`. O objeto sob essa chave (começando com o símbolo de abertura `{` e terminando com o símbolo de fechamento correspondente `}`) pode ser salvo e reutilizado para a próxima parte do fluxo de migração descrito abaixo. Você também pode modificar a saída da tradução depois de salvá-la para ajustar a criação do seu conjunto de regras de valor.
+The translation result is under the key `value_rule_set`. The object under this key (starting with the opening braces `{` and ending with the corresponding closing braces `}`) can be saved and re-used for the next part of the migration flow described below. You can also modify this translation output after saving it, to fine-tune how your value rule set will be created.
 
-Como alternativa a fornecer a identificação do conjunto de anúncios para o ponto de extremidade de tradução, você pode fornecer o próprio conjunto de parâmetros do multiplicador de lances. Essa solicitação de API é apresentada da seguinte forma:
+As an alternative to providing the ad set ID to the translation endpoint, you can instead provide the bid multiplier parameter set itself. Such an API request looks like the following:
 
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/value_rule_set_translation \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -337,15 +294,15 @@ curl -X POST \
   }'
 ```
 
-Isso pode ser útil se você quiser testar diferentes conjuntos de parâmetros de multiplicadores de lances na API de tradução e verificar como eles serão traduzidos em conjuntos de regras de valor.
+This can be useful if you wish to experiment with providing different bid multiplier parameter sets to the translation API and find out how they will translate into value rule sets.
 
-#### Migrar conjuntos de anúncios usando o conjunto de regras de valor traduzido
+#### Migrate ad set using translated value rule set
 
-A saída da API de tradução pode ser copiada e colada em uma solicitação à API para [criar o conjunto de regras de valor](#value_rules_create). Depois de criar o conjunto de regras de valor, outra solicitação à API pode ser feita para migrar o conjunto de anúncios de multiplicadores de lances para o conjunto de regras de valor recém-criado. Em vez de seguir esse processo de duas etapas, você pode usar o processo alternativo a seguir para concluir a migração em uma etapa.
+The output of the translation API can be copied and pasted into an API request to [create the value rule set](#value_rules_create). After creating the value rule set, another API request can be made to migrate the ad set from bid multipliers to the newly created value rule set. Instead of following this 2-step process, you can use the following alternative process to complete the migration in 1-step.
 
-Para migrar o conjunto de anúncios de multiplicadores de lances para regras de valor em uma única etapa, usando a saída da API de tradução, faça a seguinte solicitação à API:
+To migrate the ad set from bid multipliers to value rules in 1-step using the translation API output, make the following API request:
 
-```
+```bash
 curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID> \
   -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -358,18 +315,18 @@ curl -X POST \
   }'
 ```
 
-O `AD_SET_ID` é a identificação do conjunto de anúncios que está sendo migrado. O `VALUE_RULE_SET_OBJECT` é o objeto sob a chave `value_rule_set` copiado da saída da API de tradução.
+The `AD_SET_ID` is the ID of the ad set being migrated. The `VALUE_RULE_SET_OBJECT` is the object under the `value_rule_set` key copied from the translation API output.
 
-Se essa chamada de API for bem-sucedida, duas coisas acontecerão como resultado:
+If this API call is successful, two things happen as a result:
 
-1.  Um novo conjunto de regras de valor será criado na conta de anúncios
-2.  O conjunto de anúncios será migrado de multiplicadores de lances para o conjunto de regras de valor recém-criado
+1. A new value rule set is created in the ad account
+2. The ad set is migrated from bid multipliers to the newly created value rule set
 
-#### Como desduplicar conjuntos de regras de valor traduzidos
+#### Deduplicating translated value rule sets
 
-Uma conta de anúncios é limitada a 20 conjuntos de regras de valor. Portanto, evite criar conjuntos de regras de valor que sejam duplicatas uns dos outros. A criação de conjuntos de regras de valor duplicados pode ocorrer acidentalmente como resultado da migração de conjuntos de anúncios com conjuntos de parâmetros de multiplicadores de lances idênticos. Para ajudar a evitar essa situação, a API de tradução detecta possíveis duplicatas e retorna a identificação do conjunto de regras de valor existente se o resultado da tradução corresponder a um conjunto de regras de valor já existente. Quando isso acontecer, a saída da API de tradução será semelhante à seguinte:
+Since an ad account is limited to 20 value rule sets, you should avoid creating value rule sets that are duplicates of each other. Creating duplicate value rule sets can happen accidentally as a result of migrating ad sets with identical bid multiplier parameter sets. To help avoid this situation, the translation API detects potential duplicates, and returns the ID of the existing value rule set if the translation result matches such an existing value rule set. When this happens, the output of the translation API will look like the following:
 
-```
+```json
 {
   "success": true,
   "existing_value_rule_set_id": <VALUE_RULE_SET_ID>,
@@ -398,19 +355,19 @@ Uma conta de anúncios é limitada a 20 conjuntos de regras de valor. Portanto, 
 }
 ```
 
-A saída de tradução completa ainda é retornada para referência. No entanto, essa saída não deve ser usada diretamente. Em vez disso, use o `VALUE_RULE_SET_ID` sob a chave `existing_value_rule_set_id`. Esta é a identificação do conjunto de regras de valor na conta de anúncios que corresponde exatamente à saída da tradução (ignorando os nomes do conjunto de regras e das regras). Nesse caso, em vez de criar um novo conjunto de regras de valor, o conjunto de regras de valor existente pode ser usado e anexado ao conjunto de anúncios. Consulte a seção [API de anexação de regras de valor](#value_rules_migrate) para saber mais sobre como usar a identificação do conjunto de regras de valor existente.
+The complete translation output is still returned for reference. But this output should not be used directly. Instead, use the `VALUE_RULE_SET_ID` under the `existing_value_rule_set_id` key. This is the ID of the value rule set under the ad account which exactly matches the translation output (ignoring the names of rule set and rules). In this case, instead of creating a new value rule set, the existing value rule set can be used and attached to the ad set. See the [value rules attachment API](#value_rules_migrate) section for details on how to use the existing value rule set ID.
 
-### Como traduzir manualmente multiplicadores de lances em regras de valor
+### Manually translate bid multipliers to value rules {#value_rules_translate_manual}
 
-Esta seção contém explorações detalhadas das estruturas JSON das regras de valor para desenvolver algumas heurísticas de tradução de **conjuntos de parâmetros de multiplicador de lances** para **conjuntos de regras de valor**. Consulte a seção [Referência de categoria de público](#categories) para ver uma tabela de categorias de público do multiplicador de lances compatíveis com as regras de valor. Clique no nome de cada categoria de público compatível na tabela para ver exemplos de traduções dela em regras de valor.
+This section contains detailed explorations of the value rules JSON structures in order to build up some heuristics for translating **bid multiplier parameter sets** to **value rule sets**. Refer to the [Audience Category Reference](#categories) section for a table of bid multiplier audience categories supported by value rules. Click on the name of each supported audience category in that table to see example translations of that category into value rules.
 
-#### Critérios
+#### Criteria
 
-Os critérios são o menor bloco de construção dos conjuntos de regras de valor. Um critério contém um **tipo de critério** e um ou mais **valores de critério**, que devem ser valores válidos para o tipo de critério em questão. Além disso, existe a matriz `criteria_value_types`. Essa matriz deve ter o mesmo tamanho que a matriz `criteria_values`. Cada elemento nela corresponde exatamente a um elemento na matriz `criteria_values` com base na sua posição. Para a maioria dos tipos de critérios, os elementos da matriz `criteria_value_types` são sempre `NONE`. Para o tipo de critério `LOCATION`, os elementos da matriz `criteria_value_types` especificam o tipo de código de localização para cada elemento na matriz `criteria_values`.
+Criteria are the smallest building block of value rule sets. A criteria contains a **criteria type**, plus 1 or more **criteria values**, all of which must be valid values for the given criteria type. In addition, there is the `criteria_value_types` array. This array must be the same size as the `criteria_values` array, and each element in this array matches exactly one element in the `criteria_values` array based on its position. For most criteria types, the elements of the `criteria_value_types` array are always `NONE`. For the `LOCATION` criteria type, the elements of the `criteria_value_types` array specify the type of location code for each element in the `criteria_values` array.
 
-**Exemplo de critérios de valor único**
+**Example single-value criteria**
 
-```
+```json
 {
   "criteria_type": "GENDER",
   "operator": "CONTAINS",
@@ -423,9 +380,9 @@ Os critérios são o menor bloco de construção dos conjuntos de regras de valo
 }
 ```
 
-**Exemplo de critérios de vários valores**
+**Example multi-value criteria**
 
-```
+```json
 {
   "criteria_type": "AGE",
   "operator": "CONTAINS",
@@ -438,9 +395,9 @@ Os critérios são o menor bloco de construção dos conjuntos de regras de valo
 }
 ```
 
-**Exemplo de critérios de localização**
+**Example location criteria**
 
-```
+```json
 {
   "criteria_type": "LOCATION",
   "operator": "CONTAINS",
@@ -453,19 +410,19 @@ Os critérios são o menor bloco de construção dos conjuntos de regras de valo
 }
 ```
 
-Consulte a [documentação da API de regras de valor](/docs/marketing-api/bidding/value-rules#the-criteria-parameter) para uma tabela completa de **valores de critérios** para cada **tipo de critério**.
+Refer to the [value rules API documentation](bidding/value-rules.md#the-criteria-parameter) for a full table of supported **criteria values** for each **criteria type**.
 
-#### Regra
+#### Rule
 
-As regras são formadas por um ou mais critérios. Além dos critérios, uma regra tem um nome, um **sinal de ajuste** e um **valor de ajuste**. Os valores possíveis para o sinal de ajuste são `INCREASE` e `DECREASE`.
+Rules are made up of 1 or more criteria. In addition to the criteria, a rule has a name, an **adjustment sign**, and an **adjustment value**. The possible values for the adjustment sign are `INCREASE` and `DECREASE`.
 
-Quando o sinal de ajuste é `INCREASE`, os valores possíveis para o intervalo de ajuste variam de **1** a **1.000**. Isso representa um aumento de 1% a 1.000% no lance.
+When the adjustment sign is `INCREASE`, the possible values for the adjustment range from **1** to **1000**. These represent between 1% to 1000% increase in the bid.
 
-Quando o sinal de ajuste é `DECREASE`, os valores possíveis para o intervalo de ajuste variam de **1** a **90**. Isso representa uma redução de 1% a 90% no lance.
+When the adjustment sign is `DECREASE`, the possible values for the adjustment range from **1** to **90**. These represent between 1% to 90% decrease in the bid.
 
-**Exemplo de regra com 1 critério**
+**Example rule with 1 criteria**
 
-```
+```json
 {
   "name": "Age rule 1",
   "adjust_sign": "DECREASE",
@@ -485,13 +442,13 @@ Quando o sinal de ajuste é `DECREASE`, os valores possíveis para o intervalo d
 }
 ```
 
-#### Conjunto de regras de valor
+#### Value rule set
 
-Os conjuntos de regras de valor são compostos por uma ou mais regras. Além das regras, um conjunto de regras de valor também tem um nome. As regras no conjunto de regras de valor são avaliadas na ordem. Quando um usuário corresponde a uma regra, a avaliação é interrompida nessa regra e ele recebe o ajuste de lance dela. As regras que aparecem mais abaixo na lista são ignoradas assim que uma correspondência é vinculada.
+Value rule sets are made up of 1 or more rules. In addition to the rules, a value rule set also has a name. The rules in the value rule set are evaluated in order. Once a user matches a rule, evaluation stops at that rule and the user receives the bid adjustment from that rule. Rules further down the list are ignored once a match has been bound.
 
-**Exemplo de conjunto de regras de valor com duas regras**
+**Example value rule set with 2 rules**
 
-```
+```json
 {
   "name": "My Value Rule Set",
   "rules": [
@@ -533,13 +490,13 @@ Os conjuntos de regras de valor são compostos por uma ou mais regras. Além das
 }
 ```
 
-#### Traduzir um conjunto simples de parâmetros de multiplicadores de lances
+#### Translate simple bid multiplier parameter set
 
-A primeira etapa do processo de tradução é recuperar o **conjunto de parâmetros de multiplicador de lances** existente. Consulte a seção [Como ler multiplicadores de lances de conjuntos de anúncios](#read) para a chamada de API necessária para essa etapa. Depois que o conjunto de parâmetros de multiplicador de lances for recuperado, siga as etapas nesta seção para traduzi-lo para um **conjunto de regras de valor**.
+The first step of the translation process is retrieving the existing **bid multiplier parameter set**. Refer to the [Read Ad Set Bid Multipliers](#read) section for the API call needed for this step. Once the bid multiplier parameter set has been retrieved, follow the steps in this section to translate it to a **value rule set**.
 
-Começamos com o tipo mais simples de conjunto de parâmetros de multiplicador de lances para traduzir: um conjunto de parâmetros contendo uma única categoria de público, com um peso padrão de 1,0. Um exemplo é o conjunto de parâmetros abaixo:
+We start with the simplest kind of bid multiplier parameter set to translate: a parameter set containing a single audience category, with a default weight of 1.0. An example is the below parameter set:
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -549,11 +506,11 @@ Começamos com o tipo mais simples de conjunto de parâmetros de multiplicador d
 }
 ```
 
-O peso `default` também pode ser omitido do conjunto de parâmetros. Um peso padrão omitido é equivalente a um peso padrão de **1,0**.
+Note that the `default` weight may also be omitted from the parameter set. An omitted default weight is equivalent to a default weight of **1.0**.
 
-Cada valor de parâmetro não padrão pode ser traduzido em uma regra com um critério. A categoria de público, juntamente com o valor do parâmetro, determina os critérios da regra de valor, enquanto o valor do peso determina o ajuste da regra de valor. Para o exemplo acima, duas regras são produzidas, cada uma com um critério `AGE`. O resultado traduzido é o seguinte.
+Each non-default parameter value can be translated into 1 rule with 1 criteria. The audience category together with the parameter value determine the value rule criteria, while the weight value determine the value rule adjustment. For the example above, 2 rules are produced, each with 1 `AGE` criteria. The translated result is as follows.
 
-```
+```json
 {
   "name": "My Value Rule Set",
   "rules": [
@@ -595,9 +552,9 @@ Cada valor de parâmetro não padrão pode ser traduzido em uma regra com um cri
 }
 ```
 
-Haverá uma pequena complicação se o peso padrão no conjunto de parâmetros não for 1,0, como no exemplo a seguir:
+A small complication arises if the default weight in the parameter set is not 1.0, as in the following example:
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -607,9 +564,9 @@ Haverá uma pequena complicação se o peso padrão no conjunto de parâmetros n
 }
 ```
 
-As regras de valor são compatíveis apenas com o ajuste padrão de 1,0. Para traduzir o conjunto de parâmetros acima em regras de valor, precisamos dimensionar todos os pesos de tal forma que o peso padrão seja 1,0. Isso pode fazer com que alguns pesos excedam 1,0, o que não é um problema, pois as regras de valor são compatíveis com aumentos e diminuições de lances. Depois de ajustar os pesos, chegamos ao seguinte:
+Value rules only support default adjustment of 1.0. To translate the above parameter set to value rules, we need to scale all weights such that the default weight is 1.0. This may cause some weights to exceed 1.0, which is not an issue since value rules supports bid increases as well as bid decreases. After scaling the weights, we arrive at the following:
 
-```
+```json
 {
   "age": {
     "18-24": 1.4,
@@ -619,9 +576,9 @@ As regras de valor são compatíveis apenas com o ajuste padrão de 1,0. Para tr
 }
 ```
 
-O conjunto de parâmetros de multiplicador de lances acima não é mais válido porque os pesos excedem 1,0. Ele serve apenas como uma fonte para informar a tradução em regras de valor. O conjunto de regras de valor traduzido fica conforme segue.
+The above is no longer a valid bid multiplier parameter set, due to the weights exceeding 1.0. It only serves as a source to inform the translation into value rules. The translated value rule set is as follows.
 
-```
+```json
 {
   "name": "My Value Rule Set",
   "rules": [
@@ -663,11 +620,11 @@ O conjunto de parâmetros de multiplicador de lances acima não é mais válido 
 }
 ```
 
-#### Traduza o conjunto de parâmetros de multiplicador de lances aninhados
+#### Translate nested bid multiplier parameter set
 
-Em um conjunto de parâmetros de multiplicador de lances, é possível restringir um segmento de público usando várias categorias de público, ao agrupar uma categoria de público sob o parâmetro de outra. No exemplo abaixo, a faixa etária de 25 a 34 anos é refinada em dois segmentos: homens de 25 a 34 anos e mulheres de 25 a 34 anos.
+In a bid multiplier parameter set, it is possible to narrow down an audience segment using multiple audience categories, by nesting one audience category under the parameter of another. In the below example, the 25-34 age cohort is further refined into two segments, males aged 25-34 and females aged 25-34.
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -683,17 +640,17 @@ Em um conjunto de parâmetros de multiplicador de lances, é possível restringi
 }
 ```
 
-Não há agrupamento em conjuntos de regras de valor. Em vez disso, cada regra em um conjunto de regras de valor oferece suporte diretamente a vários critérios. Para traduzir exemplos como o acima em regras de valor, comece na parte superior do documento JSON e prossiga para baixo. Sempre que um peso é encontrado, uma nova regra é adicionada ao conjunto de regras de valor traduzidas. Para determinar os critérios a serem incluídos na regra traduzida, examine todas as categorias de público e valores de parâmetros a que um usuário precisa corresponder para chegar a esse peso. Essas categorias de público e valores de parâmetros se tornam os tipos de critérios e os valores de critérios na regra.
+There is no nesting in value rule sets. Instead, each rule in a value rule set supports multiple criteria directly. To translate examples like the above to value rules, start at the top of the JSON document and proceed downwards. Each time a weight is encountered, a new rule is added to the translated value rule set. To determine the criteria to include in the translated rule, examine all of the audience categories and parameter values a user needs to match to land at this weight. Those audience categories and parameter values become the criteria types and criteria values in the rule.
 
-Para o exemplo acima, começando de cima, o primeiro peso alcançado é **0,7**. Esse peso se destina a um segmento de público com idade entre 18 e 24 anos. Portanto, a primeira regra no conjunto de regras de valor traduzido é uma regra com um único critério `AGE`, além de um valor de critério de `18-24`.
+For the above example, starting from the top, the first weight reached is **0.7**. This weight is for an audience segment aged 18-24. Thus, the first rule in the translated value rule set is a rule with a single `AGE` criteria, with a criteria value of `18-24`.
 
-O segundo peso alcançado é **0,9**. Esse peso se destina a um segmento de público de homens com idade entre 25 e 34 anos. A segunda regra no conjunto de regras de valor traduzido é uma regra com dois critérios: um critério `AGE` com valor `25-34` e um critério `GENDER` com valor de critério de `MALE`.
+The second weight reached is **0.9**. This weight is for an audience segment of males aged 25-34. The second rule in the translated value rule set is a rule with two criteria: an `AGE` criteria with value `25-34`, and a `GENDER` criteria with a criteria value of `MALE`.
 
-O terceiro peso alcançado é **0,95**. Esse peso se destina a um segmento de público de mulheres com idade entre 25 e 34 anos. A terceira regra no conjunto de regras de valor traduzido é uma regra com dois critérios: um critério `AGE` com valor `25-34` e um critério `GENDER` com valor de critério de `FEMALE`.
+The third weight reached is **0.95**. This weight is for an audience segment of females aged 25-34. The third rule in the translated value rule set is a rule with two criteria: an `AGE` criteria with value `25-34`, and a `GENDER` criteria with a criteria value of `FEMALE`.
 
-Todos os pesos restantes na especificação do parâmetro são pesos padrão de **1,0**, que não precisam ser traduzidos. Portanto, o conjunto de regras de valor final contém três regras.
+All remaining weights in the parameter spec are default weights of **1.0**, which do not need to be translated. Thus, the final value rule set contains 3 rules.
 
-```
+```json
 {
   "name": "My Value Rule Set",
   "rules": [
@@ -772,33 +729,27 @@ Todos os pesos restantes na especificação do parâmetro são pesos padrão de 
 }
 ```
 
-[](#)
+## How to use bid multipliers {#howto}
 
-## Como usar multiplicadores de lances
+* Bid multipliers are specified for each ad set. To use bid multipliers, first create an ad set using either **Ads Manager** or the **Marketing API**. Then, use the **bid multipliers API** described in this document to create bid multipliers for the ad set.
+* To set up bid multipliers for an ad set, first compose a **bid multiplier parameter set**. A bid multiplier parameter set is a structured JSON document with one or more **audience categories**, **parameter values**, and **weights**.
+* Within a **bid multiplier parameter set**, the **weight** is the multiplier applied to the bid for the given parameter value under the given audience category. The weight can range from `0.09` to `1.0`.
+* Bid multipliers are part of the `bid_adjustments` field within an ad set. Within the `bid_adjustments` field, the **bid multiplier parameter set** is specified under the `user_groups` key.
 
--   Os multiplicadores de lances são especificados para cada conjunto de anúncios. Para usar multiplicadores de lances, crie primeiro um conjunto de anúncios usando o **Gerenciador de Anúncios** ou a **API de Marketing**. Depois, use a **API de multiplicadores de lances** descrita neste documento para criar multiplicadores de lances para o conjunto de anúncios.
-    
--   Para configurar multiplicadores de lances para um conjunto de anúncios, primeiro crie um **conjunto de parâmetros de multiplicadores de lances**. Um conjunto de parâmetros de multiplicadores de lances é um documento JSON estruturado com uma ou mais **categorias de público**, **valores de parâmetros** e **pesos**.
-    
--   Em um **conjunto de parâmetros de multiplicadores de lances**, o **peso** é o multiplicador aplicado ao lance para o valor do parâmetro especificado na categoria de público especificada. O peso pode variar de `0.09` a `1.0`.
-    
--   Os multiplicadores de lances fazem parte do campo `bid_adjustments` em um conjunto de anúncios. No campo `bid_adjustments`, o **conjunto de parâmetros de multiplicadores de lances** é especificado sob a chave `user_groups`.
-    
+### Create or update bid multipliers for an ad set {#update}
 
-### Como criar ou atualizar multiplicadores de lances para um conjunto de anúncios
+To create or update bid multipliers for an ad set, make a **POST** request to the ad set endpoint, providing the **bid multiplier parameter set** under the `user_groups` key within the `bid_adjustments` field.
 
-Para criar ou atualizar multiplicadores de lances para um conjunto de anúncios, faça um pedido **POST** para o ponto de extremidade do conjunto de anúncios, informando o **conjunto de parâmetros de multiplicadores de lances** sob a chave `user_groups` no campo `bid_adjustments`.
-
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments={"user_groups": <BID_MULTIPLIER_PARAMETER_SET>}' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-Por exemplo, a chamada de API abaixo configura multiplicadores de lances que aplicam diferentes pesos a diferentes grupos de usuários a partir das fontes de eventos fornecidas.
+For example, the below API call sets up bid multipliers that apply different weights to different user buckets from the given event sources.
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments={
        "user_groups": {
@@ -818,9 +769,9 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-### Como ler multiplicadores de lances de conjuntos de anúncios
+### Read ad set bid multipliers {#read}
 
-Para ler os multiplicadores de lances existentes em um conjunto de anúncios, faça um pedido **GET** para o ponto de extremidade do conjunto de anúncios, especificando o campo `bid_adjustments` no parâmetro de consulta `fields`.
+To read the existing bid multipliers of an ad set, make a **GET** request to the ad set endpoint, specifying the `bid_adjustments` field in the `fields` query parameter.
 
 ```
 curl -G \
@@ -828,9 +779,9 @@ curl -G \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>?fields=bid_adjustments
 ```
 
-O resultado será semelhante ao seguinte. O conjunto de parâmetros de multiplicadores de lances pode ser devolvido como uma string com aspas duplas, com sequências de escape no interior. Você pode usar um analisador de string para JSON a fim de recuperar o documento JSON estruturado.
+The result will look like the following. Note that the bid multiplier parameter set may be returned as a double-quoted string, with interior escape sequences. You may use a string to JSON parser to recover the structured JSON document.
 
-```
+```json
 {
   "bid_adjustments": {
     "user_groups": "{\"age\":{\"default\":0.8,\"18-24\":0.5}}"
@@ -839,11 +790,11 @@ O resultado será semelhante ao seguinte. O conjunto de parâmetros de multiplic
 }
 ```
 
-### Conjunto de parâmetros de multiplicadores de lances
+### Bid multiplier parameter set {#bid_multiplier_parameter_set}
 
-O **conjunto de parâmetros de multiplicadores de lances** é um documento JSON estruturado usado para configurar multiplicadores de lances para um conjunto de anúncios. Um conjunto de parâmetros de multiplicadores de lances contém exatamente uma categoria de público raiz, com um ou mais valores de parâmetro sob a categoria de público raiz. Cada valor de parâmetro é associado a um peso ou a um conjunto de parâmetros de multiplicadores de lances aninhados que contém outra categoria de público. A categoria de público raiz pode especificar opcionalmente um valor de parâmetro `default` que pode ser associado a um peso ou a um conjunto de parâmetros de multiplicadores de lances aninhados. Se um valor de parâmetro `default` não for especificado, será usado um peso padrão de **1,0**.
+The **bid multiplier parameter set** is a structured JSON document used to set up bid multipliers for an ad set. A bid multiplier parameter set contains exactly one root audience category, with one or more parameter values under the root audience category. Each parameter value is associated with either a weight, or a nested bid multiplier parameter set containing another audience category. The root audience category may optionally specify a `default` parameter value, which can be associated with either a weight or a nested bid multiplier parameter set. If a `default` parameter value is not specified, a default weight of **1.0** is used.
 
-```
+```json
 {
   <AUDIENCE_CATEGORY>: {
     <PARAMETER_VALUE_1>: <WEIGHT or NESTED_BID_MULTIPLIER_PARAMETER_SET>,
@@ -855,26 +806,20 @@ O **conjunto de parâmetros de multiplicadores de lances** é um documento JSON 
 }
 ```
 
-As categorias de público incluem, entre outras:
+Audience categories include (but are not limited to) the following:
 
--   `age`
-    
--   `gender`
-    
--   `device_platform`
-    
--   `publisher_platform`
-    
--   `user_device`
-    
--   `user_os`
-    
+* `age`
+* `gender`
+* `device_platform`
+* `publisher_platform`
+* `user_device`
+* `user_os`
 
-Consulte a seção [Referência da categoria de público](#categories) para ver uma lista completa de categorias de público.
+Refer to the [Audience Category Reference](#categories) section for a full list of audience categories.
 
-**Exemplo simples**
+**Simple example**
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -884,16 +829,13 @@ Consulte a seção [Referência da categoria de público](#categories) para ver 
 }
 ```
 
--   Para usuários entre 18 e 24 anos, aplique o peso 0,7
-    
--   Para usuários entre 25 e 34 anos, aplique o peso 1,0
-    
--   Para todos os outros usuários, aplique o peso 0,3
-    
+* For users between the ages of 18 and 24, apply weight 0.7
+* For users between the ages of 25 and 34, apply weight 1.0
+* For all other users, apply weight 0.3
 
-**Exemplo com várias categorias de público**
+**Example with multiple audience categories**
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -908,18 +850,14 @@ Consulte a seção [Referência da categoria de público](#categories) para ver 
 }
 ```
 
--   Para usuários entre 18 e 24 anos, aplique o peso 0,7
-    
--   Para usuários do sexo masculino entre 25 e 34 anos, aplique o peso 0,9
-    
--   Para usuárias do sexo feminino entre 25 e 34 anos, aplique o peso 1,0
-    
--   Para todos os outros usuários, aplique o peso 0,85
-    
+* For users between the ages of 18 and 24, apply weight 0.7
+* For male users between the ages of 25 and 34, apply weight 0.9
+* For female users between the ages of 25 and 34, apply weight 1.0
+* For all other users, apply weight 0.85
 
-**Exemplo com categoria de público aninhada em posição padrão**
+**Example with nested audience category in default position**
 
-```
+```json
 {
   "age": {
     "18-24": 0.7,
@@ -934,132 +872,42 @@ Consulte a seção [Referência da categoria de público](#categories) para ver 
 }
 ```
 
--   Para usuários entre 18 e 24 anos, aplique o peso 0,7
-    
--   Para usuários entre 25 e 34 anos, aplique o peso 0,9
-    
--   Para usuários do sexo masculino de qualquer outra idade, aplique o peso 0,3
-    
--   Para usuárias do sexo feminino de qualquer outra idade, aplique o peso 0,4
-    
--   Para todos os outros usuários, aplique o peso 1,0 (padrão implícito)
-    
+* For users between the ages of 18 and 24, apply weight 0.7
+* For users between the ages of 25 and 34, apply weight 0.9
+* For male users of any other age, apply weight 0.3
+* For female users of any other age, apply weight 0.4
+* For all other users, apply weight 1.0 (implicit default)
 
-[](#)
+## Audience category reference {#categories}
 
-## Referência da categoria de público
+The following table lists the audience categories that can be specified in a **bid multiplier parameter set**. Audience categories are defined with user demographic information, user device information, ad placement data, and advertiser custom data. Clicking on each audience category name to navigate to a detailed list of possible parameter values for that audience category. Housing, employment, or credit campaigns are restricted from assigning weights for audience categories of [`age`](#age), [`gender`](#gender), [`locale`](#locale), [`home_location`](#home_location), [`user_bucket`](#user_bucket), and lookalike [`custom_audience`](#custom_audience) (a custom audience derived from a lookalike audience).
 
-A tabela a seguir apresenta as categorias de público que podem ser especificadas em um **conjunto de parâmetros de multiplicadores de lances**. As categorias de público são definidas com base nas informações demográficas e no dispositivo do usuário, bem como nos dados de posicionamento do anúncio e nos dados personalizados do anunciante. Clique em cada nome de categoria de público para navegar até uma lista detalhada de valores de parâmetro possíveis para ela. Não é possível atribuir pesos em campanhas de anúncios de crédito, emprego ou moradia nas categorias de público [`age`](#age), [`gender`](#gender), [`locale`](#locale), [`home_location`](#home_location), [`user_bucket`](#user_bucket) e [`custom_audience`](#custom_audience) de público semelhante (um público personalizado com origem em um público semelhante).
+| Audience category | Description | Value rules criteria type |
+| --- | --- | --- |
+| [`age`](#age) | Bid differently based on age or age range. (Not available for housing, employment, and credit campaigns.) | `AGE` |
+| [`booking_window`](#booking_window) | Bid differently based on number of days until the start of travel. | Not supported in value rules |
+| [`custom_audience`](#custom_audience) | Bid based on `custom_audience` the user is a part of. Lookalike audiences are supported for this option, except for housing, employment, and credit campaigns. | Not supported in value rules |
+| [`device_platform`](#device_platform) | Bid differently based on the user's device platform, such as mobile or desktop. | `DEVICE_PLATFORM` |
+| [`gender`](#gender) | Bid differently based on gender. (Not available for housing, employment, and credit campaigns.) | `GENDER` |
+| [`home_location`](#home_location) | Bid based on the user's locations, including their configured home location, as well as any recent locations. This multiplier will apply if the user's home location or any of their recent locations match the given parameter. The `home_location` multiplier can be broken down into cities, regions, countries, and DMAs. (Not available for housing, employment, and credit campaigns.) | `LOCATION` |
+| [`length_of_stay`](#length_of_stay) | Bid based on number of days between start and end of travel. | Not supported in value rules |
+| [`locale`](#locale) | Bid differently based on locale such as English or Spanish. (Not available for housing, employment, and credit campaigns.) | Not supported in value rules |
+| [`position_type`](#position_type) | Bid based on which position an ad is shown; for example, `facebook_feed`, `facebook_marketplace`, or `instagram_story`. | `PLACEMENT` |
+| [`publisher_platform`](#publisher_platform) | Bid based on `publisher_platform` such as `facebook`, `instagram`, `audience_network`, `messenger`. | `PLACEMENT` |
+| [`travel_start_date`](#travel_start_date) | Bid differently based on date that travel starts; for example, `20181231` is 31 December 2018. | Not supported in value rules |
+| [`travel_start_day_of_week`](#travel_start_day_of_week) | Bid based on day of week that travel starts. `0` is Monday; `6` is Sunday. | Not supported in value rules |
+| [`user_bucket`](#user_bucket) | Bid based on the `user_bucket` value defined in the advertiser's pixel fire or app event. The `user_bucket` field is an optional parameter expressed in an integer ranging from 0 to 100. (NOTE: 1.Not available for housing, employment, and credit campaigns; 2. Only available for hotel vertical, that is, when `content_type`="hotel") | Not supported in value rules |
+| [`user_device`](#user_device) | Bid based on `user_device`, such as iPhone. | Not supported in value rules |
+| [`user_os`](#user_os) | Bid based on `user_os` such as iOS or Android. | `OS_TYPE` |
+| [`user_recency`](#user_recency) | Bid based on when the user last visited the site or app. | Not supported in value rules |
 
-Categoria de público
+### `age` {#age}
 
-Descrição
+Group users by age ranges; for example, `18-24`, `25-34`. The minimum age that can be specified is 18. Age ranges should not overlap.
 
-Tipo de critério de regra de valor
+**Example**
 
-[`age`](#age)
-
-Faça lances de maneira diferente com base na idade ou na faixa etária. (Indisponível para campanhas de anúncios de crédito, emprego ou moradia.)
-
-`AGE`
-
-[`booking_window`](#booking_window)
-
-Faça lances de maneira diferente com base no número de dias até o início da viagem.
-
-Não compatível nas regras de valor
-
-[`custom_audience`](#custom_audience)
-
-Faça lances com base no `custom_audience` do qual o usuário faz parte. Públicos semelhantes são compatíveis com essa opção, exceto em campanhas de anúncios de crédito, emprego ou moradia.
-
-Não compatível nas regras de valor
-
-[`device_platform`](#device_platform)
-
-Faça lances de maneira diferente com base na plataforma de dispositivos do usuário, como móvel ou desktop.
-
-`DEVICE_PLATFORM`
-
-[`gender`](#gender)
-
-Faça lances de maneira diferente com base no gênero. (Indisponível para campanhas de anúncios de crédito, emprego ou moradia.)
-
-`GENDER`
-
-[`home_location`](#home_location)
-
-Defina o lance com base nas localizações do usuário, incluindo a localização de casa configurada, assim como quaisquer localizações recentes. Esse multiplicador será aplicado se a localização do usuário ou qualquer uma de suas localizações recentes corresponder ao parâmetro fornecido. O multiplicador `home_location` pode ser dividido em cidades, regiões e países. (Indisponível para campanhas de anúncios de crédito, emprego ou moradia.)
-
-`LOCATION`
-
-[`length_of_stay`](#length_of_stay)
-
-Faça lances com base no número de dias entre o início e o fim da viagem.
-
-Não compatível nas regras de valor
-
-[`locale`](#locale)
-
-Faça lances de maneira diferente com base no idioma da localidade, como inglês ou espanhol. (Indisponível para campanhas de anúncios de crédito, emprego ou moradia.)
-
-Não compatível nas regras de valor
-
-[`position_type`](#position_type)
-
-Faça lances com base no posicionamento de exibição de um anúncio. Por exemplo, `facebook_feed`, `facebook_marketplace` ou `instagram_story`.
-
-`PLACEMENT`
-
-[`publisher_platform`](#publisher_platform)
-
-Faça lances com base na `publisher_platform` (como `facebook`, `instagram`, `audience_network`, `messenger`).
-
-`PLACEMENT`
-
-[`travel_start_date`](#travel_start_date)
-
-Faça lances de maneira diferente com base na data em que a viagem inicia. Por exemplo, `20181231` é 31 de dezembro de 2018.
-
-Não compatível nas regras de valor
-
-[`travel_start_day_of_week`](#travel_start_day_of_week)
-
-Faça lances com base no dia da semana em que a viagem inicia. `0` é segunda-feira e `6` é domingo.
-
-Não compatível nas regras de valor
-
-[`user_bucket`](#user_bucket)
-
-Faça lances com base no valor de `user_bucket` definido no disparo do pixel ou no evento do app do anunciante. O campo `user_bucket` é um parâmetro opcional expresso em um número inteiro entre 0 e 100. (Observações: 1. Indisponível para campanhas de anúncios de crédito, emprego ou moradia. 2. Disponível apenas para hotéis (ou seja, quando `content_type`\="hotel").
-
-Não compatível nas regras de valor
-
-[`user_device`](#user_device)
-
-Faça lances com base no `user_device`, como iPhone.
-
-Não compatível nas regras de valor
-
-[`user_os`](#user_os)
-
-Faça lances com base no `user_os`, como iOS ou Android.
-
-`OS_TYPE`
-
-[`user_recency`](#user_recency)
-
-Faça lances com base em quando o usuário visitou o site ou app pela última vez.
-
-Não compatível nas regras de valor
-
-### `age`
-
-Agrupe os usuários por faixas etárias (como `18-25`, `26-35`). A idade mínima que pode ser especificada é 18 anos. As faixas etárias não devem se sobrepor.
-
-**Exemplo**
-
-```
+```json
 {
   "age": {
     "18-24": 0.5,
@@ -1069,9 +917,9 @@ Agrupe os usuários por faixas etárias (como `18-25`, `26-35`). A idade mínima
 }
 ```
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
      {"user_groups":{"age":{"18-24":0.5,"25-34":0.7,"default":1.0}}}' \
@@ -1079,9 +927,9 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1123,13 +971,13 @@ curl -X POST \
 }
 ```
 
-### `booking_window`
+### `booking_window` {#booking_window}
 
-Os possíveis valores de parâmetros incluem qualquer intervalo de números inteiros maior ou igual a 1. Por exemplo, `1-3`, `4-9` e assim por diante.
+Possible parameter values include any integer range greater than or equal to 1. For example, `1-3`, `4-9`, and so on.
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
      {"user_groups":{"booking_window":{"event_sources":["123456789"],"1-2":0.1,"3-5":0.2,"default":0.5}}}' \
@@ -1137,15 +985,15 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-### `custom_audience`
+### `custom_audience` {#custom_audience}
 
-Desde 30 de janeiro de 2023, anúncios que usam um multiplicador de lances com categorias de dados de terceiros, como `booking_window`, `custom_audience` (incluindo públicos personalizados semelhantes), `lengthofstay`, `travelstartdate`, `travelstartdayofweek`, `user_recency` e `user_bucket`, não serão mais veiculados aos usuários que recusaram o recurso.
+**Warning:** Beginning January 30, 2023, ads that use a bid multiplier with third-party data categories (`booking_window`, `custom_audience` (including lookalike custom audiences), `length_of_stay`, `travel_start_date`, `travel_start_day_of_week`, `user_recency`, `user_bucket`) will no longer be delivered to users who have opted out.
 
-Você pode ajustar os lances com base nos seus públicos personalizados.
+You can adjust bids based on your custom audiences.
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
      {"user_groups":{"custom_audience":{"<CUSTOM_AUDIENCE_ID>":0.8, "<CUSTOM_AUDIENCE_ID>":1.0, "default":0.5}}}' \
@@ -1153,31 +1001,18 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-Se um usuário pertencer a vários públicos personalizados, o ajuste de lance mais relevante será aplicado.
+If a user belongs to multiple custom audiences, the most significant bid adjustment will be applied.
 
-### `device_platform`
+### `device_platform` {#device_platform}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
-Descrição
+| Description | Bid multiplier parameter value | Value rule criteria value |
+| --- | --- | --- |
+| Mobile | `mobile` | `MOBILE` |
+| Desktop | `desktop` | `DESKTOP` |
 
-Valor do parâmetro do multiplicador de lances
-
-Valor de critério de regra de valor
-
-Dispositivos móveis
-
-`mobile`
-
-`MOBILE`
-
-Desktop
-
-`desktop`
-
-`DESKTOP`
-
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1188,9 +1023,9 @@ Desktop
 }
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1232,29 +1067,16 @@ Desktop
 }
 ```
 
-### `gender`
+### `gender` {#gender}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
-Descrição
+| Description | Bid multiplier parameter value | Value rule criteria value |
+| --- | --- | --- |
+| Female | `female` | `FEMALE` |
+| Male | `male` | `MALE` |
 
-Valor do parâmetro do multiplicador de lances
-
-Valor de critério de regra de valor
-
-Feminino
-
-`female`
-
-`FEMALE`
-
-Masculino
-
-`male`
-
-`MALE`
-
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1266,9 +1088,9 @@ Masculino
 }
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1310,22 +1132,22 @@ Masculino
 }
 ```
 
-### `home_location`
+### `home_location` {#home_location}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
--   `city id`
-    
--   `region id`
-    
--   Código do país com dois dígitos
-    
+* `city id`
+* `region id`
+* 2-digit country code
+* 3-digit DMA code
 
-Você pode encontrar `city id` e `region id` na [API de Pesquisa](/docs/marketing-api/targeting-search/). Para fazer consultas, use o [Explorador da Graph API](/tools/explorer/) ou seu terminal.
+You can find `city id` and `region id` in the [Search API](audiences/reference/targeting-search.md). You can query from the [Graph API Explorer](https://developers.facebook.com/tools/explorer/) or from your terminal.
 
-**Observação:** o `default` pode ser definido apenas em `home_location`, e não em `cities`, `regions` nem `countries`.
+Value rules do not support DMAs. When translating bid multiplier parameter sets with DMA codes, the DMA codes will be automatically translated into corresponding Comscore Market IDs. [About Comscore Markets](https://business.facebook.com/business/help/709868688063859).
 
-**Exemplo**
+**Note:** The `default` can only be set under `home_location` not `cities`, `regions`, or `countries`.
+
+**Example**
 
 ```
 {
@@ -1344,9 +1166,9 @@ Você pode encontrar `city id` e `region id` na [API de Pesquisa](/docs/marketin
 }
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1405,13 +1227,13 @@ Você pode encontrar `city id` e `region id` na [API de Pesquisa](/docs/marketin
 }
 ```
 
-### `length_of_stay`
+### `length_of_stay` {#length_of_stay}
 
-Os possíveis valores de parâmetros incluem qualquer intervalo de números inteiros maior ou igual a 1. Por exemplo, `“1-3”`, `“4-9”` e assim por diante.
+Possible parameter values include any integer range greater than or equal to 1. For example, `"1-3"`, `"4-9"`, and so on.
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
      {"user_groups":{"length_of_stay":{"event_sources":["123456789"],"1-2":0.1,"3-5":0.2,"default":0.5}}}' \
@@ -1419,13 +1241,13 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-### `locale`
+### `locale` {#locale}
 
-Você pode usar identificações de localidade ou de grupo de localidades, como `6` para inglês dos EUA ou `5` para alemão.
+You can use locale or locale group IDs, such as `6` for US English or `5` for German.
 
-Encontre os IDs de localidade com a [Pesquisa de direcionamento: Locais](/docs/marketing-api/targeting-search#locale) usando `type=adlocale`.
+You can find locale IDs with [Targeting Search, Locale](audiences/reference/targeting-search.md#locale) with `type=adlocale`.
 
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1436,155 +1258,37 @@ Encontre os IDs de localidade com a [Pesquisa de direcionamento: Locais](/docs/m
 }
 ```
 
-### `position_type`
-
-Essa categoria é semelhante às opções de posicionamento na [API de Direcionamento](/docs/marketing-api/targeting-specs/#placement). Valores de parâmetro possíveis:
-
-Descrição
-
-Valor do parâmetro do multiplicador de lances
-
-Valor de critério de regra de valor
-
-Feed do Facebook
-
-`facebook_feed`
-
-`FB_FEED`
-
-Facebook Marketplace
-
-`facebook_marketplace`
-
-`FB_MARKETPLACE`
-
-Feeds de vídeo do Facebook
-
-`facebook_suggested_video`
-
-Não compatível
-
-Coluna da direita do Facebook
-
-`facebook_right_hand_column`
-
-Não compatível
-
-Facebook Business Explore
-
-`facebook_biz_disco_feed`
-
-Não compatível
-
-Feed do Instagram
-
-`instagram_stream`
-
-`IG_FEED`
-
-Feed do perfil do Instagram
-
-`instagram_profile_feed`
-
-Não compatível
-
-Explorar do Instagram
-
-`instagram_explore`
-
-`IG_EXPLORE`
-
-Página inicial do Explorar do Instagram
-
-`instagram_explore_home`
-
-Não compatível
-
-Caixa de entrada do Messenger
-
-`messenger_messenger_home`
-
-Não compatível
-
-Instagram Stories
-
-`instagram_story`
-
-`IG_STORIES`
-
-Facebook Stories
-
-`facebook_story`
-
-`FB_STORIES`
-
-Messenger Stories
-
-`messenger_story`
-
-Não compatível
-
-Instagram Reels
-
-`instagram_reels`
-
-`IG_REELS`
-
-Facebook Reels
-
-`facebook_facebook_reels`
-
-`FB_REELS`
-
-Vídeos in-stream do Facebook
-
-`facebook_instream_video`
-
-`FB_VIDEO`
-
-Anúncios no Facebook Reels
-
-`facebook_facebook_reels_overlay`
-
-Não compatível
-
-Resultados da pesquisa do Facebook
-
-`facebook_search`
-
-`FB_SEARCH`
-
-Resultados da pesquisa do Instagram
-
-`instagram_ig_search`
-
-Não compatível
-
-Mensagens patrocinadas no Messenger
-
-Não compatível
-
-Não compatível
-
-Nativo, banner e intersticial do Audience Network
-
-`audience_network_classic`
-
-Não compatível
-
-Vídeos com incentivo do Audience Network
-
-`audience_network_rewarded_video`
-
-Não compatível
-
-Vídeos in-stream do Audience Network
-
-Não compatível
-
-Não compatível
-
-**Exemplo**
+### `position_type` {#position_type}
+
+This category is similar to the position options in the [Targeting API](audiences/reference/advanced-targeting.md#placement). Possible parameter values:
+
+| Description | Bid multiplier parameter value | Value rule criteria value |
+| --- | --- | --- |
+| Facebook feed | `facebook_feed` | `FB_FEED` |
+| Facebook Marketplace | `facebook_marketplace` | `FB_MARKETPLACE` |
+| Facebook video feeds | `facebook_suggested_video` | Not supported |
+| Facebook right column | `facebook_right_hand_column` | Not supported |
+| Facebook Business Explore | `facebook_biz_disco_feed` | Not supported |
+| Instagram feed | `instagram_stream` | `IG_FEED` |
+| Instagram profile feed | `instagram_profile_feed` | Not supported |
+| Instagram Explore | `instagram_explore` | `IG_EXPLORE` |
+| Instagram Explore home | `instagram_explore_home` | Not supported |
+| Messenger inbox | `messenger_messenger_home` | Not supported |
+| Instagram Stories | `instagram_story` | `IG_STORIES` |
+| Facebook Stories | `facebook_story` | `FB_STORIES` |
+| Messenger Stories | `messenger_story` | Not supported |
+| Instagram Reels | `instagram_reels` | `IG_REELS` |
+| Facebook Reels | `facebook_facebook_reels` | `FB_REELS` |
+| Facebook in-stream videos | `facebook_instream_video` | `FB_VIDEO` |
+| Ads on Facebook Reels | `facebook_facebook_reels_overlay` | Not supported |
+| Facebook search results | `facebook_search` | `FB_SEARCH` |
+| Instagram search results | `instagram_ig_search` | Not supported |
+| Messenger sponsored messages | Not supported | Not supported |
+| Audience Network native, banner, and interstitial | `audience_network_classic` | Not supported |
+| Audience Network rewarded videos | `audience_network_rewarded_video` | Not supported |
+| Audience Network in-stream videos | Not supported | Not supported |
+
+**Example**
 
 ```
 {
@@ -1598,9 +1302,9 @@ Não compatível
 }
 ```
 
-**Conjunto de regras de valor (não é equivalente ao exemplo de multiplicadores de lances devido a valores de parâmetros incompatíveis)**
+**Value rule set (not equivalent to bid multipliers example due to unsupported parameter values)**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1642,41 +1346,18 @@ Não compatível
 }
 ```
 
-### `publisher_platform`
+### `publisher_platform` {#publisher_platform}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
-Descrição
+| Description | Bid multiplier parameter value | Value rule criteria value |
+| --- | --- | --- |
+| Facebook | `facebook` | `[FB_FEED, FB_STORIES, FB_REELS, FB_MARKETPLACE, FB_SEARCH, FB_VIDEO]` |
+| Instagram | `instagram` | `[IG_FEED, IG_STORIES, IG_REELS, IG_EXPLORE]` |
+| Audience Network | `audience_network` | `AUDIENCE_NETWORK` |
+| Messenger | `messenger` | Not supported |
 
-Valor do parâmetro do multiplicador de lances
-
-Valor de critério de regra de valor
-
-Facebook
-
-`facebook`
-
-`[FB_FEED, FB_STORIES, FB_REELS, FB_MARKETPLACE, FB_SEARCH, FB_VIDEO]`
-
-Instagram
-
-`instagram`
-
-`[IG_FEED, IG_STORIES, IG_REELS, IG_EXPLORE]`
-
-Audience Network
-
-`audience_network`
-
-`AUDIENCE_NETWORK`
-
-Messenger
-
-`messenger`
-
-Não compatível
-
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1688,9 +1369,9 @@ Não compatível
 }
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1732,13 +1413,13 @@ Não compatível
 }
 ```
 
-### `travel_start_date`
+### `travel_start_date` {#travel_start_date}
 
-Os valores de parâmetros possíveis incluem qualquer intervalo de datas no formato `yyyymmdd-yyyymmdd`.
+Possible parameter values include any date range in the format `yyyymmdd-yyyymmdd`.
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
      {"user_groups":{"travel_start_date":{"event_sources":["123456789"],"20180901-20181001":0.2,"default":0.9}}}' \
@@ -1746,13 +1427,13 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-### `travel_start_day_of_week`
+### `travel_start_day_of_week` {#travel_start_day_of_week}
 
-Os possíveis valores de detalhamento incluem qualquer número inteiro de 0 a 6. `0` é segunda-feira e `6` é domingo.
+Possible parameter values include any integer between 0 and 6, inclusive. `0` is Monday; `6` is Sunday.
 
-**Exemplo de chamada de API**
+**Example API call**
 
-```
+```bash
 curl -X POST \
   -F 'bid_adjustments=
   {"user_groups":{"travel_start_day_of_week":{"event_sources":["123456789"],"0":0.1,"2":0.2,"6":0.3,"default":0.9}}}' \
@@ -1760,22 +1441,18 @@ curl -X POST \
   https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>
 ```
 
-### `user_bucket`
+### `user_bucket` {#user_bucket}
 
-Você pode enviar os resultados do seu próprio classificador de usuários. Depois, envie um parâmetro `user_bucket` adicional em disparos de pixel ou eventos do app. Os grupos de usuários são números inteiros entre 0 e 100.
+You can send us results of your own user classifier. Then send us an extra `user_bucket` parameter in pixel fires or app events. User buckets are integers ranging from 0 to 100.
 
-Especifique a definição do grupo de usuários com o seguinte formato:
+Specify the user bucket group definition with the following format:
 
--   `event_sources`: fonte do disparo do pixel ou evento do app para rastrear.
-    
--   `event_retention`: opcional. Tempo, em segundos, para ignorar os valores `user_bucket` antigos.
-    
--   `events_dedup_mode`: opcional. Sinalize para indicar qual valor `user_bucket` será usado quando uma única origem de evento envia valores `user_bucket` diferentes para o mesmo usuário. O valor padrão é `latest`.
-    
--   `event_source_preference`: opcional. Sinalize para indicar qual `user_bucket` será usado quando várias origens de evento enviam valores `user_bucket` diferentes para o mesmo usuário. O valor padrão é `latest`.
-    
+* `event_sources` - Pixel fire or app event source to track.
+* `event_retention` - Optional. Time, in seconds, to ignore old `user_bucket` values.
+* `events_dedup_mode` - Optional. Flag to indicate which `user_bucket` value to use when a single event source sends different `user_bucket` values for the same user. The default value is `latest`.
+* `event_source_preference` - Optional. Flag to indicate which `user_bucket` to use when multiple event sources send different `user_bucket` values for the same user. The default value is `latest`.
 
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1795,18 +1472,16 @@ Especifique a definição do grupo de usuários com o seguinte formato:
 }
 ```
 
-### `user_device`
+### `user_device` {#user_device}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
--   `iPad`
-    
--   `iPhone`
-    
+* `iPad`
+* `iPhone`
 
-Confira outros valores possíveis na [API de Pesquisa de Direcionamento](/docs/reference/ads-api/get-autocomplete-data/#country_group) com `type=adTargetingCategory` e `class=user_device`.
+See other possible values at [Targeting Search API](audiences/reference/targeting-search.md#country_group) with `type=adTargetingCategory` and `class=user_device`.
 
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1818,43 +1493,20 @@ Confira outros valores possíveis na [API de Pesquisa de Direcionamento](/docs/r
 }
 ```
 
-### `user_os`
+### `user_os` {#user_os}
 
-Valores de parâmetro possíveis:
+Possible parameter values:
 
-Descrição
+| Description | Bid multiplier parameter value | Value rule criteria value |
+| --- | --- | --- |
+| Android | `Android` | `ANDROID` |
+| Windows | `Windows` | Not supported |
+| Windows Phone | `Windows Phone` | Not supported |
+| iOS | `iOS` | `IOS` |
 
-Valor do parâmetro do multiplicador de lances
+See other possible values at [Targeting Search API](audiences/reference/targeting-search.md#country_group) with `type=adTargetingCategory` and `class=user_os`.
 
-Valor de critério de regra de valor
-
-Android
-
-`Android`
-
-`ANDROID`
-
-Windows
-
-`Windows`
-
-Não compatível
-
-Windows Phone
-
-`Windows Phone`
-
-Não compatível
-
-iOS
-
-`iOS`
-
-`IOS`
-
-Confira outros valores possíveis na [API de Pesquisa de Direcionamento](/docs/reference/ads-api/get-autocomplete-data/#country_group) com `type=adTargetingCategory` e `class=user_os`.
-
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1866,9 +1518,9 @@ Confira outros valores possíveis na [API de Pesquisa de Direcionamento](/docs/r
 }
 ```
 
-**Conjunto de regras de valor equivalentes**
+**Equivalent value rule set**
 
-```
+```json
 {
   "name": "Example",
   "rules": [
@@ -1910,11 +1562,11 @@ Confira outros valores possíveis na [API de Pesquisa de Direcionamento](/docs/r
 }
 ```
 
-### `user_recency`
+### `user_recency` {#user_recency}
 
-Agrupe usuários por tempo porque eles têm inicialização por pixel ou eventos do app. Você deve especificar quais origens de evento rastrear e as janelas de tempo.
+Group users by time because they have any pixel fire or app events. You must specify which event sources to track and time windows.
 
-**Exemplo**
+**Example**
 
 ```
 {
@@ -1927,6 +1579,4 @@ Agrupe usuários por tempo porque eles têm inicialização por pixel ou eventos
 }
 ```
 
-Este exemplo mostra como aplicar o multiplicador de lances `1.0` para usuários que têm um disparo de pixel ou eventos do app em `86400` segundos e assim por diante.
-
-[](#)
+This example shows how to apply bid multiplier `1.0` for users who have pixel fire or app events within `86400` seconds, and so on.

@@ -6,7 +6,7 @@ MCP Server para Facebook Marketing API - Documentação e Execução.
 
 Este MCP (Model Context Protocol) permite que IAs:
 
-1. **Consultem documentação** da Facebook Marketing API (656 arquivos)
+1. **Consultem documentação** da Facebook Marketing API (643 arquivos, em inglês)
 2. **Executem operações** na plataforma Meta Ads (campanhas, insights, audiências)
 
 ## Instalação
@@ -263,7 +263,7 @@ a busca do MCP tem sinônimos PT/EN para compensar.
 │       ├── config.ts     # Configuração
 │       ├── fileLoader.ts # Carregamento de arquivos
 │       └── search.ts     # Sistema de busca
-├── docs/                 # 656 arquivos de documentação
+├── docs/                 # 643 arquivos de documentação
 ├── scripts/              # Coleta da documentação (discover + scrape)
 ├── SKILL.md              # Skill para ClawdBots
 ├── ANDROMEDA.md           # Guia oficial Meta Andromeda (estratégia + técnico)
@@ -272,7 +272,7 @@ a busca do MCP tem sinônimos PT/EN para compensar.
 
 ## Documentação Incluída
 
-A pasta `docs/` contém 656 arquivos de documentação:
+A pasta `docs/` contém 643 arquivos de documentação:
 
 - **insights/** - API de Insights e métricas
 - **audiences/** - Audiências e targeting

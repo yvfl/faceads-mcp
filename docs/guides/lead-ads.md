@@ -1,119 +1,86 @@
 ---
-title: "Anúncios de lead - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/lead-ads"
-scraped_at: "2026-02-01T13:52:47.405Z"
+title: "Lead Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads"
+scraped_at: "2026-09-12T17:42:28.341Z"
 ---
 
-# Anúncios de lead
+# Lead Ads
 
-Obtenha leads em anúncios do Facebook. Os anúncios de lead proporcionam às pessoas uma maneira rápida e confidencial de se cadastrarem para receber informações sobre sua empresa.
 
-## Como funciona
 
-Com os anúncios de lead, os formulários se tornam mais simples para as pessoas e mais valiosos para as empresas. Quando você configura um anúncio de lead, os clientes em potencial se cadastram para receber suas ofertas e você recebe informações de contato precisas para fazer o acompanhamento.
+Capture leads in Facebook ads — lead ads provide people with a quick and privacy-safe way to sign up to receive information from your business.
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/15516506_571402833064884_4932082469810733056_n.png?_nc_cat=101&ccb=1-7&_nc_sid=34156e&_nc_ohc=ENOzlWQQVicQ7kNvwFWLX7I&_nc_oc=AdmuKwA_b9-0tH_LJmLy0Pd-w7qQVkEzjASY2XfFfd6fjiUozUbbwJ0Dn1C6K6zvaFBa_-xMAUqFM_Q1ekwzYBM6&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=YQeotFHaXPZnM52U-rexyw&oh=00_AfvhKA5YZoxvp-0boHHV5h8M7O9dPv5tI92IoZlf-w4D_w&oe=698523CC)
+## How it works
+Lead ads make forms simple for people and more valuable for businesses. Set up a lead ad where prospective customers can sign up for what you're offering and you'll get accurate contact information to follow up.
 
-O formulário é compatível com dispositivos móveis e usa informações já compartilhadas pelas pessoas com o Facebook. Assim, as pessoas alcançam empresas com mais facilidade e rapidez, e os anunciantes obtêm informações precisas e úteis. Saiba mais sobre os [anúncios de lead](https://www.facebook.com/business/ads/lead-ads).
+The form is mobile-friendly and uses information people already shared with Facebook. It's easier and faster for people to reach businesses — and advertisers get accurate, actionable information. Learn more about [Lead Ads](https://www.facebook.com/business/ads/lead-ads).
 
-[](#)
+## Before you begin
 
-## Antes de começar
+To get started with lead ads, you need the following:
 
-Para usar anúncios de lead, você precisará do seguinte:
+* Facebook Page  
+Gives your business a presence on Facebook and helps you connect with customers. See [Facebook for Business](https://www.facebook.com/business/products/pages) or [Create a new Page](https://developers.facebook.com/docs/pages/getting-started). All leads generated via a lead ad belong to the Facebook Page.
 
--   Página do Facebook  
-    Confere à sua empresa uma presença no Facebook e ajuda você a se conectar com os clientes. Consulte os artigos [O que é uma Página do Facebook?](https://www.facebook.com/business/products/pages) ou [API de Páginas do Facebook: Introdução](/docs/pages/getting-started). Todos os leads gerados por um anúncio desse tipo pertencem à Página do Facebook.
-    
--   Conta do Instagram (_opcional_)  
-    Esta é uma etapa obrigatória para veicular anúncios de lead no Instagram. Mesmo assim, os leads gerados por um anúncio desse tipo pertencem à Página do Facebook.
-    
--   App do Facebook  
-    Inclui qualquer app de terceiros, como site, app para celular ou script. O app habilita a [API de Marketing](/docs/marketing-apis) para fazer a integração com o Facebook. Cada app tem um ID que será necessário sempre que você usar um dos nossos [SDKs](/docs#apis-and-sdks) ou [tags do Open Graph para compartilhamento](/docs/sharing/webmasters). Para encontrar o ID do seu app, acesse o [Painel de Apps](https://developers.facebook.com/apps). Saiba mais sobre [como criar um app e um ID correspondente](/docs/development/create-an-app).
-    
--   App de teste (_opcional_)  
-    Crie rapidamente IDs do app do Facebook para uso durante as fases de desenvolvimento, teste, preparação e controle de qualidade. Os apps de teste têm o próprio ID e configurações independentes, além de serem úteis na pré-produção. Consulte [Aplicativos de teste](/docs/development/build-and-test/test-apps).
-    
--   Análise do app  
-    Para recuperar dados de lead, seu app precisa passar pelo [processo de análise](/docs/apps/review). É necessário incluir as permissões `leads_retrieval` e `pages_manage_ads` no envio. Saiba mais no guia [Como enviar para análise](/docs/app-review/submission-guide). Após a aprovação, você precisará concluir a [verificação da empresa](/docs/development/release/business-verification).
-    
--   Token de acesso  
-    Todos os apps que acessam o Facebook precisam de um token de acesso. Também é possível obter um token ao criar um novo app. Há diversas formas de obter tokens de acesso. Consulte a [documentação sobre tokens de acesso](/docs/facebook-login/access-tokens) para ver mais detalhes sobre os diferentes tipos e métodos de obtenção.  
-    Os tokens de acesso podem ser de [curta ou longa duração](/docs/facebook-login/guides/access-tokens#termtokens). Não é recomendável depender da estabilidade desses prazos, já que eles podem ser alterados sem aviso prévio ou vencer antes do previsto.
-    
+* Instagram Account (*optional*)  
+You need an Instagram Account if you want to run a lead ad on Instagram. The leads generated via the ad still belong to the Facebook Page.
 
-Os tokens de acesso têm limite de volume com base nos usuários ativos no app. Para integrações de anúncios de lead, esse limite costuma ser **um**. É altamente recomendável usar tokens de acesso à Página, já que esse tipo tem limitação de volume baseada nos usuários ativos na Página.
+* Facebook app  
+Can be any third-party app, such as a website, mobile app, or script. The app enables the [Marketing API](https://developers.facebook.com/documentation/ads-commerce/marketing-api) to integrate with Facebook. Each app has an app ID you use whenever you use one of our [SDKs](https://developers.facebook.com/docs#apis-and-sdks) or [Open Graph tags for sharing](https://developers.facebook.com/docs/sharing/webmasters). Find your app ID in your [App Dashboard](https://developers.facebook.com/apps). Learn more about [how to create an app and app ID](https://developers.facebook.com/docs/development/create-an-app).
 
-[](#)
+* Test App (*optional*)  
+Quickly create Facebook app IDs for use during development, testing, staging, or QA phases. Test apps have their own app ID and independent settings and are helpful in pre-production. See [Test Apps](https://developers.facebook.com/docs/development/build-and-test/test-apps).
 
-## Limitações
+* App Review  
+To retrieve lead data, your app must undergo [App Review](https://developers.facebook.com/docs/apps/review). You must include the `leads_retrieval` and `pages_manage_ads` permissions in your submission. Check our [Submitting for Review guide](https://developers.facebook.com/docs/app-review/submission-guide) for details. After approval, you will be asked to complete [Business Verification](https://developers.facebook.com/docs/development/release/business-verification).
 
-Não será possível recuperar leads se o app estiver no [modo de desenvolvimento](/docs/development/build-and-test/app-modes#development-mode). Para fins de teste, os usuários do app no modo de desenvolvimento poderão acessar leads enviados por uma pessoa que tenha uma função nesse mesmo app. Consulte [Funções do app](/docs/development/build-and-test/app-roles) para saber mais.
+* Access Token  
+All apps that access Facebook need an access token, or you can get a token when you create your new app. You can obtain access tokens via a number of methods. See the [access tokens documentation](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens) for more information on the different types and how to get them.  
+Access tokens can be [short or long-lived](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens#termtokens). You should not depend on these lifetimes remaining the same as they may change without warning or expire early.
+**Warning:** User access tokens are rate-limited based on active users on the app, which is usually **one** for lead ad integrations. Use Page access tokens. They're rate-limited based on active users on the Page.
 
-**Observação:** os apps que estiverem no [modo publicado](/docs/development/build-and-test/app-modes#live-mode) manterão o acesso a todos os leads.
+## Limitations {#limitations}
 
-[](#)
+You can't retrieve leads if your app is in [Development mode](https://developers.facebook.com/docs/development/build-and-test/app-modes#development-mode). For testing purposes, Development mode app users can access leads submitted by someone with a role in that same app. See [App Roles](https://developers.facebook.com/docs/development/build-and-test/app-roles) for more information.
 
-## Criar um anúncio de lead
+**Note:** Apps in [Live mode](https://developers.facebook.com/docs/development/build-and-test/app-modes#live-mode) continue to have access to all leads.
 
-1.  [Crie um formulário](/docs/marketing-api/guides/lead-ads/forms-questions) para uso no anúncio de lead.
-2.  Crie o anúncio no [Gerenciador de Anúncios](https://www.facebook.com/ads/manage/powereditor/) ou na API de Marketing e associe o ID do formulário. Consulte [Formulários de lead para anúncios](/docs/marketing-api/guides/lead-ads/create).
+## Create a new lead ad
 
-[](#)
+1. [Create a form](guides/lead-ads/create.md) to use for the lead ad.
+2. Create the ad in the [Ads Manager](https://www.facebook.com/ads/manage/powereditor/) or with the Marketing API and associate the form ID. See [Lead Ads, Creating](guides/lead-ads/create.md).
 
-## Como integrar CRMs
+## Integrating CRMs
 
-Com os anúncios de lead, é possível configurar a atualização instantânea dos leads que você recebe do Facebook no seu sistema de CRM. As opções incluem o seguinte:
+With Facebook lead ads, you can set up the leads you receive from Facebook to be instantly updated into your CRM system. Your options include:
 
--   [Parceiros de CRM](https://www.facebook.com/business/help/908902042493104) compatíveis com anúncios de lead.
-    
--   Integração personalizada usando [Webhooks](/docs/graph-api/webhooks) e a [Graph API](/docs/graph-api). Consulte a [documentação sobre webhooks de anúncios de lead](/docs/marketing-api/guides/lead-ads/retrieving#webhooks) para saber mais.
-    
--   A [Graph API](/docs/graph-api) é a principal forma de obter dados dentro e fora do Facebook e é uma API de baixo nível baseada em HTTP que pode ser usada para recuperar novos anúncios de lead em tempo real.
-    
+* [CRM Partners](https://www.facebook.com/business/help/908902042493104) supporting lead ads.
+* Custom integration using [Webhooks](https://developers.facebook.com/docs/graph-api/webhooks) and the [Graph API](https://developers.facebook.com/docs/graph-api). See the [Lead Ads Webhooks documentation](guides/lead-ads/retrieving.md#webhooks) for more information.
+* The [Graph API](https://developers.facebook.com/docs/graph-api) is the primary way to get data in and out of Facebook and is a low-level HTTP-based API that you can use to retrieve new lead ads in real time.
 
-[](#)
+## Conversions API integration
 
-## Integração com a API de Conversões
+To see a better performance in your lead ads, you can choose to share your CRM data about your leads back to Meta to unlock quality lead optimization. This allows Meta to better optimize for quality leads by using data on which generated leads turned out to be quality leads from your CRM directly.
 
-Para melhorar o desempenho dos seus anúncios e otimizar a qualidade dos leads, compartilhe os dados de lead do CRM com a Meta. Dessa forma, podemos usar os dados dos leads diretamente do seu CRM e, assim, melhorar a otimização de qualidade.
+See more information about connecting your CRM to the Conversions API in the [Conversion Leads CRM Integration guide](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration).
 
-Veja mais informações sobre como conectar seu CRM à API de Conversões no guia [Integração de CRM de leads de conversão](/docs/marketing-api/conversions-api/conversion-leads-integration).
+## Retrieve leads
 
-[](#)
+**Warning:** To read lead data, you need Page Admin access or flexible permissions. With the latter option, you can retrieve leads without Page Admin access.
 
-## Recuperar leads
+### Ways to retrieve leads
 
-Para ler os dados de lead, você precisará ter acesso de administrador da Página ou permissões flexíveis. Com as permissões, você pode recuperar leads sem o acesso de administrador da Página.
+* Bulk read with the Graph API — Retrieve the leads as JSON objects, making it easy to integrate and map data. This is suitable if you want to fetch new leads a few times a day. For more frequent updates, use Webhooks. See [Retrieving Leads: Bulk Reading](guides/lead-ads/retrieving.md#bulk-read) for more information.
+* Webhooks — Good for CRM integration with Facebook to receive leads in real time. Retrieve every new lead in real time. Every time a new lead is submitted, an update is sent to your endpoint to notify you that a new lead is available. You can then fetch the information of the lead by accessing the Marketing API. See [How to use our Webhooks](guides/lead-ads/quickstart/webhooks-integration.md) for more information.
+* Leads Center — See [Manage and download your leads in Meta Business Suite](https://www.facebook.com/business/help/929596264178167) for more information.
 
-### Formas de recuperar leads
+## Learn more
 
--   Leitura em massa com a Graph API: recupere os leads como objetos JSON para facilitar a integração e o mapeamento de dados. Faça isso se quiser buscar novos leads algumas vezes por dia. Para atualizações mais frequentes, use Webhooks. Consulte [Como recuperar leads: Leitura em massa](/docs/marketing-api/guides/lead-ads/retrieving#bulk-read) para saber mais.
-    
--   Webhooks: indicados para a integração do CRM com o Facebook, permitindo o recebimento de leads em tempo real. Recupere todos os novos leads em tempo real. Sempre que um novo lead é enviado, seu ponto de extremidade recebe uma atualização correspondente. Você pode buscar as informações do lead ao acessar a API de Marketing. Consulte [Webhooks da Meta sobre anúncios de lead para a gestão do relacionamento com o cliente](/docs/marketing-api/guides/lead-ads/quickstart/webhooks-integration) para ver mais informações.
-    
--   Central de Leads: consulte [Gerenciar e baixar leads no Meta Business Suite](https://www.facebook.com/business/help/929596264178167) para saber mais.
-    
-
-[](#)
-
-## Saiba mais
-
--   [Graph API: Visão geral](/docs/graph-api/overview)
-    
--   [Graph API: Limites de volume](/docs/graph-api/advanced/rate-limiting)
-    
--   [Formulários de lead para anúncios](/docs/marketing-api/guides/lead-ads/create)
-    
--   [Como recuperar leads](/docs/marketing-api/guides/lead-ads/retrieving)
-    
--   [Como recuperar leads: Webhooks](/docs/marketing-api/guides/lead-ads/retrieving#webhooks)
-    
--   [Teste e solução de problemas](/docs/marketing-api/guides/lead-ads/testing-troubleshooting)
-    
--   Central de Ajuda para Empresas: [Sobre os anúncios de lead](https://www.facebook.com/business/help/1481110642181372?id=735435806665862)
-    
--   Central de Ajuda para Empresas: [Como verificar sua empresa](https://www.facebook.com/business/help/2058515294227817?id=180505742745347)
-    
-
-[](#)
+* [Graph API Overview](https://developers.facebook.com/docs/graph-api/overview)
+* [Graph API Rate Limits](https://developers.facebook.com/docs/graph-api/advanced/rate-limiting)
+* [Lead Forms for Ads](guides/lead-ads/create.md)
+* [Retrieving Leads](guides/lead-ads/retrieving.md)
+* [Retrieving Leads: Webhooks](guides/lead-ads/retrieving.md#webhooks)
+* [Testing and Troubleshooting](guides/lead-ads/testing-troubleshooting.md)
+* Business Help Center: [About lead ads](https://www.facebook.com/business/help/1481110642181372?id=735435806665862)
+* Business Help Center: [Verify your business](https://www.facebook.com/business/help/2058515294227817?id=180505742745347)

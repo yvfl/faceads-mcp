@@ -1,55 +1,104 @@
 ---
-title: "Formato de anúncio flexível - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/flexible-ad-format"
-scraped_at: "2026-02-01T13:54:26.801Z"
+title: "Get started with the flexible ad format"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/flexible-ad-format"
+scraped_at: "2026-09-12T17:42:28.335Z"
 ---
 
-# Introdução ao formato de anúncio flexível da Meta
+# Get started with the flexible ad format
 
-Este documento explica como o formato de anúncio flexível permite a automação de criativos ao agrupar ativos relacionados em um único anúncio, sem a necessidade de selecionar um formato específico.
 
-## Antes de começar
 
-Para configurar as campanhas de anúncio em formato flexível, revise as instruções relacionadas a estas etapas:
+The flexible ad format lets you group multiple creative assets — such as images, videos, and text — in a single ad, and the delivery system selects the format to show without you specifying one.
 
-1.  [Criar uma campanha](https://developers.facebook.com/docs/marketing-apis/get-started/#campaign)
-2.  [Criar um conjunto de anúncios](https://developers.facebook.com/docs/marketing-apis/get-started/#ad-set-budget)
-3.  [Criar o anúncio ou um criativo independente](https://developers.facebook.com/docs/marketing-apis/get-started/#ad-creative)
-4.  [Habilitar o anúncio](https://developers.facebook.com/docs/marketing-apis/get-started/#book-ad)
+## Before you start
 
-### Limitações
+Complete these steps to set up your ad campaigns for the flexible ad format:
 
--   Atualmente, somente os objetivos de campanha `OUTCOME_SALES` e `OUTCOME_APP_PROMOTION` são compatíveis com o formato de anúncio flexível.
-    
+1. [Create a Campaign](get-started.md#campaign)
+2. [Create an Ad Set](get-started.md#ad-set-budget)
+3. [Create the Ad or a standalone Creative](get-started.md#ad-creative)
+4. [Enable the Ad](get-started.md#book-ad)
 
-## Criar um anúncio usando o formato flexível
+### Limitations
 
-É possível usar `creative_asset_groups_spec` para fornecer diferences criativo, com estas limitações:
+* Currently only `OUTCOME_SALES` and `OUTCOME_APP_PROMOTION` campaign objectives support the flexible ad format.
 
--   Pelo menos um `image` ou `video` é necessário por grupo.
-    
--   Todas as `call_to_actions` fornecidas precisam ser do mesmo `type`.
-    
--   Não pode haver mais de 5 `texts` por `text_type` em um grupo.
-    
+## Create an ad using the flexible ad format
 
-Para criar um anúncio no formato flexível por meio do ponto de extremidade `/ads`:
+You can use `creative_asset_groups_spec` to provide multiple creative assets, with the following limitations:
 
+* Each group requires at least 1 `image` or `video`.
+* All `call_to_actions` provided must have the same `type`.
+* There can be no more than 5 `texts` per `text_type` in a group.
+
+For example, to create an ad using the flexible ad format through the `/ads` endpoint:
+
+```curl
+curl \
+  -F 'adset_id=<ADSET_ID>' \
+  -F "creative={
+    'name': 'Sample Creative',
+    'object_story_spec': {
+      ...
+    },
+  }" \
+  -F 'creative_asset_groups_spec={
+  "groups": [
+    {
+      "images": [
+        {
+          "hash": <IMAGE_HASH_1>,
+        },
+        {
+          "hash": <IMAGE_HASH_2>,
+        }
+      ],
+      "videos": [
+        {
+          "video_id": <VIDEO_ID_1>,
+        },
+        {
+          "video_id": <VIDEO_ID_2>,
+        },
+      ],
+      "texts": [
+        {
+          "text": "Summer Sale",
+          "text_type": "primary_text",
+        },
+        {
+          "text": "Everything 50% Off",
+          "text_type": "headline",
+        }
+      ],
+      "call_to_action": {
+        "type": "LEARN_MORE",
+        "value": {
+          "link": "https://www.example.com/",
+        }
+      }
+    }
+  ],
+}' \
+  -F 'status=PAUSED' \
+  -F "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
-v24.0
+
+## Read the flexible ad format
+
+To check your ad, read `creative_asset_group_spec`:
+
+```curl
+curl -G \
+  -d 'fields=creative_asset_groups_spec' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>/
 ```
 
-[](#)
+### Example response
 
-## Ler o formato de anúncio flexível
-
-Para verificar seu anúncio, leia `creative_asset_group_spec`:
-
-```
-v24.0
-```
-**Resposta**
-```
+```json
 {
   "creative_asset_groups_spec": {
     "groups": [
@@ -90,19 +139,11 @@ v24.0
 }
 ```
 
-[](#)
+## See also
 
-## Veja também
+To learn more about the components and concepts mentioned in this guide, visit the following guides:
 
-Para saber mais sobre os componentes e conceitos mencionados neste documento, consulte estes guias:
-
--   [Ad Creative](/docs/marketing-api/reference/ad-creative)
-    
--   [Grupo de anúncios](/docs/marketing-api/reference/adgroup/)
-    
--   [Especificação para story do objeto de criativo do anúncio](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-    
--   [Recursos de IA generativa para anúncios](https://www.facebook.com/business/news/generative-ai-features-for-ads-coming-to-all-advertisers)
-    
-
-[](#)
+* [Ad Creative](reference/ad-creative.md)
+* [Adgroup](reference/adgroup.md)
+* [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec)
+* [Generative AI features for Ads](https://www.facebook.com/business/news/generative-ai-features-for-ads-coming-to-all-advertisers)

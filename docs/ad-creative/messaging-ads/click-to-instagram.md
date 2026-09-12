@@ -1,131 +1,102 @@
 ---
-title: "Clique para o Instagram - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/messaging-ads/click-to-instagram"
-scraped_at: "2026-02-01T14:13:15.783Z"
+title: "Ads that Click to Instagram"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-instagram"
+scraped_at: "2026-09-12T17:42:28.271Z"
 ---
 
-# Anúncios de clique para o Instagram
+# Ads that Click to Instagram
 
-Este guia explica como criar e publicar anúncios de clique para o Instagram usando a API de Marketing.
 
-Os anúncios de clique para o Instagram Direct direcionam as pessoas diretamente para conversas com sua empresa no Instagram Direct. Esses anúncios podem ser usados para alcançar pessoas em grande escala e fornecer serviço individualizado e com destaque.
 
-Os anúncios de clique para o Instagram são compatíveis com anúncios de imagem, vídeo, carrossel ou apresentação multimídia. Também é possível incluir um comando interativo para ligação telefônica nesses anúncios.
+This guide explains how to create and publish ads that click to Instagram using the Marketing API.
 
-Se tiver interesse em criar anúncios que direcionem as pessoas para conversas no Messenger ou no WhatsApp, consulte [Anúncios de clique para o Messenger](/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp) e [Anúncios de clique para o WhatsApp](/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp). Também é possível criar anúncios para o destino no qual o usuário tem mais probabilidade de responder. Para mais informações, acesse [Anúncios de clique com vários destinos](/docs/marketing-api/ad-creative/messaging-ads/click-to-multidestination).
+Ads that click to Instagram Direct send people that click on your ads directly into conversations with your business in Instagram Direct. Use these ads to reach people at scale and deliver standout, individualized service.
 
-### Visão geral da criação de anúncio
+Ads that click to Instagram support ads with an image, a video, a carousel, or a slideshow. You can also include call prompts in your ad.
 
-Este documento descreve as etapas que você precisa seguir ao configurar sua integração de anúncios de clique para o Instagram. Você precisará fazer o seguinte:
+If you're interested in creating ads that send people to Messenger or WhatsApp chats, see [Ads that Click to Messenger](ad-creative/messaging-ads/click-to-messenger.md) and [Ads that Click to WhatsApp](ad-creative/messaging-ads/click-to-whatsapp.md) for guidance. You can also create ads that pick the destination the user is most likely to respond from, see [Ads that Click to Multidestination](ad-creative/messaging-ads/click-to-multidestination.md) for more information.
 
-1.  [Criar uma campanha de anúncios](#step-1)
-2.  [Criar um conjunto de anúncios que vincula os anúncios à campanha](#step-2)
-3.  [Fornecer um criativo para o tipo de anúncio do Instagram a ser exibido](#step-3)
-4.  [Criar um anúncio vinculando o criativo ao conjunto de anúncios](#step-4)
-5.  [Publicar o anúncio](#step-5)
+### Ad Creation Overview
+This document outlines the steps you need to follow to set up your integration for click to Instagram ads. You will need to:
 
-## Antes de começar
+1. [Create an ad campaign](#step-1)
+2. [Create an ad set that links your ads to your ad campaign](#step-2)
+3. [Create an ad creative for the Instagram ad type you want to serve](#step-3)
+4. [Create an ad by linking your ad creative to your ad set](#step-4)
+5. [Publish your ad](#step-5)
 
-Este guia considera que você já tem o seguinte:
+## Before you begin
 
--   [Uma conta de anúncios com a Meta](https://adsmanager.facebook.com/adsmanager/)
-    
--   [Uma conta do Instagram](/docs/marketing-api/guides/instagramads/get-started#account-id)
-    
--   [Ativos carregados nos servidores da Meta (como imagens ou vídeos) para usar nos anúncios](/docs/messenger-platform/reference/attachment-upload-api)
-    
+This guide assumes you have:
 
-Para fazer chamadas aos pontos de extremidade deste guia, você precisará do seguinte:
+* [An ad account with Meta](https://adsmanager.facebook.com/adsmanager/)
+* [An Instagram account](guides/instagramads/get-started.md#account-id)
+* [Uploaded any assets, such as images or videos, to be used in your ads to Meta servers](https://developers.facebook.com/documentation/business-messaging/messenger-platform/reference/attachment-upload-api)
 
--   Um token de acesso à Página solicitado por uma pessoa que pode executar a tarefa ADVERTISE na Página.
-    
--   Estas permissões devem ser concedidas a uma pessoa que usa seu app:
-    
-    -   `ads_management`
-        
-    -   `pages_manage_ads`
-        
-    -   `pages_read_engagement`
-        
-    -   `pages_show_list`
-        
-    
+To make successful calls to all endpoints in this guide, you will need:
 
-[](#)
+* A Page access token requested by a person who can perform the ADVERTISE task on the Page
+* The following permissions must be granted a person using your app:
+    * `ads_management`
+    * `pages_manage_ads`
+    * `pages_read_engagement`
+    * `pages_show_list`
 
-## Etapa 1: criar uma campanha de anúncios
+## Step 1: Create an ad campaign {#step-1}
 
-O primeiro passo é criar a campanha de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/campaigns`, em que `<AD_ACCOUNT_ID>` é a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+Start by creating your ad campaign. To do this, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/campaigns` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-### Parâmetros
+### Parameters
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>Name for the click to Instagram campaign. |
+| `objective`<br><br>enum | **Required.**  <br>Campaign's objective.  <br>Supported objectives are `OUTCOME_ENGAGEMENT`, `OUTCOME_SALES`, and `OUTCOME_TRAFFIC`. |
+| `special_ad_categories`<br><br>list<Object> | **Required.**  <br>Special ad categories associated with the click to Instagram campaign. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details. |
+| `status`  <br><br>enum | **Optional.**  <br>Valid options are `PAUSED` and `ACTIVE`.  <br>If this status is `PAUSED`, all its active ad sets and ads will be paused and have an effective status `CAMPAIGN_PAUSED`. |
 
-Descrição
+#### Request
 
-`name`
-
-string
-
-**Obrigatório.**  
-Nome da campanha de clique para o Instagram.
-
-`objective`
-
-enumeração
-
-**Obrigatório.**  
-Objetivo da campanha.  
-Objetivos compatíveis: `OUTCOME_ENGAGEMENT`, `OUTCOME_SALES` e `OUTCOME_TRAFFIC`.
-
-`special_ad_categories`
-
-lista<Object>
-
-**Obrigatório.**  
-Categorias de anúncio especial associadas à campanha de clique para o Instagram. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.
-
-`status`
-
-enumeração
-
-**Opcional.**  
-Opções válidas: `PAUSED` e `ACTIVE`.  
-Se o status for `PAUSED`, todos os respectivos conjuntos de anúncios e anúncios ativos serão pausados e terão status efetivo de `CAMPAIGN_PAUSED`.
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=Click to Instagram Campaign' \
+  -F 'objective=OUTCOME_ENGAGEMENT' \
+  -F 'status=ACTIVE' \
+  -F 'special_ad_categories=[]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação da campanha recém-criada.
+On success, your app receives a JSON response with the ID of your newly created campaign.
 
-```
+```json
 {
   "id": "<AD_CAMPAIGN_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar uma campanha fazendo uma solicitação `POST` para `/<AD_CAMPAIGN_ID>`.
+You can update a campaign by making a `POST` request to `/<AD_CAMPAIGN_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso uma campanha de clique para o Instagram, faça uma solicitação `GET` para `/<AD_CAMPAIGN_ID>`. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group/#Reading) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to Instagram campaign, you can make a `GET` request to `/<AD_CAMPAIGN_ID>`. See the [Ad Campaign reference](reference/ad-campaign-group.md#Reading) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,status,objective' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "Click to Instagram Campaign",
   "status": "ACTIVE",
@@ -134,151 +105,36 @@ v24.0
 }
 ```
 
-[](#)
+## Step 2: Create an ad set {#step-2}
 
-## Etapa 2: criar um conjunto de anúncios
+Once you have an ad campaign, create your ad set. To create an ad set, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adsets` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Quando você já tiver uma campanha, crie um conjunto de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adsets`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `bid_amount`<br><br>unsigned int32 | **Required** if bid_strategy is set to `LOWEST_COST_WITH_BID_CAP` or `COST_CAP`.  <br>The maximum amount you want to pay for a result based on your `optimization_goal`. |
+| `bid_strategy`<br><br>enum | **Optional.**  <br>The bid strategy for this campaign to suit your specific business goals. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details.  <br>**Values:** `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP` |
+| `billing_event`<br><br>enum | **Required.**  <br>Must be set to `IMPRESSIONS` for ads that click to Instagram. Meta bills you when your ad is shown to people. |
+| `campaign_id`<br><br>numeric string or integer | **Required.**  <br>A valid click to Instagram campaign you wish to add this ad set to. |
+| `daily_budget`<br><br>int64 | **Required** if `lifetime_budget` is not set.  <br>The daily budget defined in your account currency. Allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. |
+| `destination_type`<br><br>string | **Required.**<br>Set to `INSTAGRAM_DIRECT` for single-destination click to Instagram ads. |
+| `end_time`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>When creating an ad set with a `daily_budget`, specify `end_time=0` or leave this field empty to set the ad set as ongoing with no end date.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. |
+| `lifetime_budget`<br><br>int64 | **Required** if `daily_budget` is not set.  <br>The lifetime budget of the ad set defined in your account currency. If specified, you must also specify an `end_time`.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. |
+| `name`<br><br>string | **Required.**  <br>The name of the click to Instagram ad set. |
+| `optimization_goal`<br><br>enum | **Required.**  <br>What the ad set is optimizing for. Depending on the campaign's objective, the ad set may be eligible for different optimization goals.<br><br>`OUTCOME_ENGAGEMENT`: Engagement objective can optimize for `CONVERSATIONS`, and `LINK_CLICKS`.  <br>`OUTCOME_SALES`: Sales objective can optimize for `CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, and `REACH`.  <br>`OUTCOME_TRAFFIC`: Traffic objective can optimize for `CONVERSATIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`, and `POST_ENGAGEMENT`. |
+| `promoted_object`<br><br>[AdPromotedObject](reference/ad-promoted-object.md) | **Required.**  <br>The object this ad set is promoting across all its ads. For ads that click to Instagram, `promoted_object` has the following conditions:<br><br>* `page_id`: **Required.** The ID of the Facebook Page.<br><br>See [Ad Set, Promoted Object](reference/ad-promoted-object.md) for more details. |
+| `start_time`<br><br>datetime | **Optional.**  <br>The start time of the ad set. This field will default to the current time if no value is provided.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. |
+| `status`<br><br>enum | **Optional.**  <br>The status of the ad set. It can be different from the effective status due to its parent campaign. This field will default to `ACTIVE` if no value is provided.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` |
+| `targeting`<br><br>Targeting object | **Required.**  <br>The targeting structure of an ad that clicks to Instagram. See [Targeting](audiences/reference/basic-targeting.md) for more details. |
+| `time_start`<br><br>datetime | **Optional.**  <br>Interchangeable with `start_time`. |
+| `time_stop`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>Interchangeable with `end_time`. |
 
-Nome
+Visit the [Ad Account Ad Set reference](reference/ad-account/adsets.md) for the complete list of available parameters.
 
-Descrição
+#### Request
 
-`bid_amount`
-
-unsigned int32
-
-**Obrigatório** se bid\_strategy for definido como `LOWEST_COST_WITH_BID_CAP` ou `COST_CAP`.  
-O valor máximo que você deseja pagar por um resultado com base na sua `optimization_goal`.
-
-`bid_strategy`
-
-enumeração
-
-**Opcional.**  
-A estratégia de lance da campanha para atender às suas metas de negócios. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.  
-**Valores:**`LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`
-
-`billing_event`
-
-enumeração
-
-**Obrigatório.**  
-Precisa ser definido como `IMPRESSIONS` em anúncios de clique para o Instagram. A Meta cobra quando seu anúncio é exibido para as pessoas.
-
-`campaign_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Uma campanha de clique para o Instagram válida à qual você quer adicionar o conjunto de anúncios.
-
-`daily_budget`
-
-int64
-
-**Obrigatório** se `lifetime_budget` não for definido.  
-O orçamento diário definido na moeda da sua conta. Permitido apenas em conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) superior a 24 horas.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`destination_type`
-
-string
-
-**Obrigatório.** Defina como `INSTAGRAM_DIRECT` em anúncios de clique para o Instagram com um único destino.
-
-`end_time`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Ao criar um conjunto de anúncios com um `daily_budget`, especifique `end_time=0` ou deixe esse campo vazio para definir que o conjunto está em andamento e não tem data de término.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`lifetime_budget`
-
-int64
-
-**Obrigatório** se `daily_budget` não for definido.  
-O orçamento total do conjunto de anúncios definido na moeda da sua conta. Se for especificado, será preciso definir também um `end_time`.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`name`
-
-string
-
-**Obrigatório.**  
-Nome do conjunto de anúncios de clique para o Instagram.
-
-`optimization_goal`
-
-enumeração
-
-**Obrigatório.**  
-A meta para qual o conjunto de anúncios está sendo otimizado. Dependendo do objetivo da campanha, o conjunto de anúncios pode servir a diferentes metas de otimização.
-
-  
-
-`OUTCOME_ENGAGEMENT`: o objetivo de engajamento pode otimizar para `CONVERSATIONS` e `LINK_CLICKS`.  
-`OUTCOME_SALES`: o objetivo de vendas pode otimizar para `CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS` e `REACH`.  
-`OUTCOME_TRAFFIC`: o objetivo de tráfego pode otimizar para `CONVERSATIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH` e `POST_ENGAGEMENT`.
-
-`promoted_object`
-
-[AdPromotedObject](/docs/marketing-api/reference/ad-promoted-object/)
-
-**Obrigatório.**  
-O objeto que o conjunto promove em todos os anúncios. Em anúncios de clique para o Instagram, `promoted_object` inclui as seguintes condições:
-
--   `page_id`: **Obrigatório.** A identificação da Página do Facebook.
-    
-
-Consulte [Ad Set, Promoted Object](/docs/marketing-api/reference/ad-promoted-object/) para saber mais.
-
-`start_time`
-
-datetime
-
-**Opcional.**  
-A hora de início do conjunto de anúncios. Se nenhum valor for fornecido, este campo será padronizado como a hora atual.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`status`
-
-enumeração
-
-**Opcional.**  
-O status do conjunto de anúncios. Pode ser diferente do status efetivo devido à campanha principal. Se nenhum valor for fornecido, este campo será definido como `ACTIVE` por padrão.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-`targeting`
-
-Objeto de direcionamento
-
-**Obrigatório.**  
-A estrutura de direcionamento de um anúncio de clique para o Instagram. Consulte [Direcionamento básico](/docs/marketing-api/audiences/reference/basic-targeting) para saber mais.
-
-`time_start`
-
-datetime
-
-**Opcional.**  
-Intercambiável com `start_time`.
-
-`time_stop`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Intercambiável com `end_time`.
-
-Consulte o artigo [Ad Account Adsets](/docs/marketing-api/reference/ad-account/adsets/) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
-
-```
+```curl
 curl -X POST \
   -F 'access_token=<ACCESS_TOKEN>' \
   -F 'bid_strategy=LOWEST_COST_WITHOUT_CAP' \
@@ -293,38 +149,41 @@ curl -X POST \
   }' \
   -F 'status=ACTIVE' \
   -F 'start_time=<START_TIME>' \
-  -F 'targeting={ 
+  -F 'targeting={
     "geo_locations": { "countries":["US","CA"] },
     "device_platforms": ["mobile", "desktop"]
   }' \
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "id": "<AD_SET_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar um conjunto de anúncios fazendo uma solicitação `POST` para `/<AD_SET_ID>`.
+You can update an ad set by making a `POST` request to `/<AD_SET_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um conjunto de anúncios de clique para o Instagram, faça uma solicitação `GET` para `/<AD_SET_ID>`. Consulte a [referência sobre conjunto de anúncios](/docs/marketing-api/reference/ad-campaign/) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to Instagram ad set, you can make a `GET` request to `/<AD_SET_ID>`. See the [Ad Set reference](reference/ad-campaign.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,destination_type,optimization_goal,bid_strategy,status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_SET_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "Click to Instagram Ad Set",
   "destination_type": "INSTAGRAM_DIRECT",
@@ -335,68 +194,29 @@ v24.0
 }
 ```
 
-[](#)
+## Step 3: Create an ad creative {#step-3}
 
-## Etapa 3: gerar um criativo do anúncio
+The ad creative allows you to add assets to your ads. To create an ad creative, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adcreatives` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Com o criativo, é possível adicionar ativos aos seus anúncios. Para gerar um criativo do anúncio, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adcreatives`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name for your ad creative. |
+| `object_story_spec`<br><br>[AdCreativeObjectStorySpec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) | **Required.**  <br>An object containing information about a message. See [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) for more details.<br><br>Required:<br><br>* `page_id`: The ID of the Facebook Page<br>* `instagram_actor_id`: Instagram Account ID. There are three ways to [obtain an Instagram account ID](guides/instagramads/get-started.md): Business Manager owned Instagram account, Page connected Instagram account, and Page backed Instagram account.<br><br>Optional:<br><br>* `link_data`: The spec for a link page post or [carousel ad](guides/videoads.md)<br>* `photo_data`: The spec for a photo page post<br>* `text_data`: The spec for a text page post<br>* `video_data`: The spec for a video page post |
+| `degrees_of_freedom_spec` | **Optional.**  <br>See [Standard Enhancements for Advantage+ Creative](advantage-catalog-ads/standard-enhancements.md) for more details. |
 
-Nome
+Visit the [Ad Creative reference](reference/ad-creative.md) for the complete list of available parameters.
 
-Descrição
+If you see the error "Creative Must Provide enroll_status for Standard Enhancements" on v17.0+, refer to [Standard Enhancements for Advantage+ Creative](advantage-catalog-ads/standard-enhancements.md) and fix it.
 
-`name`
+### Filling out a Page welcome message
 
-string
+The default message that a customer sees is "Hello! Can I get more info on this?". You can create more tailored user experiences for your ads that click to Instagram by customizing your ads' greeting message in the `page_welcome_message` field under `object_story_spec`.
 
-**Obrigatório.**  
-O nome do criativo do anúncio.
+#### Example
 
-`object_story_spec`
-
-[AdCreativeObjectStorySpec](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-
-**Obrigatório.**  
-Um objeto que contém informações sobre a mensagem. Consulte [Ad Creative Object Story Spec](/docs/marketing-api/reference/ad-creative-object-story-spec/) para saber mais.
-
-  
-
-Obrigatório:
-
--   `page_id`: a identificação da Página do Facebook.
-    
--   `instagram_actor_id`: a identificação da conta do Instagram. Há três formas de [obter a identificação de uma conta do Instagram](/docs/marketing-api/guides/instagramads/get-started): conta do Instagram de propriedade do Gerenciador de Negócios, conta do Instagram conectada à Página e conta do Instagram associada à Página.
-    
-
-Opcional:
-
--   `link_data`: a especificação para um post da Página com link ou um [anúncio em carrossel](/docs/marketing-api/guides/carousel-ads/).
-    
--   `photo_data`: a especificação para um post da Página com foto.
-    
--   `text_data`: a especificação para um post da Página com texto.
-    
--   `video_data`: a especificação para um post da Página com vídeo.
-    
-
-`degrees_of_freedom_spec`
-
-**Opcional.**  
-Consulte [Aprimoramentos padrão no criativo Advantage+](/docs/marketing-api/advantage-catalog-ads/standard-enhancements/) para saber mais.
-
-Acesse a [referência sobre criativo do anúncio](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-Caso você veja o erro "O criativo deve fornecer enroll\_status para aprimoramentos padrão" na versão 17.0 ou posterior, consulte [Aprimoramentos padrão no Criativo Advantage+](/docs/marketing-api/advantage-catalog-ads/standard-enhancements) e faça as correções necessárias.
-
-### Como preencher a mensagem de boas-vindas da Página
-
-A mensagem padrão exibida ao cliente é "Olá! Posso obter mais informações sobre isso?". Você pode criar experiências do usuário mais personalizadas em anúncios de clique para o Instagram ajustando a mensagem de saudação no campo `page_welcome_message` em `object_story_spec`.
-
-#### Exemplo
-
-Veja como adicionar quebra-gelos de texto com uma resposta automática opcional. A interpolação de strings `{{user_first_name}}`, `{{user_last_name}}`, `{{user_full_name}}` e `{{page_name}}` pode ser usada na mensagem de saudação e na resposta automática. Por exemplo, "Olá, {{user\_first\_name}}. Esta é a página {{page\_name}}!".
+Adding text icebreakers with an optional automated response. String interpolation `{{user_first_name}}`, `{{user_last_name}}`, `{{user_full_name}}`, and `{{page_name}}` can be used in the greeting message and automated response. For example, "Hi {{user_first_name}}. Welcome to {{page_name}}!"
 
 ```
 "page_welcome_message": {
@@ -427,27 +247,64 @@ Veja como adicionar quebra-gelos de texto com uma resposta automática opcional.
 }
 ```
 
-### Exemplos de como gerar um criativo do anúncio
+### Ad creative create examples
 
-#### Criativo de imagem
+#### Image Creative
 
-Consulte [Ad, Image](/docs/marketing-api/reference/ad-image/) para saber mais.
+Refer to [Ad, Image](reference/ad-image.md) for more details.
 
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_actor_id": "<INSTAGRAM_ACCOUNT_ID>",
+       "link_data": {
+         "message": "<AD_PRIMARY_TEXT>",
+         "image_hash": "<IMAGE_HASH>"
+         "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+         "call_to_action": {
+           "type": "INSTAGRAM_MESSAGE",
+           "value": {
+             "app_destination": "INSTAGRAM_DIRECT"
+           }
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
+
+#### Video Creative
+
+Refer to [Video and Carousel Ads](guides/videoads.md) for more details.
+
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative' \
+  -F 'object_story_spec={
+       "message": "<AD_PRIMARY_TEXT>",
+       "page_id": "<PAGE_ID>",
+       "instagram_actor_id": "<INSTAGRAM_ACCOUNT_ID>",
+       "video_data": {
+         "video_id": "<VIDEO_ID>",
+         "image_url": "<THUMBNAIL_URL>"
+         "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+         "call_to_action": {
+           "type": "INSTAGRAM_MESSAGE",
+           "value": {
+             "app_destination": "INSTAGRAM_DIRECT"
+           }
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-#### Criativo de vídeo
+#### Ad that uses a messaging flow configured on a partner app {#flows}
 
-Consulte [Anúncios em vídeo e em carrossel](/docs/marketing-api/guides/videoads/) para saber mais.
-
-```
-v24.0
-```
-
-#### Anúncio que usa um fluxo de mensagens configurado em um app parceiro
-
-```
+```curl
 curl -X POST \
   -F 'name=Sample ad creative' \
   -F 'object_story_spec={
@@ -466,76 +323,154 @@ curl -X POST \
      }' \
   -F 'asset_feed_spec={
        "additional_data": {
-         "partner_app_welcome_message_flow_id": "<FLOW_ID>",
+         "partner_app_welcome_message_flow_id": "<FLOW_ID>"
        }
      }' \
   -F 'access_token=<ACCESS_TOKEN>' \
 https://graph.facebook.com/v19.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Para saber mais sobre fluxos de mensagens em apps, consulte [Welcome message flows](/docs/messenger-platform/ads/ads-welcome-message-flows) na documentação da plataforma do Messenger.
+For more information about messaging app flows, refer to [Welcome message flows](https://developers.facebook.com/documentation/business-messaging/messenger-platform/ads/ads-welcome-message-flows) in the Messenger Platform documentation.
 
-#### Criativo de carrossel
+#### Carousel Creative
 
-Consulte [Anúncios em vídeo e em carrossel](/docs/marketing-api/guides/videoads/) para saber mais.
+Refer to [Video and Carousel Ads](guides/videoads.md) for more details.
 
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_actor_id": "<INSTAGRAM_ACCOUNT_ID>",
+       "link_data": {
+         "message": "<AD_PRIMARY_TEXT>",
+         "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+         "call_to_action": {
+           "type": "INSTAGRAM_MESSAGE",
+           "value": {
+             "app_destination": "INSTAGRAM_DIRECT"
+           }
+         },
+         "child_attachments": [
+              {
+                "image_hash": "<IMAGE_HASH>",
+                "call_to_action": {
+                  "type": "INSTAGRAM_MESSAGE",
+                  "value": {
+                    "app_destination": "INSTAGRAM_DIRECT"
+                  }
+                },
+                "name": "<AD_HEADLINE>"
+              },
+              {
+                "video_id": "<VIDEO_ID>",
+                "picture": "<THUMBNAIL_URL>",
+                "call_to_action": {
+                  "type": "INSTAGRAM_MESSAGE",
+                  "value": {
+                    "app_destination": "INSTAGRAM_DIRECT"
+                  }
+                },
+                "name": "<AD_HEADLINE>"
+              }
+         ],
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do criativo do anúncio recém-gerado.
+On success, your app receives a JSON response with the ID of your newly created ad creative.
 
-```
+```json
 {
   "id": "<AD_CREATIVE_ID>"
 }
 ```
 
-### Como gerar criativos de anúncio usando conteúdo do Instagram
+### Creating ad creatives using Instagram content
 
-#### Posts do Instagram
+#### Instagram Posts
 
-Consulte [Usar posts como anúncios do Instagram](/docs/instagram/ads-api/guides/use-posts-as-ads/) para saber mais.
+Refer to [Use Posts as Instagram Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads) for more details.
 
-```
-v24.0
-```
-
-#### Imagens do Instagram
-
-```
-v24.0
-```
-
-### Como gerar criativos do anúncio usando conteúdo do Facebook
-
-Consulte [Usar publicações como anúncios do Instagram: publicações do Facebook](/docs/instagram/ads-api/guides/use-posts-as-ads/#facebook-posts) para saber mais.
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative from Instagram post' \
+  -F 'object_id=<PAGE_ID>' \
+  -F 'instagram_user_id=<INSTAGRAM_USER_ID>' \
+  -F 'source_instagram_media_id=<INSTAGRAM_POST_ID>' \
+  -F 'call_to_action={
+       "type": "INSTAGRAM_MESSAGE",
+       "value": {
+         "link": "https://www.instagram.com"
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Onde `object_story_id` é a identificação da publicação no formato `postOwnerID_postID` e `instagram_actor_id` é uma identificação da conta do Instagram conectada à Página ou a identificação da conta do Instagram associada à Página. Veja mais detalhes em [Set Up Instagram Accounts With Pages](/docs/instagram/ads-api/guides/pages-ig-account).
+#### Instagram Images
 
-### Atualização
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative from Instagram image' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_actor_id": "<INSTAGRAM_ACTOR_ID>",
+       "link_data": {
+         "message": "<AD_PRIMARY_TEXT>",
+         "picture": "<IMAGE_URL>"
+         "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+         "call_to_action": {
+           "type": "INSTAGRAM_MESSAGE",
+           "value": {
+             "app_destination": "INSTAGRAM_DIRECT"
+           }
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
 
-É possível atualizar um [criativo do anúncio](/docs/marketing-api/reference/ad-creative) fazendo uma solicitação `POST` para `/<AD_CREATIVE_ID>`.
+### Creating ad creatives using Facebook content
 
-### Leitura
-
-Para verificar se você criou com sucesso um criativo do anúncio de clique para o Instagram, faça uma solicitação `GET` para `/<AD_CREATIVE_ID>`. Consulte [Ad Creative](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
+Refer to [Use Posts as Instagram Ads: Facebook Posts](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads#facebook-posts) for more details.
 
 ```
-v24.0
+curl -i -X POST \
+  "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT>/adcreatives
+  ?object_story_id=<postOwnerID_postID>
+  &instagram_actor_id=<IG_USER_ID>
+  &call_to_action="{'type':MESSAGE_PAGE,'value':{'app_destination':'MESSENGER'}}"
+  &access_token=<ACCESS_TOKEN>"
 ```
 
-#### Resposta
+Where `object_story_id` is the post ID in the format of `postOwnerID_postID` and `instagram_actor_id` is either a Page-connected Instagram account ID or the Page-backed Instagram account ID. See more details in [Set Up Instagram Accounts With Pages](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account).  
 
+### Updating
+
+You can update an [ad creative](reference/ad-creative.md) by making a `POST` request to `/<AD_CREATIVE_ID>`.
+
+### Reading
+
+To verify that you have successfully created a click to Instagram ad creative, you can make a `GET` request to `/<AD_CREATIVE_ID>`. See [Ad Creative](reference/ad-creative.md) for the complete list of available parameters.
+
+#### Request
+
+```curl
+curl -X GET -G \
+  -d 'fields=name,object_story_spec{link_data{call_to_action,page_welcome_message}}' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_CREATIVE_ID>
 ```
+
+#### Response
+
+```json
 {
   "name": "Sample ad creative",
   "object_story_spec": {
@@ -575,78 +510,67 @@ v24.0
 }
 ```
 
-### Identificação do objetivo alternativo na geração de um criativo do anúncio
+### Alternative objective ID in creating an ad creative
 
-Use esta API para conectar contas do Instagram com a identificação da Página associada à conta do Instagram (IABP ID, pelas iniciais em inglês).
+Use this API to get connected Instagram accounts with the Instagram Account Backed Page ID (IABP ID).
 
-```
-v24.0
-```
-
-Depois, quando você [usar posts como anúncios](/docs/instagram/ads-api/guides/use-posts-as-ads/), será possível aplicar a "IABP ID" como o valor da `object_id`.
-
-```
-v24.0
+```curl
+curl -X GET \
+  -F 'fields="iabp_id"' \
+  -F 'business_id=<BUSINESS_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/connected_instagram_accounts_with_iabp
 ```
 
-[](#)
+Then when you [use post as ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads), you can use the IABP ID as the value of `object_id`.
 
-## Etapa 4: criar um anúncio
-
-Os anúncios permitem que você associe informações do criativo aos seus conjuntos de anúncios. Para criar um anúncio, envie uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/ads`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
-
-### Parâmetros
-
-Nome
-
-Descrição
-
-`name`
-
-string
-
-**Obrigatório.**  
-O nome do criativo do anúncio.
-
-`adset_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-A identificação do conjunto de anúncios.
-
-`creative`
-
-[AdCreative](/docs/marketing-api/reference/ad-creative/)
-
-**Obrigatório.**  
-O criativo que deve ser usado pelo anúncio. Você pode fornecer o `creative_id` de um criativo existente ou gerar um novo incluindo todos os campos obrigatórios. Consulte [Ad Creative](/docs/marketing-api/reference/ad-creative/) para saber mais.
-
-`status`
-
-enumeração
-
-**Obrigatório.**  
-O status do anúncio.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -i -X POST \
+  "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT>/adcreatives
+  ?object_id=<IABP_ID> // iabp_id instead of page_id
+  &instagram_user_id=<IG_USER_ID>
+  &source_instagram_media_id=<IG_ORGANIC_MEDIA_ID>
+  &access_token=<API_ACCESS_TOKEN>"
 ```
 
-#### Resposta
+## Step 4: Create an ad {#step-4}
 
+Ads allow you to associate ad creative information with your ad sets. To create an ad, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/ads` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
+
+### Parameters
+
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name for your ad creative. |
+| `adset_id`<br><br>numeric string or integer | **Required.**  <br>The ID of the ad set. |
+| `creative`<br><br>[AdCreative](reference/ad-creative.md) | **Required.**  <br>The ad creative to be used by this ad. You may supply the `creative_id` of an existing ad creative or create a new ad creative by including all required fields. See [Ad Creative](reference/ad-creative.md) for more details. |
+| `status`<br><br>enum | **Required.**  <br>The configured status of the ad.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` |
+
+#### Request
+
+```curl
+curl -X POST \
+  -F 'name=Click to Instagram Ad' \
+  -F 'adset_id=<AD_SET_ID> \
+  -F 'creative={
+       "creative_id": "<AD_CREATIVE_ID>"
+     }' \
+  -F 'status=PAUSED \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
+
+#### Response
+
+```json
 {
   "id": "<AD_ID>"
 }
 ```
 
-### Chamada para ação
+### Call to action
 
-Também é possível definir uma chamada para ação ao criar um anúncio.
+You can also set a call to action when creating your ad.
 
 ```
 "call_to_action": {
@@ -655,23 +579,26 @@ Também é possível definir uma chamada para ação ao criar um anúncio.
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar um [anúncio](/docs/marketing-api/reference/adgroup) fazendo uma solicitação `POST` para `/<AD_ID>`.
+You can update an [ad](reference/adgroup.md) by making a `POST` request to `/<AD_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um anúncio de clique para o Instagram, faça uma solicitação `GET` para `/<AD_ID>`. Consulte a [referência sobre anúncio](/docs/marketing-api/reference/adgroup) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to Instagram ad, you can make a `GET` request to `/<AD_ID>`. See the [ad reference](reference/adgroup.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=status,adset_id,campaign_id \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "status": "PAUSED",
   "adset_id": "<AD_SET_ID>",
@@ -680,44 +607,46 @@ v24.0
 }
 ```
 
-[](#)
+## Step 5: Publish your ad {#step-5}
 
-## Etapa 5: publicar o anúncio
+Verify your ad exists in Ads Manager. When you are ready to publish your changes, select your campaign, the ad set for the campaign, and the ad, and click the **Publish** button.
 
-Confira se o anúncio aparece no Gerenciador de Anúncios. Quando estiver tudo pronto para publicar suas alterações, selecione a campanha, o conjunto de anúncios da campanha e o anúncio. Depois, clique no botão **Publicar**.
+You can also publish your ad using the API by sending a `POST` request to `/<AD_ID>` with the `status` parameter set to `ACTIVE` where `<AD_ID>` is the ad you want to publish.
 
-Você também pode publicar seu anúncio via API enviando uma solicitação `POST` para `/<AD_ID>` com o parâmetro `status` definido como `ACTIVE`, sendo `<AD_ID>` o anúncio que você quer publicar.
+### Request
 
-### Solicitação
-
+```curl
+curl -X POST \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
 
-### Resposta
+### Response
 
-```
+```json
 {
   "success": true
 }
 ```
 
-O anúncio será analisado pela Meta e terá o `effective_status` de `PENDING_REVIEW`. Depois da aprovação, o status será automaticamente atualizado para `ACTIVE`, e o anúncio será veiculado.
+Your ad will be reviewed by Meta, and the `effective_status` will be `PENDING_REVIEW`. Once approved, the status will automatically update to `ACTIVE`, and your ad will be delivered.
 
-### Solicitação
+### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=status,effective_status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
 
-### Resposta
+### Response
 
-```
+```json
 {
   "status": "ACTIVE",
   "effective_status": "PENDING_REVIEW",
   "id": "<AD_ID>"
 }
 ```
-
-[](#)

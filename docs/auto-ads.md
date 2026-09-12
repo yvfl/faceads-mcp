@@ -1,48 +1,41 @@
 ---
-title: "Anúncios de automóveis - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/auto-ads"
-scraped_at: "2026-02-01T14:17:36.504Z"
+title: "Automotive Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads"
+scraped_at: "2026-09-12T17:42:28.315Z"
 ---
 
-# Anúncios de automóveis
+# Automotive Ads
 
-Os anúncios de automóveis aproveitam sinais de intenção em todos os dispositivos para promover automaticamente veículos relevantes do seu inventário com criativos únicos no Facebook. Esses anúncios são uma solução para a indústria automotiva que inclui um formato de criativo personalizado, modelos de dados e a otimização da veiculação de anúncios importantes aos clientes do setor.
 
-## Usos comuns
 
-### Anúncios de inventário automotivo
+Facebook's automotive ads use cross-device intent signals to automatically show vehicles from your inventory, with creatives generated per vehicle, on Facebook. Automotive ads are a vertical solution for the automotive industry that includes a custom creative format, data models, and ads delivery optimization important for automotive clients.
 
-Caso você se enquadre em um ou mais destes cenários, use [anúncios de inventário automotivo](https://developers.facebook.com/docs/marketing-api/auto-ads/guides/aia):
+## Common uses
+### Automotive inventory ads
+If any of the following scenarios apply to you, use [automotive inventory ads](auto-ads/guides/aia.md):
 
--   Você usa anúncios para incentivar vendas automotivas.
-    
--   Você já usa anúncios do Facebook não relacionados ao inventário automotivo para incentivar vendas e o tráfego de novos clientes e quer melhorar o desempenho deles, bem como automatizar seu trabalho para que mais produtos do catálogo sejam anunciados.
-    
--   Você quer uma solução sempre ativa que gere engajamento e expanda sua empresa para aumentar o tráfego e conquistar novos clientes.
-    
+* You currently use ads to drive automotive sales.
+* You already use Facebook ads to drive sales and traffic from new customers with non-automotive inventory ads, and you want to improve performance of your ads, and automate your work so that more products from your catalog can be advertised.
+* You want an always-on solution that engages existing customers and grows your business by driving traffic and converting new customers.
 
-### Anúncios de modelos de automóveis
+### Automotive model ads
 
-Os [anúncios de modelos de automóveis](https://developers.facebook.com/docs/marketing-api/auto-ads/guides/aoa) da Meta utilizam sinais de intenção em todos os dispositivos para promover automaticamente ofertas e modelos de veículos relevantes no Facebook e no Instagram. Um catálogo de ofertas e modelos de veículos consiste em informações sobre as ofertas, bem como os veículos correspondentes e os mercados e as regiões onde a oferta é válida.
+Facebook's [automotive model ads](auto-ads/guides/aoa.md) use cross-device intent signals to automatically promote relevant vehicle models and offers on Facebook and Instagram. A vehicle models and offers catalog consists of information about the offers, corresponding vehicles, and markets/regions where the offer is valid.
 
-[](#)
+## Documentation contents
 
-## Conteúdo da documentação
+### [Overview](auto-ads/overview.md)
 
-### [Visão geral](https://developers.facebook.com/docs/marketing-api/auto-ads/overview)
+Explanations of core concepts and usage requirements.
 
-Confira explicações sobre conceitos fundamentais e requisitos de uso.
+### [Get Started](auto-ads/get-started.md)
 
-### [Introdução](https://developers.facebook.com/docs/marketing-api/auto-ads/get-started)
+A list of steps on how to get started with automotive ads.
 
-Veja uma lista de etapas para começar a usar anúncios de automóveis.
+### [Guides](auto-ads/guides.md)
 
-### [Guias](https://developers.facebook.com/docs/marketing-api/auto-ads/guides)
+Use case-based guides to help you perform specific actions.
 
-Consulte os guias baseados em casos de uso para executar ações específicas.
+### [Reference](auto-ads/reference.md)
 
-### [Referência](https://developers.facebook.com/docs/marketing-api/auto-ads/reference)
-
-Consulte as referências do ponto de extremidade e das especificações de produto.
-
-[](#)
+Product specifications and endpoint references.

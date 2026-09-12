@@ -1,62 +1,58 @@
 ---
-title: "Limites e boas práticas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/insights/best-practices"
-scraped_at: "2026-02-01T13:59:39.354Z"
+title: "Limits and Best Practices"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/best-practices"
+scraped_at: "2026-09-12T17:42:28.346Z"
 ---
 
-# Limites e boas práticas
+# Limits and Best Practices
 
-A partir de 10 de junho de 2025, `reach` não será mais retornado em consultas padrão com `breakdowns` e `start_date` de mais de 13 meses a fim de melhorar o desempenho geral da API. As respostas a essas solicitações omitirão `reach` e os campos relacionados (como `frequency` e `cpp`).
 
-Para aplicar `breakdowns` e recuperar valores de `reach` com mais de 13 meses, é possível usar trabalhos assíncronos e fazer até 10 solicitações diárias por conta de anúncios. Verifique o cabeçalho `x-Fb-Ads-Insights-Reach-Throttle` para monitorar o uso do limite de volume. Quando o limite for atingido, as solicitações omitirão `reach` e os campos relacionados.
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
-Se o limite para detalhamentos relacionados ao alcance for excedido, você verá esta mensagem de erro:
+**No code changes are needed.**
+
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
+
+**Warning:** Beginning June 10, 2025, to improve overall API performance, `reach` will no longer be returned for standard queries that apply `breakdowns` and use `start_date`s more than 13 months old. (Responses to such requests will omit `reach` and related fields, such as `frequency` and `cpp`.)
+
+To apply `breakdowns` and still retrieve >13-month-old `reach` values, you can use asynchronous jobs to make up to 10 requests per Ad Account per day. Check the `x-Fb-Ads-Insights-Reach-Throttle` header to monitor how close you are to that rate-limit, and note that once the rate-limit is breached, requests will omit `reach` and related fields.
+
+When the rate limit threshold for reach-related breakdowns is exceeded, the following error message will be returned:
 
 ```
 Reach-related metric breakdowns are unavailable due to rate limit threshold.
 ```
 
-A API de Insights fornece os dados de desempenho das campanhas de marketing do Facebook. Para proteger o desempenho e a estabilidade do sistema, temos medidas de proteção para que os recursos do sistema sejam distribuídos adequadamente entre os apps. Todas as políticas descritas abaixo estão sujeitas a alterações.
+Facebook Insights API provides performance data from Facebook marketing campaigns. To protect system performance and stability, we have protective measures to equally distribute system resources among applications. All policies we describe below are subject to change.
 
-## Tempos limite
+## Timeouts
 
-O problema mais comum que causa falha nas chamadas à API de Insights sobre Anúncios é o excesso de solicitações e a ocorrência de tempos limite.
+The most common issue causing failure for Ads Insights API calls is too many requests and time outs.
 
--   Solicitações síncronas ou `/GET` podem retornar erros de falta de memória ou de tempo imite.
-    
--   Solicitações `/POST` ou assíncronas podem retornar erros de tempo limite. Para solicitações assíncronas, pode ser que demore até uma hora para concluir uma solicitação, incluindo tentativas de repetição. Por exemplo, se você fizer uma consulta que tentar extrair grandes volumes de dados para muitos objetos de nível de anúncio.
-    
+* `/GET` or synchronous requests can return out-of-memory or timeout errors.
+* `/POST` or asynchronous requests can return timeout errors.  For asynchronous requests, it can take up to an hour to complete a request including retry attempts. For example, if you make a query that tries to fetch a large volume of data for many ad level objects.
 
-### Recomendações
+### Recommendations
 
--   Não há um limite explícito que indique quando ocorrerá uma falha na consulta. Quando o tempo limite for atingido, tente detalhar a consulta em consultas menores colocando filtros, como intervalo de datas.
-    
--   O cálculo de métricas únicas é demorado. Tente consultar métricas exclusivas em uma chamada separada para melhorar o desempenho de métricas não exclusivas.
-    
+* There is no explicit limit for when a query will fail.  When it times out, try to break down the query into smaller queries by using filters like date range.
+* Unique metrics are time consuming to compute. Try to query unique metrics in a separate call to improve performance of non-unique metrics.
 
-[](#)
+## Data Per Call Limits {#datapercall}
+We use data-per-call limits to prevent a query from retrieving too much data beyond what the system can handle. There are 2 types of data limits:
 
-## Limites de dados por chamada
+1. By number of rows in response, and
+2. By number of data points required to compute the total, such as summary row.  
 
-Usamos limites de dados por chamada para impedir que uma consulta retorne dados demais, além do que o sistema é capaz de suportar. Há dois tipos de limites de dados:
-
-1.  Pelo número de linhas na resposta, e
-2.  Pelo número de pontos de dados necessários para computar o total, como a linha de resumo.
-
-Esses limites se aplicam tanto às chamadas `/insights` síncronas quanto às assíncronas, e retornamos um erro:
+These limits apply to both sync and async `/insights` calls, and we return an error:
 
 ```
 error_code = 100,  CodeException (error subcode: 1487534)
 ```
 
-### Boas práticas, limites de dados por chamada
-
--   Limite sua consulta restringindo o intervalo de datas ou o número de identificação de anúncios. Você pode também limitar sua consulta às métricas necessárias, ou dividi-la em diversas consultas, cada uma solicitando um subconjunto de métricas.
-    
--   Evite consultas no nível da conta que contenham detalhamento de alta cardinalidade, como `action_target_id` ou `product_id`, e intervalos de datas mais amplos, como o vitalício.
-    
--   Use a borda `/insights` diretamente com objetos de anúncio de nível mais baixo para consultar dados detalhados sobre esse nível. Por exemplo, use primeiro a consulta no nível da conta para consultar a lista de números de identificação de objetos de nível mais baixo com os parâmetros `level` ou `filtering`. Neste exemplo, buscamos todas as campanhas que registraram algumas impressões:
-    
+### Best Practices, Data Per Call Limits
+* Limit your query by limiting the date range or number of ad ids. You can also limit your query to metrics that are necessary, or break it down into multiple queries with each requesting a subset of metrics.
+* Avoid account-level queries that include high cardinality breakdowns such as `action_target_id` or `product_id`, and wider date ranges like lifetime.
+* Use `/insights` edge directly with lower level ad objects to retrieve granular data for that level. For example, first use the account-level query to fetch the list of lower-level object ids with `level` and `filtering` parameters. In this example, we fetch all campaigns that recorded some impressions:
 
 ```
 curl -G \
@@ -66,86 +62,90 @@ curl -G \
 'https://graph.facebook.com/v2.7/act_<ACCOUNT_ID>/insights'
 ```
 
--   Assim, podemos usar `/<campaign_id>/insights` com cada valor retornado para fazer consultas e [solicitar insights em lote](https://developers.facebook.com/docs/marketing-api/batch-requests/v2.6#adinsights) para essas campanhas em uma única chamada:
-    
+* We can then use `/<campaign_id>/insights` with each returned value to query and [batch the insights requests](https://developers.facebook.com/documentation/ads-commerce/marketing-api/batch-requests/v2.6#adinsights) for these campaigns in a single call:
 
 ```
-v24.0
+curl \
+-F 'access_token=<ACCESS_TOKEN>' \
+-F 'batch=[ \
+  { \
+    "method": "GET", \
+    "relative_url": "v25.0/<CAMPAIGN_ID_1>/insights?fields=impressions,spend,ad_id,adset_id&level=ad" \
+  }, \
+  { \
+    "method": "GET", \
+    "relative_url": "v25.0/<CAMPAIGN_ID_2>/insights?fields=impressions,spend,ad_id,adset_id&level=ad" \
+  }, \
+  { \
+    "method": "GET", \
+    "relative_url": "v25.0/<CAMPAIGN_ID_3>/insights?fields=impressions,spend,ad_id,adset_id&level=ad" \
+  } \
+]' \
+'https://graph.facebook.com'
 ```
 
--   Use o parâmetro `filtering` apenas para consultar insights de objetos de anúncios com dados. O valor do campo especificado em `filtering` usa notação de PONTO para representar os campos sob o objeto. Observe que a filtragem com `STARTS_WITH` e `CONTAIN` não altera os dados do resumo. Nesse caso, use o operador `IN`. Veja o exemplo de uma solicitação `filtering`:
-    
+* Use `filtering` parameter only to retrieve insights for ad objects with data. The field value specified in `filtering` uses DOT notation to denote the fields under the object. Please note that filtering with `STARTS_WITH` and `CONTAIN` does not change the summary data. In this case, use the `IN` operator. See example of a `filtering` request:
 
 ```
-v24.0
+curl -G \
+-d 'access_token=<ACCESS_TOKEN>' \
+-d 'level=ad' \
+-d 'filtering=[{field:"ad.impressions",operator:"GREATER_THAN",value:0},]' \
+'https://graph.facebook.com/v25.0/act_<ACCOUNT_ID>/insights'
 ```
 
--   Use `date_preset`, se possível. Os intervalos de datas personalizados são de veiculação menos eficiente no nosso sistema.
-    
--   Use [solicitações em lote](/docs/marketing-api/batch-requests/v2.6#adinsights) para múltiplas chamadas síncronas e assíncronas ao consultar grandes volumes de dados e evitar tempo limite.
-    
--   Primeiro, experimente as chamadas síncronas e depois use as chamadas assíncronas nos casos em que as chamadas síncronas atingirem o tempo limite.
-    
--   As informações são atualizadas a cada 15 minutos e não se alteram depois de 28 dias do seu registro.
-    
+* Use `date_preset` if possible. Custom date ranges are less efficient to run in our system.
+* Use [batch requests](https://developers.facebook.com/documentation/ads-commerce/marketing-api/batch-requests/v2.6#adinsights) for multiple sync calls and  async to query for large volume of data to avoid timeouts.
+* Try sync calls first and then use async calls in cases where sync calls timeout
+* Insights refresh every 15 minutes and do not change after 28 days of being reported
+* Insights metrics may continue to update for a couple of days after an ad has completed
 
-[](#)
+## Insights Call Load Limits {#insightscallload}
 
-## Limites de carregamento de chamadas de informações
+Ninety days from the release of v3.3 and effective for all public versions, we change the ad account level rate limit to better reflect the volume of API calls needed. We compute the rate limit quota on your Marketing API access tier and the business owning your app. see [Access and Authentication](get-started/authorization.md). This change applies to all Ads Insights API endpoints: `GET {adaccount_ID}/insights`, `GET {campaign_ID}/insights`, `GET {adset_ID}/insights`, `GET {ad_ID}/insights`, `POST {adaccount_ID}/insights`, `POST {campaign_ID}/insights`, `POST {adset_ID}/insights`, `POST {ad_ID}/insights`.
 
-Após 90 dias do lançamento da v3.3 e em vigor para todas as versões públicas, mudamos o limite de classificação no nível da conta de anúncios para refletir melhor o volume de chamadas de API necessárias. Calculamos a cota de limite de volume no seu nível de acesso à API de Marketing e na empresa proprietária do app. Consulte [Acesso e autenticação](/docs/marketing-api/access). Essa alteração se aplica a todos os pontos de extremidade da API de Insights sobre Anúncios: `GET {adaccount_ID}/insights`, `GET {campaign_ID}/insights`, `GET {adset_ID}/insights`, `GET {ad_ID}/insights`, `POST {adaccount_ID}/insights`, `POST {campaign_ID}/insights`, `POST {adset_ID}/insights`, `POST {ad_ID}/insights`.
+We use load limits for optimal reporting experience. We measure API calls for their rate as well as the resources they require. We allow a fixed load limit per application per second. When you exceed that limit, your requests fail.
 
-Usamos os limites de carregamento para permitir uma experiência otimizada de relatórios. Medimos as chamadas de API de acordo com o volume, assim como os recursos exigidos. Permitimos um limite de carga fixo por app, por segundo. Se o limite for excedido, haverá uma falha nas solicitações.
+Check the `x-fb-ads-insights-throttle` HTTP header in every API response to know how close your app is to its limit as well as to estimate how heavy a particular query may be. Insights calls are also subject to the default ad account limits shown in the `x-ad-account-usage` HTTP header. More details can be found here [Marketing API, Best Practices](best-practices.md#adsoverview)
 
-Verifique o cabeçalho HTTP `x-fb-ads-insights-throttle` retornado com cada resposta da API para saber se o app está próximo do limite e ver uma estimativa do peso que uma determinada consulta pode ter. As chamadas de insights também estão sujeitas aos limites da conta de anúncios padrão mostrados no cabeçalho HTTP `x-ad-account-usage`. Veja mais informações em [Boas práticas](/docs/marketing-api/best-practices/#adsoverview).
+Once an app reaches its limit, the call gets an error response with `error_code = 4, CodedException`. You should stay well below your limit. If your app reaches its allowed limits, only a certain percentage of requests go through, depending on the query, and the rate.
 
-Quando um app atinge o limite, a chamada recebe uma resposta de erro com `error_code = 4, CodedException`. Você deve se manter abaixo do limite. Caso um app atinja os limites permitidos, somente uma certa porcentagem das solicitações passará, dependendo da consulta e do volume.
+We apply rate limiting to each app sending synchronous and asynchronous `/insights` calls combined. The two main parameters limits are counted against are by application, and by ad account.
 
-Aplicamos a limitação de volume a cada app que envia chamadas `/insights` síncronas e assíncronas combinadas. Os dois principais parâmetros com relação aos quais os limites são contados são por app e por conta de anúncios.
-
-Veja a seguir um exemplo do cabeçalho HTTP informando a pontuação acumulada de um app em porcentagem dos limites:
+Here's an example of the HTTP header with an application's accrued score as a percentage of the limits:
 
 ```
 X-FB-Ads-Insights-Throttle: { "app_id_util_pct": 100, "acc_id_util_pct": 10, "ads_api_access_tier": "standard_access" }
 ```
 
-O cabeçalho "x-fb-ads-insights-throttle" é um valor em JSON contendo estas informações:
+The header "x-fb-ads-insights-throttle" is a JSON value containing these info:
 
--   `app_id_util_pct`: a porcentagem da capacidade alocada que o app\_id associado consumiu.
-    
--   `acc_id_util_pct`: a porcentagem da capacidade alocada que o account\_id de anúncios associado consumiu.
-    
--   `ads_api_access_tier`: os níveis permitem que o app acesse a API de Marketing. `standard_access` habilita uma limitação de volume menor.
-    
+* `app_id_util_pct` —    The percentage of allocated capacity for the associated app_id has consumed.
+* `acc_id_util_pct` —    The percentage of allocated capacity for the associated ad account_id has consumed.
+* `ads_api_access_tier` — Tiers allows your app to access the Marketing API. `standard_access` enables lower rate limiting.
 
-### Limites de volume globais
+### Global Rate Limits
 
-Em períodos com elevada carga global no ponto de extremidade `/insights`, o sistema poderá restringir as solicitações para proteger o back-end. Isso ocorre quando recebemos de forma simultânea um número elevado de consultas com alta complexidade (intervalos de tempo longos, métricas complexas e/ou grande número de IDs de objeto de anúncio). Isso causará um erro semelhante a este:
+During periods of elevated global load to the `/insights` endpoint, the system can throttle requests to protect the backend. This can occur in rare cases when too many queries of high complexity (large time ranges, complex metrics, and/or high number of ad object IDs) are coming at the same time. This will manifest in an error that looks like this:
 
 ```
 error_code = 4,  CodeException (error subcode: 1504022), error_title: Too many API requests
 ```
 
-Nesses períodos, recomendamos reduzir as chamadas, esperar alguns minutos e consultar de novo.
+During these periods, it is advised to reduce calls, wait a short period, and query again.  
 
-### Boas práticas de limites de volume
+### Rate Limits Best Practices
 
--   O envio de várias consultas de uma só vez apresenta maior probabilidade de acionar nossa limitação de volume. Procure distribuir suas consultas `/insights` regulando-as com tempos de espera no seu trabalho.
-    
--   Use as informações de volume do cabeçalho de resposta HTTP para moderar suas chamadas. Adicione um mecanismo de recuo para reduzir ou pausar suas consultas `/insights` se chegar próximo dos 100% no app ou na conta de anúncios específica.
-    
--   Reportamos os dados de insights sobre anúncios no fuso horário da conta de anúncios. Para consultar diariamente os dados de informações da conta de anúncios associada, considere o horário do dia empregando o fuso horário da conta. Isso ajuda na regularidade das consultas durante o dia.
-    
--   Verifique o `ads_api_access_tier` que permite o acesso à API de Marketing. Por padrão, os apps têm o nível `development_access`, e `standard_access` habilita uma limitação de volume menor. Para aumentar o limite de volume e chegar ao nível padrão, você pode solicitar "acesso avançado" ao recurso [Acesso Padrão ao Gerenciamento de Anúncios](/docs/marketing-api/overview/authorization#layer-2--access-levels--permissions--and-features).
-    
+* Sending several queries at once are more likely to trigger our rate limiting.  Try to spread your `/insights` queries by pacing them with wait time in your job.
+* Use the rate information in the HTTP response header to moderate your calls. Add a back-off mechanism to slow down or pause your `/insights` queries when you come close to hitting 100% utility for your application, or for your ad account.
+* We report ad insights data in the ad account's timezone. To retrieve insights data for the associated ad account daily, consider the time of day using the account timezone. This helps pace queries throughout the day.
+* Check the `ads_api_access_tier` that allows you to access the Marketing API. By default, apps are in the `development_access` tier and `standard_access` enables lower rate limiting. To get a higher rate limit and get to the standard tier, you can apply for the "Advanced Access" to the [Marketing API Access Tier](get-started/authorization.md#layer-2--access-levels--permissions--and-features) feature.
 
-[](#)
+## Insights API Asynchronous Jobs {#asynchronous}
 
-## Trabalhos assíncronos da API de Insights
+Fetch stats on many objects and apply filtering and sorting; we made the asynchronous workflow simpler:
 
-Buscar estatísticas em vários objetos e aplicar filtros e classificação; agora, o fluxo de trabalho foi simplificado:
-
-#### 1\. Envie uma solicitação `POST` ao ponto de extremidade `<AD_OBJECT>/insights`, que retorna um `id` de uma [geração de relatórios de anúncio](/docs/marketing-api/reference/ad-report-run).
+#### 1. Send a `POST` request to `<AD_OBJECT>/insights` endpoint, which responds with the `id` of an [Ad Report Run](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-report-run).
 
 ```
 {
@@ -153,9 +153,9 @@ Buscar estatísticas em vários objetos e aplicar filtros e classificação; ago
 }
 ```
 
-Não armazene o `report_run_id` para uso prolongado, já que ele expira após 30 dias.
+Do not store the `report_run_id` for long term use, it expires after 30 days.
 
-#### 2\. As gerações de relatórios de anúncio contêm informações sobre trabalhos assíncronos, como `async_status`. Faça uma pesquisa neste campo até `async_status` ser `Job Completed` e `async_percent_completion` ser `100`.
+#### 2. Ad Report Runs contain information about this asynchronous job, such as `async_status`. Poll this field until `async_status` is `Job Completed` and `async_percent_completion` is `100`.
 
 ```
 {
@@ -168,9 +168,9 @@ Não armazene o `report_run_id` para uso prolongado, já que ele expira após 30
 }
 ```
 
-**Observação:** a partir da versão 25.0 da API de Marketing, se o relatório falhar, você verá os campos correspondentes `error_code`, `error_message`, `error_subcode`, `error_user_title`, e `error_user_msg` retornados por padrão. Para saber mais sobre os códigos de erro retornados, consulte [Códigos de erro dos insights sobre anúncios](/docs/marketing-api/insights/error-codes).
+**Note:** Beginning with Marketing API v25.0, if the report fails, you will see the corresponding `error_code`, `error_message`, `error_subcode`, `error_user_title`, and `error_user_msg` fields returned by default. See the [Ads Insights Error Codes](insights/error-codes.md) for more details on the returned error codes.
 
-#### 3\. Depois, consulte a borda `<AD_REPORT_RUN_ID>/insights` para buscar o resultado final.
+#### 3. Then you can query `<AD_REPORT_RUN_ID>/insights` edge to fetch the final result.
 
 ```
 {
@@ -195,97 +195,58 @@ Não armazene o `report_run_id` para uso prolongado, já que ele expira após 30
 }
 ```
 
-Este trabalho consulta todas as estatísticas das contas e retorna um ID de trabalho assíncrono:
+This job gets all stats for the account and returns an asynchronous job ID:
 
 ```
-v24.0
-```
-
-### Status de trabalho assíncrono
-
-Status
-
-Descrição
-
-`Job Not Started`
-
-O trabalho ainda não foi iniciado.
-
-`Job Started`
-
-O trabalho foi iniciado, mas ainda não está em veiculação.
-
-`Job Running`
-
-O trabalho começou a ser veiculado.
-
-`Job Completed`
-
-O trabalho foi concluído com sucesso.
-
-`Job Failed`
-
-O trabalho falhou. Revise sua consulta e tente novamente.
-
-`Job Skipped`
-
-O trabalho expirou e foi ignorado. Reenvie seu trabalho e tente novamente.
-
-[](#)
-
-## Exportar relatórios
-
-Fornecemos um ponto de extremidade para você exportar `<AD_REPORT_RUN_ID>` em um formato localizado legível.
-
-Observação: esse ponto de extremidade não faz parte da Graph API com controle de versão e não está em conformidade com a política de alterações disruptivas. Scripts e programas não devem depender do formato do resultado, visto que ele pode mudar inesperadamente.
-
-```
+curl \
+  -F 'level=campaign' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID>/insights
 curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/1000002
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/1000003/insights
+```
+
+### Async Job Status
+
+| Status | Description |
+| --- | --- |
+| `Job Not Started` | Job has not started yet. |
+| `Job Started` | Job has been started, but is not yet running. |
+| `Job Running` | Job has started running. |
+| `Job Completed` | Job has successfully completed. |
+| `Job Failed` | Job has failed. Review your query and try again. |
+| `Job Skipped` | Job has expired and skipped.  Please resubmit your job and try again. |
+
+## Export Reports
+
+We provide a convenience endpoint for exporting `<AD_REPORT_RUN_ID>` to a localized human-readable format.
+
+Note: this endpoint is not part of our versioned Graph API and therefore does not conform to its breaking-change policy. Scripts and programs should not rely on the format of the result as it may change unexpectedly.
+
+```
+  curl -G \
   -d 'report_run_id=<AD_REPORT_RUN_ID>' \
   -d 'name=myreport' \
   -d 'format=xls' \
 'https://www.facebook.com/ads/ads_insights/export_report/'
 ```
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name`<br><br>*string* | Name of downloaded file |
+| `format`<br><br>*enum{csv,xls}* | Format of file |
+| `report_run_id`<br><br>*integer* | ID of report to run |
+| `access_token`<br><br>*string* | Permissions granted by the logged-in user. Provide this to export reports for another user. |
 
-Descrição
+## Discrepancy with Ads Manager
 
-`name`
+**Warning:** Beginning June 10, 2025, to reduce discrepancies with Meta Ads Manager, the `use_unified_attribution_setting` and `action_report_time` parameters will be disregarded and API responses will mimic Ads Manager settings:
 
-_string_
+* Attributed `value`s will be based on ad set level attribution settings (similar to `use_unified_attribution_setting=true`), and inline/on-ad actions will be included in `1d_click` or `1d_view` attribution window data. After this change, standalone `inline` attribution window data will no longer be returned.
+* Actions will be reported using `action_report_time=mixed`: on-Meta actions (e.g., Link Clicks) will use impression-based reporting time; whereas off-Meta actions (e.g., Web Purchases) will leverage conversion-based reporting time.
 
-Nome do arquivo baixado
-
-`format`
-
-_enum{csv,xls}_
-
-Formato do arquivo
-
-`report_run_id`
-
-_integer_
-
-ID do relatório a ser executado
-
-`access_token`
-
-_string_
-
-Permissões concedidas pelo usuário conectado. Forneça essa informação para exportar relatórios para outro usuário.
-
-[](#)
-
-## Discrepância com o Gerenciador de Anúncios
-
-A partir de 10 de junho de 2025, para reduzir discrepâncias com o Gerenciador de Anúncios da Meta, `use_unified_attribution_setting` e `action_report_time parameters` serão desconsiderados e as respostas da API imitarão as configurações do Gerenciador de Anúncios:
-
--   Os valores atribuídos (`value`) serão baseados nas configurações de atribuição no nível do conjunto de anúncios (semelhante a `use_unified_attribution_setting=true`), e as ações inline/no anúncio serão incluídas nos dados da janela de atribuição de `1d_click` ou `1d_view`. Depois dessa alteração, os dados de janela de atribuição `inline` independentes não serão retornados.
-    
--   As ações serão registradas usando `action_report_time=mixed`: as ações na Meta (por exemplo, cliques no link) usarão o tempo de relatórios baseado em impressões. Já as ações fora da Meta (por exemplo, compras na web) aproveitarão o tempo de relatórios baseado em conversões.
-    
-
-Os comportamentos padrão da API e do Gerenciador de Anúncios são diferentes. Se você quiser observar o mesmo comportamento do Gerenciador de Anúncios, defina o campo `use_unified_attribution_setting` como `true`.
-
-[](#)
+The default behavior of the API is different from the default behavior of Ads Manager. If you would like to observe the same behavior as in Ads Manager, set the `use_unified_attribution_setting` field to `true`.

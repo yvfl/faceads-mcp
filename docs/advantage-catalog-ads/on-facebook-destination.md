@@ -1,84 +1,80 @@
 ---
-title: "Anúncios de catálogo Advantage+ com destino no Facebook - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/on-facebook-destination"
-scraped_at: "2026-02-01T14:17:42.270Z"
+title: "Advantage+ catalog ads with an on-Facebook destination"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/on-facebook-destination"
+scraped_at: "2026-09-12T17:42:28.299Z"
 ---
 
-# Anúncios de catálogo Advantage+ com destino no Facebook
+# Advantage+ catalog ads with an on-Facebook destination
 
-Os anúncios de catálogo Advantage+ com destino no Facebook levam os consumidores com intenção de compra a uma página de detalhes do produto formatada como o classificado de uma loja, aumentando as oportunidades de transformar leads em vendas.
 
-Atualmente, os anúncios com destino no Facebook estão disponíveis apenas para catálogos de **automóveis**. Consulte [Sobre anúncios de inventário de automóveis com destino no Facebook](https://www.facebook.com/business/help/1940957349379686) para saber mais.
 
-## Antes de começar
+Advantage+ catalog ads with an on-Facebook destination send people who click an ad to a product detail page formatted as a Shops listing.
 
-Antes de começar, você precisa ter um catálogo de automóveis válido e ter criado o público para o qual deseja direcionar os anúncios. Visite a página [Catalog: Get Started](/docs/marketing-api/catalog/get-started) para saber como configurar um catálogo e, depois, veja os requisitos específicos para automóveis a seguir.
+On-Facebook destination ads currently work only with **auto** catalogs. See [About Advantage+ Catalog Ads with an On-Facebook Destination](https://www.facebook.com/business/help/1940957349379686) for more information.
 
-A seção [Saiba mais](#learn-more) abaixo tem informações sobre como criar o público.
+## Before you start
 
-### Catálogo de automóveis válido
+Before you start, you need a valid auto catalog. You also need to build the audience to target with your ads. Visit our [Catalog: Get Started](https://developers.facebook.com/documentation/ads-commerce/catalog/get-started) page to learn how to set up a catalog, then see the following requirements specific to auto.
 
-Os anúncios de catálogo Advantage+ com destino no Facebook para automóveis podem usar catálogos que atendem aos requisitos de [anúncios de automóveis](#auto-ads). Para estar qualificado, o catálogo precisa ter pelo menos um item.
+The [Learn more](#learn-more) section below has information about audience creation.
 
-#### Anúncios de automóveis
+### Valid auto catalog
 
-[Consulte a lista de campos obrigatórios para anúncios de inventário de automóveis.](https://www.facebook.com/business/help/143781049600895) Os campos opcionais podem ser encontrados aqui.
+Advantage+ catalog ads with an on-Facebook destination for auto can use catalogs that meet requirements for [Automotive Ads](#auto-ads). You must have at least one item in your catalog for it to be eligible.
 
-[](#)
+#### Automotive ads {#auto-ads}
+[See list of required fields for Automotive Inventory Ads](https://www.facebook.com/business/help/143781049600895). See the optional automotive fields.
 
-## Implementação
+## Implementation
 
-Quando tiver o catálogo e o público, você poderá criar os anúncios por meio do Gerenciador de Anúncios ou da API. Para usar o Gerenciador de Anúncios, consulte [Configurar uma campanha de anúncios de inventário de automóveis com um destino no Facebook](https://www.facebook.com/business/help/230418171375635).
+Once you have your catalog and audience, you can create your ads via Ads Manager or via API. To use Ads Manager, see the [Set Up an Advantage+ Catalog Ads Campaign with an On-Facebook Destination](https://www.facebook.com/business/help/230418171375635).
 
-Para usar a API, siga estas etapas:
+To use the API, follow these steps:
 
-### Etapa 1: criar uma campanha de anúncios
+### Step 1: Create an ad campaign
 
-Ao [criar a campanha de anúncios](/docs/marketing-apis/get-started#campaign), defina `PRODUCT_CATALOG_SALES` como o `objective` e especifique o catálogo em `promoted_object`.
+While [creating your ad campaign](get-started.md#campaign), set `PRODUCT_CATALOG_SALES` as the `objective` and specify your catalog in `promoted_object`.
 
-### Etapa 2: criar um conjunto de anúncios e definir o destino
+### Step 2: Create ad set and set destination
 
-Quando tiver a campanha e o `campaign_id`, crie o conjunto de anúncios. O conjunto define as opções de lance e direcionamento dos anúncios.
+Once you have the campaign and the `campaign_id`, create the ad set. The ad set defines the bidding and targeting options for your ads.
 
-Para criar um conjunto que use os anúncios de catálogo Advantage+ com destino no Facebook e leve para um classificado no Facebook, especifique `destination_type` como `FACEBOOK` nos dados do conjunto de anúncios. Para a personalização de posicionamentos, um `destination_type` do `FACEBOOK` é compatível com as seguintes opções:
+To create an ad set that leverages Advantage+ catalog ads with an on-Facebook destination that goes to an on-Facebook listing, specify `destination_type` as `FACEBOOK` in your ad set data. If customizing placements, a `destination_type` of `FACEBOOK` supports:
 
--   `publisher_platforms` — `facebook`
-    
--   `facebook_positions` — `feed`, `marketplace`, `search`, `story` e `right_hand_column`
-    
--   `instagram_positions` – `stream`, `explore` e `story`
-    
+* `publisher_platforms` — `facebook`
+* `facebook_positions` — `feed`, `marketplace`, `search`, `story`, and `right_hand_column`
+* `instagram_positions` — `stream`, `explore`, and `story`
 
-### Etapa 3: fornecer um criativo do anúncio
+### Step 3: Provide ad creative
 
-[Forneça um criativo usando tags de modelo](/docs/marketing-api/dynamic-product-ads/ads-management#adtemplate). Consulte [Template Tags for Vehicle](/docs/marketing-api/auto-ads/guides/ads-mgmt#templatetags_vehicle) para saber mais.
+[Provide a creative using template tags](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#adtemplate). For more information, see [Template Tags for Vehicles](auto-ads/guides/ads-mgmt.md#templatetags_vehicle).
 
-### Etapa 4: criar o anúncio
+### Step 4: Create the Ad
 
-Use o `ad_set_id` e o `creative_id` para criar o anúncio:
+Use the `ad_set_id` and the `creative_id` to create the ad:
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="AD_SET_ID"' \
+  -F 'creative={
+       "creative_id": "CREATIVE_ID"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=ACCESS_TOKEN' \
+  https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/ads
 ```
 
-Assim, o anúncio ficará visível no Gerenciador de Anúncios no estado pausado.
+Your ad appears in Ads Manager in a paused state.
 
-[](#)
+## Learn more
 
-## Saiba mais
+### Business help center
 
-### Central de Ajuda para Empresas
+* [About Advantage+ Catalog Ads with an On-Facebook Destination](https://www.facebook.com/business/help/1940957349379686)
+* [Set Up a Catalog for Advantage+ Catalog Ads with an On-Facebook Destination](https://www.facebook.com/business/help/891803694577177)
+* [Set Up Advantage+ Catalog Ads with an On-Facebook Destination](https://www.facebook.com/business/help/230418171375635)
 
--   [Sobre anúncios de inventário de automóveis com destino no Facebook](https://www.facebook.com/business/help/1940957349379686)
-    
--   [Configurar um catálogo para anúncios de inventário de automóveis com destino no Facebook](https://www.facebook.com/business/help/891803694577177)
-    
--   [Configurar uma campanha de anúncios de inventário de automóveis com um destino no Facebook](https://www.facebook.com/business/help/230418171375635)
-    
+### Audience creation
 
-### Criação de público
-
--   [Automotive Ads - Audience Management](/docs/marketing-api/auto-ads/guides/audience-mgmt)
-    
-
-[](#)
+* [Automotive Ads Audience Management](auto-ads/guides/audience-mgmt.md)

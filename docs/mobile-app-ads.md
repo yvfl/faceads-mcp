@@ -1,533 +1,729 @@
 ---
-title: "Anúncios no App - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/mobile-app-ads"
-scraped_at: "2026-02-01T13:52:43.415Z"
+title: "App Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/mobile-app-ads"
+scraped_at: "2026-09-12T17:42:28.349Z"
 ---
 
-# Anúncios de app
+# App Ads
 
-Este documento descreve várias unidades de anúncio desenvolvidas para impulsionar mais instalações e engajamento com apps para celular e computador.
 
-Use essa unidade de anúncio se quiser atrair pessoas ao seu app para computador ou celular para fins de instalação ou engajamento via foto, vídeo, [carrossel](/docs/marketing-api/guides/multi-product-ads) ou [criativos interativos](https://www.facebook.com/business/help/412951382532338).
 
-Em termos conceituais, isso possibilita os seguintes anúncios:
+This document describes various ad units designed to drive installs and engagement for desktop and mobile apps.
 
-Foto
+You should use this ad unit to drive people to your desktop or mobile app for the purpose of either install or engagement using photo, video, [carousel](guides/videoads.md), or [Playable creatives](https://www.facebook.com/business/help/412951382532338).
 
-Vídeo
+Conceptually this allows for the following ads:
 
-Carrossel
+|  | Photo | Video | Carousel | Playable |
+| --- | --- | --- | --- | --- |
+| Mobile Install Ad | ✓ | ✓ | ✓ | ✓ |
+| Mobile Engagement Ad | ✓ | ✓ | ✓ |  |
+| Desktop Install Ad | ✓ | ✓ | ✓ |  |
+| Desktop Engagement Ad | ✓ | ✓ | ✓ |  |
+| Desktop App Ad for Virtual Goods | ✓ | ✓ | ✓ |  |
+
+Desktop app ads for virtual goods are a subset of desktop engagement, you can use virtual good offers to re-engage your players to come back into your app. For example, an app can offer a discount for an item or a set of their in-app currency in feed to re-engage past payers. See [here](https://developers.facebook.com/docs/payments/ads_virtual_goods) for instructions on how to set up your app to accept payments.
+
+For reference, this is what the mobile install image unit looks like:
+
+This is what the desktop app ad for virtual goods with image looks like
+
+### Prerequisites {#prerequisites}
+* To create an app ad, the app developer must complete the steps in this [tutorial](https://developers.facebook.com/docs/tutorials/mobile-app-ads).
+* The advertiser must have a Facebook Page with which to run these ads through.
+
+## Create {#create}
+
+When [creating](#create) the ad, note the following requirements:
+
+* [Campaign](reference/ad-campaign-group.md) objective must be `APP_INSTALLS`, `LINK_CLICKS`, or `CONVERSIONS`.
+* [Ad set promoted object](reference/ad-campaign.md#promoted_object) must be set
+* [Targeting](audiences/reference/advanced-targeting.md)
+* For mobile app ads, you must use the [mobile targeting spec](audiences/reference/advanced-targeting.md#mobile) `user_os` field. The [placement](audiences/reference/advanced-targeting.md#placement) should have a `device_platforms` field with value of ['`mobile`'] and highly recommend the use of the spec's other fields to target mobile devices on Facebook. Optionally, you can specify `publisher_platforms` if you only want certain platforms.
+* For canvas app ads, `device_platforms` must be `desktop`. Optionally, you can specify `facebook_positions` if you do not want both Facebook desktop Feed and right-hand-side column.
+* When `GET_OFFER` is used for virtual goods, the price must be discounted. See [virtual goods](https://developers.facebook.com/docs/payments/ads_virtual_goods) for more information.
+
+### App Ad call to actions: {#cta_definitions}
+
+The below additional Call to Actions are available for app ads within the `call_to_action` field of a [post](https://developers.facebook.com/docs/graph-api/reference/page/feed) or the [ad creative's `object_story_spec`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative#object_story_spec). You can also specify the mobile app's deep link in the `app_link` field, or the desktop app's virtual good object in the `product_link` field.
+
+| Key | Value | Required |
+| --- | --- | --- |
+| type | Call to action types for mobile, regardless of install or engagement:  <br>`SHOP_NOW`  <br>`BOOK_TRAVEL`  <br>`LEARN_MORE`  <br>`SIGN_UP`  <br>`DOWNLOAD`  <br>`INSTALL_MOBILE_APP`  <br>`USE_MOBILE_APP`  <br>`WATCH_VIDEO`  <br>`WATCH_MORE`  <br>`OPEN_LINK`  <br>Call to action types for desktop install or engagement:  <br>`USE_APP` (desktop apps)  <br>`PLAY_GAME` (desktop game apps)  <br>Call to action types for desktop app ads for virtual goods:  <br>`BUY_NOW`  <br>`GET_OFFER` | yes |
+| value | JSON dictionary of:<br>`{"link": "<APP_STORE_LINK>",`<br>`"app_link": "<MOBILE_DEEP_LINK>",`<br>`"product_link": "<VIRTUAL_GOOD_DEEP_LINK>",`<br>`"link_title": "<NAME_FOR_LINK>"}` | yes<br><br>* Only certain values are required |
+| value.link | refers to the App Store, Google Play Store, or Facebook Canvas App URL, for example, https://itunes.apple.com/us/app/facebook/id284882215 | yes |
+| value.app_link | To define the [deep link](https://developers.facebook.com/docs/ads-for-apps/mobile-app-ads#deep-linking) destination only for mobile apps, for example, `myapp://product/12345`.<br>To specify a deep link for desktop apps you should specify it directly in the URL link field. | yes, only for mobile install or engagement ads |
+| value.product_link | To define the URL that points to the product's Open Graph virtual good object. See [here](https://developers.facebook.com/docs/payments/ads_virtual_goods) for setup details. | yes, only for desktop virtual goods |
+| value.link_title | Allows you to customize the name for the link, which shows up below the ad's image | no |
+
+#### Field specification {#field_specs}
+
+### Create with photo {#create_image}
+
+To create a desktop or mobile app ad with a photo, first create a link Page Post with a photo using the [ad creative's `object_story_spec: {'link_data': ...}`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative#object_story_spec) field.
+
+**Example:**
+
+```bash
+curl -X POST \
+  -F 'name="Sample Creative"' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "link_data": {
+         "call_to_action": {
+           "type": "INSTALL_MOBILE_APP",
+           "value": {
+             "link": "<APP_STORE_URL>"
+           }
+         },
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<APP_STORE_URL>",
+         "message": "Try it out"
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Alternatively, you can create the Page Post through the Page's [feed endpoint](https://developers.facebook.com/docs/graph-api/reference/page/feed) and use the post ID in the creative. See the [examples](#examples) section below for more examples.
+
+### Create with carousel {#create_carousel}
+
+To create a mobile app install or engagement ad using the carousel ad format, follow the instructions in the [carousel ads docs](guides/videoads.md) except in each `child_attachments`' `link` field, specify an app store link.
+
+#### Considerations
+* Currently carousel mobile app ads support only one app
+* Minimum number of 3 images (vs. 2 on non-app ad carousel ads)
+* Carousel mobile app ads must have a call to action defined
+* The end card (typically displaying the Page's profile photo) will not be displayed for carousel mobile app ads.
+
+Note that you should specify the same app store link in each `child_attachment`. You do not have to specify the link again in the `call_to_action:{'value':{'link':... }}}`
+
+```bash
+curl -X POST \
+  -F 'name="Carousel app ad"' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "link_data": {
+         "message": "My message",
+         "link": "http://www.example.com/appstoreurl",
+         "caption": "WWW.ITUNES.COM",
+         "name": "The link name",
+         "description": "The link description",
+         "child_attachments": [
+           {
+             "link": "http://www.example.com/appstoreurl",
+             "image_hash": "<IMAGE_HASH>",
+             "call_to_action": {
+               "type": "USE_MOBILE_APP",
+               "value": {
+                 "app_link": "<DEEP_LINK>"
+               }
+             }
+           },
+           {
+             "link": "http://www.example.com/appstoreurl",
+             "image_hash": "<IMAGE_HASH>",
+             "call_to_action": {
+               "type": "USE_MOBILE_APP",
+               "value": {
+                 "app_link": "<DEEP_LINK>"
+               }
+             }
+           },
+           {
+             "link": "http://www.example.com/appstoreurl",
+             "image_hash": "<IMAGE_HASH>",
+             "call_to_action": {
+               "type": "USE_MOBILE_APP",
+               "value": {
+                 "app_link": "<DEEP_LINK>"
+               }
+             }
+           },
+           {
+             "link": "http://www.example.com/appstoreurl",
+             "image_hash": "<IMAGE_HASH>",
+             "call_to_action": {
+               "type": "USE_MOBILE_APP",
+               "value": {
+                 "app_link": "<DEEP_LINK>"
+               }
+             }
+           }
+         ],
+         "multi_share_optimized": true
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+### Create with Video {#create_video}
+
+To create an app ad with a video, first upload a video to the [ad account's video library](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo). Then use the video  ID in the [ad creative's `object_story_spec: {'video_data':...}`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative#object_story_spec) field.
+
+**Example:**
+
+```bash
+curl \
+  -F 'name=Sample Creative' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "video_data": {
+      "call_to_action": {"type":"INSTALL_MOBILE_APP","value":{"link":"<APP_STORE_URL>"}},
+      "image_url": "<THUMBNAIL_URL>",
+      "video_id": "<VIDEO_ID>"
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
 
-Interativos
-
-Anúncio de instalação de app para celular
-
-✓
-
-✓
-
-✓
-
-✓
-
-Anúncio de engajamento de app para celular
-
-✓
-
-✓
-
-✓
-
-Anúncio de instalação para desktop
-
-✓
-
-✓
-
-✓
-
-Anúncio de engajamento para desktop
-
-✓
-
-✓
-
-✓
-
-Anúncios de app para desktop de mercadorias virtuais
-
-✓
-
-✓
-
-✓
-
-Os anúncios de app para desktop de mercadorias virtuais são um subconjunto do engajamento para desktop. Você pode usar ofertas de mercadorias virtuais para retomar o engajamento e convencer os pagantes a usar o app novamente. Por exemplo, um app pode oferecer desconto em um item ou um conjunto da moeda no app em um feed para envolver novamente os antigos clientes. Veja como configurar o app para aceitar pagamentos [aqui](/docs/payments/ads_virtual_goods).
-
-Para sua referência, a unidade com a imagem de instalação no app para celular é assim:
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/10173499_632629106829903_1423280175_n.png?_nc_cat=103&ccb=1-7&_nc_sid=34156e&_nc_ohc=kffIKOkn-EwQ7kNvwF3CzG1&_nc_oc=Adk9Lxlun0sp4HWePYePpJr37T8yjfi78_ppAj0VlcPeDpHyrOur_sKczREXyNypeupcXohdGJc-WKrjrOlR0F4a&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Lcz6RSvTjkVV3kjIXM-Jig&oh=00_AfutzbPZQguJD-th8I2QYDDftu5Hj8iF_fCQWcv_GLs2HQ&oe=6985322F)
-
-O anúncio de app para desktop de mercadorias virtuais com imagem é assim:
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/10333116_299934286850158_552026368_n.png?_nc_cat=105&ccb=1-7&_nc_sid=34156e&_nc_ohc=KgdENfAFfqMQ7kNvwEkzlB_&_nc_oc=AdnqQZfRmbaJZIWEix6_N2_A_7oeXDJMALDMxAAoRkEcfnOPOUim7uNM1EtOje6423_GM4fN_7vJ_aD2f_W0oTZe&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Lcz6RSvTjkVV3kjIXM-Jig&oh=00_AfsKv6Yr3QGa2RkfG0rxPFOhLtV5VtsDEMfi3iOVvjnMGQ&oe=69853E0B)
-
-### Pré-requisitos
-
--   Para criar um anúncio de app, o desenvolvedor deverá concluir as etapas deste [tutorial](/docs/tutorials/mobile-app-ads/).
-    
--   O anunciante deve ter uma Página do Facebook por meio da qual veiculará esses anúncios.
-    
-
-## Criar
-
-Ao [criar](#create) o anúncio, observe os seguintes requisitos:
-
--   O objetivo da [campanha](/docs/marketing-api/adcampaign) deve ser `APP_INSTALLS`, `LINK_CLICKS` ou `CONVERSIONS`.
-    
--   O [objeto promovido do conjunto de anúncios](/docs/marketing-api/adset/#promoted_object) deve ser definido.
-    
--   [Direcionamento](/docs/marketing-api/targeting-specs).
-    
--   Para anúncios de app para celular, é obrigatório usar o campo [`user_os` da especificação de direcionamento móvel](/docs/reference/ads-api/targeting-specs/#mobile). O [posicionamento](/docs/marketing-api/targeting-specs/#placement) deve ter um campo `device_platforms` com o valor \["`mobile`"\] e recomendar o uso dos outros campos da especificação para fazer o direcionamento de dispositivos móveis no Facebook. Opcionalmente, se quiser usar somente certas plataformas, você poderá especificar `publisher_platforms`.
-    
--   Para anúncios de app de canvas, `device_platforms` deve ser `desktop`. Opcionalmente, será possível especificar `facebook_positions` se você não quiser o Feed nem a coluna do lado direito do Facebook para desktop.
-    
--   Em caso de uso de `GET_OFFER` para mercadorias virtuais, deverá haver desconto no preço. Consulte a documentação sobre [mercadorias virtuais](/docs/payments/ads_virtual_goods) para saber mais.
-    
-
-### Chamadas para ação de anúncio de app:
-
-As chamadas para ação adicionais listadas abaixo estão disponíveis para anúncios de app no campo `call_to_action` de um [post](/docs/graph-api/reference/page/feed) ou na [`object_story_spec` de um criativo do anúncio](/docs/marketing-api/adcreative/#object_story_spec). Você também pode especificar o deep link do app para celular no campo `app_link` ou o objeto de mercadoria virtual do app para computador no campo `product_link`.
-
-Chave
-
-Valor
-
-Obrigatório
-
-tipo
-
-Tipos de chamada para ação de dispositivos móveis independentemente de instalação ou de engajamento:  
-`SHOP_NOW`  
-`BOOK_TRAVEL`  
-`LEARN_MORE`  
-`SIGN_UP`  
-`DOWNLOAD`  
-`INSTALL_MOBILE_APP`  
-`USE_MOBILE_APP`  
-`WATCH_VIDEO`  
-`WATCH_MORE`  
-`OPEN_LINK`  
-Tipos de chamada para ação de instalação ou engajamento para computador:  
-`USE_APP` (apps para computador)  
-`PLAY_GAME` (apps de jogos para desktop)  
-Tipos de chamada para ação para anúncios de app para desktop de mercadorias virtuais:  
-`BUY_NOW`  
-`GET_OFFER`
-
-sim
-
-valor
-
-Dicionário JSON de `{"link": "<APP_STORE_LINK>",``"app_link": "<MOBILE_DEEP_LINK>",``"product_link": "<VIRTUAL_GOOD_DEEP_LINK>",``"link_title": "<NAME_FOR_LINK>"}`
-
-sim
-
--   Apenas alguns valores são obrigatórios.
-    
-
-value.link
-
-Faz referência a App Store, Google Play Store ou URL do app Canvas do Facebook, por exemplo: https://itunes.apple.com/br/app/facebook/id284882215
-
-sim
-
-value.app\_link
-
-Definir o destino do [deep link](/docs/ads-for-apps/mobile-app-ads#deep-linking) somente para apps para celular, por exemplo, `myapp://product/12345`. Para especificar um deep link de apps para computador, determine-o diretamente no campo de link de URL.
-
-Sim, apenas para anúncios de engajamento ou de instalação de app para celular.
-
-value.product\_link
-
-Para definir a URL que aponta para o objeto da mercadoria virtual Open Graph do produto. Saiba mais sobre os detalhes da configuração [aqui](/docs/payments/ads_virtual_goods).
-
-Sim, somente para mercadorias virtuais para desktop.
-
-value.link\_title
-
-Permite personalizar o nome do link, que será exibido sob a imagem do anúncio.
-
-não
-
-#### Especificação de campos
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/10333117_1471965196378293_403106758_n.png?_nc_cat=110&ccb=1-7&_nc_sid=34156e&_nc_ohc=nWLAT8LdzNQQ7kNvwF12urC&_nc_oc=Adk7KhkaavJ4Sqn7k4_QNJbL6k_JVoABoqKgYN_M4NHVYZWGjAq_A54BgYlgUl8iyRSNN2sAH20r79b40qyxkfO7&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Lcz6RSvTjkVV3kjIXM-Jig&oh=00_AfulsXFpaLV_nU5dO69vSlxU84zaPOV5nYmpsAECAORnfA&oe=69852698)
-
-### Criar com foto
-
-Para criar um anúncio de app para celular ou desktop com uma foto, primeiro faça um post de link na Página com uma foto por meio do campo [`object_story_spec: {'link_data': ...}` do criativo do anúncio](/docs/marketing-api/adcreative/#object_story_spec).
-
-**Exemplo:**
-
-```
-v24.0
-```
-
-Como alternativa, você pode criar o post da Página por meio do [ponto de extremidade do feed](/docs/graph-api/reference/page/feed) da Página e usar a identificação do post no criativo. Consulte abaixo a seção [Exemplos](#examples) para saber mais.
-
-### Criar com carrossel
-
-Para criar um anúncio de instalação do app para celular ou um anúncio de engajamento por meio do formato de anúncio em carrossel, siga as instruções nos [documentos sobre anúncios em carrossel](/docs/marketing-api/guides/multi-product-ads), mas especifique um link da loja de apps em cada campo `link` de `child_attachments`.
-
-#### Considerações
-
--   No momento, os anúncios de app para celular em carrossel são compatíveis somente com um app.
-    
--   Número mínimo de 3 imagens (em comparação com 2 nos anúncios em carrossel que não são de app).
-    
--   Anúncios de app para celular em carrossel devem ter uma chamada para ação definida.
-    
--   O cartão final (que normalmente mostra a foto de perfil da Página) não será exibido para anúncios de app para celular em carrossel.
-    
-
-É necessário especificar o mesmo link da loja de apps em cada `child_attachment`. Você não precisa especificar o link novamente em `call_to_action:{'value':{'link':... }}}`.
-
-```
-v24.0
-```
-
-### Criar com vídeo
-
-Para criar um anúncio de app com um vídeo, primeiro carregue o vídeo em questão na [biblioteca de vídeos da conta de anúncios](/docs/marketing-api/advideo). Depois, use o ID do vídeo no campo [`object_story_spec: {'video_data':...}` do criativo do anúncio](/docs/marketing-api/adcreative/#object_story_spec).
-
-**Exemplo:**
-
-```
-v24.0
-```
-
-Como alternativa, você pode criar o post por meio do [ponto de extremidade de vídeo](/docs/graph-api/reference/video) da Página e usar o ID do vídeo no criativo. Consulte abaixo a seção [Exemplos](#examples) para saber mais.
-
-[](#)
-
-## Ler
-
-Para recuperar detalhes sobre seu post da Página, consulte os [documentos sobre post de link na Página](/docs/graph-api/reference/link) ou [post de vídeo na Página](/docs/graph-api/reference/video).
-
-Você pode listar todos os posts da borda [`/promotable_posts`](/docs/graph-api/reference/page/feed/) da Página.
-
-```
-v24.0
-```
-
-Para recuperar detalhes do seu criativo do anúncio, consulte a [documentação sobre criativos do anúncio.](/docs/reference/ads-api/adcreative#read)
-
-[](#)
-
-## Mensuração de apps para celular
-
-[Consulte a documentação principal dos anúncios de app.](/docs/app-ads/measuring-your-app-ad)
-
-[](#)
-
-## Deep links
-
-### Antes de começar
-
--   Configure o app para que ele [aceite deep links](/docs/ads-for-apps/mobile-app-ads#deep-linking).
-    
--   A [permissão `pages_manage_ads`](/docs/pages/overview#permissions).
-    
--   Um token de acesso à Página solicitado por uma pessoa que possa executar a [tarefa `ADVERTISE`](/docs/pages/overview#tasks) na Página.
-    
--   O [link do app](/docs/applinks/), se houver compatibilidade com esse tipo de link.
-    
-
-#### Exemplo de código
-
-```
-"call_to_action={ 'type':'LEARN_MORE', 'value':{ 'link':'https://itunes.apple.com/us/app/facebook/id284882215', 'app_link':'facebook://path/to/page' } }"
-```
-
-Antes de especificar um link de app, é necessário confirmar se ele foi extraído. Para isso, faça a chamada a seguir:
-
-```
-v24.0
-```
-
-[](#)
-
-## Insights sobre o app para celular
-
-Os insights são aplicados somente a anúncios com um [objeto promovido](/docs/marketing-api/adset/#promoted_object) que contenha o ID do app. Para obter esse ID, [inscreva](/docs/tutorials/mobile-app-ads) o app no Facebook.
-
-A Meta fornecerá insights diários agregados sobre os dados demográficos das pessoas que instalaram o app. Para recuperar esses dados, use um token de acesso ao app e faça uma consulta
-
-```
-v24.0
-```
-
-Também é possível detalhar as estatísticas ao especificar um parâmetro adicional de URL, `breakdown`, equivalente a um dos valores a seguir. No momento, não é possível combinar detalhamentos.
-
-Nome
-
-Descrição
-
-`gender_age`
-
-Detalhe suas estatísticas sobre idade e gênero do público.
-
-`country`
-
-Detalhe suas estatísticas sobre o país do público.
-
-`locale`
-
-Detalhe suas estatísticas sobre a localidade do público.
-
-**Exemplos:**
-
-```
-v24.0
-```
-
-[](#)
-
-## Exemplos
-
-### Criar um anúncio de imagem para instalação do app para celular
-
-Etapa 1: crie o post da Página com a imagem. Lembre-se de que é necessário usar o `PAGE_ACCESS_TOKEN` e a sessão de API da Página para criar um post.
-
-```
-v24.0
-```
-
-Etapa 2: desenvolva o criativo do anúncio (`{STORY_ID}` está como `'{PAGE_ID}_{POST_ID}'`).
-
-```
-v24.0
-```
-
-Etapa 3: use o criativo em um anúncio.
-
-```
-v24.0
-```
-
-### Criar um anúncio de imagem para app para celular com um deep link, otimizando-o para cliques e pagando por impressões
-
-Etapa 1: crie o post da Página com a imagem. Lembre-se de que é necessário usar o `PAGE_ACCESS_TOKEN` e a sessão de API da Página para criar um post.
-
-```
-v24.0
-```
-
-Etapa 2: desenvolva o criativo do anúncio.
-
-```
-v24.0
-```
-
-Etapa 3: defina os lances no conjunto de anúncios, otimizando para cliques e pagando por impressões.
-
-```
-v24.0
-```
-
-Etapa 4: use o criativo em um anúncio.
-
-```
-v24.0
-```
-
-### Criar um anúncio de imagem de engajamento com o app para celular com um [link de app](https://l.facebook.com/l.php?u=http%3A%2F%2Fapplinks.org%2F&h=AT0J2Sc1N_HgWhfIiAj_IC-O3XkCYxicbACGKfiX9hBHKLxEKES2aku-6LBrKLsmXYU-DloJu97bsV9CM5zRC2P5496gUeBKiaJqQ6X1eXM9rLR0y7tBXeMOQDiI-RwmWAsETdRPIOtwiSndXQSpRkjWP_IMeGHEmhGAM5QAAXU), otimizando para eventos do app e pagando por impressões
-
-Etapa 1: crie o post da Página com a imagem. Lembre-se de que é necessário usar o `PAGE_ACCESS_TOKEN` e a sessão de API de Páginas para criar um post.
-
-```
-v24.0
-```
-
-Etapa 2: desenvolva o criativo do anúncio.
-
-```
-v24.0
-```
-
-Etapa 3: defina os lances no conjunto de anúncios, otimizando para obter mais eventos do app e pagando por impressões.
-
-Observe que também é necessário definir o `promoted_object` do conjunto de anúncios para incluir um `custom_event_type` para a otimização. Consulte os [documentos sobre conjuntos de anúncios](/docs/marketing-api/reference/ad-campaign) para saber mais.
-
-```
-v24.0
-```
-
-Etapa 4: use o criativo em um anúncio.
-
-```
-v24.0
-```
-
-### Exemplos de anúncios de post da Página
-
-Lembre-se de que é necessário usar o `PAGE_ACCESS_TOKEN` e a sessão de API de Páginas para criar um post.
-
-### Criar um anúncio de vídeo para instalação do app para celular
-
-```
-v24.0
-```
-
-### Criar um anúncio de vídeo para apps para celular com um deep link
-
-```
-v24.0
-```
-
-### Criar um anúncio de vídeo para instalação do app para computador
-
-```
-v24.0
-```
-
-### Criar anúncios de app para computador para anúncio de imagem de mercadorias virtuais
-
-```
-v24.0
-```
-
-### Criar anúncios de app para computador para um anúncio de vídeo de mercadorias virtuais
-
-```
-v24.0
-```
-
-### Criar anúncios de app com objetivos Reconhecimento
-
-Para fornecer tratamento universal de link para o objetivo Reconhecimento, é possível incluir o ID do app em `creative.template_url_spec`. Caso ele não seja fornecido, o anúncio levará os usuários para seu site.
-
-```
-v24.0
-```
-
-### Criar anúncios estáticos com o comportamento de app fallback da web do objetivo Tráfego
-
-Quando um app é selecionado em um conjunto de anúncios, esta será a alteração em `object_story_spec` depois que o fallback da web for adicionado.
-
-```
-v24.0
-```
-
-Se o fallback precisar ser uma loja, forneça o respectivo URL no campo `link`. Se o fallback precisar ser um site, forneça o valor `object_store_urls` como uma lista com apenas um valor — o URL da loja de apps do app — e o campo `link` com o URL de fallback do site.
-
-[](#)
-
-## Anúncios de catálogo Advantage+ para instalação do app para celular
-
-Os [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/) podem incentivar pessoas a instalar seu app para celular. Dessa forma, você pode redirecionar anúncios de instalação de app para celular às pessoas de acordo com o comportamento dos usuários.
-
-Etapa 1: crie uma campanha para seu catálogo de produtos.
-
-```
-v24.0
-```
-
-Etapa 2: crie um conjunto de anúncios para um conjunto de produtos específico do catálogo de produtos acima.
-
-```
-v24.0
-```
-
-Etapa 3: desenvolva o criativo dos anúncios de catálogo Advantage+ usando o modelo.
-
-```
-v24.0
-```
-
-Etapa 4: use o criativo do anúncio acima em um anúncio.
-
-```
-v24.0
-```
-
-[](#)
-
-## Carregar o arquivo HTML interativo na conta de anúncios
-
-```
-v24.0
-```
-
--   `name`: nome que diferencia o ativo dos outros anúncios interativos na conta de anúncios, por exemplo, `{ad_name}` -> `{playable_asset_name}`
-    
--   `source`: caminho absoluto do arquivo na sua máquina local.
-    
--   `access_token`: pode ser gerado no [Explorador da Graph API](https://developers.facebook.com/tools/explorer/).
-    
--   Você também pode usar um número de identificação do ativo interativo na conta de anúncios.
-    
-
-#### Metatag em arquivo HTML interativo
-
-É possível adicionar duas tags de metadados ao seu arquivo HTML 5 interativo. Isso permite que a Meta atribua ao seu app o elemento interativo nos anúncios.
-
-```
-... <head> ... <meta name="ref-application-id" content="<YOUR_APP_ID>"><meta name="ref-asset-id" content="<YOUR_ASSET_ID>"> ... </head> ...
-```
-
--   Forneça a identificação do app da Meta e a metatag do número de identificação do ativo no arquivo HTML interativo. Isso ajuda a Meta a fornecer insights precisos sobre o ativo quando ele aparecer no seu anúncio.
-    
--   O número de identificação do ativo identifica esse elemento interativo no seu sistema.
-    
-
-#### Criar anúncios na conta de anúncios
-
--   Configure posicionamentos no Feed do Facebook. Apenas vídeo com incentivo e intersticial do Audience Network. Entre em contato com seu parceiro da Meta para obter mais informações.
-    
--   O criativo só pode ser um vídeo com taxa de proporção >= 1.
-    
--   Configurar o orçamento e a programação
-    
--   Gere o criativo interativo na API:
-    
-
-```
-v24.0
-```
-
--   Crie o anúncio na API:
-    
-
-```
-v24.0
-```
-
-[](#)
-
-## Otimização de eventos do app
-
-[Consulte a documentação sobre otimização de eventos do app para Anúncios no App](/docs/app-ads/optimizing-your-app-ad#app-events-opt-via-api).
-
-### Otimização de valor
-
-[Consulte a documentação sobre otimização de valor para Anúncios no App](/docs/app-ads/optimizing-your-app-ad#value-optimization).
-
-[](#)
-
-## Saiba mais
-
--   [Anúncios de app no Facebook](/docs/app-ads/creating-ads)
-    
--   [Anúncios de engajamento no app para celular](/docs/app-ads/formats/engagement-ads)
-    
--   [Anúncios do app para computador](/docs/ads-for-apps/installs-desktop)
-    
--   [Deep linking dos apps para celular](/docs/app-ads/deep-linking)
-    
--   [Audience Network](/docs/reference/ads-api/audience-network)
-    
-
-[](#)
+Alternatively, you can create the Page Post through the Page's [video endpoint](https://developers.facebook.com/docs/graph-api/reference/video) and use the video ID in the creative. See the [examples](#examples) section below for more examples.
+
+## Read {#read}
+
+To retrieve details about your Page Post, refer to the [link Page Post docs](https://developers.facebook.com/docs/graph-api/reference/link) or [video Page Post docs](https://developers.facebook.com/docs/graph-api/reference/video).
+
+You can list all Page Posts from the Page's [`/promotable_posts`](https://developers.facebook.com/docs/graph-api/reference/page/feed) edge.
+
+```bash
+curl https://graph.facebook.com/v25.0/<PAGE_ID>/promotable_posts
+```
+
+To retrieve details about your ad creative, refer to the [ad creative documentation.](https://developers.facebook.com/docs/reference/ads-api/adcreative#read)
+
+## Mobile measurement {#measurement}
+
+[See the main App Ads documentation.](https://developers.facebook.com/docs/app-ads/measuring-your-app-ad)
+
+## Deep links {#deep_links}
+
+### Before you start
+
+* Set up your app to [support deep links](https://developers.facebook.com/docs/ads-for-apps/mobile-app-ads#deep-linking)
+* The [`pages_manage_ads` permission](https://developers.facebook.com/docs/pages/overview#permissions)
+* A Page access token requested by a person who can perform the [`ADVERTISE` task](https://developers.facebook.com/docs/pages/overview#tasks) on the Page
+* The [app link](https://developers.facebook.com/docs/applinks), if your app supports app links
+
+#### Sample code
+
+```html
+"call_to_action={
+  'type':'LEARN_MORE',
+  'value':{
+    'link':'https://itunes.apple.com/us/app/facebook/id284882215',
+    'app_link':'facebook://path/to/page'
+  }
+}"
+```
+
+Before specifying an app link, you should validate that it has been scraped by calling:
+
+```text
+https://graph.facebook.com/v25.0/?type=og&scrape=true&id=<APP_LINK>
+```
+
+## Mobile app insights {#insights}
+
+**Warning:** Insights only apply for ads with a [promoted object](reference/ad-campaign.md#promoted_object) containing the app ID. To obtain an app ID, [register](https://developers.facebook.com/docs/tutorials/mobile-app-ads) the app on Facebook.
+
+Meta will provide aggregated daily insights on the demographics of people who installed your app. To retrieve this, you should use an app access token and query
+
+```text
+https://graph.facebook.com/v25.0/<APP_ID>/insights/application_mobile_app_installs?&access_token=<ACCESS_TOKEN>
+```
+
+You can also breakdown stats by specifying an additional URL parameter, `breakdown`, equal to one of the following values. You cannot currently combine breakdowns.
+
+| Name | Description |
+| --- | --- |
+| `gender_age` | Break down your statistics on audience's age and gender |
+| `country` | Break down your statistics on audience's country |
+| `locale` | Break down your statistics on audience's locale |
+
+**Examples:**
+
+```text
+https://graph.facebook.com/v25.0/<APP_ID>/insights/application_mobile_app_installs?breakdown=gender_age&access_token=<ACCESS_TOKEN>
+
+https://graph.facebook.com/v25.0/<APP_ID>/insights/application_mobile_app_installs?breakdown=country&access_token=<ACCESS_TOKEN>
+
+https://graph.facebook.com/v25.0/<APP_ID>/insights/application_mobile_app_installs?breakdown=locale&access_token=<ACCESS_TOKEN>
+```
+
+## Examples {#examples}
+### Create a mobile app install image ad
+Step 1. create the Page Post with image. Note that you should use `PAGE_ACCESS_TOKEN` and Pages API session to create Page Post.
+
+```bash
+curl \
+  -F 'message=Sign up today' \
+  -F 'picture=<IMAGE_URL>' \
+  -F 'link=<LINK>' \
+  -F 'published=1' \
+  -F 'call_to_action={"type":"SIGN_UP","value":{"link":"<LINK>"}}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/feed
+```
+
+Step 2. Create the ad creative (`{STORY_ID}` is in form of `'{PAGE_ID}_{POST_ID}'`)
+
+```bash
+curl -X POST \
+  -F 'object_story_id="<PAGE_ID>_<POST_ID>"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Step 3. Use the creative in an ad
+
+```bash
+curl -X POST \
+  -F 'name="My AdGroup with Redownload"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'redownload=1' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Create a mobile app image ad with a deep link, optimizing for clicks, paying for impressions
+
+Step 1. Create the Page Post with image. Note that you should use `PAGE_ACCESS_TOKEN` and Pages API session to create Page Post.
+
+```bash
+curl -X POST \
+  -F 'message="This is a test message"' \
+  -F 'call_to_action={
+       "type": "BUY_NOW",
+       "value": {
+         "link": "<APP_STORE_URL>",
+         "app_link": "<DEEP_LINK>"
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/feed
+```
+
+Step 2. Create the ad creative
+
+```bash
+curl -X POST \
+  -F 'object_story_id="<PAGE_ID>_<POST_ID>"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Step 3. Set the bidding at the ad set, optimizing for clicks, paying for impressions.
+
+```bash
+curl \
+  -F 'name=LifetimeBudgetSet' \
+  -F 'lifetime_budget=100000' \
+  -F 'bid_amount=500' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'promoted_object={"application_id":"<APP_ID>","object_store_url":"<APP_STORE_URL>"}' \
+  -F 'targeting={
+    "facebook_positions": ["feed"],
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook","audience_network"],
+    "user_os": ["iOS"]
+  }' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'end_time=2018-02-06T04:45:30+0000' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+Step 4. Use the creative in an ad
+
+```bash
+curl \
+  -F 'name=My Ad' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={"creative_id":"<CREATIVE_ID>"}' \
+  -F 'redownload=1' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Create a mobile app engagement image ad with an [app link](http://applinks.org/), optimizing for app events, paying for impressions {#example_mae_ocpm_app_events}
+
+Step 1. Create the Page Post with image. Note that you should use `PAGE_ACCESS_TOKEN` and Pages API session to create Page Post.
+
+```bash
+curl \
+  -F 'message=Check out this App today. Available on iTunes.' \
+  -F 'published=1' \
+  -F 'link=<APP_STORE_URL>' \
+  -F 'picture=<IMAGE_URL>' \
+  -F 'call_to_action={
+    "type": "LEARN_MORE",
+    "value": {"link":"<APP_STORE_URL>","app_link":"<APP_DEEP_LINK>"}
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/feed
+```
+
+Step 2. Create the ad creative
+
+```bash
+curl -X POST \
+  -F 'object_story_id="<PAGE_ID>_<POST_ID>"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Step 3. Set the bidding at the ad set, optimizing for app events, paying for impressions.
+
+Note you must also set the ad set's `promoted_object` to include a `custom_event_type` to optimize towards, see [ad set docs](reference/ad-campaign.md) for more details.
+
+```bash
+curl -X POST \
+  -F 'name="A CPA Ad Set optimized for App Events"' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'daily_budget=300' \
+  -F 'start_time="2025-11-13T15:11:01-0800"' \
+  -F 'end_time="2025-11-20T15:11:01-0800"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'optimization_goal="OFFSITE_CONVERSIONS"' \
+  -F 'bid_amount=100' \
+  -F 'status="PAUSED"' \
+  -F 'promoted_object={
+       "application_id": "<APP_ID>",
+       "object_store_url": "<APP_STORE_URL>",
+       "custom_event_type": "PURCHASE"
+     }' \
+  -F 'targeting={
+       "facebook_positions": [
+         "feed"
+       ],
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "user_os": [
+         "iOS"
+       ]
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+Step 4. Use the creative in an ad
+
+```bash
+curl \
+  -F 'name=My Ad' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={"creative_id":"<CREATIVE_ID>"}' \
+  -F 'redownload=1' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Examples for Page Post ads
+Note that you should use `PAGE_ACCESS_TOKEN` and Pages API session to create Page Post.
+
+### Create a mobile app install video ad
+
+```bash
+  curl \
+  -F 'name=My Video' \
+  -F 'message=Check out this app!' \
+  -F 'thumbnail=<APP_STORE_URL>' \
+  -F 'published=0' \
+  -F 'call_to_action={"type":"INSTALL_MOBILE_APP","value":{"link":"<APP_STORE_URL>"}}' \
+  -F 'source=@<VIDEO_PATH>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/videos
+```
+
+### Create a mobile app video ad with a deep link
+
+```bash
+  curl \
+  -F 'name=My Video' \
+  -F 'message=Check out this app!' \
+  -F 'thumbnail=<APP_STORE_URL>' \
+  -F 'published=0' \
+  -F 'call_to_action={
+    "type": "LEARN_MORE",
+    "value": {"link":"<APP_STORE_URL>","app_link":"<APP_DEEP_LINK>"}
+  }' \
+  -F 'source=@<VIDEO_PATH>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/videos
+```
+
+### Create a desktop app install video ad
+
+```bash
+  curl \
+  -F 'name=My Video' \
+  -F 'message=Check out this app!' \
+  -F 'thumbnail=<THUMBNAIL_PATH>' \
+  -F 'published=0' \
+  -F 'call_to_action={"type":"PLAY_GAME","value":{"link":"<THUMBNAIL_PATH>"}}' \
+  -F 'source=@<VIDEO_PATH>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/videos
+```
+
+### Create a desktop app ads for virtual goods image ad
+
+```bash
+curl \
+  -F 'message=Buy coins now!' \
+  -F 'picture=<IMAGE_URL>' \
+  -F 'link=<LINK>' \
+  -F 'published=1' \
+  -F 'call_to_action={"type":"BUY_NOW","value":{"link":"<LINK>","product_link":"<PRODUCT_LINK>"}}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/feed
+```
+
+### Create a desktop app ads for virtual goods video ad
+
+```bash
+  curl \
+  -F 'name=My Video' \
+  -F 'message=Buy coins now!' \
+  -F 'thumbnail=<THUMBNAIL_PATH>' \
+  -F 'published=0' \
+  -F 'call_to_action={
+    "type": "BUY_NOW",
+    "value": {"link":"<THUMBNAIL_PATH>","product_link":"<THUMBNAIL_PATH>"}
+  }' \
+  -F 'source=@<VIDEO_PATH>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/videos
+```
+
+### Create app ads with Awareness objectives
+
+To provide universal link treatment for the Awareness objective, you can include the app ID under `creative.template_url_spec`. If not provided, the ad will lead users to your website.
+
+```bash
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'template_url_spec={
+    "config": {
+     "app_id": "1596400373958175"
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+### Create static ads with Traffic objective app-fallback-to-web behavior
+
+When an app is selected in an ad set, this is the change in `object_story_spec` after web fallback is added.
+
+```bash
+curl -X POST \
+  -F 'name="Traffic app fallback web sample"' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+    "call_to_action": {
+      "type": "INSTALL_MOBILE_APP",
+      "value": {
+        "link": "https://www.example.com"
+        "app_link": "<DEEPLINK_URL>
+        "object_store_urls": [
+          <STORE_URL_OF_APP>
+        ]
+      }
+    },
+    "message": "Test {{product.name | titleize}}",
+    "link": "https://www.example.com"",
+    "name": "Headline {{product.price}}",
+    "description": "Description {{product.description}}"
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+If fallback needs to be a store, provide the store URL under the `link` field. If fallback needs to be a website, provide the `object_store_urls` value as a list with just one value — the app store URL of the app — and the `link` field with the website fallback URL.
+
+## Advantage+ catalog ads for mobile app install {#dpa}
+
+[Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads) can drive people to install your mobile app. This enables you to retarget people with mobile install ads, based on user behavior.
+
+Step 1. Create a campaign for your product catalog
+
+```bash
+curl -X POST \
+  -F 'name="App Installs Campaign with Dynamic Product Ads"' \
+  -F 'objective="OUTCOME_APP_PROMOTION"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'is_adset_budget_sharing_enabled=0' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
+```
+
+Step 2. Create an ad set for a specific product set under the above product catalog
+
+```bash
+curl \
+  -F 'name=Mobile App Installs Ad Set with Dynamic Product Ads' \
+  -F 'bid_amount=3000' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=APP_INSTALLS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook","audience_network"],
+    "device_platforms": ["mobile"],
+    "user_os": ["iOS"],
+    "dynamic_audience_ids": ["<PRODUCT_AUDIENCE_ID>"]
+  }' \
+  -F 'promoted_object={
+    "product_set_id": "<PRODUCT_SET_ID>",
+    "application_id": "<APP_ID>",
+    "object_store_url": "<APP_STORE_URL>"
+  }' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+Step 3. Create the Advantage+ catalog ads creative by using template
+
+```bash
+curl -X POST \
+  -F 'name="Advantage+ catalog ads template creative sample"' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "template_data": {
+         "call_to_action": {
+           "type": "INSTALL_MOBILE_APP",
+           "value": {
+             "link": "http://www.example.com/appstoreurl"
+           }
+         },
+         "message": "Test {{product.name | titleize}}",
+         "link": "http://www.example.com/appstoreurl",
+         "name": "Headline {{product.price}}",
+         "description": "Description {{product.description}}"
+       }
+     }' \
+  -F 'product_set_id="<PRODUCT_SET_ID>"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+Step 4. Use the above Ad creative in an Ad
+
+```bash
+curl \
+  -F 'name=My Ad' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={"creative_id":"<CREATIVE_ID>"}' \
+  -F 'redownload=1' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+## Upload playable HTML file to ad account {#playable-html}
+
+```bash
+curl -X POST \
+  -F "name=<NAME>" \
+  -F "source=<>" \
+  -F "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adplayables"
+```
+
+* `name`: Name that differentiates the ad asset from other playable ads in the ad account; for example, `{ad_name}` -> `{playable_asset_name}`
+* `source`: Absolute path of the file on your local machine
+* `access_token`: Can be generated from the [Graph API Explorer](https://developers.facebook.com/tools/explorer/)
+* You can also use an existing playable asset ID within the ad account
+
+#### Meta tag in playable HTML file
+
+You can add two metadata tags to your playable HTML 5 file. This enables Meta to attribute the playable in the ads to your app.
+
+```html
+...
+<head>
+  ...
+  <meta name="ref-application-id" content="<YOUR_APP_ID>">
+  <meta name="ref-asset-id" content="<YOUR_ASSET_ID>">
+  ...
+</head>
+...
+```
+
+* Provide your Meta app ID and asset ID meta tag in the playable HTML file. This helps Meta provide accurate insights about the asset when it appears in your ad.
+* The asset ID uniquely identifies this playable element in your system.
+
+#### Create Ads in Ad Account
+
+* Set placement to Facebook Feed. Audience Network Rewarded Video and Interstitial only. Contact your Meta partner for more details.
+* Creative can only be video with aspect ratio of >= 1
+* Set up the budget and schedule
+* Create the playable creative in API:
+
+```bash
+curl \
+  -F 'name=Sample Creative' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "video_data": {
+         "call_to_action": {
+           "type":"INSTALL_MOBILE_APP",
+           "value":{
+             "application":<APP_ID>,
+             "link":"<APP_STORE_URL>"
+           }
+         },
+         "image_url": "<THUMBNAIL_URL>",
+         "link_description": "try it out",
+         "video_id": "<VIDEO_ID>"
+       }
+  }' \
+  -F 'playable_asset_id=<PLAYABLE_ASSET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+* Create ad in API:
+
+```bash
+curl \
+  -F 'name=My Ad' \
+  -F 'status=ACTIVE' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={"creative_id":"<CREATIVE_ID>"}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+## App event optimization {#mai_eventopt}
+
+[See App Events Optimization for App Ads](https://developers.facebook.com/docs/app-ads/optimizing-your-app-ad#app-events-opt-via-api).
+
+### Value optimization
+
+[See Value Optimization for App Ads](https://developers.facebook.com/docs/app-ads/optimizing-your-app-ad#value-optimization).
+
+## Learn more
+
+* [Creating Mobile App Install Ads](https://developers.facebook.com/docs/app-ads/creating-ads)
+* [Mobile App Engagement Ads](https://developers.facebook.com/docs/app-ads/formats/engagement-ads)
+* [Desktop App Ads](https://developers.facebook.com/docs/ads-for-apps/installs-desktop)
+* [Deep linking for Mobile Apps](https://developers.facebook.com/docs/app-ads/deep-linking)
+* [Audience Network](audience-network.md)

@@ -1,315 +1,420 @@
 ---
-title: "Anúncios de coleção - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/creative/collection-ads"
-scraped_at: "2026-02-01T13:52:35.712Z"
+title: "Collection Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/collection-ads"
+scraped_at: "2026-09-12T17:42:28.331Z"
 ---
 
-# Anúncios de coleção
+# Collection Ads
 
-O formato de anúncio de coleção inclui uma [experiência instantânea](/docs/marketing-api/guides/instant-experiences) e facilita a descoberta, a navegação e a compra de produtos e serviços em dispositivos móveis, de forma visual e imersiva. Após a interação, o anúncio no feed exibirá três produtos abaixo de uma hero image ou de um vídeo principal, em uma experiência instantânea de tela cheia.
 
-Você pode criar um anúncio no formato de coleção ao criar uma [experiência instantânea](/docs/marketing-api/guides/instant-experiences). Comece com um modelo ou escolha seu próprio layout personalizado.
 
-Também é possível incluir as interfaces para criação de anúncios do Facebook no formato de coleção no seu site. Para isso, crie um [diálogo dos anúncios de coleção](#collection-ads-dialog) usando o SDK para JavaScript.
+The collection ad format includes an [Instant Experience](guides/instant-experiences.md) and makes it easier for people to discover, browse, and purchase products and services from their mobile device. The in-feed ad will feature three products under a hero image or video that opens into a full-screen Instant Experience when someone interacts with your ad.
 
-Para criar coleções usadas nas Lojas ou adicionar metadados a um conjunto de produtos, consulte [API de Coleção do Conjunto de Produtos](/docs/commerce-platform/catalog/collections).
+You can create an ad with the collection format by building an [Instant Experience](guides/instant-experiences.md). Start with a template or choose your own customized layout.
 
-Considere todas as menções a "Canvas" como referências a experiências instantâneas, já que Canvas era o antigo nome desse formato.
+You can also include Facebook's ad creation user interfaces for the collection format in your website using the JavaScript SDK to create a [Collections Ads Dialog](#collection-ads-dialog).
 
-## Objetivos e posicionamentos compatíveis
+To create collections used in Shops or to add metadata to a product set, see [Commerce Platform: Product Set Collection API](https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/collections).
 
-### Objetivos
+**Warning:** Consider all references of "Canvas" to represent Instant Experience as Canvas is the previous name for this format.
 
-Você pode usar anúncios de coleção com estes objetivos:
+## Supported objectives and placements
 
--   Tráfego
-    
--   Conversões
-    
--   Vendas do catálogo de produtos _(compatível ao usar coleções com um conjunto de produtos)_
-    
--   Visitas ao estabelecimento _(compatível ao usar coleções com um conjunto de produtos)_
-    
--   Reconhecimento da marca
-    
--   Alcance
-    
+### Objectives
 
-Com os objetivos de tráfego e de conversões, também é possível usar vídeos de apresentação multimídia. Consulte [Como escolher o objetivo do anúncio certo do Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/1438417719786914) para saber mais.
+You can use collection ads with the following objectives:
 
-### Posicionamentos
+* Traffic
+* Conversions
+* Product Catalog Sales *(Supported when you use collections with a product set.)*
+* Store Visits *(Supported when you use collections with a product set.)*
+* Brand Awareness
+* Reach
 
-Os seguintes posicionamentos são compatíveis:
+For Traffic and Conversions objectives, you can also use slideshow videos. See [How to choose the right ad objective in Meta Ads Manager](https://www.facebook.com/business/help/1438417719786914) for more information.
 
--   Feed do Facebook
-    
--   Facebook Reels
-    
--   [Feed do Instagram](/docs/marketing-api/guides/instant-experiences#instant-experiences-and-instagram-ads)
-    
--   [Instagram Stories](/docs/marketing-api/guides/instant-experiences#instant-experiences-and-instagram-ads)
-    
+### Placements
 
-Para saber mais, consulte [Sobre os posicionamentos de anúncios nas tecnologias da Meta](https://www.facebook.com/business/help/407108559393196) e [Posicionamentos e formatos de anúncio disponíveis para objetivos de anúncios](https://www.facebook.com/business/help/279271845888065).
+The following placements are supported:
 
-[](#)
+* Facebook Feed
+* Facebook Reels
+* [Instagram Feed](guides/instant-experiences.md#instant-experiences-and-instagram-ads)
+* [Instagram Stories](guides/instant-experiences.md#instant-experiences-and-instagram-ads)
 
-## Criativos de anúncios de coleção com conteúdo padrão
+For more information about placements, see [About ad placements across Meta technologies](https://www.facebook.com/business/help/407108559393196) and [Available ad placements and ad formats by ad objectives](https://www.facebook.com/business/help/279271845888065).
 
-É possível usar um [modelo](/docs/marketing-api/guides/instant-experiences#templates) e criar rapidamente uma experiência instantânea para uma meta de negócios específica. O layout de cada modelo é fixo. No entanto, você pode substituir o conteúdo padrão por imagens, vídeos, produtos, textos e links.
+## Standard collection ads creatives
 
-Existem dois tipos de anúncio de coleção de experiências instantâneas: **baseados em imagens** e **baseados em vídeo**, dependendo do ativo fornecido. Assim que tiver um criativo, você poderá criar um anúncio.
+You can use a [template](guides/instant-experiences.md#templates) as a quick way to create an Instant Experience for a specific business goal. The layout for each template is fixed; however, you can replace the default content with your own images, videos, products, text, and links.
 
-### Gerar um criativo do anúncio baseado em imagem
+There are two types of collection ads with Instant Experiences: **image-based** and **video-based**, depending on the asset you provide. Once you have an ad creative, you can create an ad.
 
-```
-v24.0
-```
+### Create an Image-Based Ad Creative
 
-### Gerar um criativo do anúncio baseado em vídeo
-
-```
-v24.0
-```
-
-### Parâmetros
-
-Nome
-
-Descrição
-
-`link`
-
-string
-
-**Obrigatório**  
-Redireciona o espectador a uma experiência instantânea.
-
-`collection_thumbnails`
-
-matriz
-
-**Obrigatório**  
-Uma matriz de miniaturas. São necessárias quatro miniaturas.
-
-#### Campos `collection_thumbnails`
-
-Nome
-
-Descrição
-
-`element_id`
-
-string numérica
-
-**Obrigatório**  
-A identificação do elemento de foto do Canvas ou da lista de produtos. É necessário associar a foto do Canvas à experiência instantânea anexada ao anúncio de coleção. Uma imagem associada a essa identificação aparecerá na experiência instantânea quando alguém clicar no anúncio.  
-**Observação:** a identificação do elemento da hero image é inválida.
-
-`element_child_index`
-
-número inteiro
-
-**Obrigatório para elemento de foto com e elemento de lista de produtos e etiquetas de produto**  
-O índice de produtos de uma matriz de identificações de elemento de foto com etiquetas de produto. Ou um índice de produtos de uma matriz de `product_id_list` que contém os elementos de lista de produtos.  
-**Observação:** o valor deve ser um número inteiro positivo.
-
-`element_crops`  
-[AdsImageCrops](/docs/marketing-api/image-crops)
-
-**Obrigatório para um elemento de foto**  
-O objeto JSON que define as dimensões de corte da imagem especificada.  
-**Observação:** só é permitida a chave de corte `100x100`.
-
-[](#)
-
-## Conjuntos de produtos
-
-Antes de criar um anúncio de coleção, é necessário fornecer um criativo e uma experiência instantânea. Você precisa fornecer pelo menos quatro elementos que representem fotos ou produtos com etiquetas de produto para serem exibidos em rotação. Os elementos de foto secundários em um carrossel também são válidos.
-
-O anúncio de coleção aparece no feed, e as pessoas podem ver mais com uma experiência instantânea em tela cheia, que é aberta após a interação.
-
-Para usar um conjunto de produtos, você deve conhecer os [anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads) e já ter um [catálogo de produtos](/docs/marketing-api/catalog) configurado.
-
-### Criar um anúncio de coleção usando um conjunto de produtos
-
-Ao gerar um anúncio de coleção usando um conjunto de produtos, você também deve criar uma experiência instantânea com os elementos corretos. Quando a experiência instantânea for usada em um anúncio de coleção, o anúncio será gerado automaticamente pela Meta.
-
-Sua experiência instantânea precisa conter:
-
--   uma imagem, seja uma [foto](/docs/graph-api/reference/canvas-photo/), um [vídeo](/docs/graph-api/reference/canvas-video/) ou um [vídeo de modelo do Canvas](/docs/graph-api/reference/canvas-template-video);
-    
--   um [conjunto de produtos](/docs/graph-api/reference/canvas-product-set) com `show_in_feed` definido como `true`;
-    
--   um [rodapé](/docs/graph-api/reference/canvas-footer).
-    
-
-#### Etapa 1: criar a imagem da experiência instantânea
-
-  
-
-##### Exemplos de solicitação
-
-Criar a experiência instantânea com uma imagem
-
-```
-v24.0
+```html
+curl
+  -F 'name=Instant Experiences Collection Sample Image Creative'
+  -F 'object_story_spec={
+    "link_data": {
+      "link": "https://fb.com/canvas_doc/<ELIGIBLE_CANVAS_ID>",
+      "message": "<AD_MESSAGE>",
+      "name": "<NAME>",
+      "picture": "<IMAGE_URL>",
+      "collection_thumbnails": [
+        {"element_crops": {"100x100": [[0, 0], [100, 100]]},"element_id": "<PHOTO_ELEMENT_WITH_PRODUCT_TAGS_ID>",},
+        {"element_child_index": 0,"element_id": "",},
+        {"element_child_index": 1,"element_id": "<PRODUCT_LIST_ELEMENT_ID>",},
+      ],
+    },
+    "page_id": "<PAGE_ID>"
+  }'
+  -F 'access_token=<ACCESS_TOKEN>'
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Criar a experiência instantânea com um vídeo
+### Create a Video-Based Ad Creative
 
-```
-v24.0
-```
-
-Criar a experiência instantânea com um vídeo de modelo
-
-```
-v24.0
-```
-
-#### Etapa 2: criar o conjunto de produtos da experiência instantânea
-
-Crie um `canvas_product_set` com uma `product_set_id` do seu catálogo de produtos. É necessário definir `show_in_feed` como `true` para criar um anúncio de coleção.
-
-##### Exemplo de solicitação
-
-```
-v24.0
-```
-
-**Observação:** os parâmetros `item_headline`, `item_description`, `image_overlay_spec`, `storefront_setting` e `retailer_item_ids` são campos opcionais.
-
-Forneça os [campos obrigatórios](/docs/marketing-api/reference/ad-creative-link-data-image-overlay-spec) no parâmetro `image_overlay_spec`.
-
-O parâmetro `storefront_setting` é compatível com os campos `product_set_layout`, `enable_sections` e `customized_section_titles`.
-
-##### O campo `product_set_layout`
-
-Nome
-
-Descrição
-
-`layout_type`
-
-string
-
-**Obrigatório.**  
-Indica como o conjunto de produtos será exibido.  
-**Valores:**`GRID_2COL`, `GRID_3COL`, `CAROUSEL`, `HSCROLL_LIST`
-
-##### O campo `customized_section_titles`
-
-Para usar `customized_section_titles`, o parâmetro `enable_sections` precisa ser definido como `true`.
-
-Nome
-
-Descrição
-
-`title_id`
-
-string
-
-**Obrigatório.**  
-String de enumeração que representa a string padrão do título da seção que você quer substituir.  
-**Valores**: `keep_shopping`, `take_another_look`, `you_may_also_like`, `related_products`, `trending`, `popular`, `top_items`, `favorites`, `most_viewed`, `top_picks_for_you`, `suggested_for_you`, `featured_favorites`, `just_for_you`, `explore_more`, `shop_by_category`
-
-`customized_title`
-
-string
-
-**Obrigatório.**  
-String personalizada alternativa que deve ser vista como o título da seção.
-
-#### Etapa 3: criar o rodapé da experiência instantânea
-
-Crie o rodapé da experiência instantânea com um link.
-
-##### Exemplos de solicitação
-
-```
-v24.0
+```html
+curl
+  -F 'name=Instant Experiences Collection Sample Video Creative'
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "video_data": {
+      "call_to_action": {
+        "type":"LEARN_MORE",
+        "value":{
+          "link":"https://fb.com/canvas_doc/<ELIGIBLE_CANVAS_ID>"
+        }
+      },
+      "image_url": "<IMAGE_URL>",
+      "collection_thumbnails": [
+        {"element_crops": {"100x100": [[0, 0], [100, 100]]},"element_id": "<PHOTO_ELEMENT_NO_PRODUCT_TAGS_ID>",},
+        {"element_child_index": 0,"element_id": "<PHOTO_ELEMENT_WITH_PRODUCT_TAGS_ID>",},
+        {"element_child_index": 1,"element_id": "<PRODUCT_LIST_ELEMENT_ID>",},
+      ],
+      "title": "<VIDEO_TITLE>",
+      "video_id": "<VIDEO_ID>"
+    }
+  }'
+  -F 'access_token=<ACCESS_TOKEN>'
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Você também pode criar um botão para usar no rodapé.
+### Parameters
+| Name | Description |
+| --- | --- |
+| `link`  <br><br>string | **Required**  <br>Redirects the viewer to an Instant Experience. |
+| `collection_thumbnails`  <br><br>array | **Required**  <br>An array of thumbnails. Four thumbnails are required. |
 
-```
-v24.0
-```
+#### The `collection_thumbnails` fields
 
-#### Etapa 4: criar a experiência instantânea completa
+| Name | Description |
+| --- | --- |
+| `element_id`  <br><br>numeric string | **Required**  <br>The Canvas photo element ID or the product list element ID. The Canvas photo needs to be associated with the Instant Experience attached to this collection ad. An image associated with this ID appears in the Instant Experience after someone clicks the ad.  <br>**Note:** A hero image element ID is invalid. |
+| `element_child_index`  <br><br>integer | **Required for a photo element with product tags and product list element**  <br>The product index from an array of photo element IDs with product tags. Or a product index from an array of `product_id_list`, which contains the product list elements.  <br>**Note:** Must be a positive integer. |
+| `element_crops`  <br>[AdsImageCrops](image-crops.md) | **Required for a photo element**  <br>A JSON object defining crop dimensions for the image specified.  <br>**Note:** Only `100x100` crop key is allowed. |
 
-  
+## Product sets
 
-##### Exemplos de solicitação
+Before you create a collection ad, you need to provide an ad creative and an Instant Experience. You must provide at least four elements that represent photos or products with product tags to be shown in rotation. Child photo elements in a carousel element are also valid.
 
-  
+The collection ad appears in Feed, and people can see more in a full-screen Instant Experience that opens when they tap on the ad.
 
-Experiência instantânea básica
+To use a product set, you should be familiar with [Advantage+ catalog ads](advantage-catalog-ads.md) and already have a [product catalog](https://developers.facebook.com/documentation/ads-commerce/catalog) set up.  
 
-```
-v24.0
-```
+### Create a collection ad from a product set
 
-Para criar a experiência instantânea com um vídeo de modelo, conjunto de produtos, botão, localização do estabelecimento e rodapé opcional, inclua o parâmetro `source_template_id`.
+When you create a collection ad from a product set, you must also explicitly create an Instant Experience with the correct elements. When you use this Instant Experience in a collection ad, Meta automatically generates the collection ad.
 
-```
-v24.0
-```
+Your Instant Experience should contain:
 
-Para um modelo de vitrine, é preciso especificar `source_template_id = 1932289657009030`. Confira a definição em [Experiências instantâneas, Usar um modelo](/docs/marketing-api/guides/instant-experiences#templates). O layout de cada modelo é fixo. No entanto, você pode substituir o conteúdo padrão por vídeos dinâmicos, produtos, textos e links.
+* An image, as either a [Canvas Photo](https://developers.facebook.com/docs/graph-api/reference/canvas-photo),  [Canvas Video](https://developers.facebook.com/docs/graph-api/reference/canvas-video), or [Canvas Template Video](https://developers.facebook.com/docs/graph-api/reference/canvas-template-video).
+* A [product set](https://developers.facebook.com/docs/graph-api/reference/canvas-product-set) with `show_in_feed` set to `true`.
+* A [footer](https://developers.facebook.com/docs/graph-api/reference/canvas-footer)
 
-#### Etapa 5: criar o anúncio de coleção com a experiência instantânea
+#### Step 1: Create the Instant Experience image
 
-Se o primeiro elemento da experiência instantânea for uma foto, será necessário definir `object_type` como `SHARE`.
+##### Example requests
 
-```
-v24.0
-```
+Create an Instant Experience with an image
 
-Se o primeiro elemento da experiência instantânea for um vídeo, defina `object_type` como `VIDEO`.
-
-```
-v24.0
-```
-
-Se o primeiro elemento da experiência instantânea for um vídeo de modelo, faça uma solicitação como esta:
-
-```
-v24.0
-```
-
-### Prévias do anúncio
-
-Você pode fornecer um `ad_format` e um token de acesso do usuário para gerar prévias com base no seu anúncio ou criativo.
-
-```
-v24.0
+```html
+curl \
+  -F 'canvas_photo={
+    "photo_id": "<PHOTO_ID>",
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
 ```
 
-**Observação:** os formatos compatíveis com anúncios de experiência instantânea que usam vídeos de modelo são `BIZ_DISCO_FEED_MOBILE`, `GROUPS_MOBILE`, `MOBILE_FEED_STANDARD`, `SUGGESTED_VIDEO_DESKTOP`, `SUGGESTED_VIDEO_MOBILE` e `WATCH_FEED_MOBILE`.
+Create an Instant Experience with a video
 
-Saiba mais em [Prévias do anúncio](/docs/marketing-api/generatepreview).
-
-[](#)
-
-## Diálogo dos anúncios de coleção
-
-Os anúncios de coleção são baseados em experiências instantâneas com um modelo. Portanto, para criar um anúncio de coleção com um diálogo, será preciso usar o [diálogo de experiências instantâneas](/docs/marketing-api/guides/instant-experiences#canvas-ads-dialog) com parâmetros adicionais. Isso fornecerá o fluxo da interface do usuário para a criação de anúncios de coleção do Facebook no seu site. Para mais detalhes sobre o componente de interface do usuário, consulte [Diálogos](docs/javascript/reference/FB.ui).
-
-Para configurar o SDK do Facebook para JavaScript, consulte:
-
--   [Guia de início rápido](/docs/javascript/quickstart)
-    
--   [Referência de inicialização](/docs/javascript/reference/FB.init)
-    
-
-O SDK para JavaScript depende das permissões do usuário conectado para criar experiências instantâneas. Se o usuário não tiver as permissões necessárias para criar uma experiência instantânea para a página e a empresa fornecidas, o diálogo exibirá um erro. O usuário também deve ter acesso aos conjuntos e catálogos de produtos. Para garantir que não ocorram erros, o usuário precisará ter acesso ao Gerenciador de Negócios e permissões para criar anúncios para a página.
-
-Depois disso, será possível acionar o diálogo dos anúncios de coleção.
-
+```html
+curl \
+  -F 'canvas_video={
+    "video_id": "<VIDEO_ID>",
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
 ```
-FB.ui({         
+
+Create an Instant Experience with a template video
+
+```html
+curl -X POST \
+  -F canvas_template_video={
+    "name": "Cover Image or Video",
+    "bottom_padding": "0",
+    "top_padding": "0",
+    "product_set_id": <Product_Set_ID>,
+    "template_video_spec": {
+      "customization": {
+        "text_color": "FFFFFF",
+        "text_background_color": "000000",
+        "name_template": "{{product.name}}",
+        "body_template": "{{product.current_price strip_zeros}}"
+      },
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
+```
+
+#### Step 2: Create the Instant Experience product set
+
+Create a `canvas_product_set` with a `product_set_id` from your product catalog. You must set `show_in_feed` to `true` to create a collection ad.
+
+##### Example request
+
+```html
+curl -X POST \
+  -F 'canvas_product_set={
+    "max_items": 50,
+    "product_set_id": "<PRODUCT_SET_ID>",
+    "item_headline": "{{product.name}}",
+    "item_description": "{{product.current_price}}"
+    "image_overlay_spec": {
+      "overlay_template": "pill_with_text",
+      "text_type": "price",
+      "text_font": "dynads_hybrid_bold",
+      "position": "top_left",
+      "theme_color": "background_e50900_text_ffffff",
+      "float_with_margin": true,
+    },
+    "storefront_setting": {
+      "enable_sections": true,
+      "customized_section_titles": [
+      {
+        "title_id": "popular", "customized_title": "My Populars"
+      },
+      {
+        "title_id": "favorites", "customized_title": "My Favorites"
+      }],
+      "product_set_layout": {
+        "layout_type": "GRID_3COL"
+      }
+    },
+    "retailer_item_ids": [0, 0, 0],
+    "show_in_feed": true
+  }' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
+```
+
+**Note:** The `item_headline`, `item_description`, `image_overlay_spec`, `storefront_setting`, and `retailer_item_ids` parameters are all optional fields.
+
+Provide any [required fields](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data-image-overlay-spec) in the `image_overlay_spec` parameter.
+
+The `storefront_setting` parameter supports the `product_set_layout`, `enable_sections`, and `customized_section_titles` fields.
+
+##### The `product_set_layout` field
+
+| Name | Description |
+| --- | --- |
+| `layout_type`<br><br>string | **Required.**  <br>How the product set will be displayed.  <br>**Values:** `GRID_2COL`, `GRID_3COL`, `CAROUSEL`, `HSCROLL_LIST` |
+
+##### The `customized_section_titles` field
+
+In order to use `customized_section_titles`, the `enable_sections` parameter must be set to `true`.
+
+| Name | Description |
+| --- | --- |
+| `title_id`<br><br>string | **Required.**  <br>Enum string representing the default section title string that you would like to replace.  <br>**Values:** `keep_shopping`, `take_another_look`, `you_may_also_like`, `related_products`, `trending`, `popular`, `top_items`, `favorites`, `most_viewed`, `top_picks_for_you`, `suggested_for_you`, `featured_favorites`, `just_for_you`, `explore_more`, `shop_by_category` |
+| `customized_title`<br><br>string | **Required.**  <br>Alternative custom string that the viewer should see as the section title. |
+
+#### Step 3: Create the Instant Experience footer
+
+Create the Instant Experience footer with a link.
+
+##### Example requests
+
+```html
+curl \
+  -F 'canvas_button={
+    "rich_text": {
+      "plain_text": "See more at www.abc.com."
+    },
+    "open_url_action": {
+      "url": "https://www.abc.com"
+    }
+  }' \
+ -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
+```
+
+You can also create a button to use in the footer.
+
+```html
+curl \
+  -F 'canvas_footer={
+    "child_elements": <BUTTON_ELEMENT_ID>
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
+```
+
+#### Step 4: Create the complete Instant Experience
+
+##### Example requests
+
+Basic Instant Experience
+
+```html
+curl -X POST \
+  -F 'body_element_ids=[
+    <PHOTO_OR_VIDEO_ELEMENT_ID>,
+    <PRODUCT_SET_ELEMENT_ID>,
+    <FOOTER_ELEMENT_ID>
+  ]' \
+  -F 'is_published=true' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<PAGE_ID>/canvases
+```
+
+To create the Instant Experience with a template video, product set, button, store location and optional footer, include the `source_template_id` parameter.
+
+```html
+curl \
+  -F 'body_element_ids=[
+    <TEMPLATE_VIDEO_ELEMENT_ID>,
+    <PRODUCT_SET_ELEMENT_ID>,
+    <FOOTER_ELEMENT_ID>
+  ]' \
+  -F 'name="Dynamic Video Instant Experience"' \
+  -F 'source_template_id="1932289657009030"' \
+  -F 'is_published=true' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvases
+```
+
+For a storefront template, you need to specify `source_template_id = 1932289657009030`. The storefront template ID is defined in [Instant Experiences: Using templates](guides/instant-experiences.md#templates). The layout for each template is fixed; however, you can replace the default content with your own dynamic videos, products, text, and links.
+
+#### Step 5: Create the collection ad with the Instant Experience
+
+If the first element of your Instant Experience is a photo, you must set `object_type` to `SHARE`.
+
+```html
+curl \
+  -F 'name=Collection Sample Image Creative' \
+  -F 'object_story_spec={
+    "link_data": {
+      "link": "https://fb.com/canvas_doc/<CANVAS_ID>",
+      "message": "<AD_MESSAGE>",
+      "name": "<AD_HEADLINE>",
+    },
+    "page_id": "<PAGE_ID>"
+  }' \
+  -F 'object_type=SHARE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+If the first element of your Instant Experience is a video, you must set `object_type` to `VIDEO`.
+
+```html
+curl \
+  -F 'name=Collection Sample Video Creative' \
+  -F 'object_story_spec={
+    "video_data": {
+      "call_to_action": {
+        "type":"LEARN_MORE",
+        "value":{
+          "link":"https://fb.com/canvas_doc/<CANVAS_ID>",
+        }
+      },
+      "image_url": "<THUMBNAIL_IMAGE_URL>",
+      "message": "<AD_MESSAGE>",
+      "title": "<AD_HEADLINE>",
+    },
+    "page_id": "<PAGE_ID>"
+  }' \
+  -F 'object_type=VIDEO' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+If the first element of your Instant Experience is a template video,  the request should look as follows:
+
+```html
+curl -X POST \
+  -F 'name="Dynamic Video Collection Ad"' \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'status=PAUSED' \
+  -F 'creative={
+       "object_story_spec": {
+         "instagram_user_id": "<INSTAGRAM_PAGE_ID>",
+         "page_id": "<MAIN_PAGE_ID>",
+         "template_data":{
+           "call_to_action":{
+             "type":"LEARN_MORE"
+           },
+           "format_option":"collection_video",
+           "link":"https://fb.com/canvas_doc/<CANVAS_ID>",
+           "name":"Test Dynamic Ads with dynamic video",
+           "retailer_item_ids":[
+             "0",
+             "0",
+             "0",
+             "0"
+           ]
+         }
+       },
+       "object_type": "SHARE",
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Ad previews
+
+You can provide an `ad_format` and User access token to generate previews based on your ad or ad creative.
+
+```html
+curl -X GET \
+  -d 'ad_format="MOBILE_FEED_STANDARD"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
+```
+
+**Note:** For template video Instant Experience ads, the supported formats are `BIZ_DISCO_FEED_MOBILE`, `GROUPS_MOBILE`, `MOBILE_FEED_STANDARD`, `SUGGESTED_VIDEO_DESKTOP`,  `SUGGESTED_VIDEO_MOBILE`, `WATCH_FEED_MOBILE`.
+
+See [Ad Previews](generatepreview.md) for more information.
+
+## Collection ads dialog
+
+Collection ads are based on Instant Experiences with a template. Therefore, to create a collection ad using a dialog, you will use the [Instant Experiences dialog](guides/instant-experiences.md#canvas-ads-dialog) with additional parameters. This dialog provides the Facebook collection ad creation UI flow in your website. For details about the UI component, see [Dialogs](https://developers.facebook.com/docs/javascript/reference/FB.ui).
+
+To set up the Facebook SDK for JavaScript, see:
+
+* [Quickstart guide](https://developers.facebook.com/docs/javascript/quickstart)
+* [Initialization reference](https://developers.facebook.com/docs/javascript/reference/FB.init)
+
+The JavaScript SDK relies on the logged in user's permissions to create Instant Experiences. If the user does not have the necessary permissions to create an Instant Experience for the supplied page and business, the dialog will show an error. The user must also have access to the product catalogs and sets. In order to ensure no errors, the user must have access to the Meta Business Suite and have permissions to create ads for the page.
+
+Then you can trigger the collection ads dialog.
+
+```js
+FB.ui({
   display: 'popup',
   method: 'instant_experiences_builder',
   account_id: 'AD_ACCOUNT_ID'.
@@ -321,127 +426,98 @@ FB.ui({
 });
 ```
 
-### Configurações
+### Settings
 
-Nome
+| Name | Description |
+| --- | --- |
+| `display` | **Required.**  <br>**Value:** `popup` |
+| `method` | **Required.**  <br>**Value:** `instant_experiences_builder` |
+| `account_id` | **Required.**  <br>Your ad account ID. |
+| `business_id` | **Required.**  <br>Your business ID. |
+| `page_id` | **Required.**  <br>The Page ID you want to associate with the Instant Experience. |
+| `template_id` | **Required.**  <br>The ID of the template you want to use. |
+| `product_catalog_id` | **Required, if `product_set_id` is provided.**  <br>The ID of the product catalog to be used in the collection.  <br>**Note:** Once provided, you will not be able to change the collection in the UI. If the parameter is not provided, you can select the catalog and product set in the UI. |
+| `product_set_id` | **Optional.**  <br>The ID of the product set to be used in the collection.  <br>**Note:** Once provided, you will not be able to change the collection in the UI. If the parameter is not provided, you can select the catalog and product set in the UI. |
 
-Descrição
+All valid template types and the corresponding ID can be found in [Instant Experiences: Use a Template](guides/instant-experiences.md#templates).
 
-`display`
+To preview a collection ad, use the [Instant Experiences Preview Dialog](guides/instant-experiences.md#preview-an-instant-experience).
 
-**Obrigatório.**  
-**Valor:**`popup`
+### Example response
 
-`method`
-
-**Obrigatório.**  
-**Valor:**`instant_experiences_builder`
-
-`account_id`
-
-**Obrigatório.**  
-A identificação da conta de anúncio.
-
-`business_id`
-
-**Obrigatório.**  
-A identificação da empresa.
-
-`page_id`
-
-**Obrigatório.**  
-A identificação da Página que você quer associar à experiência instantânea.
-
-`template_id`
-
-**Obrigatório.**  
-A identificação do modelo que você quer usar.
-
-`product_catalog_id`
-
-**Obrigatório, se `product_set_id` for fornecido.**  
-A identificação do catálogo de produtos que será usado na coleção.  
-**Observação:** depois de fornecido, não será possível alterar a coleção na interface do usuário. Se o parâmetro não for fornecido, você poderá selecionar o catálogo e o conjunto de produtos na interface.
-
-`product_set_id`
-
-**Opcional.**  
-A identificação do conjunto de produtos que será usado na coleção.  
-**Observação:** depois de fornecido, não será possível alterar a coleção na interface do usuário. Se o parâmetro não for fornecido, você poderá selecionar o catálogo e o conjunto de produtos na interface.
-
-Confira todos os tipos de modelo válidos e as identificações correspondentes na seção [Usar um modelo da documentação sobre experiências instantâneas](/docs/marketing-api/guides/instant-experiences#templates).
-
-Para ver a prévia de um anúncio de coleção, recomendamos usar o [diálogo de prévia das experiências instantâneas](/docs/marketing-api/guides/instant-experiences#preview-an-instant-experience).
-
-### Exemplo de resposta
-
-```
+```json
 {
   "success": true,
   "id": "<CANVAS_ID>"
 }
 ```
 
-O `id` retornado será uma experiência instantânea **não publicada**. É preciso [publicar](/docs/marketing-api/guides/instant-experiences#publish) essa experiência para usá-la em campanhas de anúncios.
+The `id` returned will be an **unpublished** Instant Experience. It needs to be [published](guides/instant-experiences.md#publish) before it can be used in ad campaigns.
 
-A ausência de resposta ou o retorno de `undefined` indica que o diálogo foi fechado antes de finalizar a configuração da experiência instantânea ou que o usuário salvou a experiência, mas não a concluiu. Você pode consultar [todas as experiências instantâneas pertencentes a uma Página](/docs/marketing-api/guides/instant-experiences#get-an-existing-instant-experiences) e verificar se há alguma incompleta.
+If there is no response or an `undefined` response is returned, it means the dialog was closed before finishing the Instant Experience set up or that the user saved the Instant Experience but did not finish it. You can query to see [all the Instant Experiences that belong to a page](guides/instant-experiences.md#get-an-existing-instant-experiences) and see if any are unfinished Instant Experiences.
 
-[](#)
+## Including destination catalogs
 
-## Como incluir catálogos de destino
+You can show ad creatives from a destination catalog in a collection ad's hero image. You can also display a carousel of hotel images at that destination. To do this, you must provide a fallback image that displays at the hero image in case there is no corresponding destination for hotels in the carousel. For more information, see [Destination Catalog](destination-ads/catalog.md).
 
-É possível exibir os criativos do anúncio de um catálogo de destinos na hero image do anúncio de coleção. Você também pode exibir um carrossel de imagens de hotéis do destino em questão. Para isso, forneça uma imagem alternativa que será exibida como hero image caso não haja um destino correspondente para hotéis no carrossel. Consulte [Catálogo de destinos](/docs/marketing-api/destination-ads/catalog) para mais informações.
+Note these limitations:
 
-Observe as seguintes limitações:
+* Meta does not support video creative.
+* Only the display of destination and hotel catalog images combined is supported.
+* The display of other catalog combinations is not allowed.
 
--   O criativo do vídeo não é compatível.
-    
--   Aceitamos apenas a exibição combinada das imagens de destino e do catálogo de hotéis.
-    
--   A exibição de outras combinações de catálogos não é permitida.
-    
+To use this feature, add the `destination_set_id` parameter when creating your `canvas_photo` element, then follow the other standard steps to create your Instant Experience and collection ad.
 
-Para usar o recurso, adicione o parâmetro `destination_set_id` ao criar seu elemento `canvas_photo`. Depois, siga as outras etapas-padrão para criar a experiência instantânea e o anúncio de coleção.
+### Example request
 
-### Exemplo de solicitação
-
-```
-v24.0
-```
-
-[](#)
-
-## Criar públicos de engajamento
-
-É possível criar automaticamente públicos para pessoas que interagiram com seu anúncio de coleção. Isso é semelhante aos públicos de engajamento para as experiências instantâneas regulares. Consulte [Criar públicos para experiências instantâneas](/docs/marketing-api/guides/instant-experiences#create-audiences-for-instant-experiences) para saber mais.
-
-É possível fazer o direcionamento dos anúncios de experiência instantânea em tela cheia para as pessoas que tocaram no seu anúncio de coleção. Esse tipo de público é chamado de _público de engajamento de experiência em tela cheia_. Gere esse público criando um público personalizado, defina `object_id` como `CANVAS_ID` e configure uma regra para rastrear um dos eventos.
-
-### Criar um público com pessoas que abriram uma experiência instantânea
-
-```
-v24.0
+```html
+curl -X POST \
+  -F 'canvas_photo={
+    "photo_id": "<PHOTO_ID>",
+    "destination_set_id": "<DESTINATION_SET_ID>",
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PAGE_ID>/canvas_elements
 ```
 
-### Criar um público com pessoas que clicaram em um anúncio de coleção
+## Create engagement audiences
 
+You can automatically create audiences for people who interacted with your collection ad. This is similar to engagement audiences for standard Instant Experiences. For more information, see [Instant Experiences, Engagement Audiences](guides/instant-experiences.md#create-audiences-for-instant-experiences).
+
+You can target your Instant Experience ads with a full-screen view for people who tapped on your collection ad. This type of audience is called a *Fullscreen Experience engagement audience*. Build this audience by creating a custom audience, set `object_id` to `CANVAS_ID`, and make a rule to track one of the events.
+
+### Create an audience of people that opened an Instant Experience
+
+```html
+curl -X POST \
+  -F 'name=Collection Engagement Audience' \
+  -F 'description=People who opened this Instant Experience' \
+  -F 'rule=[{
+    "object_id":"<CANVAS_ID>",
+    "event_name":"instant_shopping_document_open"
+  }]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences
 ```
-v24.0
+
+### Create an audience of people that clicked on a collection ad
+
+```html
+curl -X POST \
+  -F 'name=Collection Engagement Audience' \
+  -F 'description=People who clicked any links in this Instant Experience' \
+  -F 'rule=[{
+    "object_id":"<CANVAS_ID>",
+    "event_name":"instant_shopping_element_click"
+  }]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences
 ```
 
-[](#)
+## See more
 
-## Ver mais
-
--   [Sobre a experiência instantânea](https://www.facebook.com/business/help/183469315334462)
-    
--   [Como criar um anúncio em coleção no Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/1470043529695523)
-    
--   [Como escolher o objetivo do anúncio certo do Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/1438417719786914)
-    
--   [Sobre os posicionamentos de anúncios nas tecnologias da Meta](https://www.facebook.com/business/help/407108559393196)
-    
--   [Posicionamentos e formatos de anúncio disponíveis para objetivos de anúncios](https://www.facebook.com/business/help/279271845888065)
-    
-
-[](#)
+* [About Instant Experience](https://www.facebook.com/business/help/183469315334462)
+* [Create a collection ad from Meta Ads Manager](https://www.facebook.com/business/help/1470043529695523)
+* [How to choose the right ad objective in Meta Ads Manager](https://www.facebook.com/business/help/1438417719786914)
+* [About ad placements across Meta technologies](https://www.facebook.com/business/help/407108559393196)
+* [Available ad placements and ad formats by ad objectives](https://www.facebook.com/business/help/279271845888065)

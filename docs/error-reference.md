@@ -1,407 +1,123 @@
 ---
-title: "Códigos de erro - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/error-reference"
-scraped_at: "2026-02-01T14:03:20.841Z"
+title: "Error Codes"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/error-reference"
+scraped_at: "2026-09-12T17:42:28.334Z"
 ---
 
-# Códigos de erro
+# Error Codes
+
+
+
+The following are error codes returned by the API:
+
+| Error Code | Description |
+| --- | --- |
+| `-` | Negative-value error codes are internal Facebook errors. Check `error_subcode` for the actual failure code. |
+| `1` | An unknown error occurred. |
+| `1`, subcode `99` | An unknown error occurred. This error may occur if you set `level` to `adset` but the correct value should be `campaign`. |
+| `4` | Application request limit reached. |
+| `10` | Application does not have permission for this action. |
+| `17` | User request limit reached. |
+| `100` | Invalid parameter. |
+| `100`, subcode `33` | Unsupported post request.<br><br>This error may occur if your access token is not added as a [system user with appropriate permissions](https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/systemuser) to the ad account that owns a Custom Audience. Verify the ad account in [Meta Business Suite](https://business.facebook.com/home/accounts) and verify all system users appear under the ad account as `Admin`:<br><br>- Click on `Business Settings`<br>- Click the ad account<br>- Select `Add people`<br>- Search for system user and add them as Admins<br>- Retry your API call |
+| `100`, subcode `1487694` | Invalid parameter.<br><br>The category you selected is no longer available. Several behavior-based targeting categories are deprecated. If you try to use them to create ads, your requests fails and returns this error. Use [Targeting Search](audiences/reference/targeting-search.md) to see categories available for targeting. |
+| `100`, subcode `1752129` | Invalid parameter.<br><br>This Task Combination Is Not Supported. To assign a user for this ad account valid capabilities, you should pass in a combination of tasks defined in the mapping. See [Meta Business Suite API, Permitted Roles](https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/assets#roles). |
+| `100`, subcode `3858258` | Image wasn't downloaded.<br><br>Your image, <IMAGE_URL>, couldn't be downloaded. Please ensure the image is accessible via the internet and is not blocked by a robots.txt.<br><br>The image may not be accessible online or is being blocked by a robots.txt file. Add a disallow to robots.txt for the relevant crawler. See [Meta Web Crawlers - The robots.txt file](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers#identify-4) for more information. |
+| `102` | Session key invalid or no longer valid. |
+| `104` | Incorrect signature. |
+| `190` | Invalid OAuth 2.0 Access Token. |
+| `200` | Permission error. |
+| `200`, subcode `1870034` | Custom Audience Terms Not Accepted: You'll need to agree to the Custom Audience terms before you can create or edit an audience or an ad set. See [Facebook, Custom Audience Terms](https://www.facebook.com/ads/manage/customaudiences/tos) |
+| `200`, subcode `1870047` | Audience Size too Low: You cannot remove users from this audience because it will result in a low audience size and may result in under-delivery or non-delivery of your ads. |
+| `294` | Managing advertisements requires the extended permission `ads_management` and an application that is in our allow list to access the Marketing API. |
+| `2606` | Unable to display a preview of this ad. |
+| `2607` | The given currency is invalid for use with ads. |
+| `2615` | Invalid call to update this adaccount. |
+| `2654` | Failed to create custom audience. |
+| `2654` subcode `1713092` | No write permission for this ad account. Developer making this call must have permissions for the ad account to create an audience for it. |
+| `5000` | Unknown error code. |
+| `1340029` | Currently deletion of Dynamic Creative Ad is not allowed. Please proceed by deleting parent Ad Set |
+| `1373054` | No Call To Action Type was parseable. Please refer to the call to action api documentation |
+| `1404078` | You have been temporarily blocked from performing this action. |
+| `1404163` | You're no longer allowed to use Facebook Products to advertise. You can't run ads, manage advertising assets or create new ad or business accounts. [Learn More](https://www.facebook.com/accountquality/advertising_access?enforcement=1) |
+| `1487007` | You can't edit this ad because it's part of a scheduled ad set that has reached its end date. Please go to the Budget and Schedule section of the ad set and change the end date to a date in the future and then try your edits again. |
+| `1487033` | Your campaign's end date must be in the future. Please choose a different end date and try again. |
+| `1487056` | This ad set has been deleted, so you can only edit the name. If you want to edit other fields, you can duplicate this ad set, which will create a new ad set with the same settings that you can then edit. |
+| `1487472` | You are using {msg}, which can't be promoted in an ad. Please choose a different Page post to continue. |
+| `1487566` | This campaign has been deleted, so you can only edit the name. If you want to edit other fields, you can duplicate this campaign, which will create a new campaign with the same settings that you can then edit. |
+| `1487678` | The app you're trying to create an ad for is on a different operating system than targeting settings for this ad set. |
+| `1487831` | Your product set cannot be loaded. It may be non-existent or inaccessible due to privacy reasons. |
+| `1487929` | The object you are trying to promote is ambiguous. You must specify only one promoted object. |
+| `1487990` | This Ad Account has already too many archived adgroups. You need to delete some of them before being able to archive any more. |
+| `1815199` | Ad account has no access to this Instagram account. Please use authorized Instagram account or assign ad account to this Instagram account first. |
+| `1815629` | All ad asset values should be unique. Please check your values. |
+| `1815694` | The user does not have the permission for this action. |
+| `1870065` | This can't be used because it contains at least one audience that was disabled. Disabled audiences were shared by accounts that are no longer active. To fix this issue, remove the affected audiences |
+| `1870088` | Connection targeting is being deprecated. Please remove connections from your campaign to publish your campaign. |
+| `1870090` | To create or edit audience or ad set, please agree to the Custom Audience terms. |
+| `1870092` | To create or edit audience or ad set, please agree to the Meta Business Tools terms |
+| `1870165` | Your audience contains targeting options that can no longer be used to target ads to people under 18 globally, 20 in Thailand or 21 in Indonesia. Increase the minimum age of your audience or remove all targeting options apart from location, age, and gender. |
+| `1870199` | All location targeting will now reach people living in or recently in the locations you selected. Please remove all values from the `location_types` field. |
+| `1870219` | Only employer exclusions are allowed to be saved in account control. The API returns this error if you try to save anything other than employer exclusions. |
+| `1870220` | If you are trying to save more than the allowed number of employer exclusions then this error will be thrown. |
+| `1885029` | The Page selected for your ad doesn't match the Page associated with the object you're promoting, like a Page post or app. Please make sure the Pages are the same. |
+| `1885088` | This ad has been archived and can not be edited. Only name is allowed to be edited for this ad. If you want to edit other fields, you can duplicate this ad, which will create a new ad with the same settings that you can then edit. |
+| `1885183` | Ads creative post was created by an app that is in development mode. It must be in public to create this ad. |
+| `1885204` | You need to set your bid to automatic for the chosen optimization. Remove any billing or bid info or change your optimization. |
+| `1885272` | Budget is too low. |
+| `1885557` | Your ad is promoting an unavailable post. It is either deleted, unpublished, not owned by the ad's page or you do not have permissions to see or promote it. |
+| `1885621` | You can only set an ad set budget or a campaign budget. |
+| `1885650` | Your budget is too low. This minimum amount is required to account for any spending that occurs while your budget is updated, which may take up to 15 minutes. |
+| `2238055` | You cannot pass both `instagram_user_id` and `instagram_actor_id` or `instagram_story_id` and `source_instagram_media_id` in creative spec |
+| `2446149` | You cannot pass both `instagram_user_id` and `instagram_actor_id` or `instagram_story_id` and `source_instagram_media_id` in creative spec |
+| `2446307` | Campaign group spend cap is less than minimum. |
+| `2238055` | Your campaign budget must be at least `{minimum_budget}` to account for all ad sets in this campaign. |
+| `2446173` | Target rule label with name {label} doesn't refer to any of the asset labels. Please fix it by removing all ad creatives. |
+| `2446289` | The `{post_type}` you selected for your ad is not available. It could be deleted or you might not have permissions to see it. Please check your ad creative and try again. |
+| `2446347` | The ad of an existing post should have the flag `use_existing_post` (default rule in `asset_feed_spec:target_rules`) set to true. This is part of the POST request to the server, not something that can be done through the UI. |
+| `2446383` | Your campaign objective requires an external website URL. Select a call to action and enter a website URL in the ad creative section. |
+| `2446394` | This ad set includes detailed targeting options that are either no longer available or aren't available when excluding people from an audience. You may need to remove items from your detailed targeting or confirm the changes to turn it back on. |
+| `2446509` | The ad campaign destination type is not valid. |
+| `2446580` | Cannot specify both components and `child_attachments` field when providing `interactive_components_spec` params |
+| `2446712` | The ability to create or run an ad set with store visits optimization is no longer available. Choose the reach or store sales optimization instead. |
+| `2446867` | You've already reached the limit of `{campaigns_per_country_cap}` Advantage+ Shopping Campaigns for the following countries: `{country_names}`. If you'd like to create additional campaigns for these countries, use a standard conversions campaign. |
+| `2446880` | The WhatsApp number connected to your Facebook page or Instagram profile was disconnected. You can run this ad again when you reconnect your WhatsApp account. |
+| `2490085` | The `191x100` crop key will no longer be available in the newest Ads API version. The recommended crop key will be `100x100`. |
+| `2490155` | The post associated with your ad is not available. It may have been removed, or you might not have permission to view it. |
+| `2490372` | You need to choose a shop destination in order to continue. |
+| `2490427` | Your ad has been rejected in its latest review and is currently disabled. In order to enable the ad, you will need to make updates to it and create a new ad. |
+| `2490468` | Your ad has been rejected in its latest review and is currently disabled. In order to enable the ad, you will need to make updates to it and create a new ad. |
+| `2708008` | You haven't been authorized to run ads about social issues, elections, or politics. Please have an authorized ad account user place this ad, or [complete the ID confirmation process](https://www.facebook.com/id) yourself. |
+| `2859015` | You have been temporarily blocked from performing this action. |
+| `3858064` | This campaign contains options that can no longer be used in campaigns with audiences under age 18 globally, 20 in Thailand or 21 in Indonesia. Increase the minimum age of your audience or remove all targeting options except for age and locations that are cities or larger (excluding postal codes). |
+| `3858082` | This creative is eligible for Standard Enhancements, but enroll_status was not provided. Please choose whether you want to turn on standard enhancements or not. Learn more [here](https://fburl.com/hyth50xo) |
+| `3858152` | This ad belongs to an ad set that must be published with beneficiary and payer information. Go to the ad set to add or review this information, and then click "Publish". |
+| `3867105` | This content can't be used for your partnership ad. Select different content. |
+| `3910001` | Your account is experiencing some trouble. Please try again later. |
+
+**Warning:** Error handling should be done using only the Error Codes. The Description string is subject to change without prior notice.
+
+## `blame_field_specs` {#blame_field_specs}
+
+This is a property included in the `error_data` blob of any API call that results in a validation error, which indicates which field(s) is at fault for the validation error. This can be used to provide contextual errors, e.g. displaying an error right next to the field(s) at fault in the GUI of an ad creation tool.
+
+`blame_field_specs` is an array, where each element of the array is a `blame_field_spec` which indicates a single field from the API spec that is at fault.
+
+A `blame_field_spec` itself is an array also, which indicates the name of the field that is at fault and the location of this field within the overall API spec provided.
+
+### Examples
 
-Veja abaixo os códigos de erro retornados pela API:
-
-Código de erro
-
-Descrição
-
-`-`
-
-Os códigos de erro com valor negativo são erros internos do Facebook. Confira `error_subcode` para ver o código de falha real.
-
-`1`
-
-Ocorreu um erro desconhecido.
-
-`1`, subcódigo `99`
-
-Ocorreu um erro desconhecido. Isso pode acontecer quando `level` é configurado como `adset`, sendo que o valor correto é `campaign`.
-
-`4`
-
-Limite de solicitações do app atingido
-
-`10`
-
-O app não tem permissão para essa ação
-
-`17`
-
-Limite de solicitações do usuário atingido
-
-`100`
-
-Parâmetro inválido
-
-`100`, subcódigo `33`
-
-Solicitação POST incompatível.
-
-  
-
-Esse erro pode ocorrer caso seu token de acesso não tenha sido adicionado como um [usuário do sistema com permissões adequadas](/docs/marketing-api/businessmanager/systemuser/) à conta de anúncios proprietária do Público Personalizado. Verifique a conta de anúncios no [Gerenciador de Negócios](https://business.facebook.com/home/accounts) e confirme se todos os usuários do sistema são exibidos como `Admin` na conta:
-
-  
-
--   Clique em `Business Settings`
-    
--   Clique na conta de anúncios
-    
--   Selecione `Add people`
-    
--   Pesquise por usuário do sistema e adicione os usuários que desejar como administradores
-    
--   Refaça a chamada de API
-    
-
-`100`, subcódigo `1487694`
-
-Parâmetro inválido.
-
-  
-
-A categoria selecionada não está mais disponível. Diversas categorias de direcionamento com base em comportamento estão obsoletas. Se você tentar usá-las para criar anúncios, as solicitações vão falhar e retornar este erro. Para ver as categorias de direcionamento disponíveis, consulte [Pesquisa de direcionamento](/docs/marketing-api/targeting-search).
-
-`100`, subcódigo `1752129`
-
-Parâmetro inválido.
-
-  
-
-Esta combinação de tarefas não é compatível. Para atribuir os recursos válidos dessa conta de anúncios a um usuário, você deve passar uma combinação de tarefas definidas no mapeamento. Consulte [Funções permitidas da API do Gerenciador de Negócios](/docs/marketing-api/businessmanager/assets#roles).
-
-`100`, subcódigo `3858258`
-
-A imagem não foi baixada.
-
-Não foi possível baixar a imagem <IMAGE\_URL>. Verifique se a imagem está acessível pela internet e não está bloqueada por um robots.txt.
-
-Talvez não seja possível acessar a imagem online, ou ela esteja sendo bloqueada por um arquivo robots.txt. Adicione uma retirada de permissão ao robots.txt para o rastreador em questão. Para mais informações, consulte [Rastreadores da web da Meta – O arquivo robots.txt](/docs/sharing/webmasters/web-crawlers#identify-4).
-
-`102`
-
-A chave da sessão é inválida ou não é mais válida
-
-`104`
-
-Assinatura incorreta
-
-`190`
-
-Token de acesso inválido do OAuth 2.0
-
-`200`
-
-Erro de permissão
-
-`200`, subcódigo `1870034`
-
-Termos de Públicos Personalizados não aceitos: você precisa aceitar os Termos de Públicos Personalizados antes de criar ou editar um público ou um conjunto de anúncios. Consulte [Termos de Públicos Personalizados do Facebook](https://www.facebook.com/ads/manage/customaudiences/tos).
-
-`200`, subcódigo `1870047`
-
-Público muito pequeno: não é possível remover usuários desse público porque isso resultará em um tamanho de público pequeno e poderá levar a uma veiculação insuficiente ou à não veiculação dos seus anúncios.
-
-`294`
-
-Para gerenciar anúncios, é preciso ter a permissão estendida `ads_management` e um app que esteja na nossa lista de permissão para acessar a API de Marketing.
-
-`2606`
-
-Não é possível exibir uma prévia do anúncio
-
-`2607`
-
-A moeda fornecida é inválida para ser usada com anúncios.
-
-`2615`
-
-Chamada inválida para atualizar esta conta de anúncios
-
-`2654`
-
-Ocorreu uma falha ao criar o público personalizado.
-
-`2654` subcódigo `1713092`
-
-Sem permissão de gravação para esta conta de anúncios. O desenvolvedor que fizer essa ligação deve ter permissões para criar um público para a conta de anúncios.
-
-`5000`
-
-Código de erro desconhecido
-
-`1340029`
-
-No momento, não é permitido excluir anúncios com criativo dinâmico. Para prosseguir, exclua o conjunto de anúncios principal.
-
-`1373054`
-
-Não foi possível analisar nenhum tipo de chamada para ação. Consulte a documentação sobre a API de Chamada para Ação.
-
-`1404078`
-
-Impedimos temporariamente você de executar esta ação.
-
-`1404163`
-
-Você não tem mais permissão para usar os produtos do Facebook em publicidade. Não é possível veicular anúncios, gerenciar ativos nem criar novos anúncios ou contas comerciais. [Saiba mais](https://www.facebook.com/accountquality/advertising_access?enforcement=1)
-
-`1487007`
-
-Você não pode editar o anúncio porque ele faz parte de um conjunto de anúncios programados que têm uma data de término expirada. Vá para a seção Orçamento e programação do conjunto de anúncios, altere a data de término para uma data futura e tente editar novamente.
-
-`1487033`
-
-A data de término da campanha deve estar no futuro. Escolha uma data diferente e tente outra vez.
-
-`1487056`
-
-O conjunto de anúncios foi excluído. Por isso, só é possível editar o nome. Se quiser editar outros campos, duplique o conjunto. Isso criará um novo conjunto de anúncios com as mesmas configurações para você aplicar as alterações.
-
-`1487472`
+#### Single field at fault
 
 ```
-Você está usando {msg}, que pode ser solicitado em um anúncio. Escolha outro post da Página para continuar.
-```
-
-`1487566`
-
-A campanha foi excluída. Por isso, só é possível editar o nome. Se quiser editar outros campos, duplique a campanha. Isso criará uma nova campanha com as mesmas configurações para você aplicar as alterações.
-
-`1487678`
-
-O app para o qual você está tentando criar um anúncio está em um sistema operacional diferente das configurações de direcionamento do conjunto de anúncios.
-
-`1487831`
-
-Não é possível carregar seu conjunto de produtos. Ele pode ser inexistente ou estar inacessível por questões de privacidade.
-
-`1487929`
-
-O objeto que você está tentando promover é ambíguo. É preciso especificar somente um objeto promovido.
-
-`1487990`
-
-A conta de anúncios já tem muitos grupos de anúncios arquivados. Você precisa excluir alguns deles para poder arquivar mais.
-
-`1815199`
-
-A conta de anúncios não tem acesso a esta conta do Instagram. Use outra opção que esteja autorizada ou atribua uma conta de anúncios a esta conta do Instagram primeiro.
-
-`1815629`
-
-Todos os valores de ativos de anúncios precisam ser únicos. Verifique seus valores.
-
-`1815694`
-
-O usuário não tem permissão para executar a ação.
-
-`1870065`
-
-Esse item não pode ser usado porque contém pelo menos um público que foi desabilitado. Os públicos desabilitados foram compartilhados por contas que não estão mais ativas. Para corrigir esse problema, remova os públicos afetados.
-
-`1870088`
-
-O direcionamento de conexão ficará obsoleto. Remova as conexões da sua campanha para publicá-la.
-
-`1870090`
-
-Para criar/editar o público ou o conjunto de anúncios, concorde com os termos do público personalizado.
-
-`1870092`
-
-Para criar/editar o público ou o conjunto de anúncios, concorde com os termos das Ferramentas da Meta para Empresas.
-
-`1870165`
-
-O público tem opções de direcionamento que não podem mais ser usadas para públicos com menos de 18 anos em geral, 20 anos na Tailândia ou 21 anos na Indonésia. Aumente a idade mínima do seu público ou remova todas as opções de direcionamento, exceto localização, idade e gênero.
-
-`1870199`
-
-O direcionamento por localização agora alcançará as pessoas que moram ou que estiveram recentemente nas localizações selecionadas por você. Remova todos os valores do campo location\_types.
-
-`1870219`
-
-Somente as exclusões de empregadores podem ser salvas no controle da conta. Esse erro ocorre se você tenta salvar algo que não seja exclusão do empregador.
-
-`1870220`
-
-Esse erro ocorre se você tenta salvar um número maior de exclusões do empregador do que é permitido.
-
-`1885029`
-
-A Página selecionada para seu anúncio não corresponde àquela associada ao objeto que você está promovendo, como uma publicação da Página ou um app. As Páginas precisam ser iguais.
-
-`1885088`
-
-O anúncio foi arquivado e não pode ser editado. Só é possível editar o nome. Se quiser editar outros campos, duplique o anúncio. Isso criará um novo anúncio com as mesmas configurações para você aplicar as alterações.
-
-`1885183`
-
-A publicação do criativo dos anúncios foi criada por um app que está no modo de desenvolvimento. Ele precisa estar no modo público para criar o anúncio.
-
-`1885204`
-
-Você precisa definir o lance como automático ao escolher a otimização. Remova as informações de cobrança ou lance ou altere a otimização.
-
-`1885272`
-
-O orçamento é muito baixo.
-
-`1885557`
-
-O anúncio está promovendo uma publicação indisponível. Ela foi excluída, foi tirada do ar, não pertence à Página do anúncio, ou você não tem permissão para visualizar nem promover a publicação.
-
-`1885621`
-
-Só é possível definir um orçamento para o conjunto de anúncios ou a campanha.
-
-`1885557`
-
-O anúncio está promovendo uma publicação indisponível. Ela foi excluída, foi tirada do ar, não pertence à Página do anúncio, ou você não tem permissão para visualizar nem promover a publicação.
-
-`1885650`
-
-O orçamento é muito baixo. O valor mínimo é necessário para cobrir os gastos que ocorrerem enquanto seu orçamento é atualizado, o que pode levar até 15 minutos.
-
-`2238055`
-
-Não é possível transmitir instagram\_user\_id e instagram\_actor\_id ou instagram\_story\_id e source\_instagram\_media\_id nas especificações do criativo.
-
-`2446149`
-
-Não é possível transmitir instagram\_user\_id e instagram\_actor\_id ou instagram\_story\_id e source\_instagram\_media\_id nas especificações do criativo.
-
-`2446307`
-
-O limite de gastos do grupo de campanhas é inferior ao mínimo.
-
-`2238055`
-
-O orçamento da sua campanha deve ser de pelo menos {minimum\_budget} para cobrir todos os conjuntos de anúncios.
-
-`2446173`
-
-A etiqueta da regra de direcionamento com o nome {label} não se refere a nenhuma das etiquetas do ativo. Para corrigir o problema, remova todos os criativos do anúncio.
-
-`2446289`
-
-O {post\_type} selecionado para o anúncio não está disponível. Ele pode ter sido excluído, ou você não tem permissão para visualizá-lo. Verifique o criativo e tente novamente.
-
-`2446347`
-
-O anúncio de uma publicação existente deve ter a sinalização use\_existent\_post (regra padrão em "asset\_feed\_spec:target\_rules") definida como "true". Isso faz parte da solicitação POST enviada ao servidor, e não é algo que possa ser feito por meio da interface do usuário.
-
-`2446383`
-
-O objetivo da campanha exige um URL de site externo. Selecione uma chamada para ação e insira o URL do site na seção do criativo do anúncio.
-
-`2446394`
-
-O conjunto de anúncios inclui opções de direcionamento detalhado que ficaram indisponíveis ou que não estão disponíveis ao excluir pessoas de um público. Talvez seja necessário remover itens do direcionamento detalhado ou confirmar as alterações para ativá-lo novamente.
-
-`2446509`
-
-O tipo de destino da campanha de anúncios é inválido.
-
-`2446580`
-
-Não é possível especificar os componentes e o campo child\_attachments ao fornecer parâmetros interactive\_components\_spec.
-
-`2446712`
-
-A capacidade de criar ou veicular um conjunto de anúncios com otimização de visitas ao estabelecimento não está mais disponível. Como alternativa, escolha alcance ou otimização de vendas no local.
-
-`2446867`
-
-Você já atingiu o limite de {campaigns\_per\_country\_cap} campanhas de compras Advantage+ nos seguintes países: {country\_names}. Se quiser criar outras campanhas para esses países, use uma campanha de conversões padrão.
-
-`2446880`
-
-O número do WhatsApp conectado à sua Página do Facebook ou ao perfil do Instagram foi desconectado. Será possível veicular o anúncio novamente quando você reconectar sua conta do WhatsApp.
-
-`2490085`
-
-A chave de corte de 191 x 100 não estará mais disponível na versão mais recente da API de Anúncios. Recomendamos a chave de corte de 100 x 100.
-
-`2490155`
-
-A publicação associada ao seu anúncio não está disponível. Ela pode ter sido removida, ou talvez você não tenha permissão para visualizá-la.
-
-`2490372`
-
-Você precisa escolher um destino de loja para continuar.
-
-`2490427`
-
-O anúncio foi rejeitado na última análise e está desabilitado no momento. Para habilitá-lo, faça as atualizações necessárias e crie um novo anúncio.
-
-`2490468`
-
-O anúncio foi rejeitado na última análise e está desabilitado no momento. Para habilitá-lo, faça as atualizações necessárias e crie um novo anúncio.
-
-`2708008`
-
-Você não tem autorização para veicular anúncios sobre temas sociais, eleições ou política. Peça a um usuário autorizado da conta de anúncios que habilite o anúncio ou conclua o processo de confirmação de identificação por conta própria em https://www.facebook.com/id.
-
-`2859015`
-
-Impedimos temporariamente você de executar esta ação.
-
-`3858064`
-
-A campanha tem opções que não podem ser mais usadas para públicos menores de 18 anos em geral, 20 anos na Tailândia ou 21 anos na Indonésia. Aumente a idade mínima do seu público ou remova todas as opções de direcionamento, exceto idade e localizações que sejam cidades ou regiões maiores (sem incluir códigos postais).
-
-`3858082`
-
-O criativo está qualificado para os aprimoramentos padrão, mas o enroll\_status não foi fornecido. Decida se quer ou não ativar os aprimoramentos padrão. Saiba mais [aqui](https://l.facebook.com/l.php?u=https%3A%2F%2Ffburl.com%2Fhyth50xo&h=AT2qFhOjnzNVBeMpJc807RIjlkDy-s1hQafwVqhzQNnK1UzEvPIdW3K2h2Ui_76-TvzCn20sh8PHFHSvt5WJEmtUeCz8hkaRVaDLxRyIgtgzJ0gfNw17HxrdXnHrEr6TaZOoVtjRuh7HFfsjHtyb0mySfm6Q6-hBm2qXo0SQj_A)
-
-`3858504`
-
-O criativo não deve incluir aprimoramentos padrão. A partir da API v22.0, o opt-in/out de `standard_enhancements` foi descontinuado. Recrie o criativo sem o campo `standard_enhancements` no `degrees_of_freedom_spec`. Use features individuais do Advantage+ Creative se necessário.
-
-`3858152`
-
-O anúncio pertence a um conjunto que precisa ser publicado com informações de beneficiário e pagador. Acesse o conjunto de anúncios para adicionar ou revisar essas informações. Depois, clique em "Publicar".
-
-`3867105`
-
-Esse conteúdo não pode ser usado no anúncio em parceria. Selecione outro conteúdo.
-
-`3910001`
-
-Estamos enfrentando alguns problemas com sua conta. Tente novamente mais tarde.
-
-O gerenciamento de erros deve ser feito somente por meio dos códigos de erro. A string Descrição está sujeita a mudanças sem aviso prévio.
-
-## blame\_field\_specs
-
-Esta é uma propriedade incluída no blob `error_data` de todas as chamadas de API que resultarem em um erro de validação. Ela indica quais campos são responsáveis por esse erro. Isso pode ser usado para fornecer erros contextuais, por exemplo, exibir um erro ao lado do campo com falha na interface gráfica do usuário de uma ferramenta de criação de anúncios.
-
-`blame_field_specs` é uma matriz em que cada elemento é um `blame_field_spec` que, por sua vez, indica um campo único da especificação da API responsável pelo erro.
-
-Um `blame_field_spec` também é uma matriz que indica o nome do campo com falha, bem como a localização do campo, na especificação geral da API fornecida.
-
-### Exemplos:
-
-#### Campo único com falha
-
-```
-{  
-  "error":{  
+{
+  "error":{
     "type":"Exception",
     "message":"The budget for your Ad-Set is too low.  It must be at least $1.00 per day.",
     "code":1487901,
     "is_transient":false,
-    "error_data":{  
-      "blame_field_specs":[  
+    "error_data":{
+      "blame_field_specs":[
         ["daily_budget"]
       ]
     }
@@ -409,15 +125,15 @@ Um `blame_field_spec` também é uma matriz que indica o nome do campo com falha
 }
 ```
 
-Indica que o campo `daily_budget` da especificação da API tem uma falha e que, nesse caso, tem um valor muito baixo.
+Indicates that the `daily_budget` field of the API spec is at fault and in this case it was too low.
 
-#### Diversos campos com falha
+#### Multiple fields at fault
 
 ```
-"blame_field_specs":[  
-  ["targeting_spec", "interested_in"], 
+"blame_field_specs":[
+  ["targeting_spec", "interested_in"],
   ["bid_info", "impressions"]
 ]
 ```
 
-Indica que há um erro relacionado ao subcampo `interested_in` dentro de `targeting_spec` da especificação da API, e que o erro também está relacionado ao campo `impressions` dentro de `bid_info` da especificação da API.
+Indicates that there is an error related to the `interested_in` subfield within the `targeting_spec` field of the API spec, and the error is also related to field `impressions` within the `bid_info` field of the API spec.

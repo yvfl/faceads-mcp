@@ -1,315 +1,126 @@
 ---
-title: "Detalhamentos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/insights/breakdowns"
-scraped_at: "2026-02-01T13:59:35.326Z"
+title: "Insights API Breakdowns"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/breakdowns"
+scraped_at: "2026-09-12T17:42:28.346Z"
 ---
 
-# Detalhamentos da API de Insights
+# Insights API Breakdowns
+
+
 
-Agrupe os resultados da API de Insights em conjuntos diferentes usando detalhamentos.
-
-A API de Insights pode retornar diversas métricas estimadas, em desenvolvimento ou ambas. Os valores do detalhamento de insights são estimados. Para obter mais informações, consulte [API de Insights, Métricas obsoletas e estimadas](/docs/marketing-api/insights/estimated-in-development).
-
-## Limitações
-
-### Campos indisponíveis
-
-Os campos a seguir não podem ser solicitados na especificação de um detalhamento:
-
--   `app_store_clicks`
-    
--   `newsfeed_avg_position`
-    
--   `newsfeed_clicks`
-    
--   `relevance_score`
-    
--   `newsfeed_impressions`
-    
-
-### Restrições para métricas de ação fora da Meta
-
-Os detalhamentos a seguir não estarão mais disponíveis para métricas de ação fora da Meta.
-
-#### Tipo 1
-
--   `region`
-    
--   `dma`
-    
--   `hourly_stats_aggregated_by_audience_time_zone`
-    
--   `hourly_stats_aggregated_by_advertiser_time_zone`
-    
-
-#### Tipo 2
-
--   `action_device`
-    
--   `action_destination`
-    
--   `action_target_id`
-    
--   `product_id`
-    
--   `action_carousel_card_id/action_carousel_card_name`
-    
--   `action_canvas_component_name`
-    
-
-**Regras relacionadas a consultas que contêm os detalhamentos acima:**
-
--   **Tipo 1**: a API de Insights não retornará métricas fora do site incompatíveis (por exemplo, métricas de ação com detalhamentos do Tipo 1).
-    
--   **Tipo 2**: as métricas da web fora do site continuarão a ser retornadas a partir da API, mas não conterão o valor de detalhamento. As métricas para dispositivos móveis não serão mais retornadas quando forem consultadas com os detalhamentos mencionados.
-    
-
-**Observação**: os detalhamentos listados acima ainda são compatíveis com métricas na Meta, como impressões, cliques no link, entre outras. As alterações não afetarão dados históricos anteriores a 27 de abril de 2021. Os detalhamentos desse tipo de dados continuarão disponíveis.
-
-### Métricas de ação
-
-As métricas não estarão disponíveis nas seguintes situações:
-
--   Quando houver uma tentativa de agregação em diversas configurações de atribuição.
-    
--   Quando a solicitação incluir detalhamentos afetados. Essa restrição se aplica somente a tipos de ação e fora da Meta.
-    
-
-**Observação**: as métricas estarão disponíveis se a consulta for feita com `action_attribution_windows=1d_click,7d_click,1d_view,incrementality` (sem incluir a janela-padrão).
-
-[](#)
-
-## Detalhamentos genéricos
-
-Os seguintes detalhamentos estão disponíveis:
-
-Detalhamento
-
-Descrição
-
-`action_device`
-
-O dispositivo no qual o evento de conversão que você está rastreando ocorreu. Por exemplo, \\"Desktop\\" se a conversão tiver sido feita em um desktop.
-
-`action_canvas_component_name`
-
-O nome de um componente em um anúncio do Canvas.
-
-`action_carousel_card_id`
-
-O ID do cartão do carrossel específico com o qual as pessoas se engajaram quando viram seu anúncio.
-
-`action_carousel_card_name`
-
-O cartão do carrossel específico com o qual as pessoas se engajaram quando viram seu anúncio. Os cartões são identificados pelos respectivos cabeçalhos.
-
-`action_destination`
-
-O destino das pessoas após clicarem no seu anúncio. Pode ser sua Página do Facebook, uma URL externa para seu pixel de conversão ou um app configurado com o kit de desenvolvimento de software (SDK, pelas iniciais em inglês).
-
-`action_reaction`
-
-O número de reações aos seus anúncios ou posts turbinados. O botão de reações em um anúncio permite que as pessoas reajam ao conteúdo com uma das seguintes opções: Curtida, Amei, Haha, Uau, Triste ou Grr.
-
-`action_target_id`
-
-O ID do destino das pessoas após clicarem no seu anúncio. Pode ser a sua Página do Facebook, uma URL externa para o seu pixel de conversão ou um app configurado com o kit de desenvolvimento de software (SDK, pelas iniciais em inglês).
-
-`action_type`
-
-O tipo de ação realizada quanto ao anúncio, à Página, ao app ou ao evento depois que o anúncio foi exibido a alguém, mesmo que essa pessoa não tenha clicado nele. Os tipos de ação incluem curtidas na Página, instalações do app, conversões, participações no evento e muito mais.
-
-`action_video_sound`
-
-O status do som (ligado/desligado) quando alguém reproduzir seu anúncio de vídeo.
-
-`action_video_type`
-
-Detalhamento das métricas de vídeo.
-
-`ad_format_asset`
-
-O número de identificação do ativo de formato do anúncio envolvido na impressão, no clique ou na ação
-
-`age`
-
-A faixa etária das pessoas que você alcançou.
-
-`app_id`
-
-O ID do app associado à campanha ou à conta de anúncios solicitada. As informações do app (incluindo o ID) podem ser visualizadas no [Painel de Apps](https://developers.facebook.com/apps/).
-
-  
-
-Esse detalhamento só é compatível com o campo `total_postbacks`.
-
-`body_asset`
-
-O ID do ativo de corpo envolvido na impressão, no clique ou na ação.
-
-`call_to_action_asset`
-
-O ID do ativo de chamada para ação envolvido na impressão, no clique ou na ação.
-
-`country`
-
-O país onde estão as pessoas que você alcançou. Isso se baseia em informações como cidade natal, cidade atual e localização geográfica de onde a pessoa geralmente visita a Meta.
-
-`description_asset`
-
-O ID do ativo de descrição envolvido na impressão, no clique ou na ação.
-
-`device_platform`
-
-O tipo de dispositivo, seja móvel ou desktop, usado pelas pessoas ao visualizar ou clicar em um anúncio, conforme exibido nos relatórios de anúncios.
-
-`dma`
-
-Regiões Designated Marketing Area (DMA) são as 210 áreas geográficas dos Estados Unidos em que a exibição da televisão local é mensurada pela The Nielsen Company.
-
-`frequency_value`
-
-O número de vezes que um anúncio da sua campanha de alcance e frequência foi exibido a cada conta da Central de Contas.
-
-`gender`
-
-O gênero das pessoas que você alcançou. As pessoas que não informarem um gênero serão exibidas na categoria "não especificado".
-
-`hourly_stats_aggregated_by_advertiser_time_zone`
-
-O detalhamento por hora agregado pelo horário em que os anúncios foram veiculados no fuso horário do anunciante. Por exemplo, se estiverem programados para veiculação das 9h às 11h, mas alcançarem públicos em diversos fusos horários, os anúncios poderão ser veiculados das 9h às 13h no fuso horário do anunciante. As estatísticas serão reunidas em quatro grupos: das 9h às 10h, das 10h às 11h, das 11h às 12h e das 12h às 13h.
-
-`hourly_stats_aggregated_by_audience_time_zone`
-
-O detalhamento por hora agregado pelo horário em que os anúncios foram veiculados no fuso horário dos públicos. Por exemplo, se estiverem programados para veiculação das 9h às 11h, mas alcançarem públicos em diversos fusos horários, os anúncios poderão ser veiculados das 9h às 13h no fuso horário do anunciante. As estatísticas serão reunidas em dois grupos: das 9h às 10h e das 10h às 11h.
-
-`image_asset`
-
-O ID do ativo de imagem envolvido na impressão, no clique ou na ação.
-
-`impression_device`
-
-O dispositivo no qual seu último anúncio foi exibido a alguém na Meta. Por exemplo, \\"iPhone\\" se alguém tiver visto o anúncio em um iPhone.
-
-`is_conversion_id_modeled`
-
-Uma sinalização em booliano que indica se os `conversion_bits` são modelados. `0` indica que `conversion_bits` não são modelados, e `1` indica que `conversion_bits` são modelados.
-
-  
-
-Esse detalhamento só é compatível com o campo `total_postbacks_detailed`.
-
-`link_url_asset`
-
-O ID do ativo de URL envolvido na impressão, no clique ou na ação.
-
-`place_page_id`
-
-A identificação da página do local envolvida na impressão ou clique.
-
-  
-
-Os insights no nível da conta e a `page_place_id` não são compatíveis entre si. Por isso, não podem ser consultados juntos.
-
-`platform_position`
-
-A posição na qual seu anúncio foi exibido em uma plataforma, por exemplo, no Feed do desktop no Facebook ou no Feed do celular no Instagram.
-
-`product_id`
-
-O ID do produto envolvido na impressão, no clique ou na ação.
-
-`publisher_platform`
-
-A plataforma na qual seu anúncio foi exibido, por exemplo, Facebook, Instagram ou Audience Network.
-
-`region`
-
-As regiões onde estão as pessoas que você alcançou. Isso se baseia em informações como cidade natal, cidade atual e localização geográfica de onde a pessoa geralmente visita o Facebook.
-
-`skan_campaign_id`
-
-A identificação da campanha bruta recebida como parte do postback da Skan no iOS 15 ou em versões posteriores.
-
-  
-
-**Observação**: esse detalhamento só é compatível com o campo `total_postbacks_detailed`.
-
-`skan_conversion_id`
-
-O número de identificação de conversão atribuído (também chamado de identificação de prioridade) do evento e/ou do pacote de eventos configurado no esquema de configuração da SKAdNetwork do aplicativo. É possível visualizar e ajustar a configuração de eventos do app no Gerenciador de Eventos da Meta. Saiba mais sobre como configurar os eventos do app para a SKAdNetwork da Apple [aqui](https://www.facebook.com/business/help/670955636925518).
-
-  
-
-**Observação**: esse detalhamento só é compatível com o campo `total_postbacks`.
-
-`title_asset`
-
-O ID do ativo de título envolvido na impressão, no clique ou na ação.
-
-`user_segment_key`
-
-Segmentação do usuário (por exemplo, novo ou existente) de Campanhas de Compras Advantage+. O usuário existente é especificado pelo público personalizado nas configurações das campanhas.
-
-`video_asset`
-
-O ID do ativo de vídeo envolvido na impressão, no clique ou na ação.
-
-**Observações**
-
--   No momento, não há compatibilidade com a filtragem de `app_id` e `skan_conversion_id` usando o campo `filtering`.
-    
--   O detalhamento `dma` não está disponível para as métricas `estimated_ad_recall_rate` e `video_thruplay_watched_actions`.
-    
--   O detalhamento `dma` aplica uma metodologia de amostragem para computar métricas únicas como alcance. Quando houver um grande número de regiões DMA com volumes baixos, talvez elas não sejam representadas na amostra ou dimensionadas em potência de 2. Por isso, recomendamos consultar as impressões correspondentes para melhorar a precisão.
-    
--   `frequency_value` é usado somente com `reach`. Por exemplo, com que frequência determinado usuário visualizou um anúncio.
-    
--   Os detalhamentos `image_asset` e `video_asset` não estão disponíveis no nível da conta de anúncios para ativos usados no [criativo dinâmico](/docs/marketing-api/asset-feed).
-    
--   As [ações de anúncio](/docs/marketing-api/reference/ads-action-stats/)`video_p25_watched_actions`, `video_p50_watched_actions`, `video_p75_watched_actions`, `video_p95_watched_actions` e `video_p100_watched_actions` não são compatíveis com o detalhamento `region`.
-    
--   Os detalhamentos de ativos de criativo dinâmico aceitam somente um conjunto limitado de métricas:
-    
-
-Detalhamentos de criativo dinâmico
-
-Métricas compatíveis com os detalhamentos de criativo dinâmico
-
--   `ad_format_asset`
-    
--   `body_asset`
-    
--   `call_to_action_asset`
-    
--   `description_asset`
-    
--   `image_asset`
-    
--   `link_url_asset`
-    
--   `title_asset`
-    
--   `video_asset`
-    
-
--   `impressions`
-    
--   `clicks`
-    
--   `spend`
-    
--   `reach`
-    
--   `actions`
-    
--   `action_values`
-    
-
-A chamada a seguir agrupa os resultados por `age` e `gender`.
-
-cURL
-
+You can group the Insights API results into different sets using breakdowns.
+
+The Insights API can return several metrics that are estimated, in development, or both. Insights breakdown values are estimated. For more information, see [Insights API, Estimated, and Deprecated Metrics](https://developers.facebook.com/docs/graph-api/reference/adgroup/insights).
+
+## Limitations
+
+### Unavailable fields
+
+Do not request the following fields when specifying a breakdown:
+
+* `app_store_clicks`
+* `newsfeed_avg_position`
+* `newsfeed_clicks`
+* `relevance_score`
+* `newsfeed_impressions`
+
+### Restrictions for off-Meta action metrics
+
+The following breakdowns will no longer be available for off-Meta action metrics.
+
+#### Type 1
+
+* `region`
+* `dma`
+* `hourly_stats_aggregated_by_audience_time_zone`
+* `hourly_stats_aggregated_by_advertiser_time_zone`
+
+#### Type 2
+
+* `action_device`
+* `action_destination`
+* `action_target_id`
+* `product_id`
+* `action_carousel_card_id/action_carousel_card_name`
+* `action_canvas_component_name`
+
+**Rules related to queries containing above breakdowns:**
+
+* **Type 1** — The Insights API will not return unsupported off-Meta metrics (for example, an actions metric with Type 1 breakdowns).
+* **Type 2** — Off-Meta web metrics will continue to be returned from the API, however will not contain the breakdown value.
+The mobile metrics will not be returned anymore when queried with these breakdowns.
+
+**Note:** The breakdowns listed above will still be supported for on-Meta metrics such as impressions and link clicks. The changes will also not impact historical data prior to April 27, 2021; breakdowns for historical data will continue to be available.
+
+### Action metrics
+
+Metrics will not be available under the following scenarios:
+
+* When there is an attempted aggregation across multiple attribution settings
+* When requested with impacted breakdowns (this restriction only applies for off-Meta and action types).
+
+**Note:** Metrics will be available if querying with `action_attribution_windows=1d_click,7d_click,1d_view,incrementality` (not including the default window).
+
+## Generic breakdowns {#genericbreakdowns}
+
+The following breakdowns are available.
+
+| Breakdown | Description |
+| --- | --- |
+| `action_device` | The device on which the conversion event you're tracking occurred. For example, \"Desktop\" if someone converted on a desktop computer. |
+| `action_canvas_component_name` | Name of a component within a Canvas ad. |
+| `action_carousel_card_id` | The ID of the specific carousel card that people engaged with when they saw your ad. |
+| `action_carousel_card_name` | The specific carousel card that people engaged with when they saw your ad. The cards are identified by their headlines. |
+| `action_destination` | The destination where people go after clicking on your ad. The destination can be your Facebook Page, an external URL for your conversion pixel, or an app configured with the software development kit (SDK). |
+| `action_reaction` | The number of reactions on your ads or boosted posts. The reactions button on an ad allows people to share different reactions on its content: Like, Love, Haha, Wow, Sad, or Angry. |
+| `action_target_id` | The ID of destination where people go after clicking on your ad. This could be your Facebook Page, an external URL for your conversion pixel or an app configured with the software development kit (SDK). |
+| `action_type` | The kind of actions taken on your ad, Page, app, or event after your ad was served to someone, even if they didn't click on it. Action types include Page likes, app installs, conversions, event responses, and more. |
+| `action_video_sound` | The sound status (on/off) when someone plays your video ad. |
+| `action_video_type` | Video metrics breakdown. |
+| `ad_format_asset` | The ID of the ad format asset involved in impression, click, or action. |
+| `age` | The age range of the people you've reached. |
+| `app_id` | The ID of the application associated with the ad account or campaign requested. The application information, including its ID, is viewable in the [App Dashboard](https://developers.facebook.com/apps/).<br><br>**Note:** This breakdown is only supported by the `total_postbacks` field. |
+| `body_asset` | The ID of the body asset involved in impression, click, or action. |
+| `call_to_action_asset` | The ID of the call to action asset involved in impression, click, or action. |
+| `country` | The country where the people you've reached are located. The country value is based on information, such as a person's hometown, their current city, and the geographical location where they tend to be when they visit Meta. |
+| `description_asset` | The ID of the description asset involved in impression, click, or action. |
+| `device_platform` | The type of device, mobile or desktop, used by people when they viewed or clicked on an ad, as shown in ads reporting. |
+| `dma` | The Designated Market Area (DMA) regions are the 210 geographic areas in the United States in which local television viewing is measured by The Nielsen Company.<br>**Note:** May need to be enabled via Ads Manager reporting breakdown menu |
+| `frequency_value` | The number of times an ad in your Reservation campaign was served to each Accounts Center account.<br><br>**Note:** **Availability notice (effective August 6, 2026):** This breakdown may be unavailable for some ad accounts. If a synchronous request returns no results, the account administrator can opt in to this breakdown via Ads Manager, or you can retrieve the data through an asynchronous report job. See the [changelog](out-of-cycle-changes/occ-2026.md#may-8--2026) for details. |
+| `gender` | Gender of people you've reached. People who don't list their gender are shown as 'not specified'. |
+| `hourly_stats_aggregated_by_advertiser_time_zone` | Hourly breakdown aggregated by the time ads were delivered in the advertiser's time zone. For example, if your ads are scheduled to run from 9 AM to 11 AM, but they reach audiences in multiple time zones, they may deliver from 9 AM to 1 PM in the advertiser's time zone. Stats will be aggregated into four groups 9 AM - 10 AM, 10 AM - 11 AM, 11 AM - 12 PM, and 12 PM - 1 PM. |
+| `hourly_stats_aggregated_by_audience_time_zone` | Hourly breakdown aggregated by the time ads were delivered in the audiences' time zone. For example, if your ads are scheduled to run from 9:00 am to 11:00 am, but they reach audiences in multiple time zones, they may deliver from 9:00 am to 1:00 pm in the advertiser's time zone. Stats are aggregated into 2 groups: 9:00 am to 10:00 am and 10:00 am to 11:00 am.<br><br>**Note:** **Availability notice (effective August 6, 2026):** This breakdown may be unavailable for some ad accounts. If a synchronous request returns no results, the account administrator can opt in to this breakdown via Ads Manager, or you can retrieve the data through an asynchronous report job. See the [changelog](out-of-cycle-changes/occ-2026.md#may-8--2026) for details. |
+| `image_asset` | The ID of the image asset involved in impression, click, or action. |
+| `impression_device` | The device where your last ad was served to someone on Meta. For example \"iPhone\" if someone viewed your ad on an iPhone.<br><br>**Note:** **Availability notice (effective August 6, 2026):** This breakdown may be unavailable for some ad accounts. If a synchronous request returns no results, the account administrator can opt in to this breakdown via Ads Manager, or you can retrieve the data through an asynchronous report job. This applies to `impression_device` on its own and to any breakdown combination that includes `impression_device`. See the [changelog](out-of-cycle-changes/occ-2026.md#may-8--2026) for details. |
+| `is_conversion_id_modeled` | A boolean flag that indicates whether the `conversion_bits` are modeled. A `0` indicates `conversion_bits` aren't modeled, and a `1` indicates that `conversion_bits` are modeled.  <br><br>**Note:** This breakdown is only supported by the `total_postbacks_detailed` field. |
+| `link_url_asset` | The ID of the URL asset involved in impression, click, or action. |
+| `place_page_id` | The ID of the place page involved in impression or click.<br><br>**Note:** Account-level insights and `page_place_id` are not compatible with each other, so they cannot be queried together. |
+| `platform_position` | Where your ad was shown within a platform, for example on Facebook desktop Feed, or Instagram Mobile Feed. |
+| `product_id` | The ID of the product involved in impression, click, or action. |
+| `publisher_platform` | Which platform your ad was shown, for example on Facebook, Instagram, or Audience Network. |
+| `region` | The regions where the people you've reached are located. The region value is based on information such as a person's hometown, their current city and the geographical location where they tend to be when they visit Facebook. |
+| `skan_campaign_id` | The raw campaign ID received as a part of Skan postback from iOS 15+.<br><br>**Note:** This breakdown is only supported by the `total_postbacks_detailed` field. |
+| `skan_conversion_id` | The assigned Conversion ID (also referred to as Priority ID) of the event or event bundle configured in the application's SKAdNetwork configuration schema. The app events configuration can be viewed and adjusted in Meta Events Manager. You can learn more about [configuring your app events for Apple's SKAdNetwork](http://www.facebook.com/business/help/670955636925518).<br><br>**Note:** This breakdown is only supported by the `total_postbacks` field. |
+| `title_asset` | The ID of the title asset involved in impression, click, or action. |
+| `user_segment_key` | User segment (ex: new, existing) of Advantage+ Shopping Campaigns (ASC). Existing user is specified by the custom audience in ASC settings. |
+| `video_asset` | The ID of the video asset involved in impression, click, or action. |
+
+**Notes**
+
+- Filtering `app_id` and `skan_conversion_id` using the `filtering` field is currently not supported.
+- The `dma` breakdown is not available for the `estimated_ad_recall_rate` metric or `video_thruplay_watched_actions` metric.
+- The `dma` breakdown employs a sampling methodology to compute unique metrics like reach. In instances where there are a large number of DMA regions with comparatively low volumes, those DMA regions might not be represented in the sample or could be scaled up to a power of 2. Therefore, query the corresponding impressions as well for enhanced accuracy.
+- `frequency_value` is used with `reach` only. For example, how frequently a unique user saw an ad.
+- By design, `image_asset` and `video_asset` breakdowns are not available at the ad account level for assets used in [Dynamic Creative](https://developers.facebook.com/documentation/ads-commerce/marketing-api/asset-feed).
+- [Ad actions](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-action-stats) `video_p25_watched_actions`, `video_p50_watched_actions`, `video_p75_watched_actions`, `video_p95_watched_actions`, and `video_p100_watched_actions` do not support `region` breakdown.
+- All Dynamic Creative asset breakdowns only support a limited set of metrics:
+| Dynamic Creative Breakdowns | Supported metrics for Dynamic Creative Breakdowns |
+| --- | --- |
+| - `ad_format_asset`<br>- `body_asset`<br>- `call_to_action_asset`<br>- `description_asset`<br>- `image_asset`<br>- `link_url_asset`<br>- `title_asset`<br>- `video_asset` | - `impressions`<br>- `clicks`<br>- `spend`<br>- `reach`<br>- `actions`<br>- `action_values` |
+
+The following call groups the results by `age` and `gender`.
+
+### cURL
 ```
 curl -G \
   -d "breakdowns=age,gender" \
@@ -318,23 +129,59 @@ curl -G \
   "https://graph.facebook.com/<API_VERSION>/<AD_CAMPAIGN_ID>/insights"
 ```
 
-Mostrar resposta
+```
+{
+  "data": [
+    {
+      "impressions": "4",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "age": "13-17",
+      "gender": "female"
+    },
+    {
+      "impressions": "17459",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "age": "18-24",
+      "gender": "female"
+    },
+    {
+      "impressions": "11086",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "age": "25-34",
+      "gender": "female"
+    },
+    {
+      "impressions": "4314",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "age": "25-34",
+      "gender": "male"
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "MgZDZD"
+    }
+  }
+}
+```
 
-[](#)
+Show Response
 
-## Detalhamento por hora
+## Hourly breakdowns {#hourlybreakdowns}
 
-As estatísticas por hora agora são um detalhamento disponível usando o seguinte detalhamento:
+Hourly stats are now an available breakdown using the following breakdowns:
 
--   `hourly_stats_aggregated_by_advertiser_time_zone`
-    
--   `hourly_stats_aggregated_by_audience_time_zone`
-    
+* `hourly_stats_aggregated_by_advertiser_time_zone`
+* `hourly_stats_aggregated_by_audience_time_zone`
 
-Consulte [Como combinar detalhamentos](#combiningbreakdowns) para ver os limites de solicitações com o detalhamento por hora. O detalhamento por hora não é compatível com campos únicos, isto é, que têm os prefixos `unique_*`, `reach` ou `frequency`. Os campos `reach` e `frequency` retornarão 0 quando os detalhamentos por hora forem usados.
+See [Combining Breakdowns](#combiningbreakdowns) for limits on number of breakdowns you may request with the hourly breakdown. Hourly breakdowns do not support unique fields, which are any fields prepended with `unique_*`, `reach` or `frequency`. `reach` and `frequency` fields will return 0 when hourly breakdowns are in use.
 
-cURL
-
+### cURL
 ```
 curl -G \
 -d "fields=impressions" \
@@ -343,58 +190,59 @@ curl -G \
 "https://graph.facebook.com/<API_VERSION>/<AD_CAMPAIGN_ID>/insights"
 ```
 
-Mostrar resposta
+```
+{
+  "data": [
+    {
+      "impressions": "1148",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "hourly_stats_aggregated_by_audience_time_zone": "00:00:00 - 00:59:59"
+    },
+    {
+      "impressions": "172",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "hourly_stats_aggregated_by_audience_time_zone": "01:00:00 - 01:59:59"
+    },
+    {
+      "impressions": "2921",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "hourly_stats_aggregated_by_audience_time_zone": "10:00:00 - 10:59:59"
+    },
+    {
+      "impressions": "3685",
+      "date_start": "2016-03-05",
+      "date_stop": "2016-04-01",
+      "hourly_stats_aggregated_by_audience_time_zone": "11:00:00 - 11:59:59"
+    },
+    ...
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "MjMZD"
+    }
+  }
+}
+```
 
-[](#)
+Show Response
 
-## Detalhamento por ação
+## Action breakdown {#actionsbreakdown}
 
-Agrupe resultados no campo `actions`. Os detalhamentos a seguir podem ser usados com `action_breakdowns`:
+Group results in the `actions` field. You can use the following breakdowns for `action_breakdowns`:
 
-Os detalhamentos a seguir podem ser fornecidos no campo `action_breakdowns`.
+The following are the possible breakdowns that can be supplied into the `action_breakdowns` field.
 
--   `action_device`
-    
--   `conversion_destination`
-    
--   `matched_persona_id`
-    
--   `matched_persona_name`
-    
--   `signal_source_bucket`
-    
--   `standard_event_content_type`
-    
--   `action_canvas_component_name`
-    
--   `action_carousel_card_id`
-    
--   `action_carousel_card_name`
-    
--   `action_destination`
-    
--   `action_reaction`
-    
--   `action_target_id`
-    
--   `action_type`
-    
--   `action_video_sound`
-    
--   `action_video_type`
-    
--   `is_business_ai_assisted`
-    
+If `action_breakdowns` parameter is not specified, `action_type` is implicitly added as the `action_breakdowns`.
 
-Se o parâmetro `action_breakdowns` não for especificado, `action_type` será adicionado de forma implícita como `action_breakdowns`.
+## Total count in `actions`
 
-[](#)
+The total count (sum) of all values returned in group results (`actions`).
 
-## Contagem total em `actions`
-
-A contagem total (soma) de todos os valores retornados nos resultados do grupo (`actions`).
-
-O resultado pode não ser igual a `total_actions`, pois os campos retornados em `actions` são hierárquicos e incluem ações detalhadas que não foram contabilizadas.
+**Note:** This result may not equal `total_actions` since fields returned in `actions` are hierarchical and include detailed actions not counted.
 
 ```
 total_actions - 33
@@ -410,87 +258,49 @@ total_actions - 33
         app_custom_event.other - 5
 ```
 
-Neste exemplo, `post_engagement` é a soma de `link_click`, `comment`, `like` e `post_reaction`, sendo `post_reaction` a contagem de todas as reações, inclusive curtidas. O campo `total_actions` representa a soma de ações de nível superior para um objeto, como `page_engagement`, `mobile_app_install` e `app_custom_event`.
+In this example, `post_engagement` is a sum of `link_click`, `comment`, `like`, and `post_reaction`, where `post_reaction` is the count of all reactions, including likes. The `total_actions` field represents a sum of top-level actions for an object, such as `page_engagement`, `mobile_app_install`, and `app_custom_event`.
 
-[](#)
+## Combining breakdowns {#combiningbreakdowns}
 
-## Como combinar detalhamentos
+Due to storage constraints, only some permutations of breakdowns are available. **Permutations marked with an asterisk (\*) can be joined with `action_type`, `action_target_id` and `action_destination` which is the name for `action_target_id`.**
 
-Devido a restrições de armazenamento, apenas algumas alterações de detalhamento estão disponíveis. **As alterações marcadas com um asterisco (\*) poderão ser agrupadas com `action_type`, `action_target_id` e `action_destination`, que é o nome de `action_target_id`.**
+| Permutation |
+| --- |
+| `action_converted_product_id` - Under limited availability for Collaborative Ads. |
+| `action_type` \* |
+| `action_type, action_converted_product_id`  - Under limited availability for Collaborative Ads. |
+| `action_target_id` \* |
+| `action_device *` |
+| `action_device, impression_device` \* |
+| `action_device, publisher_platform` \* |
+| `action_device, publisher_platform, impression_device` \* |
+| `action_device, publisher_platform, platform_position` \* |
+| `action_device, publisher_platform, platform_position, impression_device` \* |
+| `action_reaction` |
+| `action_type, action_reaction` |
+| `age` \* |
+| `gender` \* |
+| `age, gender` \* |
+| `app_id, skan_conversion_id ` |
+| `country` \* |
+| `region` \* |
+| `publisher_platform` \* |
+| `publisher_platform, impression_device` \* |
+| `publisher_platform, platform_position` \* |
+| `publisher_platform, platform_position, impression_device` \* |
+| `product_id` \* |
+| `hourly_stats_aggregated_by_advertiser_time_zone` \* |
+| `hourly_stats_aggregated_by_audience_time_zone` \* |
+| `action_carousel_card_id / action_carousel_card_name` |
+| `action_carousel_card_id / action_carousel_card_name` |
+| `action_carousel_card_id / action_carousel_card_name, impression_device` |
+| `action_carousel_card_id / action_carousel_card_name, country` |
+| `action_carousel_card_id / action_carousel_card_name, age` |
+| `action_carousel_card_id / action_carousel_card_name, gender` |
+| `action_carousel_card_id / action_carousel_card_name, age, gender` |
 
-Alteração
+### Limitations {#combining-limitations}
 
-`action_converted_product_id` – disponibilidade limitada para Anúncios Colaborativos.
-
-`action_type` \*
-
-`action_type, action_converted_product_id` – disponibilidade limitada para Anúncios Colaborativos.
-
-`action_target_id` \*
-
-`action_device *`
-
-`action_device, impression_device` \*
-
-`action_device, publisher_platform` \*
-
-`action_device, publisher_platform, impression_device` \*
-
-`action_device, publisher_platform, platform_position` \*
-
-`action_device, publisher_platform, platform_position, impression_device` \*
-
-`action_reaction`
-
-`action_type, action_reaction`
-
-`age` \*
-
-`gender` \*
-
-`age, gender` \*
-
-`app_id, skan_conversion_id`
-
-`country` \*
-
-`region` \*
-
-`publisher_platform` \*
-
-`publisher_platform, impression_device` \*
-
-`publisher_platform, platform_position` \*
-
-`publisher_platform, platform_position, impression_device` \*
-
-`product_id` \*
-
-`hourly_stats_aggregated_by_advertiser_time_zone` \*
-
-`hourly_stats_aggregated_by_audience_time_zone` \*
-
-`action_carousel_card_id / action_carousel_card_name`
-
-`action_carousel_card_id / action_carousel_card_name`
-
-`action_carousel_card_id / action_carousel_card_name, impression_device`
-
-`action_carousel_card_id / action_carousel_card_name, country`
-
-`action_carousel_card_id / action_carousel_card_name, age`
-
-`action_carousel_card_id / action_carousel_card_name, gender`
-
-`action_carousel_card_id / action_carousel_card_name, age, gender`
-
-### Limitações
-
--   Os campos `video_*` não podem ser solicitados com detalhamentos de estatísticas por hora.
-    
--   O campo `video_avg_time_watched_actions` não pode ser solicitado com o detalhamento por região.
-    
--   `action_type` será adicionado de forma implícita como `action_breakdowns` quando o parâmetro `action_breakdowns` não for especificado.
-    
-
-[](#)
+- `video_*` fields cannot be requested with any hourly stats breakdowns.
+- `video_avg_time_watched_actions` field cannot be requested with the region breakdown.
+- `action_type` is implicitly added as the `action_breakdowns` when `action_breakdowns` parameter is not specified.

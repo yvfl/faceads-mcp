@@ -1,52 +1,44 @@
 ---
-title: "Começar - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started"
-scraped_at: "2026-02-01T13:47:31.341Z"
+title: "Get Started with the Marketing API"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started"
+scraped_at: "2026-09-12T17:42:28.336Z"
 ---
 
-# Primeiros passos para usar a API de Marketing
+# Get Started with the Marketing API
 
-Para usar a API de Marketing com eficiência, os usuários devem seguir algumas etapas para configurar o ambiente e ter acesso aos recursos da API. Esta seção descreve os pré-requisitos necessários.
 
-## Requisitos para contas de anúncios
 
-Para gerenciar os anúncios por meio da API de Marketing, é necessário ter uma [conta de anúncios ativa](https://www.facebook.com/business/help/915885887059947). Essa conta é fundamental não só para veicular campanhas, mas também para gerenciar configurações de cobrança e definir limites de gastos. Na conta de anúncios, você monitora suas despesas com publicidade, acompanha o desempenho e otimiza as campanhas de forma eficaz.
+To use the Marketing API, you must follow some key steps to set up your environment and gain access to the API's features. This section outlines the prerequisites necessary for getting started.
 
-### Como localizar o número da sua conta de anúncios
+## Ad account requirements
 
-Para localizar o número da sua conta de anúncios, acesse o [Gerenciador de Anúncios da Meta](https://adsmanager.facebook.com/).
+To manage your ads through the Marketing API, you must have an [active ad account](https://www.facebook.com/business/help/915885887059947) to run campaigns and manage billing. An ad account allows you to track your advertising expenses, monitor performance, and optimize your campaigns.
 
-1.  **Entre no Facebook:** comece entrando na conta no Facebook associada à sua empresa.
-2.  **Acesse o Gerenciador de Anúncios:** é possível encontrar o Gerenciador de Anúncios no menu suspenso no canto superior direito da página inicial ou página comercial do Facebook.
-3.  **Localize sua conta de anúncios:** no Gerenciador de Anúncios, clique nas Configurações da conta de anúncios no menu no canto inferior esquerdo da tela.
-4.  **Visualize as informações da conta de anúncios:** na tela Configurações, você encontrará o número da sua conta de anúncios listado, com outros detalhes, como informações de cobrança e limites de gastos.
+### Finding your Ad Account number
 
-[](#)
+Find your ad account number in [Meta Ads Manager](https://adsmanager.facebook.com).
 
-## Conta de desenvolvedor da Meta
+1. **Log into Facebook:** Start by logging into your Facebook account that is associated with your business.
+2. **Access Ads Manager:** Find Ads Manager in the drop-down menu in the upper right corner of your Facebook homepage or business page.
+3. **Locate your ad account:** In Ads Manager, click on the ad account Settings from the menu on the bottom left of the screen.
+4. **View ad account information:** In the Settings screen, your ad account number appears in the Account overview section along with other details such as your billing information and spending limits.
 
-Para obter mais informações, consulte [Inscrever-se como desenvolvedor da Meta](/docs/development/register).
+## Meta Developer account
 
-[](#)
+See [Register as a Meta Developer](https://developers.facebook.com/docs/development/register) for more information.
 
-## Criar um app
+## Create an app
 
-Para obter mais informações sobre como configurar um app no Painel de Apps, bem como os tipos de apps e casos de uso, consulte [Criar um app](/docs/development/create-an-app).
+See [Create an App](https://developers.facebook.com/docs/development/create-an-app) for more information on setting up an app in the App Dashboard as well as app types and use cases.
 
-[](#)
+## Authorization and authentication
 
-## Autorização e autenticação
+See [Authorization](get-started/authorization.md) for more information on verifying the users and apps that will be accessing the Marketing API and granting them permissions.
 
-Para obter mais informações sobre como verificar os usuários e apps que terão acesso à API de Marketing e como conceder permissões, consulte [Autorização](/docs/marketing-api/overview/authorization).
+See [Authentication](get-started/authentication.md) for more information on getting, extending, and renewing access tokens with the Marketing API.
 
-Para saber mais sobre como usar a API de Marketing para obter, estender e renovar tokens de acesso, confira [Autenticação](/docs/marketing-api/get-started/authentication).
+## Next steps
 
-[](#)
-
-## Próximas etapas
-
-1.  [Criar uma campanha de anúncios](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
-2.  [Gerenciamento de campanhas de anúncios](/docs/marketing-api/get-started/manage-campaigns)
-3.  [Noções básicas sobre otimização de anúncios](/docs/marketing-api/get-started/ad-optimization-basics)
-
-[](#)
+1. [Create an Ad Campaign](get-started/basic-ad-creation/create-an-ad-campaign.md)
+2. [Manage Ad Campaigns](get-started/manage-campaigns.md)
+3. [Optimize Ad Campaigns](get-started/ad-optimization-basics.md)

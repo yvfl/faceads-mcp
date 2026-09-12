@@ -1,86 +1,36 @@
 ---
-title: "Plugin de prévia do anúncio - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-preview-plugin"
-scraped_at: "2026-02-01T14:04:09.593Z"
+title: "Ad Preview Plugin"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-preview-plugin"
+scraped_at: "2026-09-12T17:42:28.286Z"
 ---
 
-# Plugin de prévia do anúncio
+# Ad Preview Plugin
 
-O plugin de prévia do anúncio é a maneira mais fácil para que anunciantes vejam prévias de anúncios nos próprios sites.
 
-Ele permite gerar prévias de um anúncio na coluna da direita, no Feed ou em dispositivos móveis. Para isso, basta definir uma especificação do criativo, uma identificação do grupo de anúncios ou uma identificação do criativo. É possível gerar prévias por meio de um Plugin Social ou da Graph API.
 
-[](#)
+The Ad Preview plugin is a way for advertisers to preview ads on their own websites.
 
-## Parâmetros
+The plugin enables you to generate Right Hand Column, Feed, or Mobile previews of an ad by specifying a Creative Spec, Adgroup ID, or Creative ID. You can generate previews using either a Social Plugin or the Graph API.
 
--   Obrigatório: `creative`, `creative_id` ou `adgroup_id`.
-    
--   Obrigatório: `ad_format`, que substitui o parâmetro `page_type`.
-    
--   Opcional: `ad_account_id`, `targeting` e `post`.
-    
+## Parameters {#params}
 
-Para usar o plugin de prévia, é necessário se conectar via Login do Facebook. Caso você use `creative_id`, `adgroup_id` ou `ad_account_id`, será necessário ter também as permissões de acesso ao criativo, ao grupo de anúncios ou à conta de anúncios, respectivamente.
+- Required: One of `creative`, `creative_id`, or `adgroup_id`
+- Required: `ad_format`, which replaces `page_type` parameter
+- Optional: `ad_account_id`, `targeting`, `post`
 
-Configuração
+The preview plugin requires you to be logged in with Facebook Login. If `creative_id`, `adgroup_id`, or `ad_account_id` is used, you must also have the permissions to access the Creative, Ad Group, or Ad Account respectively.
 
-Atributo HTML5
+| Setting | HTML5 Attribute | Description |
+| --- | --- | --- |
+| `ad_account_id` | `data-ad-account-id` | Required when specifying a creative that uses `image_hash` |
+| `adgroup_id` | `data-adgroup-id` | Adgroup ID returned from a Graph API call. |
+| `creative` | `data-creative` | JSON-encoded [creative spec](https://developers.facebook.com/docs/reference/ads-api/adcreative). |
+| `creative_id` | `data-creative-id` | Creative ID returned from a Graph API call. |
+| `ad_format` | `data-ad-format` | One of: `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD`, or `FACEBOOK_STORY_MOBILE`. |
+| `page_type` | `data-page-type` | One of: `rightcolumn`, `desktopfeed`, or `mobile`. |
+| `targeting` | `data-targeting` | JSON-encoded [targeting spec](audiences/reference/advanced-targeting.md). |
+| `post` | `data-post` | JSON-encoded post specification according to the [Pages API documentation](https://developers.facebook.com/docs/graph-api/reference/page). |
 
-Descrição
+## Graph API {#graphapi}
 
-`ad_account_id`
-
-`data-ad-account-id`
-
-Obrigatória ao especificar um criativo que usa `image_hash`.
-
-`adgroup_id`
-
-`data-adgroup-id`
-
-Identificação do grupo de anúncios retornada em uma chamada da Graph API.
-
-`creative`
-
-`data-creative`
-
-[Especificação do criativo](/docs/reference/ads-api/adcreative/) codificada em JSON.
-
-`creative_id`
-
-`data-creative-id`
-
-Identificação do criativo retornada em uma chamada da Graph API.
-
-`ad_format`
-
-`data-ad-format`
-
-Uma das seguintes opções: `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD` ou `FACEBOOK_STORY_MOBILE`.
-
-`page_type`
-
-`data-page-type`
-
-Uma das seguintes opções: `rightcolumn`, `desktopfeed` ou `mobile`.
-
-`targeting`
-
-`data-targeting`
-
-[Especificação de direcionamento](/docs/ads-api/targeting) codificada em JSON.
-
-`post`
-
-`data-post`
-
-Especificação de publicação codificada em JSON de acordo com a [documentação da API de Páginas](/docs/graph-api/reference/page).
-
-[](#)
-
-## Graph API
-
-Também é possível gerar prévias por meio da [Graph API](/docs/reference/ads-api/generatepreview/). Para gerar uma prévia em estilo de plugin, especifique o parâmetro adicional (`ad_format`) conforme descrito na tabela acima.
-
-[](#)
+You can also generate previews using the [Graph API](generatepreview.md). To generate a plugin-style preview, specify the additional parameter, `ad_format`, as described in the table above.

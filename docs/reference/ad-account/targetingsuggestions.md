@@ -1,29 +1,26 @@
 ---
-title: "Graph API Referência v24.0: Ad Account Targetingsuggestions"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/targetingsuggestions"
-scraped_at: "2026-02-01T15:43:22.930Z"
+title: "Ad Account Targetingsuggestions"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/targetingsuggestions"
+scraped_at: "2026-09-12T17:42:28.367Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Targetingsuggestions
 
-[](#)
 
-## Leitura
+
+## Reading
 
 Retrieve suggestions for given targeting specs.
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Ftargetingsuggestions&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{ad-account-id}/targetingsuggestions HTTP/1.1
+GET /v25.0/{ad-account-id}/targetingsuggestions HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -43,6 +40,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -54,6 +53,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -68,6 +69,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -81,100 +84,55 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Ftargetingsuggestions&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `app_store`<br><br>*enum {all_app_stores_for_android_and_ios, amazon_app_store, google_play, itunes, itunes_ipad, fb_canvas, fb_gameroom, windows_store, fb_android_store, windows_10_store, roku_channel_store, instant_game, oculus_app_store, horizon_world, galaxy_store, neon_android_store, digital_turbine_store, apk_pure, apk_monk, apk_mirror, xiaomi, oppo, vivo, bemobi_mobile_store, aptoide_a1_store, uptodown, does_not_exist, none}* | The app store for which this ad is being promoted. This is typically only for app install campaign objectives.<br> |
+| `limit_type`<br><br>*enum {interests, user_adclusters, behaviors, family_statuses, home_value, income, industries, life_events, interested_in, relationship_statuses, education_statuses, college_years, work_employers, work_positions, education_majors, education_schools, location_categories}* | Used to limit the type of audience to be retrieved.<br> |
+| `regulated_categories`<br><br>*array<enum {NONE, EMPLOYMENT, HOUSING, CREDIT, ISSUES_ELECTIONS_POLITICS, ONLINE_GAMBLING_AND_GAMING, FINANCIAL_PRODUCTS_SERVICES}>* | The regulated categories of the campaign<br> |
+| `targeting_list`<br><br>*list<JSON or object-like arrays>* | List of targeting specs. Example: [{"type":"interests", "id":1}, {"type":"interests", "id":2}, {"type":"behaviors", "id":3}]<br><br><br>`type` *enum {interests, user_adclusters, behaviors, family_statuses, home_value, income, industries, life_events, interested_in, relationship_statuses, education_statuses, college_years, work_employers, work_positions, education_majors, education_schools, location_categories}*<br><br>`id` *int64* |
 
-`app_store`
+#### Fields
 
-enum {all\_app\_stores\_for\_android\_and\_ios, amazon\_app\_store, google\_play, itunes, itunes\_ipad, fb\_canvas, fb\_gameroom, windows\_store, fb\_android\_store, windows\_10\_store, roku\_channel\_store, instant\_game, oculus\_app\_store, horizon\_world, galaxy\_store, neon\_android\_store, digital\_turbine\_store, apk\_pure, apk\_monk, apk\_mirror, xiaomi, oppo, vivo, bemobi\_mobile\_store, aptoide\_a1\_store, uptodown, does\_not\_exist, none}
-
-The app store for which this ad is being promoted. This is typically only for app install campaign objectives.
-
-`limit_type`
-
-enum {interests, user\_adclusters, behaviors, family\_statuses, home\_value, income, industries, life\_events, interested\_in, relationship\_statuses, education\_statuses, college\_years, work\_employers, work\_positions, education\_majors, education\_schools, location\_categories}
-
-Used to limit the type of audience to be retrieved.
-
-`regulated_categories`
-
-array<enum {NONE, EMPLOYMENT, HOUSING, CREDIT, ISSUES\_ELECTIONS\_POLITICS, ONLINE\_GAMBLING\_AND\_GAMING, FINANCIAL\_PRODUCTS\_SERVICES}>
-
-The regulated categories of the campaign
-
-`targeting_list`
-
-list<JSON or object-like arrays>
-
-List of targeting specs. Example: \[{"type":"interests", "id":1}, {"type":"interests", "id":2}, {"type":"behaviors", "id":3}\]
-
-`type`
-
-enum {interests, user\_adclusters, behaviors, family\_statuses, home\_value, income, industries, life\_events, interested\_in, relationship\_statuses, education\_statuses, college\_years, work\_employers, work\_positions, education\_majors, education\_schools, location\_categories}
-
-`id`
-
-int64
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós AdAccountTargetingUnified.
+A list of AdAccountTargetingUnified nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 80004 | There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting#ads-management. |
+| 190 | Invalid OAuth 2.0 Access Token |
+| 200 | Permissions error |
 
-Descrição
+## Creating
 
-100
+You can't perform this operation on this endpoint.
 
-Invalid parameter
+## Updating
 
-80004
+You can't perform this operation on this endpoint.
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+## Deleting
 
-190
-
-Invalid OAuth 2.0 Access Token
-
-200
-
-Permissions error
-
-[](#)
-
-## Criando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

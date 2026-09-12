@@ -1,33 +1,28 @@
 ---
-title: "Ad Account Estimated Daily Results"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/delivery_estimate"
-scraped_at: "2026-02-01T15:43:31.955Z"
+title: "Ad Account Delivery Estimate"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/delivery_estimate"
+scraped_at: "2026-09-12T17:42:28.362Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Delivery Estimate
 
-[](#)
 
-Returns the delivery estimate for a given ad set configuration in this ad account. You are not able to retrieve this field for [inactive Lookalike Audiences](/docs/marketing-api/lookalike-audience-targeting#inactive).
 
-[](#)
+Returns the delivery estimate for a given ad set configuration in this ad account. You are not able to retrieve this field for [inactive Lookalike Audiences](audiences/guides/lookalike-audiences.md#inactive).
 
-## Leitura
+## Reading
 
 Delivery estimate for a given ad set configuration in this ad account.
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Fdelivery_estimate&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{ad-account-id}/delivery_estimate HTTP/1.1
+GET /v25.0/{ad-account-id}/delivery_estimate HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -47,6 +42,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -58,6 +55,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -72,6 +71,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -85,354 +86,58 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Fdelivery_estimate&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `optimization_goal`<br><br>*enum{NONE, APP_INSTALLS, AD_RECALL_LIFT, ENGAGED_USERS, EVENT_RESPONSES, IMPRESSIONS, LEAD_GENERATION, QUALITY_LEAD, LINK_CLICKS, OFFSITE_CONVERSIONS, PAGE_LIKES, POST_ENGAGEMENT, QUALITY_CALL, REACH, LANDING_PAGE_VIEWS, VISIT_INSTAGRAM_PROFILE, ENGAGED_PAGE_VIEWS, VALUE, THRUPLAY, DERIVED_EVENTS, APP_INSTALLS_AND_OFFSITE_CONVERSIONS, CONVERSATIONS, IN_APP_VALUE, MESSAGING_PURCHASE_CONVERSION, MESSAGING_DEEP_CONVERSATION_AND_FOLLOW, SUBSCRIBERS, REMINDERS_SET, MEANINGFUL_CALL_ATTEMPT, PROFILE_VISIT, PROFILE_AND_PAGE_ENGAGEMENT, ADVERTISER_SILOED_VALUE, AUTOMATIC_OBJECTIVE, MESSAGING_APPOINTMENT_CONVERSION}* | The optimization goal that you want the estimate for. You only get action predictions for optimization goals where actions make sense. See [optimization_goals](reference/ad-campaign.md) for allowed values.<br><br>**[required]**<br> |
+| `promoted_object`<br><br>*Object* | The promoted object for the ad set that you want an estimate for. This is the same format as when you [create an ad set](reference/ad-campaign.md).<br><br><br>`application_id` *int*<br>The ID of a Facebook Application. Usually related to mobile or canvas games being promoted on Facebook for installs or engagement<br><br><br>`pixel_id` *numeric string or integer*<br>The ID of a Facebook conversion pixel.  Used with offsite conversion campaigns.<br><br><br>`custom_event_type` *enum{AD_IMPRESSION, RATE, TUTORIAL_COMPLETION, CONTACT, CUSTOMIZE_PRODUCT, DONATE, FIND_LOCATION, SCHEDULE, START_TRIAL, SUBMIT_APPLICATION, SUBSCRIBE, ADD_TO_CART, ADD_TO_WISHLIST, INITIATED_CHECKOUT, ADD_PAYMENT_INFO, PURCHASE, LEAD, COMPLETE_REGISTRATION, CONTENT_VIEW, SEARCH, SERVICE_BOOKING_REQUEST, MESSAGING_CONVERSATION_STARTED_7D, LEVEL_ACHIEVED, ACHIEVEMENT_UNLOCKED, SPENT_CREDITS, LISTING_INTERACTION, D2_RETENTION, D7_RETENTION, OTHER}*<br>The event from an App Event of a mobile app,<br>not in the standard event list.<br><br><br>`object_store_url` *URL*<br>The uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.<br><br><br>`object_store_urls` *list<URL>*<br>The vec of uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.<br><br><br>`offer_id` *numeric string or integer*<br>The ID of an Offer from a Facebook Page.<br><br><br>`page_id` *Page ID*<br>The ID of a Facebook Page<br><br><br>`product_catalog_id` *numeric string or integer*<br>The ID of a Product Catalog. Used with<br>[Dynamic Product Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads).<br><br><br>`product_item_id` *numeric string or integer*<br>The ID of the product item.<br><br><br>`job_listing_id` *numeric string or integer*<br>The ID of the marketplace job listing.<br><br><br>`instagram_profile_id` *numeric string or integer*<br>The ID of the instagram profile id.<br><br><br>`product_set_id` *numeric string or integer*<br>The ID of a Product Set within an Ad Set level Product<br>Catalog. Used with<br>[Dynamic Product Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads).<br><br><br>`event_id` *numeric string or integer*<br>The ID of a Facebook Event<br><br><br>`offline_conversion_data_set_id` *numeric string or integer*<br>The ID of the offline dataset.<br><br><br>`fundraiser_campaign_id` *numeric string or integer*<br>The ID of the fundraiser campaign.<br><br><br>`custom_event_str` *string*<br>The event from an App Event of a mobile app,<br>not in the standard event list.<br><br><br>`mcme_conversion_id` *numeric string or integer*<br>The ID of a MCME conversion.<br><br><br>`conversion_goal_id` *numeric string or integer*<br>The ID of a Conversion Goal.<br><br><br>`offsite_conversion_event_id` *numeric string or integer*<br>The ID of a Offsite Conversion Event<br><br><br>`boosted_product_set_id` *numeric string or integer*<br>The ID of the Boosted Product Set within an Ad Set level Product<br>Catalog. Should only be present when the advertiser has<br>opted into Product Set Boosting.<br><br><br>`lead_ads_form_event_source_type` *enum{inferred, meta_source, offsite_crm, offsite_web, onsite_crm, onsite_crm_single_event, onsite_clo_dep_aet, onsite_web, onsite_p2b_call, onsite_messaging, qualified_lead_file}*<br>The event source of lead ads form.<br><br><br>`lead_ads_custom_event_type` *enum{AD_IMPRESSION, RATE, TUTORIAL_COMPLETION, CONTACT, CUSTOMIZE_PRODUCT, DONATE, FIND_LOCATION, SCHEDULE, START_TRIAL, SUBMIT_APPLICATION, SUBSCRIBE, ADD_TO_CART, ADD_TO_WISHLIST, INITIATED_CHECKOUT, ADD_PAYMENT_INFO, PURCHASE, LEAD, COMPLETE_REGISTRATION, CONTENT_VIEW, SEARCH, SERVICE_BOOKING_REQUEST, MESSAGING_CONVERSATION_STARTED_7D, LEVEL_ACHIEVED, ACHIEVEMENT_UNLOCKED, SPENT_CREDITS, LISTING_INTERACTION, D2_RETENTION, D7_RETENTION, OTHER}*<br>The event from an App Event of a mobile app,<br>not in the standard event list.<br><br><br>`lead_ads_custom_event_str` *string*<br>The event from an App Event of a mobile app,<br>not in the standard event list.<br><br><br>`lead_ads_offsite_conversion_type` *enum{default, clo}*<br>The offsite conversion type for lead ads<br><br><br>`value_semantic_type` *enum {VALUE, MARGIN, LIFETIME_VALUE}*<br>The semantic of the event value to be using for optimization<br><br><br>`variation` *enum {OMNI_CHANNEL_SHOP_AUTOMATIC_DATA_COLLECTION, PRODUCT_SET_AND_APP, PRODUCT_SET_AND_IN_STORE, PRODUCT_SET_AND_OMNICHANNEL, PRODUCT_SET_AND_PHONE_CALL, PRODUCT_SET_AND_WEBSITE, PRODUCT_SET_AND_WEBSITE_AND_PHONE_CALL, PRODUCT_SET_WEBSITE_APP_AND_INSTORE}*<br>Variation of the promoted object for a PCA ad<br><br><br>`passback_pixel_id` *numeric string or integer*<br>ID of the pixel used for tracking passback events<br><br><br>`passback_application_id` *numeric string or integer*<br>ID of the application used for tracking passback events<br><br><br>`product_set_optimization` *enum{enabled, disabled}*<br>Enum defining whether or not the ad should be optimized for the promoted product set<br><br><br>`full_funnel_objective` *enum{OFFER_CLAIMS, PAGE_LIKES, EVENT_RESPONSES, POST_ENGAGEMENT, WEBSITE_CONVERSIONS, LINK_CLICKS, VIDEO_VIEWS, LOCAL_AWARENESS, PRODUCT_CATALOG_SALES, LEAD_GENERATION, BRAND_AWARENESS, STORE_VISITS, REACH, APP_INSTALLS, MESSAGES, OUTCOME_AWARENESS, OUTCOME_ENGAGEMENT, OUTCOME_LEADS, OUTCOME_SALES, OUTCOME_TRAFFIC, OUTCOME_APP_PROMOTION}*<br>Enum defining the full funnel objective of the campaign<br><br><br>`dataset_split_id` *numeric string or integer*<br>ID of the dataset split used to perform additional optimization on the dataset<br><br><br>`dataset_split_ids` *array<numeric string>*<br>IDs of the dataset splits used to perform additional optimization on the dataset<br><br><br>`lead_ads_selected_pixel_id` *numeric string or integer*<br>The selected pixel id for lead ads conversion leads optimization<br><br><br>`custom_attribution_source_ids` *array<numeric string>*<br>IDs of the custom attribution sources used for tracking passback events<br><br><br>`multi_event_product` *int64*<br>Identifies which action-to-action product the advertiser is using<br><br><br>`product_sales_channel` *enum {ONLINE, IN_STORE, OMNI}*<br>ProductSalesChannel of the promoted object for Omni L3 DA SBLI ads<br><br><br>`anchor_event_config` *JSON object*<br>Configuration for anchor event in multi-event optimization campaigns<br><br><br>`multi_event_conversion_info` *JSON object*<br>Configuration for multi-event conversion info in CLO campaigns<br><br><br>`live_video_destination` *string*<br>The live video destination type for live video ads<br><br><br>`smart_pse_enabled` *boolean*<br>Whether Smart Product Set Expansion is enabled for this campaign.<br><br><br>`smart_pse_setting` *enum{ENABLED, DISABLED}*<br>Setting for Smart Product Set Expansion. Uses an enum instead of a boolean to avoid TAO null handling issues.<br><br><br>`lead_ads_follow_up_event` *enum{whatsapp_conversations}*<br>The selected lead follow-up event for lead ads campaigns.<br><br><br>`omnichannel_object` *Object*<br><br>`app` *array<JSON object>*<br><br>`pixel` *array<JSON object>*<br>**[required]**<br><br><br>`onsite` *array<JSON object>*<br><br>`whats_app_business_phone_number_id` *numeric string or integer*<br><br>`whatsapp_phone_number` *string* |
+| `targeting_spec`<br><br>*Targeting object* | The targeting specification for delivery estimate. See [Advanced Targeting and Placement](audiences/reference/advanced-targeting.md).<br><br>**[required]**<br> |
 
-`optimization_goal`
+#### Fields
 
-enum{NONE, APP\_INSTALLS, AD\_RECALL\_LIFT, ENGAGED\_USERS, EVENT\_RESPONSES, IMPRESSIONS, LEAD\_GENERATION, QUALITY\_LEAD, LINK\_CLICKS, OFFSITE\_CONVERSIONS, PAGE\_LIKES, POST\_ENGAGEMENT, QUALITY\_CALL, REACH, LANDING\_PAGE\_VIEWS, VISIT\_INSTAGRAM\_PROFILE, ENGAGED\_PAGE\_VIEWS, VALUE, THRUPLAY, DERIVED\_EVENTS, APP\_INSTALLS\_AND\_OFFSITE\_CONVERSIONS, CONVERSATIONS, IN\_APP\_VALUE, MESSAGING\_PURCHASE\_CONVERSION, SUBSCRIBERS, REMINDERS\_SET, MEANINGFUL\_CALL\_ATTEMPT, PROFILE\_VISIT, PROFILE\_AND\_PAGE\_ENGAGEMENT, ADVERTISER\_SILOED\_VALUE, AUTOMATIC\_OBJECTIVE, MESSAGING\_APPOINTMENT\_CONVERSION}
-
-The optimization goal that you want the estimate for. You only get action predictions for optimization goals where actions make sense. See [optimization\_goals](/docs/marketing-api/reference/ad-campaign) for allowed values.
-
-Obrigatório
-
-`promoted_object`
-
-Object
-
-The promoted object for the ad set that you want an estimate for. This is the same format as when you [create an ad set](/docs/marketing-api/reference/ad-campaign).
-
-`application_id`
-
-int
-
-The ID of a Facebook Application. Usually related to mobile or canvas games being promoted on Facebook for installs or engagement
-
-`pixel_id`
-
-numeric string or integer
-
-The ID of a Facebook conversion pixel. Used with offsite conversion campaigns.
-
-`custom_event_type`
-
-enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}
-
-The event from an App Event of a mobile app, not in the standard event list.
-
-`object_store_url`
-
-URL
-
-The uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application\_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.
-
-`object_store_urls`
-
-list<URL>
-
-The vec of uri of the mobile / digital store where an application can be bought / downloaded. This is platform specific. When combined with the "application\_id" this uniquely specifies an object which can be the subject of a Facebook advertising campaign.
-
-`offer_id`
-
-numeric string or integer
-
-The ID of an Offer from a Facebook Page.
-
-`page_id`
-
-Page ID
-
-The ID of a Facebook Page
-
-`product_catalog_id`
-
-numeric string or integer
-
-The ID of a Product Catalog. Used with [Dynamic Product Ads](/docs/marketing-api/dynamic-product-ads).
-
-`product_item_id`
-
-numeric string or integer
-
-The ID of the product item.
-
-`instagram_profile_id`
-
-numeric string or integer
-
-The ID of the instagram profile id.
-
-`product_set_id`
-
-numeric string or integer
-
-The ID of a Product Set within an Ad Set level Product Catalog. Used with [Dynamic Product Ads](/docs/marketing-api/dynamic-product-ads).
-
-`event_id`
-
-numeric string or integer
-
-The ID of a Facebook Event
-
-`offline_conversion_data_set_id`
-
-numeric string or integer
-
-The ID of the offline dataset.
-
-`fundraiser_campaign_id`
-
-numeric string or integer
-
-The ID of the fundraiser campaign.
-
-`custom_event_str`
-
-string
-
-The event from an App Event of a mobile app, not in the standard event list.
-
-`mcme_conversion_id`
-
-numeric string or integer
-
-The ID of a MCME conversion.
-
-`conversion_goal_id`
-
-numeric string or integer
-
-The ID of a Conversion Goal.
-
-`offsite_conversion_event_id`
-
-numeric string or integer
-
-The ID of a Offsite Conversion Event
-
-`boosted_product_set_id`
-
-numeric string or integer
-
-The ID of the Boosted Product Set within an Ad Set level Product Catalog. Should only be present when the advertiser has opted into Product Set Boosting.
-
-`lead_ads_form_event_source_type`
-
-enum{inferred, offsite\_crm, offsite\_web, onsite\_crm, onsite\_crm\_single\_event, onsite\_web, onsite\_p2b\_call, onsite\_messaging}
-
-The event source of lead ads form.
-
-`lead_ads_custom_event_type`
-
-enum{AD\_IMPRESSION, RATE, TUTORIAL\_COMPLETION, CONTACT, CUSTOMIZE\_PRODUCT, DONATE, FIND\_LOCATION, SCHEDULE, START\_TRIAL, SUBMIT\_APPLICATION, SUBSCRIBE, ADD\_TO\_CART, ADD\_TO\_WISHLIST, INITIATED\_CHECKOUT, ADD\_PAYMENT\_INFO, PURCHASE, LEAD, COMPLETE\_REGISTRATION, CONTENT\_VIEW, SEARCH, SERVICE\_BOOKING\_REQUEST, MESSAGING\_CONVERSATION\_STARTED\_7D, LEVEL\_ACHIEVED, ACHIEVEMENT\_UNLOCKED, SPENT\_CREDITS, LISTING\_INTERACTION, D2\_RETENTION, D7\_RETENTION, OTHER}
-
-The event from an App Event of a mobile app, not in the standard event list.
-
-`lead_ads_custom_event_str`
-
-string
-
-The event from an App Event of a mobile app, not in the standard event list.
-
-`lead_ads_offsite_conversion_type`
-
-enum{default, clo}
-
-The offsite conversion type for lead ads
-
-`value_semantic_type`
-
-enum {VALUE, MARGIN, LIFETIME\_VALUE}
-
-The semantic of the event value to be using for optimization
-
-`variation`
-
-enum {OMNI\_CHANNEL\_SHOP\_AUTOMATIC\_DATA\_COLLECTION, PRODUCT\_SET\_AND\_APP, PRODUCT\_SET\_AND\_IN\_STORE, PRODUCT\_SET\_AND\_OMNICHANNEL, PRODUCT\_SET\_AND\_PHONE\_CALL, PRODUCT\_SET\_AND\_WEBSITE, PRODUCT\_SET\_AND\_WEBSITE\_AND\_PHONE\_CALL, PRODUCT\_SET\_WEBSITE\_APP\_AND\_INSTORE}
-
-Variation of the promoted object for a PCA ad
-
-`passback_pixel_id`
-
-numeric string or integer
-
-ID of the pixel used for tracking passback events
-
-`passback_application_id`
-
-numeric string or integer
-
-ID of the application used for tracking passback events
-
-`product_set_optimization`
-
-enum{enabled, disabled}
-
-Enum defining whether or not the ad should be optimized for the promoted product set
-
-`full_funnel_objective`
-
-enum{OFFER\_CLAIMS, PAGE\_LIKES, EVENT\_RESPONSES, POST\_ENGAGEMENT, WEBSITE\_CONVERSIONS, LINK\_CLICKS, VIDEO\_VIEWS, LOCAL\_AWARENESS, PRODUCT\_CATALOG\_SALES, LEAD\_GENERATION, BRAND\_AWARENESS, STORE\_VISITS, REACH, APP\_INSTALLS, MESSAGES, OUTCOME\_AWARENESS, OUTCOME\_ENGAGEMENT, OUTCOME\_LEADS, OUTCOME\_SALES, OUTCOME\_TRAFFIC, OUTCOME\_APP\_PROMOTION}
-
-Enum defining the full funnel objective of the campaign
-
-`dataset_split_id`
-
-numeric string or integer
-
-ID of the dataset split used to perform additional optimization on the dataset
-
-`dataset_split_ids`
-
-array<numeric string>
-
-IDs of the dataset splits used to perform additional optimization on the dataset
-
-`lead_ads_selected_pixel_id`
-
-numeric string or integer
-
-The selected pixel id for lead ads conversion leads optimization
-
-`multi_event_product`
-
-int64
-
-Identifies which action-to-action product the advertiser is using
-
-`product_sales_channel`
-
-enum {ONLINE, IN\_STORE, OMNI}
-
-ProductSalesChannel of the promoted object for Omni L3 DA SBLI ads
-
-`anchor_event_config`
-
-JSON object
-
-Configuration for anchor event in multi-event optimization campaigns
-
-`multi_event_conversion_info`
-
-JSON object
-
-Configuration for multi-event conversion info in CLO campaigns
-
-`live_video_destination`
-
-enum{FACEBOOK, INSTAGRAM}
-
-The live video destination type for live video ads
-
-`omnichannel_object`
-
-Object
-
-`app`
-
-array<JSON object>
-
-`pixel`
-
-array<JSON object>
-
-Obrigatório
-
-`onsite`
-
-array<JSON object>
-
-`whats_app_business_phone_number_id`
-
-numeric string or integer
-
-`whatsapp_phone_number`
-
-string
-
-`targeting_spec`
-
-Targeting object
-
-The targeting specification for delivery estimate. See [Advanced Targeting and Placement](/docs/marketing-api/targeting-specs).
-
-Obrigatório
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós AdAccountDeliveryEstimate.
+A list of AdAccountDeliveryEstimate nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 2635 | You are calling a deprecated version of the Ads API. Please update to the latest version. |
+| 100 | Invalid parameter |
+| 613 | Calls to this api have exceeded the rate limit. |
+| 200 | Permissions error |
+| 80004 | There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting#ads-management. |
+| 2641 | Your ad includes or excludes locations that are currently restricted |
+| 190 | Invalid OAuth 2.0 Access Token |
+| 368 | The action attempted has been deemed abusive or is otherwise disallowed |
 
-Descrição
+## Creating
 
-2635
+You can't perform this operation on this endpoint.
 
-You are calling a deprecated version of the Ads API. Please update to the latest version.
+## Updating
 
-100
+You can't perform this operation on this endpoint.
 
-Invalid parameter
+## Deleting
 
-613
-
-Calls to this api have exceeded the rate limit.
-
-200
-
-Permissions error
-
-80004
-
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
-
-2641
-
-Your ad includes or excludes locations that are currently restricted
-
-190
-
-Invalid OAuth 2.0 Access Token
-
-368
-
-The action attempted has been deemed abusive or is otherwise disallowed
-
-[](#)
-
-## Criando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

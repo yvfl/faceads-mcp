@@ -1,128 +1,175 @@
 ---
-title: "Adicionar links de site - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/creative/advantage-creative/add-site-links"
-scraped_at: "2026-02-01T14:18:06.503Z"
+title: "Add Site Links Feature"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/add-site-links"
+scraped_at: "2026-09-12T17:42:28.331Z"
 ---
 
-# Recurso Adicionar links de site
+# Add Site Links Feature
 
-O [recurso **Adicionar links de site** no Gerenciador de Anúncios](https://www.facebook.com/business/help/1127018781828932) é uma otimização do criativo Advantage+ que exibe URLs adicionais abaixo da sua mídia única estática ou dinâmica (apenas no Feed do Facebook) quando há probabilidade de melhorar o desempenho. Este guia aborda o uso do recurso Adicionar links de site usando a API de Marketing.
 
-#### Critérios de qualificação
 
-Para poder usar essa funcionalidade, sua campanha de anúncios precisará ter o seguinte:
+The [**Add site links** feature in Ads Manager](https://www.facebook.com/business/help/1127018781828932) is an Advantage+ Creative optimization that showcases additional URLs below your static or dynamic single media (only on Facebook feed) when Meta predicts the additional URLs will improve performance. This guide covers using the Add site links feature using the Marketing API.
 
--   Tráfego, Engajamento, Leads ou Vendas como objetivo do anúncio
-    
--   Site como local de conversão
-    
--   Formato de anúncio de mídia única (imagem ou vídeo)
-    
+#### Eligibility criteria
 
-## Antes de começar
+To be eligible to use this feature, your ad campaign must have:
 
-Configure suas campanhas de anúncios seguindo estas instruções:
+* Traffic, Engagement, Leads, or Sales as your ad objective.
+* Website as your conversion location.
+* Single image or video ad format.
 
-1.  [Criar uma campanha de anúncios](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
-2.  [Criar um conjunto de anúncios](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-set)
+## Before you begin
 
-[](#)
+Set up your ad campaigns using the following instructions:
 
-## Fornecer um criativo e um anúncio
+1. [Create an ad campaign](get-started/basic-ad-creation/create-an-ad-campaign.md)
+2. [Create an ad set](get-started/basic-ad-creation/create-an-ad-set.md)
 
-### Implementação de criativo independente
+## Create an ad creative and ad
 
-#### Antes
+### Standalone creative creation
 
-```
-v24.0
-```
+#### Before
 
-#### Depois
-
-Os campos novos estão destacados em negrito.
-
-```
-v24.0
-```
-
-### Criação de anúncios
-
-#### Antes
-
-```
-v24.0
+```bash
+curl -X POST \
+  -F 'name=Creative With Site Links' \
+  -F 'object_story_spec={
+      "link_data": {
+         "link": "<URL>",
+      },
+      "page_id": "<PAGE_ID>",
+      "instagram_actor_id": "<INSTAGRAM_ACTOR_ID>",
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-#### Depois
+#### After
+The example highlights new fields in bold.
 
-Os campos novos estão destacados em negrito.
-
+```bash
+curl -X POST \
+  -F 'name=Creative With Site Links' \
+  -F 'object_story_spec={
+    "link_data": {
+      "link": "<URL>",
+    },
+    "page_id": "<PAGE_ID>",
+    "instagram_actor_id": "<INSTAGRAM_ACTOR_ID>",
+    }' \
+-F 'creative_sourcing_spec={
+    "site_links_spec": [{
+      "site_link_title": "<SITE_LINK_TITLE>",
+      "site_link_url" : "<SITE_LINK_URL>",
+    },
+    {
+      "site_link_title": "<SITE_LINK_TITLE>",
+      "site_link_url" : "<SITE_LINK_URL>",
+    },
+    {
+      "site_link_title": "<SITE_LINK_TITLE>",
+      "site_link_url" : "<SITE_LINK_URL>",
+    },
+    {
+      "site_link_title": "<SITE_LINK_TITLE>",
+      "site_link_url" : "<SITE_LINK_URL>",
+    }],
+  }' \
+-F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "site_extensions": {
+        "enroll_status": "OPT_IN",
+      },
+    },
+  }' \   -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
+
+### Ad creation
+
+#### Before
+
+```bash
+-F 'creative={
+  "object_story_spec": {
+    "page_id": "<PAGE_ID>",
+    "link_data": {
+      "link": "<WEBSITE_URL>",
+    }
+  },
+}' \
+-F "adset_id=<ADSET_ID>" \
+-F "name=New Ad" \
+-F "status=PAUSED" \
+-F "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-### Parâmetros
+#### After
+The example highlights new fields in bold.
 
-Nome
+```bash
+curl -X POST \
+  -F 'creative={
+    "object_story_spec": {
+      "page_id": "<PAGE_ID>",
+      "link_data": {
+        "link": "<WEBSITE_URL>",
+      }
+    },
+    "creative_sourcing_spec": {
+"site_links_spec": [{
+        "site_link_title": "<SITE_LINK_TITLE>",
+        "site_link_url" : "<SITE_LINK_URL>",
+      },
+      {
+        "site_link_title": "<SITE_LINK_TITLE>",
+        "site_link_url" : "<SITE_LINK_URL>",
+      },
+      {
+        "site_link_title": "<SITE_LINK_TITLE>",
+        "site_link_url" : "<SITE_LINK_URL>",
+      },
+      {
+        "site_link_title": "<SITE_LINK_TITLE>",
+        "site_link_url" : "<SITE_LINK_URL>",
+      }],},
+"degrees_of_freedom_spec": {
+  "creative_features_spec": {
+"site_extensions": {
+          "enroll_status": "OPT_IN",
+        }      }
+    }
+  }' \
+  -F "adset_id=<ADSET_ID>" \
+  -F "name=New Ad" \
+  -F "status=PAUSED" \
+  -F "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
 
-Descrição
+### Parameters
 
-`site_link_title`
+| Name | Description |
+| --- | --- |
+| `site_link_title` | Specifies the display label of the site link.<br><br>It can be added in `site_links_spec`, see [Ad Creative Site Links Spec, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-site-links-spec). |
+| `site_link_url` | Specifies the URL of the site link.<br><br>It can be added in `site_links_spec`, see [Ad Creative Site Links Spec, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-site-links-spec). |
+| `site_link_image_hash` | Specifies the image of the site link. Use either `site_link_image_hash` or `site_link_image_url`. When both exist, `site_link_image_url` takes precedence.<br><br>It can be added in `site_links_spec`, see [Ad Creative Site Links Spec, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-site-links-spec). |
+| `site_link_image_url` | Specifies the image of the site link. Use either `site_link_image_hash` or `site_link_image_url`. When both exist, `site_link_image_url` takes precedence.<br><br>It can be added in `site_links_spec`, see [Ad Creative Site Links Spec, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-site-links-spec). |
+| `site_extensions` | "Add site links", an Advantage+ Creative optimization that showcases additional URLs below your static or dynamic single media when Meta predicts the additional URLs will improve performance. Set the `enroll_status` field with `OPT_IN` to enable `site_extensions`.<br><br>It can be added in `creative_features_spec`. For more details, see [Ad Creative Features Details, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-feature-details). |
 
-Especifica o rótulo de exibição do link do site.
+## Learn more
 
-Pode ser adicionado a `site_links_spec`, consulte o artigo [Ad Creative Site Links Spec](/docs/marketing-api/reference/ad-creative-site-links-spec/).
+### Business help center
 
-`site_link_url`
+* [Create ads with site links in Meta Ads Manager](https://www.facebook.com/business/help/1127018781828932)
 
-Especifica o URL do link do site.
-
-Pode ser adicionado a `site_links_spec`, consulte o artigo [Ad Creative Site Links Spec](/docs/marketing-api/reference/ad-creative-site-links-spec/).
-
-`site_link_image_hash`
-
-Especifica a imagem do link do site. Use `site_link_image_hash` ou `site_link_image_url`. Quando os dois estiverem presentes, `site_link_image_url` será priorizado.
-
-Pode ser adicionado a `site_links_spec`, consulte o artigo [Ad Creative Site Links Spec](/docs/marketing-api/reference/ad-creative-site-links-spec/).
-
-`site_link_image_url`
-
-Especifica a imagem do link do site. Use `site_link_image_hash` ou `site_link_image_url`. Quando os dois estiverem presentes, `site_link_image_url` será priorizado.
-
-Pode ser adicionado a `site_links_spec`, consulte o artigo [Ad Creative Site Links Spec](/docs/marketing-api/reference/ad-creative-site-links-spec/).
-
-`site_extensions`
-
-"Adicionar links de site" é uma otimização do criativo Advantage+ que exibe URLs adicionais abaixo da sua mídia única estática ou mídia única dinâmica quando há probabilidade de melhorar o desempenho. Defina o campo `enroll_status` como `OPT_IN` para habilitar o recurso.
-
-Pode ser adicionado a `creative_features_spec`. Para mais informações, consulte [Ad Creative Features Details](/docs/marketing-api/reference/ad-creative-feature-details/).
-
-[](#)
-
-## Saiba mais
-
-### Central de Ajuda para Empresas
-
--   [Como criar anúncios com links de site no Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/1127018781828932)
-    
-
-### Referência da API de Marketing
-
--   [Ad Creative](/docs/marketing-api/reference/ad-creative#fields)
-    
-    -   [Ad Creative Sourcing Spec](/docs/marketing-api/reference/ad-creative-sourcing-spec/)
-        
-    -   [Ad Creative Site Links Spec](/docs/marketing-api/reference/ad-creative-site-links-spec/)
-        
-    -   [Ad Creative Degrees Of Freedom Spec](/docs/marketing-api/reference/ad-creative-degrees-of-freedom-spec/)
-        
-    -   [Ad Creative Features Spec](/docs/marketing-api/reference/ad-creative-features-spec/)
-        
-    -   [Ad Creative Feature Details](/docs/marketing-api/reference/ad-creative-feature-details/)
-        
-    -   [Ad Creative Object Story Spec](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-        
-    
-
-[](#)
+### Marketing API reference
+* [Ad Creative](reference/ad-creative.md#fields)
+    * [Ad Creative Sourcing Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-sourcing-spec)
+    * [Ad Creative Site Links Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-site-links-spec)
+    * [Ad Creative Degrees Of Freedom Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-degrees-of-freedom-spec)
+    * [Ad Creative Features Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-features-spec)
+    * [Ad Creative Feature Details](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-feature-details)
+    * [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec)

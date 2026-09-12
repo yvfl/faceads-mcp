@@ -1,33 +1,30 @@
 ---
-title: "Ad Account Reach Estimate"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/reachestimate"
-scraped_at: "2026-02-01T14:28:05.502Z"
+title: "Ad Account Reachestimate"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/reachestimate"
+scraped_at: "2026-09-12T17:42:28.366Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Reachestimate
 
-[](#)
 
-## Leitura
+
+## Reading
 
 Used to get the audience size estimation based on a targeting specification using this ad account. This endpoint returns a range-based size in the form of two fields: `users_lower_bound` and `users_upper_bound`.
 
 ### Limitations
 
-Reach estimates for custom audiences may not be available for certain businesses.
+Reach estimates for custom audiences may not be available for certain businesses. When unavailable, the endpoint returns -1 for the estimate fields. This does not indicate an empty audience or prevent ad delivery.
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=GET&path=act_%3CAD_ACCOUNT_ID%3E%2Freachestimate%3Ftargeting_spec%3D%257B%2522geo_locations%2522%253A%257B%2522countries%2522%253A%255B%2522US%2522%255D%257D%252C%2522age_min%2522%253A20%252C%2522age_max%2522%253A40%257D&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/act_<AD_ACCOUNT_ID>/reachestimate?targeting_spec=%7B%22geo_locations%22%3A%7B%22countries%22%3A%5B%22US%22%5D%7D%2C%22age_min%22%3A20%2C%22age_max%22%3A40%7D HTTP/1.1
+GET /v25.0/act_<AD_ACCOUNT_ID>/reachestimate?targeting_spec=%7B%22geo_locations%22%3A%7B%22countries%22%3A%5B%22US%22%5D%7D%2C%22age_min%22%3A20%2C%22age_max%22%3A40%7D HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -47,6 +44,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -61,6 +60,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 Bundle params = new Bundle();
 params.putString("targeting_spec", "{\"geo_locations\":{\"countries\":[\"US\"]},\"age_min\":20,\"age_max\":40}");
@@ -77,6 +78,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 NSDictionary *params = @{
   @"targeting_spec": @"{\"geo_locations\":{\"countries\":[\"US\"]},\"age_min\":20,\"age_max\":40}",
@@ -92,6 +95,8 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
     // Handle the result
 }];
 ```
+
+### cURL
 ```
 curl -X GET -G \
   -d 'targeting_spec={
@@ -104,93 +109,58 @@ curl -X GET -G \
        "age_max": 40
      }' \
   -d 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/act_<AD_ACCOUNT_ID>/reachestimate
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/reachestimate
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=act_%3CAD_ACCOUNT_ID%3E%2Freachestimate%3Ftargeting_spec%3D%257B%2522geo_locations%2522%253A%257B%2522countries%2522%253A%255B%2522US%2522%255D%257D%252C%2522age_min%2522%253A20%252C%2522age_max%2522%253A40%257D&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `object_store_url`<br><br>*string* | Used in mobile app campaign. The url of the app in the app store.<br> |
+| `targeting_spec`<br><br>*Targeting object* | The targeting structure for reach estimate. `countries` is required. See [targeting](audiences/reference/advanced-targeting.md).<br><br>**[required]**<br> |
 
-`object_store_url`
+#### Fields
 
-string
-
-Used in mobile app campaign. The url of the app in the app store.
-
-`targeting_spec`
-
-Targeting object
-
-The targeting structure for reach estimate. `countries` is required. See [targeting](/docs/marketing-api/targeting-specs).
-
-Obrigatório
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-A single [AdAccountReachEstimate](/docs/graph-api/reference/ad-account-reach-estimate/) node.
+A single [AdAccountReachEstimate](https://developers.facebook.com/docs/graph-api/reference/ad-account-reach-estimate) node.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 80004 | There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting#ads-management. |
+| 613 | Calls to this api have exceeded the rate limit. |
+| 200 | Permissions error |
+| 190 | Invalid OAuth 2.0 Access Token |
+| 2641 | Your ad includes or excludes locations that are currently restricted |
 
-Descrição
+## Creating
 
-100
+You can't perform this operation on this endpoint.
 
-Invalid parameter
+## Updating
 
-80004
+You can't perform this operation on this endpoint.
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+## Deleting
 
-613
-
-Calls to this api have exceeded the rate limit.
-
-200
-
-Permissions error
-
-190
-
-Invalid OAuth 2.0 Access Token
-
-2641
-
-Your ad includes or excludes locations that are currently restricted
-
-[](#)
-
-## Criando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

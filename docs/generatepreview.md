@@ -1,99 +1,142 @@
 ---
-title: "Prévias do anúncio - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/generatepreview"
-scraped_at: "2026-02-01T14:04:04.045Z"
+title: "Ad Previews"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview"
+scraped_at: "2026-09-12T17:42:28.336Z"
 ---
 
-# Prévias do anúncio
+# Ad Previews
 
-Veja uma prévia dos anúncios existentes e gere prévias dos que você quer criar. A prévias geradas têm como base o seu criativo do anúncio. Para a pré-visualização do anúncio, **forneça um token de acesso do usuário** em vez de um token de acesso à Página. Por exemplo, veja a prévia de um criativo do anúncio existente:
 
+
+Preview existing ads and generate previews of ads you want to create. Generated previews are based on your ad creative. For ad preview **provide a user access token**, not a Page access token. For example, preview existing ad creative:
+
+```bash
+curl -X GET \
+  -d 'ad_format="DESKTOP_FEED_STANDARD"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
 ```
-v24.0
+
+Or preview using creative spec for a domain ad for an external website:
+
+```bash
+curl -X GET \
+  -d 'creative="<CREATIVE_SPEC>"' \
+  -d 'ad_format="<AD_FORMAT>"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
 
-Ou gere uma prévia usando especificações do criativo de um anúncio de domínio para um site externo:
+## Generating previews {#html}
 
-```
-v24.0
-```
+There are a few ways to generate a preview, using:
 
-[](#)
+* [Ad](reference/adgroup.md) ID
+* [Ad Creative](https://developers.facebook.com/docs/reference/ads-api/adcreative) ID
+* Supplying a creative spec
 
-## Geração de prévias
+To use an ad ID for an existing ad, use ad's [`previews`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/previews).
 
-Há algumas formas de gerar uma prévia:
-
--   Usando a identificação do [anúncio](/docs/reference/ads-api/adgroup/)
-    
--   Usando a identificação do [criativo do anúncio](/docs/reference/ads-api/adcreative/)
-    
--   Informando as especificações do criativo
-    
-
-Para usar o ID de um anúncio existente, use [`previews`](/docs/marketing-api/reference/adgroup/previews) do anúncio.
-
-```
+```text
 https://graph.facebook.com/<API_VERSION>/<AD_ID>/previews
 ```
 
-Para usar o ID de um criativo do anúncio existente, use [`previews`](/docs/marketing-api/reference/ad-creative/previews) do criativo.
+To use an existing ad creative's ID, use the ad creative's [`previews`](reference/ad-creative/previews.md).
 
-```
+```text
 https://graph.facebook.com/<API_VERSION>/<AD_CREATIVE_ID>/previews
 ```
 
-Para usar uma [especificação do criativo do anúncio](/docs/reference/ads-api/adcreative/), use uma destas duas opções de ponto de extremidade:
+To use an [ad creative spec](https://developers.facebook.com/docs/reference/ads-api/adcreative), you have two endpoint options:
 
--   [`/act_<AD_ACCOUNT_ID>/generatepreviews`](/docs/marketing-api/reference/ad-account/generatepreviews/) ou
-    
--   [`/generatepreviews`](/docs/graph-api/reference/generatepreviews/) – o criativo passado na chamada não deve ser associado a uma conta de anúncios específica.
-    
+* [`/act_<AD_ACCOUNT_ID>/generatepreviews`](reference/ad-account/generatepreviews.md), or
+* [`/generatepreviews`](https://developers.facebook.com/docs/graph-api/reference/generatepreviews) — The creative passed in this call should not be associated with a specific ad account.
 
-Para os Anúncios de Catálogo Advantage+, passe object\_story\_spec para o ponto de extremidade /generatepreviews. Além disso, use `product_item_ids` descrito em [Advantage+ Catalog Ads, Preview](/docs/marketing-api/dynamic-product-ads/ads-management#dynamicpreview).
+For Advantage+ catalog ads, pass the entire `object_story_spec` into the `/generatepreviews` endpoint, and also use `product_item_ids` described in [Advantage+ Catalog Ads, Preview](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#dynamicpreview).
 
-As prévias de uma conta de anúncios são visíveis apenas para as pessoas que têm uma função na conta. Já as prévias geradas usando a borda `generatepreviews` são visíveis para qualquer pessoa.
+Previews from an ad account are only visible to people who have a role on the ad account. Previews generated using `generatepreviews` edge are visible to anyone.
 
-```
-https://graph.facebook.com/API_VERSION>/act_<AD_ACCOUNT_ID>/generatepreviews
-https://graph.facebook.com/API_VERSION>/generatepreviews
+```text
+https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/generatepreviews
+https://graph.facebook.com/<API_VERSION>/generatepreviews
 ```
 
-Todos os quatro pontos de extremidade acima retornarão um [objeto de prévia do anúncio](/docs/marketing-api/reference/ad-preview/).
+Each of these endpoints returns an [ad preview object](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-preview).
 
-[](#)
+## Examples {#examples}
 
-## Exemplos
+Create a preview using `object_story_spec`:
 
-Crie uma prévia usando `object_story_spec`:
-
-```
-v24.0
-```
-
-Crie uma prévia de anúncio multiproduto usando `object_story_id`. Para obter `object_story_id`, primeiro é necessário criar um [anúncio multiproduto](/docs/reference/ads-api/multi-product-ads).
-
-```
-v24.0
-```
-
-Crie uma prévia do anúncio de app usando `object_story_spec`. Essa é a única forma de gerar a prévia de um anúncio de app.
-
-```
-v24.0
-```
-  
-  
-
-Prévias do anúncio na página inicial Explorar do Instagram usando o formato INSTAGRAM\_EXPLORE\_GRID\_HOME
-
-```
-v24.0
+```bash
+curl -G \
+  --data-urlencode 'creative={
+    "object_story_spec": {
+      "link_data": {
+        "call_to_action": {"type":"SIGN_UP","value":{"link":"<URL>"}},
+        "description": "Description",
+        "link": "<URL>",
+        "message": "Message",
+        "name": "Name"
+      },
+      "page_id": "<PAGE_ID>"
+    }
+  }' \
+  -d 'ad_format=DESKTOP_FEED_STANDARD' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
 
-A resposta retornada terá a seguinte aparência:
+Create a multi-product ad preview using `object_story_id`. To get `object_story_id`, first create a [Multi-Product Ad](guides/videoads.md).
 
+```bash
+curl -X GET \
+  -d 'creative={
+       "object_story_id": "<PAGE_ID>_<POST_ID>"
+     }' \
+  -d 'ad_format="DESKTOP_FEED_STANDARD"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
+
+Create an app ad preview using `object_story_spec`. This is the only way to generate a preview for an app ad.
+
+```bash
+curl -X GET \
+  -d 'creative={
+       "object_story_spec": {
+         "link_data": {
+           "call_to_action": {
+             "type": "USE_APP",
+             "value": {
+               "link": "<URL>"
+             }
+           },
+           "description": "Description",
+           "link": "<URL>",
+           "message": "Message",
+           "name": "Name",
+           "picture": "<IMAGE_URL>"
+         },
+         "page_id": "<PAGE_ID>"
+       }
+     }' \
+  -d 'ad_format="MOBILE_FEED_STANDARD"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
+```
+
+Instagram Explore home Ad Previews using INSTAGRAM_EXPLORE_GRID_HOME ad format
+
+```bash
+curl -X GET \
+  -d 'ad_format="INSTAGRAM_EXPLORE_GRID_HOME"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>/previews
+```
+
+The request returns a response similar to the following:
+
+```json
 {
   "data": [
     {
@@ -103,15 +146,18 @@ A resposta retornada terá a seguinte aparência:
 }
 ```
 
-Prévias do anúncio de resultados da pesquisa no Instagram usando o formato INSTAGRAM\_SEARCH\_CHAIN:
+Instagram search results Ad Previews using INSTAGRAM_SEARCH_CHAIN ad format
 
-```
-v24.0
+```bash
+curl -X GET \
+  -d 'ad_format="INSTAGRAM_SEARCH_CHAIN"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>/previews
 ```
 
-A resposta retornada terá a seguinte aparência:
+The request returns a response similar to the following:
 
-```
+```json
 {
   "data": [
     {
@@ -121,5 +167,3 @@ A resposta retornada terá a seguinte aparência:
   "__www_request_id__": "AzCC2RoeSL0rMbSPTYDyDHa"
 }
 ```
-
-[](#)

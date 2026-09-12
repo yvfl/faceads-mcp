@@ -1,68 +1,37 @@
 ---
-title: "Criar uma campanha de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign"
-scraped_at: "2026-02-01T13:52:21.489Z"
+title: "Create an ad campaign"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign"
+scraped_at: "2026-09-12T17:42:28.339Z"
 ---
 
-# Criar uma campanha de anúncios
+# Create an ad campaign
 
-O primeiro passo para lançar uma campanha de anúncios é criar a campanha usando a API.
 
-Para criar uma campanha de anúncios, envie uma solicitação `POST` ao ponto de extremidade `/act_<AD_ACCOUNT_ID>/campaigns` com os parâmetros-chave, incluindo `name`, `objective` e `status`.
 
-**Exemplo de solicitação da API:**
+The first step in launching an ad campaign is to create the campaign itself using the API.
 
+To create an ad campaign, send a `POST` request to the `/act_<AD_ACCOUNT_ID>/campaigns` endpoint with key parameters including the campaign's `name`, `objective`, and `status`.
+
+**Example API Request:**
+
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns \
+  -F 'name=My Campaign' \
+  -F 'objective=LINK_CLICKS' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
-v24.0
-```
 
-### Parâmetros necessários
+## Required parameters
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name` | The name of the campaign. |
+| `objective` | The goal of the campaign, for example, `LINK_CLICKS`. |
+| `status` | The initial status of the campaign. Set `status` to `PAUSED` to keep the campaign inactive until you finish setup. |
 
-Descrição
+## Learn more
 
-`name`
-
-O nome da campanha.
-
-`objective`
-
-O objetivo da campanha, por exemplo, `LINK_CLICKS`.
-
-`status`
-
-O status inicial da campanha, geralmente definido como `PAUSED` ao ser criado pela primeira vez.
-
-[](#)
-
-## Saiba mais
-
--   [Referência sobre campanhas da conta de anúncios](/docs/marketing-api/reference/ad-account/campaigns)
-    
--   [Referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group)
-    
-
-[](#)
-
-[
-
-←
-
-Voltar
-
-Basic Ad Creation
-
-](/docs/marketing-api/get-started/basic-ad-creation)
-
-[
-
-→
-
-Avançar
-
-Create an Ad Set
-
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-set)
-
-[](#)
+* [Ad Account Ad Campaigns Reference](reference/ad-account/campaigns.md)
+* [Ad Campaign Reference](reference/ad-campaign-group.md)

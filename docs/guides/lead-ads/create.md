@@ -1,234 +1,258 @@
 ---
-title: "Formulários - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/create"
-scraped_at: "2026-02-01T14:10:15.093Z"
+title: "Lead Forms for Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/create"
+scraped_at: "2026-09-12T17:42:28.342Z"
 ---
 
-# Formulários de lead para anúncios
+# Lead Forms for Ads
 
-Este documento descreve como criar anúncios para geração de leads pela API de Marketing usando a Graph API.
 
-Siga estas etapas para criar e publicar um anúncio de lead:
 
-1.  Crie uma campanha de anúncios.
-2.  Crie um conjunto de anúncios vinculando os anúncios à campanha.
-3.  Crie um formulário de lead.
-4.  Forneça um criativo do anúncio com o formulário de lead.
-5.  Associe a campanha ao criativo para gerar um anúncio.
-6.  Publique o anúncio.
+This document describes how to use the Marketing API to create ads for lead generation using the Graph API.
 
-## Antes de começar
+To create and publish a lead ad you will follow these steps:
 
-Este guia considera que você leu a [Visão geral da plataforma do Messenger](/docs/messenger-platform/overview) e implementou os componentes necessários para enviar e receber mensagens e notificações.
+1. Create an ad campaign
+2. Create an ad set that links your ads to your ad campaign
+3. Create a lead form
+4. Create an ad creative with the lead form
+5. Associate your campaign and creative to create an ad
+6. Publish your ad
 
-[](#)
+## Before You Start
 
-Você precisará do seguinte:
+This guide assumes you have read the [Messenger Platform Overview](https://developers.facebook.com/documentation/business-messaging/messenger-platform/overview) and implemented the needed components for sending and receiving messages and notifications.
 
--   A [permissão `ads_management`](/docs/permissions/reference/ads_management)
-    
--   A [permissão `pages_manage_ads`](/docs/permissions/reference/pages_manage_ads)
-    
--   A [permissão `pages_read_engagement`](/docs/permissions/reference/pages_read_engagement)
-    
--   A [permissão `pages_show_list`](/docs/permissions/reference/pages_show_list)
-    
--   O token de acesso à Página de uma pessoa que pode executar a tarefa [`ADVERTISE`](/docs/pages/overview#tasks) na Página
-    
+You will need the following:
 
-## Etapa 1. criar uma campanha
+* The [`ads_management` permission](https://developers.facebook.com/docs/permissions/reference/ads_management)
+* The [`pages_manage_ads` permission](https://developers.facebook.com/docs/permissions/reference/pages_manage_ads)
+* The [`pages_read_engagement` permission](https://developers.facebook.com/docs/permissions/reference/pages_read_engagement)
+* The [`pages_show_list` permission](https://developers.facebook.com/docs/permissions/reference/pages_show_list)
+* A Page access token from a person who can perform the [`ADVERTISE`](https://developers.facebook.com/docs/pages/overview#tasks) task on the Page
 
-Para criar uma campanha de anúncios com fins de geração de leads, envie uma solicitação `POST` ao ponto de extremidade `/`**_`act_AD_ACCOUNT_ID`_**`/campaigns` com os seguintes parâmetros:
+## Step 1. Create a campaign {#campaign}
 
--   `access_token` definido como o token de acesso à Página
-    
--   `buying_type` definido como `AUCTION`
-    
--   `name` definido como o nome da campanha
-    
--   `objective` definido como `OUTCOME_LEADS`
-    
--   `special_ad_categories` definido como `NONE` ou a [categoria de anúncio especial ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](/docs/marketing-api/reference/ad-account/campaigns/#parameters-2) 
-    
--   `status` definido como `PAUSED`
-    
+To create an ad campaign for your lead generation ads, send a `POST` request to the `/`***`act_AD_ACCOUNT_ID`***`/campaigns` endpoint with the following parameters:
 
-#### Exemplo de solicitação
+- `access_token` set to your Page access token
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **AD\_ACCOUNT\_ID**) pelos seus valores._
+- `buying_type` set to `AUCTION`
+
+- `name` set to the name for your campaign
+
+- `objective` set to `OUTCOME_LEADS`
+
+- `special_ad_categories`
+set to `NONE` or your
+[special ad category](reference/ad-account/campaigns.md#parameters-2)
+
+- `status` set to `PAUSED`
+
+#### Example Request
+
+*Formatted for readability. Replace **bold, italics values**, such as **AD_ACCOUNT_ID**, with your values.*
+
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/campaigns" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "access_token":"YOUR_PAGE_ACCESS_TOKEN",
+           "buying_type":"AUCTION",
+           "name":"YOUR_LEADADS_CAMPAIGN_NAME",
+           "objective":"OUTCOME_LEADS",
+           "special_ad_categories":["NONE"],
+           "status":"PAUSED"
+         }'
 ```
-v24.0
-```
 
-Caso ela seja bem-sucedida, o app receberá um objeto JSON com a identificação da campanha. Essa identificação será usada quando você criar um conjunto de anúncios na próxima etapa.
+On success, your app will receive a JSON object with the ID for your campaign. This ID will be used when creating an ad set in the next step.
 
-```
+```json
 {
   "id": "YOUR_CAMPAIGN_ID"
 }
 ```
 
-Consulte a [referência sobre campanhas de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](/docs/marketing-api/reference/ad-campaign-group) para saber mais.
+Visit the
+[Ad Campaigns reference](reference/ad-campaign-group.md)
+to learn more.
 
-[](#)
+## Step 2. Create an ad set {#ad-set}
 
-## Etapa 2. criar um conjunto de anúncios
+To create an ad set, send a `POST` request to the `act_***ad_account_id***/adsets` endpoint where ***ad_account_id*** is the ID for your Meta ad account. Your request must include:
 
-Para criar um conjunto de anúncios, envie uma solicitação `POST` ao ponto de extremidade `act__**ad_account_id**_/adsets`, sendo _**ad\_account\_id**_ a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+* `access_token` set to your Page access token
+* `bid_amount` set to the maximum amount you want to pay
+* `billing_event` set to `IMPRESSIONS`
+* `campaign_id` set to the ID for your ad campaign from Step 1
+* `daily_budget` set to the amount you want to spend per day
+* `name` set to the name for your ad set
+* `optimization_goal` set to `LEAD_GENERATION`, or `QUALITY_LEAD`
+* `destination_type` set to `ON_AD`
+* `promoted_object` – set to the ID for your business' Facebook Page
+* `status` set to `PAUSED`
 
--   `access_token` definido como o token de acesso à Página
-    
--   `bid_amount` definido como o valor máximo que você quer pagar
-    
--   `billing_event` definido como `IMPRESSIONS`
-    
--   `campaign_id` definido como a identificação da campanha de anúncios (da Etapa 1)
-    
--   `daily_budget` definido como o valor que você quer gastar por dia
-    
--   `name` definido como o nome do conjunto de anúncios
-    
--   `optimization_goal` definida como `LEAD_GENERATION` ou `QUALITY_LEAD`
-    
--   `destination_type` definido como `ON_AD`
-    
--   `promoted_object` definido como a identificação da Página do Facebook da sua empresa
-    
--   `status` definido como `PAUSED`
-    
+**Note:** If you have set up a CRM data source and choose `QUALITY_LEAD` as an optimization goal, you may add the `pixel_id` to the `promoted_object` for further optimization on quality. Note that you do not need to supply a `pixel_rule` alongside the `pixel_id`.
 
-**Observação**: se você configurar uma fonte de dados CRM e escolher `QUALITY_LEAD` como meta de otimização, será possível adicionar o `pixel_id` ao `promoted_object` para aprimorar a otimização de qualidade. Observe que não é necessário fornecer uma `pixel_rule` com o `pixel_id`.
+#### Example Request
+*Formatted for readability. Replace **bold, italics values**, such as **AD_ACCOUNT_ID**, with your values.*
 
-#### Exemplo de solicitação
-
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **AD\_ACCOUNT\_ID**) pelos seus valores._
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/adsets"
+     -H "Content-Type: application/json"
+     -d '{
+           "access_token":"YOUR_PAGE_ACCESS_TOKEN",
+           "bid_amount":"YOUR_BID_AMOUNT",
+           "billing_event":"IMPRESSIONS",
+           "campaign_id":"YOUR_CAMPAIGN_ID",
+           "daily_budget":"YOUR_DAILY_BUDGET",
+           "name:"YOUR_LEADADS_ADSET_NAME",
+           "optimization_goal":"LEAD_GENERATION",
+           "destination_type":"ON_AD",
+           "promoted_object":"YOUR_PAGE_ID",
+           "status":"PAUSED"
+         }'
 ```
-v24.0
-```
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com a identificação do conjunto de anúncios.
+On success your app receives the following JSON response with the ID for the ad set.
 
-```
+```json
 {
   "id": "YOUR_ADSET_ID"
 }
 ```
 
-Consulte a [referência sobre conjuntos de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](/docs/marketing-api/reference/ad-sets) para saber mais.
+Visit the
+[Ad Sets reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-sets)
+to learn more.
 
-[](#)
+## Step 3. Create a Lead Form {#lead-form}
 
-## Etapa 3. criar um formulário de lead
+To create a form send a `POST` request to the `/`***`PAGE_ID`***`/leadgen_forms` endpoint with the following parameters:
 
-Para criar um formulário, envie uma solicitação `POST` ao ponto de extremidade `/`**_`PAGE_ID`_**`/leadgen_forms` com os seguintes parâmetros:
+* `access_token` set to your Page access token
+* `name` set to the name for your form
+* `questions` set to an array of objects defining the type of questions and the order they will appear in the form using the `key` parameter
+    * a custom question using the `label` parameter
+    * a custom question using the `options` parameter with a dropdown menu of answers
 
--   `access_token` definido como o token de acesso à Página
-    
--   `name` definido como o nome do formulário
-    
--   `questions` definido como uma matriz de objetos com o tipo das perguntas e a ordem em que elas aparecerão no formulário usando o parâmetro `key`.
-    
-    -   `label` usado em uma pergunta personalizada
-        
-    -   `options` usado em uma pergunta personalizada com respostas exibidas em um menu suspenso
-        
-    
+#### Example Request
 
-#### Exemplo de solicitação
-
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
-v24.0
-```
-
-### Formulários para conversas do Messenger
-
-Os formulários que você quer usar em um [anúncio em uma conversa do Messenger![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](/docs/messenger-platform/send-messages/templates/instant-form-template) devem conter o seguinte:
-
--   O parâmetro `questions.type` só pode ser definido como um dos seguintes valores:
-    
-    -   `CUSTOM`
-        
-    -   `EMAIL`
-        
-    
-    -   `FIRST_NAME`
-        
-    -   `FULL_NAME`
-        
-    
-    -   `LAST_NAME`
-        
-    -   `PHONE`
-        
-    
-    Se tiver um `questions.type` que esteja definido para um valor diferente dos listados acima, o formulário não será elegível.
-    
--   O parâmetro `block_display_for_non_targeted_viewer` deve ser definido como `false`. Isso marca o formulário como **Compartilhamento aberto**.
-    
-
-#### Exemplo de solicitação de formulário de lead no Messenger elegível
-
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
-v24.0
-```
-
-### Outros tipos de pergunta
-
-Além das perguntas usuais mostradas na seção \[Criar um formulário de lead\]{#create-a-lead-form}, é possível adicionar tipos mais específicos para os seguintes casos de uso:
-
--   [Agendamento de horários](#appointment-scheduling) – Esse tipo de pergunta gera um seletor de data e hora com uma seleção de horário limitada e uma mensagem de confirmação abaixo da pergunta.
-    
--   [Identificação nacional ou governamental](#national-id) – A pergunta de identificação nacional gera uma pergunta baseada no país de uma pessoa e valida o formato da identificação inserida.
-    
--   [Localizador de lojas](#store-locator) – Uma pergunta de localizador de lojas gera um seletor de localizador de lojas com base na entrada de CEP ou código postal de uma pessoa.
-    
-
-#### Agendamento de horários
-
-Esse tipo de pergunta gera um seletor de data e hora com uma seleção de horário limitada e uma mensagem de confirmação abaixo da pergunta.
-
-Para adicionar uma pergunta de agendamento de horários, inclua um objeto de pergunta com o parâmetro `type` definido como `DATE_TIME`. Como alternativa, você pode adicionar uma mensagem de confirmação ao parâmetro `inline_context` que será renderizada diretamente abaixo do campo da pergunta para fornecer mais contexto, se necessário.
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
 
 ```
+curl -X POST "https://graph.facebook.com/v25.0/PAGE_ID/leadgen_forms" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "access_token": "YOUR_PAGE_ACCESS_TOKEN",
+           "name": "YOUR_LEADADS_FORM_NAME",
+           "questions": "[
+               {"type":"FULL_NAME", "key": "question1"},
+               {"type":"EMAIL", "key": "question2"},
+               {"type":"PHONE", "key": "question3"},
+               {"type":"CUSTOM", "key": "question4" "label": "Do you like rainbows?"}
+               {"type":"CUSTOM", "key": "question5" "label": "What is your favorite color?",
+                   "options": [
+                       {value: "Red", key: "key1"},
+                       {value: "Green", key: "key2"},
+                       {value: "Blue", key: "key2"},
+                   ]}
+           ]"
+         }'
+```
+
+### Forms for Messenger Conversations {#msgr-form-ads-reqs}
+
+Forms that you want to use in an
+[ad in a Messenger conversation](https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages/templates/instant-form-template)
+must contain the following:
+
+- The `questions.type` parameter can only  be set to one of the following values:
+
+* `CUSTOM`
+* `EMAIL`
+
+* `FIRST_NAME`
+* `FULL_NAME`
+
+* `LAST_NAME`
+* `PHONE`
+
+If the form has a `questions.type` that is set to any other value than those listed, the form will be ineligible.
+
+- The `block_display_for_non_targeted_viewer` parameter must be set to `false`. This marks the form as **Open Sharing**.
+
+#### Eligible Messenger Lead Form Example Request
+
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
+
+```
+curl -X POST "https://graph.facebook.com/v25.0/PAGE_ID/leadgen_forms" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "access_token": "YOUR_PAGE_ACCESS_TOKEN"
+           "block_display_for_non_targeted_viewer": "false"
+           "name": "LeadAds Form for Messenger Conversation Name"
+           "questions": "[
+               {"type":"FULL_NAME", "key": "question1"},
+               {"type":"EMAIL", "key": "question2"},
+               {"type":"PHONE", "key": "question3"},
+               {"type":"CUSTOM", "key": "question4" "label": "Do you like rainbows?"}
+               {"type":"CUSTOM", "key": "question5" "label": "What is your favorite color?",
+                   "options": [
+                       {value: "Red", key: "key1"},
+                       {value: "Green", key: "key2"},
+                       {value: "Blue", key: "key2"},
+                   ]}
+           ]"
+         }'
+```
+
+### Additional Question Types {#additional-questions}
+
+In addition to the typical question types shown in the [Create a Lead Form section]{#create-a-lead-form}, you can add more specialized question types for the following use cases:
+
+* [Appointment Scheduling](#appointment-scheduling) - An appointment scheduling question renders a date and time selector with a limited hour selection and a confirmation message below the question.
+* [National or Government ID](#national-id) – A national ID question renders a question based on a person's country and validates the format of the ID entered.
+* [Store Locator](#store-locator) - A store locator question renders a store locator selector based on a person's zip code or postal code input.
+
+#### Appointment Scheduling {#appointment-scheduling}
+
+An appointment scheduling question renders a date and time selector with a limited hour selection and a confirmation message below the question.
+
+To add an appointment scheduling question, add a question object with the `type` parameter set to `DATE_TIME`. Optionally, you can also add a confirmation message in the `inline_context` parameter that will be rendered directly below the question field for further context, if needed.
+
+```curl
 ...
            "questions": "[
                ...
-               {"type": "DATE_TIME", 
-                "label": "Appointment time", 
+               {"type": "DATE_TIME",
+                "label": "Appointment time",
                 "inline_context": "We will verify and call you to confirm your appointment."
                },
 ...
 ```
 
-#### Identificação nacional
+#### National ID {#national-id}
 
-A pergunta de identificação nacional gera uma pergunta baseada no país de uma pessoa e valida o formato da identificação inserida. Essa pergunta pode ser gerada para os seguintes países:
+A national ID question renders a question based on a person's country and validates the format of the ID entered. This question can be rendered for the following countries:
 
--   Argentina – {"type": "`ID_AR_DNI`"}
-    
--   Brasil – `ID_CPF`
-    
--   Chile – `ID_CL_RUT`
-    
--   Colômbia – `ID_CO_CC`
-    
--   Equador – `ID_EC_CI`
-    
--   Peru – `ID_PE_DNI`
-    
+* Argentina – {"type": "`ID_AR_DNI`"}
+* Brazil – `ID_CPF`
+* Chile – `ID_CL_RUT`
+* Colombia – `ID_CO_CC`
+* Ecuador – `ID_EC_CI`
+* Peru – `ID_PE_DNI`
 
-Para adicionar uma pergunta de identificação nacional, inclua um objeto de pergunta com o parâmetro `type` definido como o tipo de país da pessoa.
+To add a national ID question, add a question object with the `type` parameter set to the person's country type.
 
-#### Limitações
+#### Limitations
 
--   Você pode pedir uma única identificação nacional em qualquer formulário e só pode direcionar pessoas nos seus respectivos países. Por exemplo, se você solicitar o documento de `DNI` no Peru, seu público-alvo precisará ser limitado ao Peru. Somente os anúncios que atendem a esses critérios são aprovados.
-    
--   A validação verifica se o formato é válido, mas não confirma se o documento de identificação pertence a uma pessoa real.
-    
+* You can only ask for a single National ID in any given form and are only able to target people in their corresponding country. For example, if you ask for `DNI` from Peru, your target audience must be limited to Peru. Only ads that match these criteria are approved.
+* Validation checks for a valid format; it does not verify that the ID actually belongs to a real person.
 
-```
+```curl
 ...
            "questions": "[
                ...
@@ -237,46 +261,44 @@ Para adicionar uma pergunta de identificação nacional, inclua um objeto de per
 ...
 ```
 
-#### Localizador de lojas
+#### Store Locator {#store-locator}
 
-Uma pergunta de localizador de lojas gera um seletor de localizador de lojas com base na entrada de CEP ou código postal de uma pessoa.
+A store locator question renders a store locator selector based on a person's zip code or postal code input.
 
-Você precisará configurar uma estrutura de Páginas do estabelecimento para usar essa pergunta. Saiba como em [Configurar estrutura de Páginas do estabelecimento no Facebook – Central de Ajuda da Meta para Empresas ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](https://www.facebook.com/business/help/799893063819520) 
+You will need to set up a Store Pages Structure to use this question. Learn how in  
+[Set Up a Store Pages Structure on Facebook – Meta Business Help Center](https://www.facebook.com/business/help/799893063819520)
 
-Para adicionar uma pergunta de localizador de lojas, inclua um objeto de pergunta com o parâmetro `type` definido como `STORE_LOOKUP` e `context_provider_type` como `LOCATION_MANAGER`.
+To add a store locator question, add a question object with the `type` parameter set to `STORE_LOOKUP` and the `context_provider_type` parameter to `LOCATION_MANAGER`.
 
-```
+```curl
 ...
            "questions": "[
                ...
-               {"type": "STORE_LOOKUP", 
-                "label": "Which store do you want to visit?", 
+               {"type": "STORE_LOOKUP",
+                "label": "Which store do you want to visit?",
                 "context_provider_type": "LOCATION_MANAGER"
                },
 ...
 ```
 
-### Configurações avançadas de formulário
+### Advanced Form Settings {#adv-form-settings}
 
-Obtenha leads com mais qualidade adicionando pelo menos uma destas configurações:
+Get higher quality leads by adding one or more of the following form settings:
 
--   [Rastreamento de desempenho de formulário](#perf-tracking) para verificar a origem dos leads
-    
--   [Formulários de maior intenção](#intent-setting) para incluir uma etapa de confirmação ao fluxo
-    
--   [Filtragem de leads orgânicos](#filter-organic-leads) para filtrar leads orgânicos
-    
--   [Conteúdo restrito](##gated-content) para recompensar os consumidores com o download de um arquivo depois de enviarem o lead
-    
+* [Form Performance Tracking](#perf-tracking) to track the source of your leads
+* [Higher Intent Forms](#intent-setting) to add a review and confirm step in the form flow
+* [Organic Leads Filtering](#filter-organic-leads) to filter out organic leads
+* [Gated Content](#gated-content) to reward consumers with a file download after submitting their lead
 
-#### Adicionar rastreamento de desempenho
+#### Add Performance Tracking {#perf-tracking}
 
-Para rastrear a origem dos leads, inclua no formulário o campo `tracking_parameters` definido como uma lista de pares chave-valor dos parâmetros a serem monitorados. Esses parâmetros não aparecem no anúncio, mas permitem que a Meta forneça a você metadados sobre os leads gerados pelo formulário.
+To help you track the source of your leads, add the `tracking_parameters` field, set to a list of key-value pairs of parameters you want to track, to your form.  These  parameters do not appear in your ad but allow Meta to provide you with metadata about leads generated from a form.
 
-#### Exemplo de solicitação
+#### Example Request
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
+
+```curl
 ...
            "name": "YOUR_LEADADS_FORM_NAME",
            "tracking_parameters": {"your_tracking_parameter_name":"your_tracking_parameter_value"},
@@ -284,16 +306,17 @@ _Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e 
 ...
 ```
 
-#### Adicionar configuração de maior intenção
+#### Add Higher Intent Setting {#intent-setting}
 
-Por padrão, os anúncios de lead são otimizados para volume. Porém, você pode criar formulários que resultem em leads com maior intenção. Eles podem ser voltados a pessoas interessadas em um produto/serviço específico, por exemplo, agendar um test drive em uma concessionária. Essa configuração adiciona ao fluxo de envio uma etapa para a pessoa analisar e confirmar as próprias respostas antes de enviar o formulário.
+By default, lead ads are optimized for the volume of leads, however, you can create forms that result in higher intent leads. These types of leads can be for people who may be interested in a specific product or service, such as booking a test drive at a dealership. This form setting adds a step to the form submission flow where a person reviews and confirms their answers before the person submits the form.
 
-Para incluir o fluxo de confirmação, adicione o parâmetro `is_optimized_for_quality` definido como `true` ao criar o formulário.
+To add this confirmation flow to your form, add the `is_optimized_for_quality` parameter set to `true` when creating the form.
 
-#### Exemplo de solicitação
+#### Example Request
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
+
+```curl
 ...
            "name": "YOUR_LEADADS_FORM_NAME",
            "is_optimized_for_quality": "true",
@@ -301,14 +324,15 @@ _Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e 
 ...
 ```
 
-#### Filtrar leads orgânicos
+#### Filter Out Organic Leads {#filter-organic-leads}
 
-Para filtrar leads orgânicos, adicione o parâmetro `block_display_for_non_targeted_viewer` definido como `true` ao criar o formulário.
+To filter out organic leads, add the `block_display_for_non_targeted_viewer` parameter to `true` when you create the form.
 
-#### Exemplo de solicitação
+#### Example Request
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
+
+```curl
 ...
            "name": "YOUR_LEADADS_FORM_NAME",
            "block_display_for_non_targeted_viewer": "true",
@@ -316,30 +340,30 @@ _Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e 
 ...
 ```
 
-#### Exemplo de resposta
+#### Example Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do formulário a ser usada ao criar o anúncio.
+On success your app will receive a JSON response containing the ID for your form to be used when creating your ad.
 
-```
+```json
 {
   "id": "leadgen_form_id",
 }
 ```
 
-#### Conteúdo restrito
+#### Gated Content {#gated-content}
 
-Recompensa os consumidores com o download de um arquivo depois de enviarem o lead. O download do arquivo aparecerá como um botão de chamada para ação na página de agradecimento.
+Reward consumers with a file download after submitting their lead. This file download will appear as a call-to-action button on your thank you page.
 
-Para adicionar esse recurso, inclua o parâmetro `upload_gated_file` ao formulário com o arquivo a ser carregado.
+To add this feature, you must add the `upload_gated_file` parameter to your form with the file that you'd like to upload.
 
-Além disso, crie uma página de agradecimento usando o parâmetro `thank_you_page`. No parâmetro `thank_you_page`, defina `button_type` como `VIEW_ON_FACEBOOK`.
+In addition, you must create a thank you page using the `thank_you_page` parameter. Within the `thank_you_page` parameter, set `button_type` to `VIEW_ON_FACEBOOK`.
 
-#### Exemplo de solicitação
+#### Example Request
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
+```curl
 ...
-      "name": "YOUR_LEADADS_FORM_NAME",
+  "name": "YOUR_LEADADS_FORM_NAME",
       "upload_gated_file": "YOUR_FILE",
       "thank_you_page": {
          "body": "Feel free to download our brochure here",
@@ -350,135 +374,137 @@ _Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e 
     ...
 ```
 
-#### Exemplo de resposta
+#### Example Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do formulário a ser usada ao criar o anúncio.
+On success, your app will receive a JSON response containing the ID for your form to be used when creating your ad.
 
-```
+```json
 {
   "id": "leadgen_form_id",
 }
 ```
 
-[](#)
+## Step 4. Create an Ad Creative {#ad-creative}
 
-## Etapa 4. fornecer o criativo do anúncio
+To create an ad creative with an image and your form, send a `POST` request to the `/act_AD_ACCOUNT_ID/adcreatives` endpoint with the following parameters:
 
-Para fornecer um criativo do anúncio com uma imagem e o formulário, envie uma solicitação `POST` ao ponto de extremidade `/act_AD_ACCOUNT_ID/adcreatives` com os seguintes parâmetros:
+* `access_token` set to your Page access token
+* `object_story_spec` that includes a `link_data` object with the following parameters:
+    * `call_to_action` set to an object containing `type` and`value` set to your lead form ID
+    * `description` set to the description for your creative
+    * `image_hash` set to the hash for an image for your ad creative
+    * `message` set to the text for your ad creative
+* `page_id` set to your Facebook Page ID
 
--   `access_token` definido como o token de acesso à Página
-    
--   `object_story_spec` que inclua um objeto `link_data` com estes parâmetros:
-    
-    -   `call_to_action` definido como um objeto contendo `type` e `value` definido como a identificação do formulário de lead
-        
-    -   `description` definido como a descrição do criativo
-        
-    -   `image_hash` definido como hash da imagem
-        
-    -   `message` definido como o texto do criativo
-        
-    
--   `page_id` definido como a identificação da Página do Facebook
-    
+**Note:** While creating the `link_data`, the value associated with the `link` field can only be `https://fb.me/`.
 
-**Observação**: ao criar `link_data`, o valor associado ao campo `link` só pode ser `https//fb.me/`.
+The `link_data.call_to_action` parameter must be set to one of the following values:
 
-O parâmetro `link_data.call_to_action` precisa ser definido como um dos seguintes valores:
+* `APPLY_NOW`
+* `DOWNLOAD`
+* `GET_QUOTE`
+* `LEARN_MORE`
+* `SIGN_UP`
+* `SUBSCRIBE`
 
--   `APPLY_NOW`
-    
--   `DOWNLOAD`
-    
--   `GET_QUOTE`
-    
--   `LEARN_MORE`
-    
--   `SIGN_UP`
-    
--   `SUBSCRIBE`
-    
+#### Example Request
 
-#### Exemplo de solicitação
+*Formatted for readability. Replace **bold, italics values**, such as **AD_ACCOUNT_ID**, with your values.*
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **AD\_ACCOUNT\_ID**) pelos seus valores._
-```
+```curl
 curl -X POST "https://graph.facebook.com/LATEST-API-VERSION/act_AD_ACCOUNT_ID/adcreatives" \
      -H "Content-Type: application/json" \
      -d '{
            "access_token":"YOUR_PAGE_ACCESS_TOKEN",
-           "object_story_spec":{ 
-             "link_data": { 
+           "object_story_spec":{
+             "link_data": {
                "call_to_action": {
                  "type":"SIGN_UP",
                  "value":{
                    "lead_gen_form_id":"YOUR_FORM_ID"
                  }
-               }, 
-               "description": "YOUR_AD_CREATIVE_DESCRIPTION", 
-               "image_hash": "YOUR_IMAGE_HASH", 
-               "link": "http:\/\/fb.me\/", 
-               "message": "YOUR_AD_CREATIVE_MESSAGE" 
-             }, 
-           "page_id": "YOUR_PAGE_ID" 
+               },
+               "description": "YOUR_AD_CREATIVE_DESCRIPTION",
+               "image_hash": "YOUR_IMAGE_HASH",
+               "link": "http:\/\/fb.me\/",
+               "message": "YOUR_AD_CREATIVE_MESSAGE"
+             },
+           "page_id": "YOUR_PAGE_ID"
          }'
 ```
 
-### Com carrossel
+### With a Carousel {#carousel}
 
-É possível criar um anúncio de lead em [carrossel](/docs/marketing-api/guides/carousel-ads) com as mesmas `object_story_spec`, mas com um campo `lead_gen_form_id` adicional definido no parâmetro `child_attachments`.
+You can create a [carousel](guides/videoads.md) lead ad using the same `object_story_spec`, but with an additional `lead_gen_form_id` field defined in the `child_attachments` parameter.
 
-Só é possível especificar o mesmo `<FORM_ID>` para todos os anexos derivados.
+**Warning:** You can only specify the same `<FORM_ID>` for all child attachments.
 
-```
+```curl
 curl \
-  -F 'object_story_spec={ 
-    "page_id": "<PAGE_ID>", 
-    "link_data": { 
-      "message": "My description", 
-      "link": "http:\/\/www.google.com", 
-      "caption": "WWW.EXAMPLE.COM", 
-      "child_attachments": [ 
-        { 
-          "link": "http:\/\/www.google.com", 
-          "image_hash": "<IMAGE_HASH>", 
-          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}} 
-        }, 
-        { 
-          "link": "http:\/\/www.google.com", 
-          "image_hash": "<IMAGE_HASH>", 
-          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}} 
-        }, 
-        { 
-          "link": "http:\/\/www.google.com", 
-          "image_hash": "<IMAGE_HASH>", 
-          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}} 
-        }, 
-        { 
-          "link": "http:\/\/www.google.com", 
-          "image_hash": "<IMAGE_HASH>", 
-          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}} 
-        } 
-      ], 
-      "multi_share_optimized": true, 
-      "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}} 
-    } 
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "link_data": {
+      "message": "My description",
+      "link": "http:\/\/www.google.com",
+      "caption": "WWW.EXAMPLE.COM",
+      "child_attachments": [
+        {
+          "link": "http:\/\/www.google.com",
+          "image_hash": "<IMAGE_HASH>",
+          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}}
+        },
+        {
+          "link": "http:\/\/www.google.com",
+          "image_hash": "<IMAGE_HASH>",
+          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}}
+        },
+        {
+          "link": "http:\/\/www.google.com",
+          "image_hash": "<IMAGE_HASH>",
+          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}}
+        },
+        {
+          "link": "http:\/\/www.google.com",
+          "image_hash": "<IMAGE_HASH>",
+          "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}}
+        }
+      ],
+      "multi_share_optimized": true,
+      "call_to_action": {"type":"SIGN_UP","value":{"lead_gen_form_id":"<FORM_ID>"}}
+    }
   }' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/LATEST-API-VERSION/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-### Com vídeo
+### With a Video {#video}
 
-Também é possível usar um vídeo no criativo do anúncio de lead em vez de uma foto. Primeiro, carregue o vídeo na sua [biblioteca de vídeos de anúncio](/docs/marketing-api/advideo). Depois, use-o no parâmetro `object_story_spec`:
+You can also use a video in the lead ad creative instead of a photo. First, upload the video to your [ad video library](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo), then use it in the `object_story_spec` parameter:
 
 ```
-v24.0
+curl -X POST \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "video_data": {
+         "link_description": "try it out",
+         "image_url": "<IMAGE_URL>",
+         "video_id": "<VIDEO_ID>",
+         "call_to_action": {
+           "type": "SIGN_UP",
+           "value": {
+             "link": "http://fb.me/",
+             "lead_gen_form_id": "<FORM_ID>"
+           }
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-### Exemplo de resposta de criativo do anúncio
+### Ad Creative Example Response {#example-response}
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com o ID do criativo do anúncio.
+On success your app receives the following JSON response with the ID for the ad creative.
 
 ```
 {
@@ -486,93 +512,96 @@ Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com o ID do
 }
 ```
 
-[](#)
+## Step 5. Create the Ad {#ad}
 
-## Etapa 5. criar o anúncio
+To create the ad you need to associate the ad creative and the ad set. To create the ad, send a `POST` request to the `/act_AD_ACCOUNT_ID/ads` endpoint. Your request must include:
 
-Para criar o anúncio, você precisa associar o criativo ao conjunto de anúncios. Para isso, envie uma solicitação `POST` ao ponto de extremidade `/act_AD_ACCOUNT_ID/ads`. A solicitação precisa incluir:
+* `access_token`  set to your Page access token
+* `adset_id` (from Step 2)
+* `creative_id` (from Step 4)
+* name
+* status
 
--   `access_token` definido como o token de acesso à Página
-    
--   `adset_id` (da Etapa 2)
-    
--   `creative_id` (da Etapa 4)
-    
--   nome
-    
--   status
-    
+#### Ad with Creative Example Request
 
-#### Exemplo de solicitação de anúncio com criativo
+*Formatted for readability. Replace **bold, italics values**, such as **AD_ACCOUNT_ID**, with your values.*
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **AD\_ACCOUNT\_ID**) pelos seus valores._
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/ads"
+     -H "Content-Type: application/json"
+     -d '{
+           "access_token"="YOUR_PAGE_ACCESS_TOKEN",
+           "name":"YOUR_LEADADS_AD_NAME",
+           "adset_id"="YOUR_AD_SET_ID",
+           "creative"={ "creative_id": "YOUR_AD_CREATIVE_ID" },
+           "status"="PAUSED"
+         }'
 ```
-v24.0
-```
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com a identificação do anúncio.
+On success your app receives the following JSON response with the ID for the ad.
 
-```
+```json
 {
   "id": "YOUR_AD_ID"
 }
 ```
 
-[](#)
+## Step 6. Publish your Ad {#publish-ad}
 
-## Etapa 6. Publicar o anúncio
+Verify that your ad exists in the
+[Ads Manager](https://adsmanager.facebook.com). Click the **Review and publish** button in the upper right corner. Select your campaign, the ad set for the campaign, and the ad.
 
-Verifique se o anúncio existe no [Gerenciador de Anúncios![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](https://adsmanager.facebook.com/). Clique no botão **Conferir e publicar** no canto superior direito. Selecione a campanha, o conjunto de anúncios e o anúncio.
+You can publish your ad from the ads manager or using the API. To publish using the API, repeat [Step 4](#ad-creative) with the `status` parameter set to `ACTIVE`.
 
-É possível publicar o anúncio pelo Gerenciador de Anúncios ou pela API. Para publicar pela API, repita a [Etapa 4](#ad-creative) com o parâmetro `status` definido como `ACTIVE`.
+Your ad will be reviewed by Meta and the status will be `PENDING_REVIEW`. Once approved, the status will be `ACTIVE` and your ad will be delivered.
 
-O anúncio ficará com o status `PENDING_REVIEW` e será analisado pela Meta. Depois da aprovação, ele terá o status `ACTIVE` e será veiculado.
+## Form Management
 
-[](#)
+Get a list of your forms, a specific forms questions, and archive old forms.
 
-## Gerenciamento de formulários
+### Get a List of Forms {#readform}
 
-Obtenha uma lista dos seus formulários ou de perguntas específicas e arquive formulários antigos.
+To get a list of your lead gen forms, send a `GET` request to the `/`***`page_id`***`/leadgen_forms` endpoint with the following parameters:
 
-### Obter uma lista de formulários
+* `access_token` set to your Page access token
+* `fields` (optional) set to a comma separated list of fields to get specific information such as name and form ID
 
-Para obter uma lista de formulários de geração de leads, envie uma solicitação `GET` para o ponto de extremidade `/`**_`page_id`_**`/leadgen_forms` com os seguintes parâmetros:
+#### Example Request
 
--   `access_token` definido como o token de acesso à Página
-    
--   `fields` (opcional) definido como uma lista de campos, separados por vírgulas, para obter informações específicas, como nome e identificação do formulário
-    
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
 
-#### Exemplo de solicitação
-
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
-v24.0
+```curl
+curl -X GET "https://graph.facebook.com/v25.0/PAGE_ID/leadgen_forms
+    ?fields=name,id
+    &access_token": "YOUR_PAGE_ACCESS_TOKEN"
 ```
 
-Em caso de sucesso, o app receberá uma resposta JSON com a lista dos seus formulários. Você pode usar uma identificação de formulário para obter as perguntas incluídas nele ou para arquivá-lo.
+On success your app will receive a JSON response containing a list of your forms. You can use a form ID to get the questions for that form or to archive the form.
 
-### Obter lista de formulários elegíveis para uso no Messenger
+### Get a List of Eligible Forms for Messenger
 
-Somente formulários que tenham [requisitos específicos](#msgr-form-ads-reqs) podem ser [enviados em uma conversa do Messenger. ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=K6TlvzdLuLuhehr8FfO4Nw&oh=00_AfuDo_5fiqKdHblWN2PBgYatwxXSmu70QMulBE4sesbNyw&oe=69999BA2)](/docs/messenger-platform/send-messages/templates/instant-form-template) 
+Only forms containing [specific requirements](#msgr-form-ads-reqs)
+are eligible to be
+[sent in a Messenger conversation.](https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages/templates/instant-form-template)
 
-Para obter uma lista de formulários de geração de leads elegíveis, envie uma solicitação `GET` para o ponto de extremidade `/`**_`page_id`_**`/leadgen_forms` com os seguintes parâmetros:
+To get a list of eligible lead forms send a `GET` request to the `/`***`page_id`***`/leadgen_forms` endpoint with the following parameters:
 
--   `access_token` definido como o token de acesso à Página
-    
--   `fields` definido como `is_eligible_for_in_thread_forms`
-    
+* `access_token` set to your Page access token
+* `fields` set to `is_eligible_for_in_thread_forms`
 
-#### Exemplo de solicitação
+#### Example Request
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
+
+```curl
+curl -X GET "https://graph.facebook.com/v25.0/PAGE_ID/leadgen_forms
+    ?fields=is_eligible_for_in_thread_forms
+    &access_token": "YOUR_PAGE_ACCESS_TOKEN"
 ```
-v24.0
-```
 
-Em caso de sucesso, o app receberá uma resposta JSON com a lista de identificação dos formulários elegíveis.
+On success your app will receive a JSON response containing a list of IDs for eligible forms.
 
-```
+```json
 {
   "data": [
     {
@@ -586,77 +615,63 @@ Em caso de sucesso, o app receberá uma resposta JSON com a lista de identifica�
 }
 ```
 
-### Obter lista de perguntas
+### Get a List of Questions {#questions}
 
-Para obter uma lista de perguntas de um formulário de geração de leads específico, envie uma solicitação `GET` para o ponto de extremidade `/`**_`page_id`_**`/`**_`leadgen_form_id`_** com os seguintes parâmetros:
+To get a list of questions for a specific lead gen form, send a `GET` request to the `/`***`page_id`***`/`***`leadgen_form_id`*** endpoint with the following parameters:
 
--   `access_token` definido como o token de acesso à Página
-    
--   `fields` definido como `questions`
-    
+* `access_token` set to your Page access token
+* `fields` set to `questions`
 
-#### Exemplo de solicitação
+#### Example Request
 
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
-v24.0
-```
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
 
-Em caso de sucesso, o app receberá uma resposta JSON com a lista das perguntas.
-
-### Arquivar formulários
-
-Você só pode arquivar um formulário de lead, já que não há suporte para a exclusão dele. Quando um formulário for arquivado, acontecerá o seguinte:
-
--   Ele não será exibido (por padrão) na biblioteca de formulários
-    
--   Você não pode usar um formulário arquivado em um anúncio. Tentar fazer isso poderá gerar um erro na API.
-    
--   Os formulários arquivados não estarão disponíveis durante a criação de anúncios para CF ou PE.
-    
-
-Para arquivar um formulário de geração de leads específico, envie uma solicitação `POST` para o ponto de extremidade `/`**_`page_id`_**`/`**_`leadgen_form_id`_** com os seguintes parâmetros:
-
--   `access_token` definido como o token de acesso à Página
-    
--   `status` definido como `ARCHIVED`
-    
-
-#### Exemplo de solicitação
-
-_Texto formatado para facilitar a leitura. Substitua os **_valores em negrito e itálico_** pelos seus valores._
-```
-v24.0
+```curl
+curl -X GET "https://graph.facebook.com/v25.0/page_id/leadgen_form_id?fields=questions
+&access_token=page_access_token"
 ```
 
-Em caso de sucesso, o app receberá uma resposta JSON incluindo um objeto com `success` definido como `true`.
+On success your app will receive a JSON response containing a list of questions.
 
-Para reativar um formulário arquivado, envie uma solicitação com o `status` definido como `ACTIVE`.
+### Archive a Form {#archive-form}
 
-[](#)
+You can only archive a lead form since deleting is not supported. Once a form is archived:
 
-## Veja também
+* The form won't appear (by default) in the Forms Library
+* You can't use an archived form in an ad, attempting to do so can generate an error via the API.
+* Archived forms won't be available during ad creation for CF or PE.
 
-Acesse nossos outros guias para saber mais sobre os componentes deste documento.
+To archive a specific lead gen form, send a `POST` request to the `/`***`page_id`***`/`***`leadgen_form_id`*** endpoint with the following parameters:
 
-#### Documentação para desenvolvedores sobre a API de Marketing
+* `access_token` set to your Page access token
+* `status` set to `ARCHIVED`
 
--   [Dialogs — SDK do Facebook para JavaScript](/docs/javascript/reference/FB.ui)
-    
--   [Page Leadgen Forms](/docs/graph-api/reference/page/leadgen_forms/)
-    
--   [Especificações de rastreamento e de conversão: Especificações personalizadas de rastreamento](/docs/marketing-api/tracking-specs#custom)
-    
+#### Example Request
 
-#### Central de Ajuda da Meta para Empresas
+*Formatted for readability. Replace ***bold, italics values*** with your values.*
 
--   [Sobre os leads orgânicos](https://www.facebook.com/business/help/1131888990173231)
-    
--   [Sobre os leads orgânicos](https://www.facebook.com/business/help/1581395052150760)
-    
--   [Sobre os tipos de formulários instantâneos](https://www.facebook.com/business/help/252352181957512)
-    
--   [Sobre os anúncios de lead](https://www.facebook.com/business/help/237121917036106)
-    
+```curl
+curl -X GET "https://graph.facebook.com/v25.0/page_id/leadgen_form_id?status=ARCHIVED
+&access_token=page_access_token"
+```
 
-[](#)
+On success your app will receive a JSON response containing an object with `success` set to `true`.  
+
+An archived form can be reactivated by sending a request with `status` set to `ACTIVE`.
+
+## See Also
+
+Visit our other guides to learn more about the components in this document.
+
+#### Marketing API Developer Documentation
+
+* [Lead Generation UI Dialog SDK components](https://developers.facebook.com/docs/javascript/reference/FB.ui)
+* [Page Reference, Leadgen Forms](https://developers.facebook.com/docs/graph-api/reference/page/leadgen_forms)
+* [Tracking and Conversion Specs, Custom Tracking Specs](tracking-specs.md#custom)
+
+#### Meta Business Help Center
+
+* [Organic Leads Help Center article](https://www.facebook.com/business/help/1131888990173231)
+* [Share Button Help Center article](https://www.facebook.com/business/help/1581395052150760)
+* [Lead Form Types Help Center article](https://www.facebook.com/business/help/252352181957512)
+* [Lead Forms in Canvas Ads Help Center article](https://www.facebook.com/business/help/237121917036106)

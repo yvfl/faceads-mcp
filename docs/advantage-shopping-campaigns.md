@@ -1,192 +1,104 @@
 ---
-title: "API de campanha de compras Advantage+ - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-shopping-campaigns"
-scraped_at: "2026-02-01T13:53:30.225Z"
+title: "Advantage+ Shopping Campaigns"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns"
+scraped_at: "2026-09-12T17:42:28.301Z"
 ---
 
-# Campanhas de compras Advantage+
+# Advantage+ Shopping Campaigns
 
-Estamos introduzindo um processo novo, unificado e simplificado para a criação de campanhas, substituindo os fluxos de trabalho separados existentes para campanhas de compras Advantage+ (ASC) manuais e campanhas de app Advantage+.
 
-A partir da versão 25.0, os desenvolvedores da API de Marketing não poderão mais usar a API da ASC com o campo `smart_promotion_type=AUTOMATED_SHOPPING_ADS` para criar campanhas ASC. Em vez disso, eles precisarão usar o [público Advantage+](/docs/marketing-api/audiences/reference/targeting-expansion/advantage-audience), [orçamento de campanha Advantage+](/docs/marketing-api/bidding/guides/advantage-campaign-budget) e posicionamentos Advantage+ para criar campanhas com um `advantage_state` que reflita o tipo da campanha Advantage+. Consulte a [documentação das Campanhas Advantage+](/docs/marketing-api/advantage-campaigns) para começar a criar esse tipo de campanha hoje mesmo e evitar interrupções com os lançamentos das versões 24.0 e 25.0.
 
-As campanhas de compras Advantage+ permitem que anunciantes de comércio eletrônico/varejo direto ao consumidor e marcas melhorem o desempenho, a personalização e a eficiência. Essas campanhas oferecem maior flexibilidade para controlar elementos como criativo, direcionamento, posicionamentos e orçamento, além de mais oportunidades para otimizar campanhas que geram conversões.
+**Warning:** Meta is introducing a new, unified, and streamlined process for creating campaigns, replacing the existing separate workflows for Manual, Advantage+ Shopping Campaigns (ASC), and Advantage+ App Campaigns.
 
-Com as campanhas de compras Advantage+, os anunciantes podem usar automação e IA para o seguinte:
+As of v25.0, Marketing API developers will no longer be able to use the ASC API with the `smart_promotion_type=AUTOMATED_SHOPPING_ADS` field to create ASC campaigns. Instead, developers will need to use [Advantage+ audience](audiences/reference/targeting-expansion/advantage-audience.md), [Advantage+ campaign budget](bidding/guides/advantage-campaign-budget.md), and Advantage+ placements to create campaigns with an `advantage_state` that reflects the type of Advantage+ campaign. Refer to the [Advantage+ Campaigns documentation](advantage-campaigns.md) to start creating Advantage+ campaigns today and avoid disruption with the releases of v24.0 and v.25.0.
 
--   Veicular campanhas em escala com desempenho consistente
-    
--   Aumentar a eficiência com o mínimo de esforço para configurar e gerenciar diferentes campanhas
-    
+Advantage+ shopping campaigns is a solution that enables ecommerce and retail direct-to-consumer and brand advertisers to potentially achieve better performance, greater personalization and more efficiency. These campaigns provide greater flexibility to control levers such as creative, targeting, placements, and budget, and more opportunities to optimize campaigns that drive conversions.
 
-Elas substituem um portfólio de campanhas de vendas manuais usando uma combinação de configurações de direcionamento, lances, destino, criativo, posicionamento e orçamento em uma única campanha para testar até 150 combinações diferentes e otimizar para anúncios com melhor desempenho.
+Advantage+ Shopping Campaigns empower advertisers to use automation and AI to:
 
-Saiba mais sobre o contexto e os benefícios das campanhas de compras Advantage+ no nosso [blog](https://developers.facebook.com/blog/post/2024/10/31/advantage-plus-shopping-campaigns-automated-ecommerce-advertising/).
+- deliver campaigns at scale with sustained performance
+- increase efficiency with minimum effort to set up and manage different campaigns
 
-## Configuração manual de campanha em comparação com as campanhas de compras Advantage+
+It replaces a portfolio of manual sales campaigns using a combination of targeting, bidding, destination, creative, placement, and budget set-ups within a single campaign to test up to 150 different combinations and optimize for the highest performing ads.
 
-Configuração manual da campanha BAU
+Learn more about the context and benefits of ASC in our [blog](https://developers.facebook.com/blog/post/2024/10/31/advantage-plus-shopping-campaigns-automated-ecommerce-advertising/).
 
-Campanha de compras Advantage+
+## Manual campaign setup compared to Advantage+ shopping campaigns
+| Manual BAU Campaign Setup | Advantage+ Shopping Campaign |
+| --- | --- |
+| Multiple BAU campaigns | BAU portfolio replacement |
+| Manual Targeting with  7 Targeting levers | Automated targeting, automation to increase setup efficiency with 1 country input |
+| Strict budget allocations in multiple campaigns | Budget liquidity within 1 campaign |
+| Test up to 50 creative combinations | Allows both dynamic and static  ads with up to 150 creative combinations |
 
-Várias campanhas BAU
+This document outlines the steps you need to follow to set up your integration for Advantage+ shopping campaigns. You will need to:
 
-Substituição de portfólio BAU
+1. [Define Existing Customers](#step-1)
+2. [Create Campaign](#step-2)
+3. [Verify Campaign Creation](#step-3)
+4. [Create Ad Set](#step-4)
+5. [Provide Creative and Create Ads](#step-5)
+6. [Set Minimum Age Constraint and Geo Exclusion](#step-6) [(See Ad Account Controls reference doc)](reference/ad-account/account_controls.md)
+7. Have a `pixel_id` to set up Advantage+ Shopping Campaigns
 
-  
+**Warning:** Learn more about [Cross-Channel Conversion Optimization for Advantage+ shopping campaigns](advantage-shopping-campaigns/cross-channel-conversion.md).
 
-Direcionamento manual com 7 elementos
+## Step 1: Define your existing customers (optional) {#step-1}
 
-  
+Optionally, Advantage+ shopping campaigns allow you to define your existing customers as a collection of custom audience IDs. Your existing customers are users who are already familiar with your business/product. Once this definition is set up, you can use this to segment your budget for Advantage+ shopping campaigns to limit spend on existing customers via `existing_customer_budget_percentage`. Meta also provides metrics reporting the performance of your campaigns among these different segments. This step is **not required** unless you plan on using `existing_customer_budget_percentage`.
 
-Segmentação automatizada, automação para aumentar a eficiência da configuração com entrada de 1 país
+| Parameter | Description |
+| --- | --- |
+| `existing_customers`  <br><br>Array<string> | Array of custom audience IDs that the ad account has access to. Currently the supported sources for the custom audience are website, app activity, customer list, catalog, and offline activity.<br><br>For information on how to create a custom audience, refer to [this page](reference/custom-audience.md). |
 
-  
-
-Alocações de orçamento rigorosas em várias campanhas
-
-  
-
-Liquidez do orçamento em 1 campanha
-
-  
-
-Teste de até 50 combinações de criativos
-
-  
-
-Uso de anúncios dinâmicos e estáticos com até 150 combinações de criativos
-
-  
-
-Este documento descreve as etapas que você precisa seguir para configurar sua integração de campanhas de compras Advantage+. Você precisará:
-
-1.  [Definir clientes existentes](#step-1)
-2.  [Criar uma campanha](#step-2)
-3.  [Verificar a criação da campanha](#step-3)
-4.  [Criar um conjunto de anúncios](#step-4)
-5.  [Fornecer um criativo e criar anúncios](#step-5)
-6.  [Incluir informações de restrição de idade mínima e exclusão geográfica](#step-6)[(documento de referência sobre controles da conta de anúncios)](https://developers.facebook.com/docs/marketing-api/reference/ad-account/account_controls/)
-7.  Ter um `pixel_id` para configurar campanhas de compras Advantage+
-
-Saiba mais sobre a [otimização para conversão entre canais em campanhas de compras Advantage+](/docs/marketing-api/guides/advantage-shopping-campaigns/cross-channel-conversion).
-
-## Etapa 1: definir clientes existentes (opcional)
-
-As campanhas de compras Advantage+ permitem que você defina seus clientes existentes como uma coleção de identificações de públicos personalizados. Clientes existentes são usuários que já estão familiarizados com seu negócio/produto. Depois que essa definição for configurada, você poderá usá-la para segmentar seu orçamento em campanhas de compras Advantage+ a fim de limitar os gastos com clientes existentes via `existing_customer_budget_percentage`. Também forneceremos métricas que mostram o desempenho das suas campanhas nesses diferentes segmentos. Essa etapa **não é obrigatória**, a menos que você planeje usar `existing_customer_budget_percentage`.
-
-Parâmetro
-
-Descrição
-
-`existing_customers`
-
-Array<string>
-
-Matriz de identificações de públicos personalizados aos quais a conta de anúncios tem acesso. No momento, estas são as fontes compatíveis com público personalizado: site, atividade do app, lista de clientes, catálogo e atividade offline.
-
-  
-
-Para saber como criar um público personalizado, consulte [esta página](/docs/marketing-api/reference/custom-audience).
-
-#### Exemplo
+#### Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'existing_customers=[<CUSTOM_AUDIENCE_ID>, <CUSTOM_AUDIENCE_ID>]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>
 ```
 
-Para saber como rastrear públicos novos e existentes em ferramentas de rastreamento de terceiros, confira os [parâmetros de URL de tipo de público](/docs/marketing-api/guides/advantage-shopping-campaigns/audience-type-url-parameters).
+For more information on tracking new and existing audiences in third-party tracking tools, see [Audience Type URL Parameters](advantage-shopping-campaigns/audience-type-url-parameters.md).
 
-[](#)
+## Step 2: Create Campaign {#step-2}
 
-## Etapa 2: criar uma campanha
+Start by creating your ad [campaign](reference/ad-campaign-group.md). To do this, make a `POST` request to
+`/act_{ad_account_id}/campaigns`.
 
-Para começar, crie sua [campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group/). Para concluir essa etapa, faça uma solicitação `POST` para `/act_{ad_account_id}/campaigns`.
+- Set `campaign_objective` to `OUTCOME_SALES`
+- Set `smart_promotion_type` to `AUTOMATED_SHOPPING_ADS` to indicate that the campaign you're creating is an ASC campaign
 
--   Defina campaign\_objective como `OUTCOME_SALES`.
-    
--   Defina smart\_como `AUTOMATED_SHOPPING_ADS` para indicar que a campanha que você está criando é ASC.
-    
+**Warning:** ASC can be created only with the `OUTCOME_SALES` campaign objective.
 
-ASC só pode ser criada com o objetivo da campanha `OUTCOME_SALES`.
+#### Parameters
 
-#### Parâmetros
+| Parameter | Description |
+| --- | --- |
+| `name`  <br>*string* | **Required**  <br>Name for the Advantage+ shopping campaign |
+| `objective`  <br>*enum* | **Required**  <br>Campaign's objective. Specify `OUTCOME_SALES` for this type of ad |
+| `special_ad_categories`  <br><br>list<Object> | **Required**  <br>Special ad categories associated with the Advantage+ shopping campaign |
+| `adlabels`  <br><br>list<Object> | **Optional**  <br>Ad Labels associated with the Advantage+ shopping campaign |
+| `buying_type`  <br>*string* | **Optional**  <br>Advantage+ shopping campaigns only support the value `AUCTION` |
+| `execution_options`  <br><br>list<enum> | **Optional**  <br>Default value: `set`. Other options are:<br><br>* `validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.<br>* `include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section [recommendations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation) will be included in the response, but only if recommendations for this specification exist.<br><br>If the call passes validation or review, the response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. |
+| `smart_promotion_type`  <br>*enum* | **Required**  <br>To specify this is an Advantage+ shopping campaign, the smart promotion type should be set to `AUTOMATED_SHOPPING_ADS` |
+| `status`  <br>*enum* | **Optional**  <br>Valid options are: `PAUSED` and `ACTIVE`.<br><br>If this status is `PAUSED`, all its active ad sets and ads will be paused and have an effective status `CAMPAIGN_PAUSED` |
 
-  
-
-Parâmetro
-
-Descrição
-
-`name`  
-_string_
-
-**Obrigatório.**  
-Nome da campanha de compras Advantage+.
-
-`objective`  
-_enumeração_
-
-**Obrigatório.**  
-Objetivo da campanha. Especifique `OUTCOME_SALES` para este tipo de anúncio
-
-`special_ad_categories`
-
-lista<Object>
-
-**Obrigatório.**  
-Categorias de anúncio especial associadas à campanha de compras Advantage+.
-
-`adlabels`
-
-lista<Object>
-
-**Opcional.**  
-Rótulos de anúncios associados à campanha de compras Advantage+.
-
-`buying_type`  
-_string_
-
-**Opcional.**  
-As campanhas de compras Advantage+ aceitam apenas o valor `AUCTION`.
-
-`execution_options`
-
-list<enum>
-
-**Opcional.**  
-Valor padrão: `set`. Outras opções são:
-
--   `validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.
-    
--   `include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para [recomendação](/docs/marketing-api/reference/ad-recommendation) será incluída na resposta, mas somente se existirem recomendações para tal especificação.
-    
-
-Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes.
-
-`smart_promotion_type`  
-_enumeração_
-
-**Obrigatório.**  
-Para especificar que esta é uma campanha de compras Advantage+, o tipo de promoção inteligente deve ser definido como `AUTOMATED_SHOPPING_ADS`.
-
-`status`  
-_enumeração_
-
-**Opcional.**  
-Opções válidas: `PAUSED` e `ACTIVE`.
-
-  
-
-Se o status for `PAUSED`, todos os respectivos conjuntos de anúncios e anúncios ativos serão pausados e terão status efetivo de `CAMPAIGN_PAUSED`.
-
-### Exemplo de criação de campanha
+### Campaign create example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping Campaign' \
+  -F 'objective=OUTCOME_SALES' \
+  -F 'status=ACTIVE' \
+  -F 'special_ad_categories=[]' \
+  -F 'smart_promotion_type=AUTOMATED_SHOPPING_ADS' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Resposta
+#### Response
 
 ```
 {
@@ -194,90 +106,47 @@ v24.0
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar uma campanha fazendo uma solicitação `POST` para `/{campaign_id}`.
+You can update a Campaign by making a `POST` request to `/{campaign_id}`.  
 
-#### Parâmetros
+#### Parameters
 
-  
+| Parameter | Description |
+| --- | --- |
+| `name`  <br>*string* | Name for the Advantage+ shopping campaign |
+| `special_ad_categories`  <br><br>list<Object> | Special ad categories associated with the Advantage+ shopping campaign |
+| `adlabels`  <br><br>list<Object> | Ad Labels associated with the Advantage+ shopping campaign |
+| `execution_options`  <br><br>list<enum> | Default value: `set`. Other options are:<br><br>* `validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.<br>* `include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section [recommendations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation) will be included in the response, but only if recommendations for this specification exist.<br><br>If the call passes validation or review, the response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. |
+| `topline_id`  <br>*numeric string or integer* | Topline ID |
+| `status`  <br>*enum* | You can use the following status for an update API call:<br><br>* `ACTIVE`<br>* `PAUSED`<br>* `DELETED`<br>* `ARCHIVED`<br><br>If an ad campaign is set to `PAUSED`, its active child objects will be paused and have an effective status `CAMPAIGN_PAUSED`. |
 
-Parâmetro
-
-Descrição
-
-`name`  
-_string_
-
-Nome da campanha de compras Advantage+.
-
-`special_ad_categories`
-
-lista<Object>
-
-Categorias de anúncio especial associadas à campanha de compras Advantage+.
-
-`adlabels`
-
-lista<Object>
-
-Rótulos de anúncios associados à campanha de compras Advantage+.
-
-`execution_options`
-
-list<enum>
-
-Valor padrão: `set`. Outras opções são:
-
--   `validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.
-    
--   `include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para [recomendação](/docs/marketing-api/reference/ad-recommendation) será incluída na resposta, mas somente se existirem recomendações para tal especificação.
-    
-
-Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes.
-
-`topline_id`  
-_string numérica ou número inteiro_
-
-Identificação da linha do pedido.
-
-`status`  
-_enumeração_
-
-Você pode usar estes status em uma chamada de API de atualização:
-
--   `ACTIVE`
-    
--   `PAUSED`
-    
--   `DELETED`
-    
--   `ARCHIVED`
-    
-
-Se uma campanha de anúncios for definida como `PAUSED`, os respectivos objetos derivados que estiverem ativos serão pausados e terão um status efetivo de `CAMPAIGN_PAUSED`.
-
-### Exemplo de atualização de campanha
+### Campaign update example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping Update Sample Campaign' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID>
 ```
 
-[](#)
+## Step 3: Verify campaign creation {#step-3}
 
-## Etapa 3: verificar a criação da campanha
+To verify that you have successfully created an Advantage+ shopping campaign, you can make a `GET` request to `/<AD_CAMPAIGN_ID>` with the field `smart_promotion_type`.
 
-Para verificar se você criou a campanha de compras Advantage+ com sucesso, faça uma solicitação `GET` para `/<AD_CAMPAIGN_ID>` com o campo `smart_promotion_type`.
+A valid Advantage+ shopping campaign will return the field value `AUTOMATED_SHOPPING_ADS`.
 
-Uma campanha de compras Advantage+ válida retornará o valor do campo `AUTOMATED_SHOPPING_ADS`.
-
-#### Exemplo
+#### Example
 
 ```
-v24.0
+curl -X GET -G \
+  -d 'fields=smart_promotion_type' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>
 ```
 
-#### Resposta
+#### Response
 
 ```
 {
@@ -286,249 +155,69 @@ v24.0
 }
 ```
 
-[](#)
-
-## Etapa 4: criar um conjunto de anúncios
-
-Depois da criação da campanha, você pode criar um [conjunto de anúncios](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/) ASC. Faça uma solicitação `POST` para `/act_{ad_account_id}/adsets.`.
-
-Somente **um** conjunto de anúncios pode ser associado a cada campanha ASC.
-
-Nos conjuntos de anúncios com direcionamento para Taiwan, os campos `regional_regulated_categories` e`regional_regulation_identities` precisam ser definidos para identificar o nome no indivíduo ou da organização que está pagando ou se beneficiando pelos anúncios. Consulte [Ad Set](/docs/marketing-api/reference/ad-campaign/#fields) para saber mais.
-
-Veja as etapas para uma criação leve de conjunto de anúncios:
-
--   Defina o objetivo de desempenho para maximizar o número de conversões (optimization\_goal=OFFSITE\_CONVERSIONS).
-    
--   Use lances automáticos (bid\_strategy=LOWEST\_COST\_WITHOUT\_CAP).
-    
--   Direcione por código de país ISO usando o campo geo\_locations.
-    
--   Escolha um `daily_budget` ou `lifetime_budget.`. Ao especificar um `lifetime_budget`, você também deve definir o `end_time`.
-    
--   Defina o local da conversão como o site em promoted\_object especificando o `pixel_id` do site e incluindo `custom_event_type=PURCHASE`.
-    
--   Defina `billing_event=IMPRESSIONS.`. Esse é o único evento de cobrança compatível com ASC.
-    
-
-#### Parâmetros
-
-  
-
-Parâmetro
-
-Descrição
-
-`campaign_id`  
-_string numérica ou número inteiro_
-
-**Obrigatório.**  
-Uma campanha de compras Advantage+ válida à qual você quer adicionar o conjunto de anúncios.
-
-`name`  
-_string_
-
-**Obrigatório.**  
-Nome da campanha de compras Advantage+.
-
-`promoted_object`  
-_Objeto_
-
-**Obrigatório.**  
-O objeto que o conjunto promove em todos os anúncios. Para campanhas de compras Advantage+, forneça o seguinte:
-
--   `pixel_id`
-    
--   `custom_event_type`: o conjunto de anúncios de compras Advantage+ é compatível com estes eventos: `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `DONATE`, `START_TRIAL`, `SUBSCRIBE`, `SEARCH`, `DONATE` (local de conversão somente no site), `OTHER` (local de conversão somente no site para eventos personalizados) e [conversões personalizadas](https://developers.facebook.com/docs/marketing-api/reference/custom-conversion/).
-    
-
-**Restrições**
-
--   `optimization_goal=VALUE` é compatível somente com `PURCHASE` como evento de conversão.
-    
--   Todos os eventos de conversão são compatíveis com `optimization_goal=OFFSITE_CONVERSIONS`.
-    
--   Os locais da conversão site e loja são compatíveis somente com `PURCHASE` como evento de conversão. Se um anunciante selecionar qualquer outra coisa, a campanha será convertida para o local da conversão no site.
-    
-
-Existem dois tipos de configurações de conversão entre canais em `promoted_object`. A conversão entre canais é opcional. Para o local de conversão somente no site, especifique o `pixel_id` do site e inclua `custom_event_type=PURCHASE`.
-
-1.  **Site e app:** use essa opção se puder rastrear os mesmos eventos da web e do app, como com um SDK do Facebook ou Pixel da Meta ativo. Você precisará especificar as informações do app em `promoted_object` usando `omnichannel_object`.
-    
-2.  **Site e loja:** use essa opção se a sua empresa tiver uma loja no site. Essa opção é para empresas com um app e uma loja qualificada. Especifique as informações da loja definindo `destination_type=SHOP_AUTOMATIC` e usando `omnichannel_object` em `promoted_object` para especificar `commerce_merchant_settings_id`.
-    
-
-Saiba mais sobre a [otimização para conversão entre canais em campanhas de compras Advantage+](https://developers.facebook.com/docs/marketing-api/guides/advantage-shopping-campaigns/cross-channel-conversion) e veja exemplos de configuração.
-
-`targeting`  
-_Objeto de direcionamento_
-
-**Obrigatório.**  
-Estrutura de direcionamento de um conjunto de anúncios de compras Advantage+. Só é possível especificar `geo_locations`.
-
-`geo_locations`  
-_matriz_
-
-**Obrigatório.**  
-Usado para limitar o público do conjunto de anúncios.
-
--   `countries`: direcionamento por país. Exige uma matriz de [códigos no formato ISO 3166 de 2 dígitos](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.iso.org%2Fobp%2Fui%2F%3Ffbclid%3DIwAR1YmS49RmpBU82fxGYkzApeLmwUU3Df9w8EQuYnobkee-a4IT4YnkHSZmw%23home&h=AT20tKTsxucjAdF2b1GfVPezJqcE6hcBP94PjyS1BldF354qFtDXDBfOPyRCLlGJfvp-yQDc32XAIkufsZEG04ltHPrBufn2diOXATQXs4yhLhHBcOXFm_SN2mAA8zCtv2468YzjhXVEAQKBwO8rO4ukmHzNisVKFmqrKhOSTV0).  
-    **Exemplo:**
-    ```
-    {
-      "geo_locations": {
-        "countries": [“US”]
-      },
-    }
-    ```
-    
--   `regions`: estado, província ou região. Consulte [Pesquisa de direcionamento: Regiões](/docs/reference/ads-api/get-autocomplete-data/#regions) para conferir os valores disponíveis. **Limite:** 200.  
-    **Exemplo:**
-    ```
-    {
-      "geo_locations": {
-        "regions": [{"key":"3847"}]
-      },
-    }
-    ```
-    
-
-`daily_budget`  
-_int64_
-
-**Opcional.**  
-Orçamento diário definido na moeda da sua conta, permitido apenas para conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) maior que 24 horas.
-
-  
-
-`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
-
-`lifetime_budget`  
-_int64_
-
-**Opcional.**  
-Orçamento total, definido na moeda da sua conta. Se for especificado, será preciso definir também um `end_time`.
-
-  
-
-`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
-
-`end_time`  
-_datetime_
-
-**Obrigatório quando `lifetime_budget` é especificado.**  
-Ao criar um conjunto de anúncios com um `daily_budget`, especifique `end_time=0` para definir o conjunto como "em andamento", sem data de término. Registro de data e hora UNIX (UTC).
-
-  
-
-Exemplo: `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`.
-
-`optimization_goal`  
-_enumeração_
-
-**Opcional.**  
-Selecione `OFFSITE_CONVERSIONS` a fim de direcionar a veiculação para indivíduos com mais probabilidade de executar uma ação específica no seu site.
-
-Selecione `VALUE` como objetivo de otimização se você deseja direcionar a veiculação para indivíduos que tenham mais probabilidade de fazer compras de alto valor. No Gerenciador de Anúncios, exibimos a opção de valor mais alto como sua estratégia de lance.
-
-O objetivo de otimização `VALUE` só está disponível para local da conversão no site e exige que `promoted_object` tenha um `pixel_id` do seu site especificado e `custom_event_type=PURCHASE`.
-
-`bid_strategy`  
-_enumeração_
-
-**Opcional**
-
--   `LOWEST_COST_WITHOUT_CAP`: o Facebook dá um lance automático em seu nome e obtém os resultados de menor custo para você. É possível aumentar automaticamente seu lance efetivo conforme necessário para obter os resultados desejados com base na `optimization_goal`. Essa é a `bid_strategy` padrão quando a optimization\_goal é definida como `OFFSITE_CONVERSION` ou `VALUE`.
-    
--   `LOWEST_COST_WITH_MIN_ROAS`: especifique a opção de lance para otimização de valor. Você precisa especificar um `roas_average_floor`, que representa o retorno mínimo desejado sobre o investimento em publicidade. Permite que os anunciantes mantenham o retorno sobre o investimento em publicidade em um valor médio durante a campanha. Você precisa especificar um `roas_average_floor`, que representa o retorno mínimo desejado sobre o investimento em publicidade, no objeto `bid_constraints`. Esta estratégia está disponível para o local da conversão somente no site. É compatível com VALUE como `optimization_goal`. Saiba mais sobre os [lances de retorno mínimo sobre o investimento em anúncios](/docs/marketing-api/bidding/overview/bid-strategy#min-roas-bidding).
-    
--   `COST_CAP`: obtenha o melhor resultado possível enquanto nos esforçamos para manter o custo por ação definido por você. Você deve fornecer um número de limite no campo `bid_amount`. Permite que os anunciantes aumentem as conversões enquanto mantêm os custos em torno do CPA médio desejado. Você deve fornecer um limite no campo `bid_amount` para usar essa estratégia. Ela está disponível para locais da conversão no site e no site e app, além de ser compatível com `OFFSITE_CONVERSIONS` como `optimization_goal`.
-    
-
-A adesão ao limite máximo de custo não é garantida. Saiba mais sobre o [limite de custo](/docs/marketing-api/bidding/overview/bid-strategy#cap).
-
-`bid_amount`
-
-**Obrigatório se a bid\_strategy for definida como `COST_CAP`.**
-
-`bid_constraints`  
-_objeto JSON_
-
-**Opcional**
-
--   `optimization_goal` precisar ser `VALUE`.
-    
--   `bid_strategy` precisa ser `LOWEST_COST_WITH_MIN_ROAS`.
-    
--   Os lances de retorno mínimo sobre o investimento em publicidade (ROAS) usam `bid_constraints` para transmitir o "ROAS mínimo", mas não é possível usar essa opção com `bid_constraints`. Em vez disso, use `roas_average_floor`. Saiba mais sobre os [lances de retorno mínimo sobre o investimento em anúncios](/docs/marketing-api/bidding/overview/bid-strategy#min-roas-bidding).
-    
--   O intervalo válido de `roas_average_floor` é `[100, 10000000]`, incluso. Isso significa que o intervalo válido de "ROAS mínimo" é `[0.01, 1000.0]` ou `[1%, 100000.0%]`, incluso.
-    
-
-`billing_event`  
-_enumeração_
-
-**Obrigatório.**  
-Um evento de cobrança do conjunto de anúncios. Somente `IMPRESSIONS` é compatível com campanhas de compras Advantage+.
-
-`existing_customer_budget_percentage`  
-_número_
-
-**Opcional.**  
-Especifica a porcentagem máxima do orçamento que pode ser gasta com clientes existentes associados à conta de anúncios. Valores baixos podem levar a custos por conversão mais elevados. Valores válidos: entre "0" e "100".
-
-`adlabels`
-
-lista<Object>
-
-**Opcional**
-
-Especifica uma lista de rótulos que serão associados ao objeto.
-
-`start_time`  
-_datetime_
-
-**Opcional.**  
-A hora de início do conjunto. Registro de data e hora UNIX (UTC).
-
-  
-
-Exemplo: `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`.
-
-`time_start`  
-_datetime_
-
-**Opcional**
-
-Hora de início
-
-`time_stop`  
-_datetime_
-
-**Opcional**
-
-Hora de encerramento.
-
-`attribution_spec`
-
-list<JSON Object>
-
-**Opcional.**  
-Especificação da atribuição de conversão usada ao atribuir conversões para otimização.
-
-### Exemplo de criação do conjunto de anúncios
+## Step 4: Create Ad Set {#step-4}
+
+Once you have completed the campaign creation, you can create an ASC [ad set](reference/ad-campaign.md). Make a `POST` request to `/act_{ad_account_id}/adsets.`
+
+Only **one** Ad Set can be associated with each ASC campaign.
+
+**Warning:** For ad sets targeting Taiwan, the `regional_regulated_categories` and `regional_regulation_identities` fields must be set to identify the name of the individual or organization paying for and/or benefitting from the ad. Please see the [Ad Set documentation](reference/ad-campaign.md#fields) for more details.
+
+For a lightweight Ad Set creation:
+
+- Set performance goal to maximize the number of conversions (`optimization_goal=OFFSITE_CONVERSIONS`)
+- Use auto-bidding (`bid_strategy=LOWEST_COST_WITHOUT_CAP`)
+- Target by ISO country code using `geo_locations` field
+- Choose either a `daily_budget` or a `lifetime_budget.` If you choose to specify a `lifetime_budget`, you must also set the `end_time`
+- Set the conversion location to website under the `promoted_object` by specifying the `pixel_id` for your website and setting `custom_event_type=PURCHASE`
+- Set `billing_event=IMPRESSIONS.` This is the only supported billing event for ASC.
+
+#### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| `campaign_id`  <br>*numeric string or integer* | **Required**  <br>A valid Advantage+ shopping campaign you wish to add this ad set to. |
+| `name`  <br>*string* | **Required**  <br>Name for the Advantage+ shopping campaign |
+| `promoted_object`  <br>*Object* | **Required**  <br>The object this ad set is promoting across all its ads. For Advantage+ shopping campaigns, provide:<br><br>* `pixel_id`<br>* `custom_event_type`: Advantage+ shopping ad set supports the following events: `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `DONATE`, `START_TRIAL`, `SUBSCRIBE`, `SEARCH`, `DONATE` (Website-only conversion location), `OTHER` (Website-only conversion location for custom events), and [custom conversions](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/custom-conversion).  <br><br>**Restrictions**<br><br>- `optimization_goal=VALUE` only supports `PURCHASE` as the conversion event<br>- All conversion events are supported for `optimization_goal=OFFSITE_CONVERSIONS`<br>- Website and Shop conversion location only supports `PURCHASE` as a conversion event. If an advertiser selects anything else, the campaign will convert to the Website conversion location<br><br>There are 2 types of cross-channel conversion configurations in `promoted_object`. Cross-channel conversion is optional. For a Website-only conversion location, specify the `pixel_id` for your website and set `custom_event_type=PURCHASE`.<br><br>1. **Website and App:** Use this if you can track the same web and app events, such as with an active Meta Pixel or Facebook SDK. You will need to specify the app information under `promoted_object` using `omnichannel_object`.<br><br>2. **Website and Shop:**<br>Use this if your business has an onsite Shop. This is for businesses with both an app and an eligible Shop. Specify Shop information by setting `destination_type=SHOP_AUTOMATIC` and using `omnichannel_object` under `promoted_object` to specify `commerce_merchant_settings_id`.<br><br>Learn more about and view configuration examples for [cross-channel conversion optimization for Advantage+ shopping campaigns](advantage-shopping-campaigns/cross-channel-conversion.md). |
+| `targeting`  <br>*Targeting object* | **Required**  <br>An Advantage+ shopping ad set's targeting structure. Only `geo_locations` are allowed to be specified. |
+| `geo_locations`  <br>*array* | **Required**  <br>Used to limit the audience of the ad set by<br><br>• `countries` — Country targeting. Requires an array of [2-digit ISO 3166 format codes](https://www.iso.org/obp/ui/?fbclid=IwAR1YmS49RmpBU82fxGYkzApeLmwUU3Df9w8EQuYnobkee-a4IT4YnkHSZmw#home).  <br><br>**Example:**<br>`{ "geo_locations": { "countries": ["US"] }, }`<br><br>• `regions` — State, province, or region. See [Targeting Search, Regions](audiences/reference/targeting-search.md#regions) for available values. **Limit:** 200.  <br><br>**Example:**<br>`{ "geo_locations": { "regions": [{"key":"3847"}] }, }`<br><br> |
+| `daily_budget`  <br>*int64* | **Optional**  <br>The daily budget defined in your account currency, allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.<br><br>Either `daily_budget` or `lifetime_budget` must be greater than 0. |
+| `lifetime_budget`  <br>*int64* | **Optional**  <br>Lifetime budget, defined in your account currency. If specified, you must also specify an `end_time`.<br><br>Either `daily_budget` or `lifetime_budget` must be greater than 0. |
+| `end_time`  <br>*datetime* | **Required when `lifetime_budget` is specified.**  <br>When creating an ad set with a `daily_budget`, specify `end_time=0` to set the ad set as ongoing with no end date. UTC UNIX timestamp<br><br>Example: `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. |
+| `optimization_goal`  <br>*enum* | **Optional**  <br>Select `OFFSITE_CONVERSIONS` to target delivery to individuals more likely to take a specific action on your website.<br><br>Select `VALUE` as the optimization goal if you want to target delivery to individuals who are more likely to make high-value purchases. In Ads Manager, we display Highest Value as your bid strategy.<br><br>`VALUE` optimization goal is only available for Website conversion location and requires `promoted_object` to have a specified `pixel_id` for your website and the `custom_event_type=PURCHASE`. |
+| `bid_strategy`  <br>*enum* | **Optional**  <br><br>* `LOWEST_COST_WITHOUT_CAP`: Facebook automatically bids on your behalf and gets you the lowest cost results. Automatically increase your effective bid as needed to get the results you want based on your given `optimization_goal`. This is the default `bid_strategy` when `optimization_goal` is `OFFSITE_CONVERSION` or `VALUE`.<br>* `LOWEST_COST_WITH_MIN_ROAS`: Specific bidding option for value optimization. You must specify a `roas_average_floor`, which is the minimum return wanted from ads spend. Allows advertisers to keep return on ad spend around an average amount over the course of their campaign. You must specify `roas_average_floor`, which is the minimum return wanted from ads spend, within the `bid_constraints` object. This strategy is available for Website-only conversion location. It is compatible with VALUE as the `optimization_goal`. See [Minimum Return on Advertiser Spend Bidding](bidding/overview/bid-strategy.md#min-roas-bidding).<br>* `COST_CAP`: Get the most results possible while we strive to meet the cost per action you set. You must provide a cap number in the `bid_amount` field. Allows advertisers to scale conversions while keeping costs around their desired average CPA. You must provide a cap number in `bid_amount` to use this strategy. It is available for Website and Website and  App conversion locations, and is compatible with `OFFSITE_CONVERSIONS` as the `optimization_goal`.<br><br>**Warning:** Adherence to cost cap limits is not guaranteed. See [Cost Cap](bidding/overview/bid-strategy.md#cap). |
+| `bid_amount` | **Required if bid_strategy is `COST_CAP`.** |
+| `bid_constraints`  <br>*JSON object* | **Optional**  <br><br>* `optimization_goal` must be `VALUE`.<br>* `bid_strategy` must be `LOWEST_COST_WITH_MIN_ROAS`.<br>* Min ROAS bidding uses `bid_constraints` to pass the "ROAS floor", but you cannot use with `bid_constraints`, use `roas_average_floor` instead.  See [Minimum Return on Advertiser Spend Bidding](bidding/overview/bid-strategy.md#min-roas-bidding).<br>* The valid range of `roas_average_floor` is `[100, 10000000]`, inclusive. This means that the valid range of "minimum ROAS" is `[0.01, 1000.0]` or `[1%, 100000.0%]`, inclusive. |
+| `billing_event`  <br>*enum* | **Required**  <br>A billing event for the ad set. Only `IMPRESSIONS` is supported for Advantage+ shopping campaigns. |
+| `existing_customer_budget_percentage`  <br>*number* | **Optional**  <br>Specifies the maximum percentage of the budget that can be spent on the existing customers associated with this ad account. Lower values may lead to higher costs per conversion. Valid values are between 0-100. |
+| `adlabels`  <br><br>list<Object> | **Optional**<br><br>Specifies a list of labels to be associated with this object. |
+| `start_time`  <br>*datetime* | **Optional.**  <br>The start time of the set. UTC UNIX timestamp<br><br>Example: `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. |
+| `time_start`  <br>*datetime* | **Optional**<br><br>Time start |
+| `time_stop`  <br>*datetime* | **Optional**<br><br>Time stop |
+| `attribution_spec`  <br><br>list<JSON Object> | **Optional**  <br>Conversion attribution spec used for attributing conversions for optimization. |
+
+### Ad Set Create Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping Sample Ad Set' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'promoted_object={ "pixel_id": "<PIXEL_ID>", "CUSTOM_EVENT_TYPE": "PURCHASE" }' \
+  -F 'daily_budget=<NUM>' \
+  -F 'existing_customer_budget_percentage=<NUM>' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'targeting={"geo_locations": {"countries": ["US"]}}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-**Exemplo de resposta**
+**Example Response**
 
 ```
 "id": "<adset_id>"
 ```
 
-#### Exemplo de criação de conjunto de anúncios com `bid_strategy=COST_CAP`:
+#### Ad Set Create Example where `bid_strategy=COST_CAP`:
 
 ```
 curl \
@@ -545,10 +234,10 @@ curl \
 https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-#### Exemplo de criação de conjunto de anúncios com `bid_strategy=LOWEST_COST_WITH_MIN_ROAS`:
+#### Ad Set Create Example where `bid_strategy=LOWEST_COST_WITH_MIN_ROAS`:
 
 ```
-curl \
+  curl \
   -F 'name=My Ad Set' \
   -F 'optimization_goal=OFFSITE_CONVERSIONS \
   -F 'billing_event=IMPRESSIONS'
@@ -562,267 +251,80 @@ curl \
 https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Atualização
+### Updating
 
-Para atualizar um [conjunto de anúncios](/docs/marketing-api/reference/ad-campaign/), faça uma solicitação `POST` para `/{ad_set_id}`.
+You can update an [Ad Set](reference/ad-campaign.md) by making a `POST` request to `/{ad_set_id}`.  
 
-#### Parâmetros
+#### Parameters
 
-  
+| Parameter | Description |
+| --- | --- |
+| `adlabels`  <br><br>list<Object> | Specifies a list of labels to be associated with this object. This field is optional. |
+| `daily_budget`  <br>*int64* | The daily budget defined in your account currency, allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.<br><br>Either `daily_budget` or `lifetime_budget` must be greater than 0. |
+| `existing_customer_budget_percentage`  <br>*number* | Specifies the maximum percentage of the budget that can be spent on the existing customers associated with this ad account. Lower values may lead to higher costs per conversion. Valid values are between 0-100. |
+| `end_time`  <br>*datetime* | End time, required when `lifetime_budget` is specified.<br><br>Example: `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`<br><br>When creating an ad set with a daily budget, specify `end_time=0` to set the ad set as ongoing with no end date.<br><br>UTC UNIX timestamp. |
+| `execution_options`  <br><br>list<enum> | Default value: `set`. Other options are:<br><br>* `validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.<br>* `include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section [recommendations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation) will be included in the response, but only if recommendations for this specification exist.<br><br>If the call passes validation or review, the response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. |
+| `start_time`  <br>*datetime* | The start time of the set. Must be provided in UTC UNIX timestamp.<br><br>Example: `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. |
+| `status`  <br>*enum* | Available options for updates:<br><br>* `ACTIVE`<br>* `PAUSED`<br>* `DELETED`<br>* `ARCHIVED`<br><br>If it is set to `PAUSED`, all its active ads will be paused and have an effective status `ADSET_PAUSED`. |
+| `lifetime_budget`  <br>*int64* | Lifetime budget, defined in your account currency. If specified, you must also specify an `end_time`.<br><br>Either `daily_budget` or `lifetime_budget` must be greater than 0. |
+| `time_start`  <br>*datetime* | Time start |
+| `time_stop`  <br>*datetime* | Time stop |
+| `targeting`  <br>*Targeting object* | Targeting structure for your ad set. Valid values for targeting are `geo_locations`. |
+| `geo_locations`  <br>*array* | **Required**  <br>Used to limit the audience of the ad set by<br><br>• `countries` — Country targeting. Requires an array of [2-digit ISO 3166 format codes](https://www.iso.org/obp/ui/?fbclid=IwAR1YmS49RmpBU82fxGYkzApeLmwUU3Df9w8EQuYnobkee-a4IT4YnkHSZmw#home).  <br><br>**Example:**<br>`{ "geo_locations": { "countries": ["US"] }, }`<br><br>• `regions` — State, province, or region. See [Targeting Search, Regions](audiences/reference/targeting-search.md#regions) for available values. **Limit:** 200.  <br><br>**Example:**<br>`{ "geo_locations": { "regions": [{"key":"3847"}] }, }`<br><br> |
+| `attribution_spec`  <br><br>list<JSON Object> | **Optional**  <br>Conversion attribution spec used for attributing conversions for optimization. |
 
-Parâmetro
-
-Descrição
-
-`adlabels`
-
-lista<Object>
-
-Especifica uma lista de rótulos que serão associados ao objeto. Este campo é opcional.
-
-`daily_budget`  
-_int64_
-
-Orçamento diário definido na moeda da sua conta, permitido apenas para conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) maior que 24 horas.
-
-  
-
-`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
-
-`existing_customer_budget_percentage`  
-_número_
-
-Especifica a porcentagem máxima do orçamento que pode ser gasta com clientes existentes associados à conta de anúncios. Valores baixos podem levar a custos por conversão mais elevados. Valores válidos: entre "0" e "100".
-
-`end_time`  
-_datetime_
-
-Hora de término, obrigatória quando `lifetime_budget` for especificado.
-
-  
-
-Exemplo: `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`.
-
-  
-
-Ao criar um conjunto de anúncios com um orçamento diário, especifique `end_time=0` para definir o conjunto como "em andamento", sem data de término.
-
-  
-
-Registro de data e hora UNIX (UTC).
-
-`execution_options`
-
-list<enum>
-
-Valor padrão: `set`. Outras opções são:
-
--   `validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.
-    
--   `include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para [recomendação](/docs/marketing-api/reference/ad-recommendation) será incluída na resposta, mas somente se existirem recomendações para tal especificação.
-    
-
-Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes.
-
-`start_time`  
-_datetime_
-
-A hora de início do conjunto. Precisa ser fornecida como um registro de data e hora UNIX (UTC).
-
-  
-
-Exemplo: `2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`.
-
-`status`  
-_enumeração_
-
-Opções disponíveis para atualização:
-
--   `ACTIVE`
-    
--   `PAUSED`
-    
--   `DELETED`
-    
--   `ARCHIVED`
-    
-
-Se for definido como `PAUSED`, todos os respectivos anúncios ativos serão pausados e terão um status efetivo de `ADSET_PAUSED`.
-
-`lifetime_budget`  
-_int64_
-
-Orçamento total, definido na moeda da sua conta. Se for especificado, será preciso definir também um `end_time`.
-
-  
-
-`daily_budget` ou `lifetime_budget` precisa ser maior que "0".
-
-`time_start`  
-_datetime_
-
-Hora de início
-
-`time_stop`  
-_datetime_
-
-Hora de encerramento.
-
-`targeting`  
-_Objeto de direcionamento_
-
-Estrutura de direcionamento do conjunto de anúncios. Valores válidos: `geo_locations`.
-
-`geo_locations`  
-_matriz_
-
-**Obrigatório.**  
-Usado para limitar o público do conjunto de anúncios.
-
--   `countries`: direcionamento por país. Exige uma matriz de [códigos no formato ISO 3166 de 2 dígitos](https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.iso.org%2Fobp%2Fui%2F%3Ffbclid%3DIwAR1YmS49RmpBU82fxGYkzApeLmwUU3Df9w8EQuYnobkee-a4IT4YnkHSZmw%23home&h=AT3GhRu3t9NLMDbCRRGzLAFVAI0PgWJMbZnw43Y80kDwJ-UnnAxZL5wbkHnp3P3LprLyfJ2o_n9Izm5OKO-pCnRrnkXE-2D5Ghsit-MioeubO6-QpVrkg6RsTRCD879_yB2kyaDk9SSDtgGgFhCd17SXFxm_BNuv95QAQwZZcwA).  
-    **Exemplo:**
-    ```
-    {
-      "geo_locations": {
-        "countries": [“US”]
-      },
-    }
-    ```
-    
--   `regions`: estado, província ou região. Consulte [Pesquisa de direcionamento: Regiões](/docs/reference/ads-api/get-autocomplete-data/#regions) para conferir os valores disponíveis. **Limite:** 200.  
-    **Exemplo:**
-    ```
-    {
-      "geo_locations": {
-        "regions": [{"key":"3847"}]
-      },
-    }
-    ```
-    
-
-`attribution_spec`
-
-list<JSON Object>
-
-**Opcional.**  
-Especificação da atribuição de conversão usada ao atribuir conversões para otimização.
-
-### Exemplo de atualização do conjunto de anúncios
+### Ad Set Update Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping Sample Updated Ad Set' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_SET_ID>
 ```
 
-[](#)
+## Step 5: Provide Creative and Create Ads {#step-5}
 
-## Etapa 5: fornecer um criativo e criar anúncios
+Once you have an ad set, you can create your ad by posting to the `/act_{ad_account_id}/ads` endpoint.  Creating Ads in Advantage+ Shopping Campaigns follows the same process as in manual sales campaigns. Please refer to the links below to create Ads under Advantage+ Shopping Campaigns:
 
-Quando o conjunto de anúncios estiver pronto, crie seu anúncio publicando no ponto de extremidade `/act_{ad_account_id}/ads`. A criação de anúncios em campanhas de compras Advantage+ segue o mesmo processo de campanhas de vendas manuais. Consulte os links abaixo para criar anúncios em campanhas de compras Advantage+:
+- [Manual Ads (non-Catalog Ads)](reference/adgroup.md)
+- [Advantage+ Catalog Ads (formerly known as Dynamic Ads)](advantage-catalog-ads.md)
+- [Shops Ads](shops-ads.md)
+- [Localized Catalogs (or Advantage+ Catalog Ads for Multiple Languages or Countries)](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/localized-catalog)
 
--   [Manual Ads (non-Catalog Ads)](https://developers.facebook.com/docs/marketing-api/reference/adgroup)
-    
--   [Anúncios de Catálogo Advantage+](https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/) (anteriormente "anúncios dinâmicos")
-    
--   [Anúncios de Lojas](https://developers.facebook.com/docs/marketing-api/shops-ads/)
-    
--   [Catálogos localizados](https://developers.facebook.com/docs/marketing-api/catalog/guides/localized-catalog/) (ou anúncios de catálogo Advantage+ para vários idiomas ou países)
-    
+#### Parameters
 
-#### Parâmetros
-
-  
-
-Parâmetro
-
-Descrição
-
-`name`  
-_string_
-
-**Obrigatório.**  
-Nome do anúncio.
-
-`adset_id`  
-_int64_
-
-**Obrigatório.**  
-Identificação do conjunto de anúncios, necessária na criação.
-
-`creative`  
-_AdCreative_
-
-**Obrigatório.**  
-Especificação ou identificação do criativo que será usado pelo anúncio. Campos válidos:
-
--   `object_story_spec`
-    
--   `product_set_id`
-    
--   `use_page_actor_override`
-    
--   `creative_id`
-    
-
-Leia mais sobre criativos [aqui](/docs/marketing-api/reference/ad-creative).
-
-  
-
-Forneça o criativo neste formato: `{"creative_id": <CREATIVE_ID>}`.
-
-  
-
-Ou informe uma especificação de criativo:
-
-```
+| Parameter | Description |
+| --- | --- |
+| `name`  <br>*string* | **Required**  <br>Name of the ad |
+| `adset_id`  <br>*int64* | **Required**  <br>The ID of the ad set, required on creation. |
+| `creative`  <br>*AdCreative* | **Required**  <br>The creative spec or the ID of the ad creative to be used by this ad. Valid fields are:<br><br>* `object_story_spec`<br>* `product_set_id`<br>* `use_page_actor_override`<br>* `creative_id`<br><br>You can read more about creatives [here](reference/ad-creative.md)<br><br>Provide the creative in the following format:<br>`{"creative_id": <CREATIVE_ID>}`<br><br>Or provide a creative spec:<br><br>```
 {
         "creative": {
-          "name": <NAME>, 
+          "name": <NAME>,
           "object_story_spec": <SPEC>,
           "product_set_id": <PRODUCT_SET_ID>
         }
 }
-```
+``` |
+| `status`  <br>*enum* | **Optional**  <br>Only `ACTIVE` and `PAUSED` are valid during creation. During testing, it is recommended to set ads to a `PAUSED` status so as to not incur accidental spend. |
+| `adlabels`  <br><br>list<Object> | **Optional**  <br>Ad Labels associated with this ad |
+| `execution_options`  <br><br>list<enum> | **Optional**  <br>Default value: `set`.<br><br>* `validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.<br>* `synchronous_ad_review`: this option should not be used by itself. It should always be specified with `validate_only`. When these options are specified, the API call will perform Ads Integrity validations, which include message language checking, image 20% text rule, and so on, as well as the validation logics.<br>* `include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section recommendations will be included in the response, but only if recommendations for this specification exist.<br><br>If the call passes validation or review, the response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. |
 
-`status`  
-_enumeração_
-
-**Opcional.**  
-Apenas os status `ACTIVE` e `PAUSED` são válidos durante a criação. Durante os testes, é recomendável definir um status `PAUSED` para os anúncios a fim de evitar gastos acidentais.
-
-`adlabels`
-
-lista<Object>
-
-**Opcional.**  
-Rótulos de anúncios associados ao anúncio.
-
-`execution_options`
-
-list<enum>
-
-**Opcional.**  
-Valor padrão: `set`.
-
--   `validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.
-    
--   `synchronous_ad_review`: esta opção não deve ser usada sozinha. Deve ser sempre especificada com `validate_only`. Quando essas opções forem especificadas, a chamada de API realizará validações de integridade de anúncios, que incluem verificação do idioma da mensagem, regra de texto de 20% de imagem e assim por diante, bem como as lógicas de validação.
-    
--   `include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para recomendação será incluída na resposta, mas somente se existirem recomendações para tal especificação.
-    
-
-Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes.
-
-### Exemplo de criação de anúncio
+### Ad Create Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping campaign Sample Ad' \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={"name": <NAME>, "object_story_spec": <SPEC>}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-### Programação de anúncios individuais
+### Individual Ad Scheduling
+Individual Ad Scheduling allows advertisers to have more granular control to run their Ads during a specific time period by scheduling the start and end time. This feature is available for all campaign types.
 
-Com a programação de anúncios individuais, os anunciantes têm controle mais detalhado para veicular anúncios durante períodos específicos ao agendar os horários de início e fim. Esse recurso está disponível para todos os tipos de campanha.
-
-#### Exemplo
+#### Example
 
 ```
 {
@@ -831,150 +333,94 @@ Com a programação de anúncios individuais, os anunciantes têm controle mais 
 }
 ```
 
-Estes são os [parâmetros](https://developers.facebook.com/docs/marketing-api/reference/adgroup/#parameters-2).
+These are the [parameters](reference/adgroup.md#parameters-2).
 
-### Campos do criativo
+### Creative Fields
 
-Para conferir uma lista completa de campos de criativo do anúncio, [clique aqui](/docs/marketing-api/reference/ad-creative#overview).
+**Warning:** For a full list of [Ad Creative fields, see here](reference/ad-creative.md#overview).
 
-Campo
+| Field | Description |
+| --- | --- |
+| `object_story_spec`  <br>*[AdCreativeObjectStorySpec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec)* | **Required**  <br>Use if you want to create a new unpublished page post and turn the post into an ad. The Page ID and the content to create a new unpublished page post. |
+| `use_page_actor_override`  <br>*AdCreative* | **Required**  <br>If `true`, we display the Facebook page associated with the Advantage shopping ads. |
 
-Descrição
-
-`object_story_spec`  
-_[AdCreativeObjectStorySpec](/docs/marketing-api/reference/ad-creative-object-story-spec/)_
-
-**Obrigatório.**  
-Use esta opção se quiser criar um novo post sem exibição na Página e transformá-lo em um anúncio. A identificação da Página e o conteúdo para criar um novo post sem exibição na Página.
-
-`use_page_actor_override`  
-_AdCreative_
-
-**Obrigatório.**  
-Ser for `true`, exibiremos a Página do Facebook associada aos anúncios de compras Advantage+.
-
-### Exemplo de geração de criativo
+### Create Creative Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'object_story_spec=<SPEC>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-### Atualização
+### Updating
+You can update an [Ad](reference/adgroup.md) by making a `POST` request to `/{ad_id}`.  
 
-Para atualizar um [anúncio](/docs/marketing-api/reference/adgroup/), faça uma solicitação `POST` para `/{ad_id}`.
+#### Parameters
 
-#### Parâmetros
-
-  
-
-Parâmetro
-
-Descrição
-
-`name`  
-_string_
-
-Novo nome do anúncio.
-
-`adlabels`
-
-lista<Object>
-
-Rótulos de anúncios associados ao anúncio.
-
-`execution_options`
-
-list<enum>
-
-Valor padrão: `set`. Outras opções são:
-
--   `validate_only`: quando esta opção for especificada, a chamada de API não realizará a mutação, mas executará as regras de validação em relação aos valores de cada campo.
-    
--   `synchronous_ad_review`: esta opção não deve ser usada sozinha. Deve ser sempre especificada com `validate_only`. Quando essas opções forem especificadas, a chamada de API realizará validações de integridade de anúncios, que incluem verificação do idioma da mensagem, regra de texto de 20% de imagem e assim por diante, bem como as lógicas de validação.
-    
--   `include_recommendations`: esta opção não pode ser usada sozinha. Quando ela for utilizada, serão incluídas recomendações para configuração do objeto de anúncio. Uma seção específica para recomendação será incluída na resposta, mas somente se existirem recomendações para tal especificação.
-    
-
-Se a chamada passar no processo de validação ou análise, a resposta será `{"success": true}`. Caso a chamada não seja aprovada, um erro será retornado com mais detalhes.
-
-`status`  
-_enumeração_
-
-As opções são as seguintes:
-
--   `ACTIVE`
-    
--   `PAUSED`
-    
--   `DELETED`
-    
--   `ARCHIVED`
-    
-
-Durante os testes, é recomendável definir um status `PAUSED` para os anúncios a fim de evitar gastos acidentais.
-
-`creative`  
-_AdCreative_
-
-Especificação do criativo do anúncio que deve ser usada pelo anúncio. Campos válidos: `object_story_spec`, `asset_feed_spec` e `use_page_actor_override`, que podem ser visualizados [aqui](/docs/marketing-api/reference/ad-creative). Leia mais sobre criativos [aqui](/docs/marketing-api/reference/ad-creative).
-
-  
-
-Forneça o criativo no seguinte formato:
-
-```
+| Parameter | Description |
+| --- | --- |
+| `name`  <br>*string* | New name of the ad |
+| `adlabels`  <br><br>list<Object> | Ad labels associated with this ad. |
+| `execution_options`  <br><br>list<enum> | Default value: `set`. Other options are:<br><br>* `validate_only`: when this option is specified, the API call will not perform the mutation but will run through the validation rules against values of each field.<br>* `synchronous_ad_review`: this option should not be used by itself. It should always be specified with `validate_only`. When these options are specified, the API call will perform Ads Integrity validations, which include message language checking, image 20% text rule, and so on, as well as the validation logics.<br>* `include_recommendations`: this option cannot be used by itself. When this option is used, recommendations for ad object's configuration will be included. A separate section recommendations will be included in the response, but only if recommendations for this specification exist.<br><br>If the call passes validation or review, the response will be `{"success": true}`. If the call does not pass, an error will be returned with more details. |
+| `status`  <br>*enum* | Options are:<br><br>* `ACTIVE`<br>* `PAUSED`<br>* `DELETED`<br>* `ARCHIVED`<br><br>During testing, it is recommended to set ads to a `PAUSED` status so as to not incur accidental spend. |
+| `creative`  <br>*AdCreative* | The creative spec of the ad creative to be used by this ad. Valid fields are `object_story_spec`, `asset_feed_spec`, and `use_page_actor_override` and can be viewed [here](reference/ad-creative.md). You can read more about creatives [here](reference/ad-creative.md)<br><br>Provide the creative in the following format:<br><br>```
 {
     "creative": {
-      "name": <NAME>, 
+      "name": <NAME>,
       "object_story_spec": <SPEC>,
       "product_set_id": <PRODUCT_SET_ID>
     }
 }
-```
+``` |
 
-### Exemplo de atualização do anúncio
-
-```
-v24.0
-```
-
-[](#)
-
-## Etapa 6: controles de conta de anúncios (opcional)
-
-Se a sua empresa tiver restrições (por exemplo, se não for possível exibir anúncios para pessoas com menos de uma determinada idade ou enviar produtos para alguns países), você poderá usar os controles de conta de anúncios para definir como os anúncios serão veiculados. Essas restrições serão aplicadas a todas as campanhas novas e existentes (vendas manuais e ASC) na conta.
-
-É possível definir estes recursos opcionais em nível de controle de conta de anúncios:
-
--   **Restrição de idade mínima:** você pode definir a idade mínima de 18 a 25. Não é possível definir a idade máxima.
-    
--   **Excluir localizações geográficas:** você pode excluir determinadas localizações da veiculação de anúncios com base em país, estado/província, cidade, DMA ou código postal. Consulte [pesquisa de direcionamento](https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search#targeting-search) para ver os valores disponíveis.
-    
--   **Inclusões geográficas:** você pode incluir localizações no nível do país.
-    
--   **Exclusões de posicionamentos:** você pode excluir determinados posicionamentos para evitar que os anúncios apareçam em superfícies específicas. Os posicionamentos disponíveis para exclusão são o Audience Network, o Facebook Marketplace e a coluna da direita do Facebook. Consulte [valores disponíveis](https://developers.facebook.com/docs/marketing-api/reference/ad-account/account_controls/#parameters-2) na API de Marketing.
-    
-
-### Definir restrições
-
-Faça uma solicitação `POST` para `/act_{ad_account_id}/account_controls`.
-
--   Defina `age_min` como um valor entre 18 e 25.
-    
--   Use `exclude_geo_locations` para excluir localizações onde você não quer que seus anúncios sejam veiculados.
-    
--   Use `placement_exclusions` para excluir posicionamentos de anúncios onde você não quer que seus anúncios apareçam.
-    
--   Inclua um país específico.
-    
-
-#### Exemplo de solicitação
+### Ad Update Example
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Advantage+ Shopping campaign Sample Update Ad' \
+  -F 'creative={"name": <NAME>, "object_story_spec": <SPEC>}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>
 ```
 
-#### Exemplo de resposta
+## Step 6: Ad Account Controls (Optional) {#step-6}
+
+If your business has constraints, such as unable to show ads to people under a certain age, or is restricted to some countries, you can use Ad Account controls to choose how your ads are delivered. These constraints will apply across all new and existing campaigns (manual sales and ASC) across the account.
+
+You can set the following optional features at the Ad Account Control level:
+
+* **Minimum Age Constraint:** You can set the minimum age from 18 to 25. You cannot set the maximum age.
+* **Exclude Geo Locations:** You can exclude certain locations from ad delivery based on country, state/province, city, DMA or zip code. See [targeting search](audiences/reference/targeting-search.md#targeting-search) for available values.
+* **Geo Inclusions:** You can include locations at the country level.
+* **Placement Exclusions:** You can exclude certain placements to prevent ads appearing on specific surfaces. Available placements for exclusions are Audience Network, Facebook Marketplace, and Facebook's Right Column. See [available values](reference/ad-account/account_controls.md#parameters-2) on the Marketing API.
+
+### Define Constraints
+
+Make a `POST` request to `/act_{ad_account_id}/account_controls`:
+
+- Set `age_min` to a value between 18 - 25
+
+- Exclude locations you do not want your Ads to deliver in using `exclude_geo_locations`
+
+- Exclude ad placements where you do not want your Ads to appear using `placement_exclusions`
+
+- Include a specific country
+
+#### Example Request
+
+```
+curl -X POST \
+-F 'audience_controls={
+"age_min": 20,
+"excluded_geo_locations": {"countries": ["US"]}' \
+"geo_locations":{"countries": ["GB"]} \
+-F 'placement_controls = {"placement_exclusions": ["facebook_marketplace"]} \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/account_controls
+```
+
+#### Example Response
 
 ```
 {
@@ -983,25 +429,13 @@ v24.0
 }
 ```
 
-[](#)
+## Learn More
 
-## Saiba mais
-
--   [Saiba como criar um público personalizado](/docs/marketing-api/reference/custom-audience)
-    
--   [Campanhas](/docs/marketing-api/reference/ad-campaign-group/)
-    
--   [Conjuntos de anúncios](/docs/marketing-api/reference/ad-campaign/)
-    
--   [Anúncios](/docs/marketing-api/reference/adgroup/)
-    
--   [Criativo do anúncio](/docs/marketing-api/reference/ad-creative)
-    
--   [Recomendações de anúncio](/docs/marketing-api/reference/ad-recommendation)
-    
--   [Especificação para story do objeto de criativo do anúncio](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-    
--   [Otimização para conversão entre canais em campanhas de compras Advantage+](/docs/marketing-api/guides/advantage-shopping-campaigns/cross-channel-conversion)
-    
-
-[](#)
+* [How to Create a Custom Audience](reference/custom-audience.md)
+* [Campaigns](reference/ad-campaign-group.md)
+* [Ad Sets](reference/ad-campaign.md)
+* [Ads](reference/adgroup.md)
+* [Ad Creative](reference/ad-creative.md)
+* [Ad Recommendations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation)
+* [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec)
+* [Cross-channel conversion optimization for Advantage+ shopping campaigns](advantage-shopping-campaigns/cross-channel-conversion.md)

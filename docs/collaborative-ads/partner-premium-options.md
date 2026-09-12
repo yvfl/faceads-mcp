@@ -1,84 +1,70 @@
 ---
-title: "Opções Premium do parceiro - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/collaborative-ads/partner-premium-options"
-scraped_at: "2026-02-01T14:19:08.338Z"
+title: "Partner Premium Options"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/collaborative-ads/partner-premium-options"
+scraped_at: "2026-09-12T17:42:28.330Z"
 ---
 
-# Opções Premium do parceiro
+# Partner Premium Options
 
-As Opções Premium criam parcerias mais sólidas entre varejistas e marcas que usam nossa solução de Anúncios Colaborativos com recursos exclusivos de direcionamento e mineração de insights. Com as Opções Premium, varejistas podem oferecer aos parceiros de marca complementos aos Anúncios Colaborativos.
 
-## Configurações disponíveis
 
-### Direcionamento por categoria
+Premium Options create stronger partnerships between retailers and brands who use our Collaborative Ads solution with unique targeting and insight-mining capabilities. Retailers can offer brand partners add-ons to Collaborative Ads through Premium Options.
 
-O [redirecionamento de público estendido](https://www.facebook.com/business/help/3025590151045930?id=1321866301271922) permite que marcas e anunciantes façam o direcionamento de anúncios para públicos em nível de categoria que visualizaram ou adicionaram ao carrinho produtos da categoria à qual os produtos da marca pertencem.
+## Available configurations
 
-### Insights sobre o carrinho
+### Category targeting
 
-Os [insights sobre o carrinho](https://www.facebook.com/business/help/935433177034005?id=1321866301271922) fornecem informações sobre as categorias de outras compras feitas com o produto em destaque no anúncio da marca ou do anunciante.
+[Extended Audience Retargeting](https://www.facebook.com/business/help/3025590151045930?id=1321866301271922) allows brands and advertisers to target ads to category-level audiences made up of people who viewed or added to cart products in the category to which the brand's products belong.
 
-### Públicos personalizados do varejista
+### Basket insights
 
-Os [públicos personalizados do varejista](https://www.facebook.com/business/help/541293860470628?id=1321866301271922) permitem aos varejistas compartilhar públicos com proteção de domínio integrada de marcas e anunciantes com os quais colaboram. A proteção de domínio restringe os públicos para uso apenas pelos parceiros de marca e direciona o tráfego das campanhas exclusivamente para o site do varejista.
+[Basket Insights](https://www.facebook.com/business/help/935433177034005?id=1321866301271922) provide information about the categories of other purchases bought along with the product featured in the brand or advertiser's ad.
 
-[](#)
+### Retailer custom audiences
 
-## Recuperar as Opções Premium
+[Retailer Custom Audiences](https://www.facebook.com/business/help/541293860470628?id=1321866301271922) enable retailers to share audiences with built-in domain protection for the brands and advertisers they collaborate with. Domain protection restricts the audiences for use by brand partners only and drives traffic from the campaigns exclusively to the retailer's website.
 
-Use uma chamada de API `GET` para recuperar as configurações de Opções Premium de um segmento de catálogo. Você pode fornecer o `catalog_segment_id` e o `partner_business_id` ou somente o `vendor_id`. Se usar ambos, certifique-se de que o `catalog_segment_id` seja de propriedade do respectivo fornecedor.
+## Retrieve the premium options
 
-### Solicitação
+Use a `GET` API call to retrieve the premium options settings of a catalog segment. You can provide either the `catalog_segment_id` and the `partner_business_id` or only the `vendor_id`. If you use both, ensure that the `catalog_segment_id` is owned by the provided vendor.
 
-Para obter as configurações com o `catalog_segment_id` e o `partner_business_id`:
+### Request
 
-```
-v24.0
-```
-
-Para obter as configurações somente com o `vendor_id`:
+To get the settings with the `catalog_segment_id` and `partner_business_id`:
 
 ```
-v24.0
+curl -i -X GET \
+  "https://graph.facebook.com/v25.0/BUSINESS_ID?fields= \
+  collaborative_ads_partner_premium_options \
+  .catalog_segment_id(CATALOG_SEGMENT_ID) \
+  .partner_business_id(PARTNER_BUSINESS_ID) \
+  .vendor_id(VENDOR_ID) \
+  &access_token=ACCESS_TOKEN"
 ```
 
-#### Parâmetros
+To get the settings with only the `vendor_id`:
 
-Nome
+```
+curl -i -X GET \
+  "https://graph.facebook.com/v25.0/BUSINESS_ID?fields= \
+  collaborative_ads_partner_premium_options \
+  .vendor_id(VENDOR_ID) \
+  .partner_business_id(PARTNER_BUSINESS_ID) \
+  &access_token=ACCESS_TOKEN"
+```
 
-Descrição
+#### Parameters
 
-`business_id`
+| Name | Description |
+| --- | --- |
+| `business_id`<br><br>numeric string or integer | **Required.**  <br>ID for the business the catalog or vendor is in. |
+| `catalog_segment_id`<br><br>numeric string or integer | **Optional.**  <br>ID of the catalog segment to update. Either this field or the `vendor_id` field is required. |
+| `vendor_id`<br><br>string | **Optional.**  <br>ID of the vendor to update. Either this field or the `catalog_segment_id` field is required. |
+| `partner_business_id`  <br><br>numeric string or integer | **Required.**  <br>ID of the partner's business to retrieve. |
 
-string numérica ou número inteiro
+### Response
 
-**Obrigatório.**  
-Identificação da empresa relacionada ao catálogo ou ao fornecedor.
-
-`catalog_segment_id`
-
-string numérica ou número inteiro
-
-**Opcional.**  
-Identificação do segmento de catálogo a ser atualizado. É obrigatório usar este campo ou `vendor_id`.
-
-`vendor_id`
-
-string
-
-**Opcional.**  
-Identificação do fornecedor a ser atualizado. É obrigatório usar este campo ou `catalog_segment_id`.
-
-`partner_business_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Identificação da empresa do parceiro a ser recuperada.
-
-### Resposta
-
-Se a operação for bem-sucedida, você obtém as configurações atuais para as Opções Premium:
+On success, you get the current settings for the premium options:
 
 ```
 {
@@ -96,84 +82,50 @@ Se a operação for bem-sucedida, você obtém as configurações atuais para as
 }
 ```
 
-[](#)
+## Update the premium options
 
-## Atualizar as Opções Premium
+Use a `POST` API call to the `/{business_id}/partner_premium_options` endpoint to update the premium options information.
 
-Faça uma chamada de API `POST` ao ponto de extremidade `/{business_id}/partner_premium_options` para atualizar as informações das Opções Premium.
+### Request
 
-### Solicitação
-
-Para atualizar as configurações somente com `catalog_segment_id` e `partner_business_id`:
+To update the settings with only the `catalog_segment_id` and `partner_business_id`:
 
 ```
-v24.0
+curl -i -X POST \
+  "https://graph.facebook.com/v25.0/BUSINESS_ID/partner_premium_options \
+  ?catalog_segment_id=CATALOG_SEGMENT_ID \
+  &partner_business_id=PARTNER_BUSINESS_ID \
+  &enable_extended_audience_retargeting=BOOL \
+  &enable_basket_insight=BOOL \
+  &retailer_custom_audience_config=JSON_OBJECT \
+  &access_token=ACCESS_TOKEN"
 ```
 
-Para atualizar as configurações somente com o `vendor_id`:
+To update the settings with only the `vendor_id`:
 
 ```
-v24.0
+curl -i -X POST \
+"https://graph.facebook.com/v25.0/BUSINESS_ID/partner_premium_options \
+  ?vendor_id=VENDOR_ID \
+  &enable_extended_audience_retargeting=BOOL \
+  &enable_basket_insight=BOOL \
+  &retailer_custom_audience_config=JSON_OBJECT \
+  &access_token=ACCESS_TOKEN"
 ```
 
-#### Parâmetros
+#### Parameters
 
-Nome
+| Name | Description |
+| --- | --- |
+| `business_id`<br><br>numeric string or integer | **Required.**  <br>ID for the business the catalog or vendor is in. |
+| `catalog_segment_id`<br><br>numeric string or integer | **Optional.**  <br>ID of the catalog segment to update. Either this field or the `vendor_id` field is required. |
+| `vendor_id`<br><br>string | **Optional.**  <br>ID of the vendor to update. Either this field or the `catalog_segment_id` field is required. |
+| `partner_business_id`  <br><br>numeric string or integer | **Required.**  <br>ID of the partner's business to retrieve. |
+| `enable_extended_audience_retargeting`<br><br>Boolean | **Required.**  <br>Enable or disable extended audience retargeting. |
+| `enable_basket_insight`<br><br>Boolean | **Required.**<br>Enable or disable basket insights. |
+| `retailer_custom_audience_config`<br><br>JSON object  <br><br>{`audience_id`: array of strings} | **Required.**  <br>Contains the list of `audience_ids` to share this catalog segment with. To disable sharing, enter an empty array.<br><br>**Example:** `{'audience_id':[AUDIENCE_IDs]}` |
 
-Descrição
-
-`business_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Identificação da empresa relacionada ao catálogo ou ao fornecedor.
-
-`catalog_segment_id`
-
-string numérica ou número inteiro
-
-**Opcional.**  
-Identificação do segmento de catálogo a ser atualizado. É obrigatório usar este campo ou `vendor_id`.
-
-`vendor_id`
-
-string
-
-**Opcional.**  
-Identificação do fornecedor a ser atualizado. É obrigatório usar este campo ou `catalog_segment_id`.
-
-`partner_business_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Identificação da empresa do parceiro a ser recuperada.
-
-`enable_extended_audience_retargeting`
-
-Booliano
-
-**Obrigatório.**  
-Habilite ou desabilite o redirecionamento de público estendido.
-
-`enable_basket_insight`
-
-Booliano
-
-**Obrigatório.** Habilite ou desabilite os insights sobre o carrinho.
-
-`retailer_custom_audience_config`
-
-Objeto JSON  
-{`audience_id`: matriz de strings}
-
-**Obrigatório.**  
-Contém a lista de `audience_ids` com que esse segmento do catálogo deve ser compartilhado. Para desabilitar o compartilhamento, insira uma matriz vazia.
-
-**Exemplo:**`{'audience_id':[AUDIENCE_IDs]}`
-
-### Resposta
+### Response
 
 ```
 {
@@ -181,19 +133,10 @@ Contém a lista de `audience_ids` com que esse segmento do catálogo deve ser co
 }
 ```
 
-[](#)
+## Getting audience IDs from the Collaboration Center
 
-## Como obter identificações de público na Central de Colaboração
+You can get the audience ID from the Audiences tool in the Collaboration Center. If you do not see the **Audience ID** column, click on the **Columns** drop-down menu in the top-right corner of the page, and select the **Audience ID** checkbox.
 
-Você pode obter a identificação do público na ferramenta Públicos na Central de Colaboração. Caso não veja a coluna **Identificação do público**, clique no menu suspenso **Colunas** no canto superior direito da página e marque a caixa de seleção **Identificação do público**.
+## Learn more
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.8562-6/296345105_370163088596227_6220020336232250571_n.png?_nc_cat=104&ccb=1-7&_nc_sid=f537c7&_nc_ohc=o7ANFanDLecQ7kNvwH92AV9&_nc_oc=Adm1yEquU11qSs207zinTPTjwvyytFrKsLSB62jfV4k8cr7sbN-WHKmFlUdUbKVAhxYeQZ-pcdgeyYkTK7xqHDXo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Na7TKQvpZtV8rwPlNXwy9Q&oh=00_AfuROCkpea3QUQqy8ZMDS9QU7zJFBYeWI63nvmPv194JwQ&oe=698525E2)
-
-[](#)
-
-## Saiba mais
-
--   [Anúncios Colaborativos](/docs/marketing-api/collaborative-ads)
-    
-
-[](#)
+* [Collaborative Ads](collaborative-ads.md)

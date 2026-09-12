@@ -1,37 +1,37 @@
 ---
-title: "Mensuração de Conversion Lift - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/lift-studies"
-scraped_at: "2026-02-01T13:59:55.106Z"
+title: "Lift Study"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lift-studies"
+scraped_at: "2026-09-12T17:42:28.343Z"
 ---
 
-# Estudo de incrementalidade
+# Lift Study
 
-No momento, a Mensuração de Conversion Lift está limitada. Entre em contato com seu representante da Meta para saber como obter acesso.
 
-Crie e execute um experimento para mensurar a eficiência da sua campanha do Facebook. Determine qual estratégia de anúncios gera o maior impacto comercial. Consulte [Ad Study](/docs/marketing-api/reference/ad-study).
 
-Ao criar um estudo de incrementalidade, um **grupo de teste** aleatório é gerado com contas da Central de Contas que veem seus anúncios, além de um **grupo de controle** com pessoas que não os veem.
+**Warning:** Conversion Lift Measurement is currently limited. Please contact your Meta Representative for information about obtaining access.
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/17433022_414854062233610_1617103479556276224_n.png?_nc_cat=104&ccb=1-7&_nc_sid=34156e&_nc_ohc=BVfAas9pyhsQ7kNvwEJgkLG&_nc_oc=Adkplas_SrSfBQ2Xvrk-GqKMl_k0VFsChfVNcAz2Co2j2jXu3zs_zBcX0mihSVGAPlRdqqX39ww9MlDpHboH8ah5&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Uu5SnhpX_hGa-WqBA5EEog&oh=00_AfvgK6e7Dgo6OP2h3qZUt7qS-A4OoCQKwSr8jHpV9aY3pw&oe=69853B6E)
+Create and run an experiment to measure your Facebook campaign's efficiency. Determine what ads strategy drives the most business impact.
+See [Ad Study, Reference](reference/ad-study.md).
 
-É possível compartilhar com segurança os dados de conversão da sua campanha de anúncio por meio de [pixels do Facebook](/docs/facebook-pixel) ou [eventos do app](/docs/app-events). O Facebook determina o aumento nas conversões geradas com a sua campanha. Comparamos o número de conversões, as contas da Central de Contas que fizeram conversão e a receita de vendas disponível entre os grupos de teste e controle.
+When you create a lift study, you create a randomized **test group** of Accounts Center accounts that see your ads and **control group** who don't see your ads.
 
-## Configurar estudos
+You can securely share conversion data from your ad campaign with Facebook using [Facebook pixels](https://developers.facebook.com/docs/facebook-pixel), or [App Events](https://developers.facebook.com/docs/app-events). Facebook determines the increased conversions generated from your campaign. You can compare the number of conversions, Accounts Center accounts converting, and available sales revenue between test and control groups.
 
-Configure um estudo com um ou mais grupos, chamados de _células_. Quando você configura seu estudo, o Facebook torna o público para seus anúncios aleatório e atribui contas da Central de Contas ao grupo de teste ou de controle. Depois que você executa um estudo, o Facebook calcula a diferença entre os grupos de teste e de controle, para que você possa avaliar o impacto dos anúncios do Facebook em relação às suas metas comerciais.
+## Set up studies {#setup}
 
-Para configurar um estudo, faça uma chamada `POST`:
+Set up a study with one or more groups, called *cells*. When you set up your study, Facebook randomizes the audience for your ads and assigns Accounts Center accounts to either the test or control group. After you run a study, Facebook calculates the difference between the test groups and control groups so that you evaluate the impact of your Facebook ads towards business goals.
+
+To set up a study, make a `POST` call:
 
 ```
 'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-É possível configurar um estudo com um grupo de teste único para ver como os anúncios do Facebook geram mais negócios. Também é possível configurar um estudo com [diversos grupos de teste](#multi_cell), o que permite identificar a **estratégia de publicidade** que funciona melhor com o público.
+You can set up a study with a single test group to see how Facebook ads lead to additional business. You can also set up a study with [multiple test groups](#multi_cell), which lets you determine what **advertising approach** works best for your audience.
 
-**Exemplo**: configurar um estudo de incrementalidade com um grupo de teste
+**Example** - Set up a lift study with one test group
 
-cURL
-
+### cURL
 ```
 curl \
   -F 'name="new study"' \
@@ -48,104 +48,50 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-  
+To create a new study, provide the following:
 
-Para criar um novo estudo, forneça as seguintes informações:
+| Parameter | Description |
+| --- | --- |
+| `name` | Name of study. |
+| `description` | Brief description of the study's purpose. |
+| `cooldown_start_time` | **Deprecated**. Facebook still delivers during the time between `observation_end_time` and `end_time`. If you use `cooldown_start_time`, you should now set this time using `start_time`. |
+| `start_time` | Start time of campaign active period. **Study start time must be in the future**. |
+| `end_time` | End time of campaign active period. |
+| `observation_end_time` | End of the *post test conversion window*. During this window (that is, between `end_time` and `observation_end_time`), all Facebook ads (including ones added to this study) are delivered normally to both the test and the control group, but no new users will be opportunity logged. Facebook will continue to match conversions during this period to users in their respective groups. If you don't need a *post test conversion window* for your study, set this to `end_time`. |
+| `cells` | Cells in study that define test and control groups. |
+| `objectives` | Objectives of the study. See [Defining Study Objective](#objective). |
+| `viewers` | Share this study to a list of Facebook user IDs. |
+| `type` | For Conversion Lift, the type should be `LIFT`. |
 
-Parâmetro
+**Note:** **RESTRICTIONS** -
+Once the study starts, you cannot update `start_time` and `treatment_percentage` of the cells. You also cannot remove the associated objects, such as `adaccounts` or `campaigns`, of the test groups. You can still update the `end_time` and `observation_end_time` to a future time if the study has not yet ended, and add new associated objects to test groups.
 
-Descrição
+To run Reach and Frequency in conjunction with Lift measurement, you must set up a Lift study first and make sure the duration of the Reach and Frequency is within the duration of the Lift study.
 
-`name`
+## Create a test group {#test_group}
 
-O nome do estudo.
+To begin, determine how many Accounts Center accounts receive your ads and how many Accounts Center accounts do not. You must create a test group when you set up the study; pass a list of JSON objects in `cells` under `ad_studies`. See [Ad Study Cell, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study-cell). A test group contains the following information.
 
-`description`
+| Parameter | Description |
+| --- | --- |
+| `name` | Name of test group. |
+| `description` | Brief description of test group. |
+| `treatment_percentage` | Defines the Accounts Center accounts who receive your ads. |
+| `control_percentage` | Defines a *holdout percentage* of the Accounts Center accounts who will not see ads. Treatment plus control percentages must equal 100. |
+| `ad_studies` | List of ad entities, such as `adaccounts` or `campaigns`, to study. Facebook runs and measures all ads under active ad entities during the study period. |
 
-Uma breve descrição do objetivo do estudo.
+**Example** - Read test groups in a study
 
-`cooldown_start_time`
-
-**Obsoleto**. O Facebook ainda faz a veiculação no tempo entre `observation_end_time` e `end_time`. Caso você use `cooldown_start_time`, será necessário definir o tempo por meio de `start_time`.
-
-`start_time`
-
-O horário de início do período ativo da campanha. **A hora de início do estudo deve estar no futuro.**
-
-`end_time`
-
-O horário de término do período ativo da campanha.
-
-`observation_end_time`
-
-Fim da _janela de conversão pós-teste_. Durante a janela (que ocorre entre `end_time` e `observation_end_time`), todos os anúncios do Facebook (incluindo aqueles adicionados a este estudo) são veiculados normalmente no grupo de teste e no de controle. No entanto, novos usuários não podem se conectar. Durante esse período, continuaremos fazendo a correspondência de conversões para usuários nos respectivos grupos. Se você não precisar de uma _janela de conversão pós-teste_, defina o recurso como `end_time`.
-
-`cells`
-
-As células no estudo que definem grupos de teste e de controle.
-
-`objectives`
-
-Os objetivos do estudo. Consulte [Definir os objetivos de publicidade](#objective).
-
-`viewers`
-
-Compartilhe este estudo em uma lista de IDs dos usuários do Facebook.
-
-`type`
-
-Para o Conversion Lift, o tipo deverá ser `LIFT`.
-
-**RESTRIÇÕES**: após o início do estudo, não será possível atualizar `start_time` nem `treatment_percentage` das células. Também não será possível remover os objetos associados, como `adaccounts` ou `campaigns`, dos grupos de teste. Você ainda poderá atualizar `end_time` e `observation_end_time` para um horário futuro, se o estudo ainda não tiver terminado, e adicionar novos objetos associados aos grupos de teste.
-
-Para executar Alcance e frequência em conjunto com a mensuração do aumento, configure um estudo de aumento primeiro e garanta que a duração do Alcance e frequência esteja dentro da duração do estudo.
-
-[](#)
-
-## Criar um grupo de teste
-
-Para começar, defina quantas contas da Central de Contas receberão seus anúncios e quantas não receberão. Será necessário criar um grupo de teste ao configurar o estudo. Transmita uma lista de objetos JSON em `cells` sob `ad_studies`. Consulte a [referência Célula de estudo](/docs/marketing-api/reference/ad-study-cell). Um grupo de teste contém as informações a seguir.
-
-Parâmetro
-
-Descrição
-
-`name`
-
-O nome do grupo de teste.
-
-`description`
-
-Uma breve descrição do grupo de teste.
-
-`treatment_percentage`
-
-Define as contas da Central de Contas que receberão os anúncios.
-
-`control_percentage`
-
-Define a _porcentagem do grupo de controle_ correspondente às contas da Central de Contas que não verão os anúncios. A soma das porcentagens de tratamento e de controle deve ser 100.
-
-`ad_studies`
-
-A lista de entidades de anúncio a serem estudadas, como `adaccounts` ou `campaigns`. O Facebook veicula e mensura todos os anúncios em entidades de anúncio ativas durante o período de estudo.
-
-**Exemplo**: ler grupos de teste em um estudo
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_ID>/cells'
 ```
 
-  
+**Example** - Update or modify cell information and treatment and control percentages by providing the cell ID in `cells`
 
-**Exemplo**: atualizar ou modificar as informações e o tratamento da célula, bem como as porcentagens de controle ao fornecer o ID da célula em `cells`
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'cells=[{id:<CELL_ID>,treatment_percentage:80,control_percentage:20}]' \
@@ -153,28 +99,22 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_ID>'
 ```
 
-  
+**Example** - Read all the studies that you created at `ad_studies` for your business
 
-**Exemplo**: ler todos os estudos criados em `ad_studies` para sua empresa
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-Também é possível ver todos os estudos associados à sua conta de anúncios. Para isso, faça uma chamada `GET` em `{ad-account-ID/include_all_studies=true}` com o seu token de acesso.
+You can also see all studies associated with your ad account by making a `GET` request at `{ad-account-ID/include_all_studies=true}` with your access token.
 
-[](#)
+## Set up multiple test groups {#multi_cell}
 
-## Configurar vários grupos de teste
+Set up a study with multiple test groups of Facebook users. This helps measure incremental impact of different Facebook strategies on business goals, such as using different ads targeting options. To set up a study with multiple test groups, provide a list of test groups in `cells`.
 
-Configure um estudo com vários grupos de teste de usuários do Facebook. Isso ajuda a mensurar o impacto incremental das diferentes estratégias do Facebook sobre as metas comerciais, como o uso de diferentes opções de direcionamento de anúncios. Para configurar um estudo com diversos grupos de teste, forneça a lista desses grupos em `cells`.
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'name="new study"' \
@@ -191,25 +131,17 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-  
+`control_percentage` determines the holdout for each test group respective to the total population. For example, you have a study with two test groups: group A is 50% treatment with 20% control and group B is 20% treatment with 10% control. This results in ~28.6%, or 20%/70% of the population in group A, to be control users and ~33.3%, or 10%/30% of the population in group B, to be control users.
 
-`control_percentage` determina o grupo de controle de cada grupo de teste relativo à população total. Por exemplo, você tem um estudo com dois grupos de teste: o grupo A tem tratamento de 50%, com 20% de controle, e o grupo B tem tratamento de 20%, com 10% de controle. Isso resulta em cerca de 28,6%, ou 20%/70% da população do grupo A, como usuários de controle, e em cerca de 33,3%, ou 10%/30% da população do grupo B, como usuários de controle.
+The sum of treatment and control percentages across test groups normally should equal 100. However, it can be less than 100 for some specific use cases. For example, when you have three test groups that are split evenly at 33%.
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/17365454_785959168240424_3685251067190181888_n.png?_nc_cat=105&ccb=1-7&_nc_sid=34156e&_nc_ohc=j7YJ7kgCd44Q7kNvwGWeEY7&_nc_oc=Adn3LpMmYbhMuFmtvHX8o1wO4WGjypaGoZjsnZZGLcaAll-n2nLaz2VMYJdmG1r9r5NEI53nEgbCo1mskdK3-Sit&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=Uu5SnhpX_hGa-WqBA5EEog&oh=00_Afu9BtoTUFpkiyHEqVRCLednwESbXTjTF4W_HaR4O8V4CQ&oe=6985309A)
+You can update, add, and remove test groups in a study.
 
-Normalmente, a soma das porcentagens de tratamento e controle entre os grupos de teste deve ser igual a 100. No entanto, pode ser menos de 100 em alguns casos de uso específicos. Por exemplo, quando você tem três grupos de teste divididos de maneira uniforme em 33%.
+* To update an existing test group, refer to its ID in test group.
+* To add a new test group, provide a new test group object.
+* To remove a test group, simply omit it from `cells` when you update the study:
 
-É possível atualizar, adicionar e remover grupos de teste em um estudo.
-
--   Para atualizar um grupo de teste existente, faça referência ao ID dele no grupo de teste.
-    
--   Para adicionar um novo grupo de teste, forneça um novo objeto de grupo de teste.
-    
--   Para remover um grupo de teste, omita esse grupo de `cells` ao atualizar o estudo:
-    
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'cells=[{id:<CELL_ID1>,treatment_percentage:60,control_percentage:10},{name:"group C",description:"replacing group B",treatment_percentage:25,control_percentage:5,campaigns:[<CAMPAIGN_ID3>]}]' \
@@ -217,16 +149,13 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_ID>'
 ```
 
-[](#)
+## Define advertising objectives {#objective}
 
-## Definir os objetivos de publicidade
+Define advertising objectives you want to measure and how you pass conversion data to Facebook. **A lift study requires at least one objective. You cannot modify objectives after the study starts running.** See [Ad Study Objective, Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study-objective).
 
-Defina os objetivos de publicidade que deseja mensurar e como você transmitirá dados de conversão para o Facebook. **Um estudo de incrementalidade deve ter no mínimo um objetivo. Não será possível modificar os objetivos depois que o estudo entrar em veiculação.** Consulte a [referência Estudo de anúncio](/docs/marketing-api/reference/ad-study-objective).
+**Example** - Create and add the `CONVERSIONS` objective to a study
 
-**Exemplo**: criar e adicionar um objetivo `CONVERSIONS` ao estudo
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'name="new study"' \
@@ -243,75 +172,33 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-  
-  
+| Name | Description | Data Sources |
+| --- | --- | --- |
+| `CONVERSIONS` | Measure the lift in conversions. | Conversions API-based Facebook pixels |
 
-Nome
+If you use `CONVERSIONS` and use Facebook pixel or Mobile App as event sources, you must provide a list of the event names that you want to capture for the objective. Facebook can then report results based on these specific conversion events.
 
-Descrição
+| Measurement Source | Event Names |
+| --- | --- |
+| Facebook Pixel | `fb_pixel_view_content`, `fb_pixel_search`, `fb_pixel_add_to_cart`, `fb_pixel_add_to_wishlist`, `fb_pixel_initiate_checkout`, `fb_pixel_add_payment_info`, `fb_pixel_purchase`, `fb_pixel_lead`, `fb_pixel_complete_registration`, `custom` |
+| Mobile App | `fb_mobile_activate_app`, `fb_mobile_complete_registration`, `fb_mobile_content_view`, `fb_mobile_search`, `fb_mobile_rate`, `fb_mobile_tutorial_completion`, `fb_mobile_add_to_cart`, `fb_mobile_add_to_wishlist`, `fb_mobile_initiated_checkout`, `fb_mobile_add_payment_info`, `fb_mobile_purchase`, `fb_mobile_level_achieved`, `fb_mobile_achievement_unlocked`, `fb_mobile_spent_credits` |
 
-Fontes de dados
+### Create an objective {#create-objective}
+Create an objective by passing a list of JSON objects `objectives` when you create a new study. Objectives contain the following information:
 
-`CONVERSIONS`
+| Parameter | Description |
+| --- | --- |
+| `name` | Name of the objective. |
+| `is_primary` | A boolean specifying that this is your primary advertising objective. A study can only have one primary objective. |
+| `type` | Objective value of `CONVERSIONS`. |
+| `adspixels` | List of Facebook pixel IDs along with the relevant list of `event_names` per ID, if applicable. |
+| `applications` | List of your mobile apps including relevant `event_names` per ID. |
+| `offline_conversion_data_sets` | List of Offline Event set IDs if applicable. **Currently, event breakdowns for Offline Conversion are not supported**. |
+| `customconversions` | List of Custom Conversion IDs, if applicable. |
 
-Mensura o incremento nas conversões.
+You can also have multiple objectives per study. The result will be aggregated based on objectives. Below is an example of a study with multiple objectives.
 
-Pixels do Facebook baseados na API de Conversões
-
-Caso você use `CONVERSIONS`, além de utilizar o pixel do Facebook ou um app para celular como origens de eventos, será necessário fornecer uma lista dos nomes de evento que você quer capturar para o objetivo. Depois disso, o Facebook poderá gerar relatórios dos resultados com base nesses eventos de conversão específicos.
-
-Fonte de mensuração
-
-Nomes de evento
-
-Pixel do Facebook
-
-`fb_pixel_view_content`, `fb_pixel_search`, `fb_pixel_add_to_cart`, `fb_pixel_add_to_wishlist`, `fb_pixel_initiate_checkout`, `fb_pixel_add_payment_info`, `fb_pixel_purchase`, `fb_pixel_lead`, `fb_pixel_complete_registration`, `custom`
-
-Aplicativo para celular
-
-`fb_mobile_activate_app`, `fb_mobile_complete_registration`, `fb_mobile_content_view`, `fb_mobile_search`, `fb_mobile_rate`, `fb_mobile_tutorial_completion`, `fb_mobile_add_to_cart`, `fb_mobile_add_to_wishlist`, `fb_mobile_initiated_checkout`, `fb_mobile_add_payment_info`, `fb_mobile_purchase`, `fb_mobile_level_achieved`, `fb_mobile_achievement_unlocked`, `fb_mobile_spent_credits`
-
-### Criar um objetivo
-
-Para criar um objetivo, transmita uma lista de `objectives` de objetos JSON ao gerar um novo estudo. Os objetivos contêm as seguintes informações:
-
-Parâmetro
-
-Descrição
-
-`name`
-
-O nome do objetivo.
-
-`is_primary`
-
-Um valor booliano que especifica se esse é o seu principal objetivo de publicidade. Um estudo pode ter apenas um objetivo principal.
-
-`type`
-
-Valor objetivo de `CONVERSIONS`.
-
-`adspixels`
-
-A lista de identificações do pixel do Facebook, além da lista relevante de `event_names` por ID, se aplicável.
-
-`applications`
-
-A lista dos seus apps para celular, além dos `event_names` por ID relevantes.
-
-`offline_conversion_data_sets`
-
-A lista de IDs de conjuntos de eventos offline, se aplicável. **No momento, não aceitamos detalhamentos do evento para conversão offline**.
-
-`customconversions`
-
-Lista de IDs de conversão personalizada, se aplicável.
-
-Você também pode ter vários objetivos por estudo. O resultado será agregado com base nos objetivos. Veja abaixo um exemplo de estudo com vários objetivos.
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'name="another study"' \
@@ -323,19 +210,16 @@ curl \
   -F 'viewers=[<USER_ID1>, <USER_ID2>]' \
   -F 'type=LIFT' \
   -F 'cells=[{name:"test group",description:"description of my test group",treatment_percentage:90,control_percentage:10,adaccounts:[<ACCOUNT_ID1>,<ACCOUNT_ID2>]}]' \
-  -F 'objectives=[{name:"first objective objective",is_primary:true,type:"CONVERSIONS",applications:[{id:<APP_ID1>},{id:<APP_ID2>}]},{name:"scond  objective",type:"CONVERSIONS",applications:[{id:<APP_ID3>,event_names:["fb_mobile_purchase"]}],adspixels:[{id:<FB_PIXEL_ID>,event_names:["fb_pixel_purchase","fb_pixel_lead"]}]}]' \
+  -F 'objectives=[{name:"first objective objective",is_primary:true,type:"CONVERSIONS",applications:[{id:<APP_ID1>},{id:<APP_ID2>}]},{name:"second  objective",type:"CONVERSIONS",applications:[{id:<APP_ID3>,event_names:["fb_mobile_purchase"]}],adspixels:[{id:<FB_PIXEL_ID>,event_names:["fb_pixel_purchase","fb_pixel_lead"]}]}]' \
   -F 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies'
 ```
 
-  
+You can update, add, and remove objectives in a study by doing so at the study level similar to modifying test groups. To update an existing objective, refer to its ID in the `objectives` object. To add a new objective, provide a new objective object. To remove an objective, simply omit it from the `objectives` parameter when you update it.
 
-Você pode atualizar, adicionar e remover objetivos em um estudo no nível do estudo, de modo semelhante a modificar grupos de teste. Para atualizar um objetivo existente, indique o ID correspondente no objeto `objectives`. Para adicionar um novo objetivo, forneça um novo objeto de objetivo. Para remover um objetivo, omita-o do parâmetro `objectives` quando atualizá-lo.
+**Example** - Update an objective's `applications` measurement sources and remove its `adspixels` measurement sources
 
-**Exemplo**: atualizar as fontes de mensuração `applications` de um objetivo e remover as fontes de mensuração `adspixels`
-
-cURL
-
+### cURL
 ```
 curl \
   -F 'objectives=[{id:<OBJECTIVE_ID>,name:"new objective name",applications:[{id:<APP_ID>}],adspixels:[]}]' \
@@ -343,180 +227,147 @@ curl \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_ID>'
 ```
 
-  
+**Example** - Read objectives for a study
 
-**Exemplo**: ler os objetivos de um estudo
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_OBJECTIVE_ID>?fields=results&breakdowns=["cell_id"]'
 ```
 
-[](#)
+## Reporting {#reporting}
+### Retrieve objectives
 
-## Geração de relatórios
+**Warning:** All "buyers" metrics will show up for studies started before the cut-off date 7/13/2021. Studies started after 7/13 will not have "buyers" metrics and breakdown by gender, age, and country. This change will impact fields below that start with "buyers" (`buyers_test`, `buyers_control_scaled2`, and so on).
 
-### Recuperar objetivos
+Note also that you need to use the `cell_id` breakdown in order to get cell level results.
 
-Todas as métricas "buyers" serão exibidas para estudos iniciados antes da data de corte em 13 de julho de 2021. Os estudos iniciados após 13 de julho não terão métricas "buyers" nem detalhamento por gênero, idade e país. Essa alteração afetará os campos abaixo que começam com "buyers" (`buyers_test`, `buyers_control_scaled2`, entre outros).
+A study's objectives are defined during the study setup. See the [setup guide](guides/lift-studies.md#objective) on how to define your study's objectives
 
-Também é importante lembrar que o detalhamento `cell_id` deve ser usado para obter resultados no nível da célula.
+You can read the objectives that were created for a study by making a `GET` call to the study's `objectives` edge.
 
-Os objetivos são definidos durante a configuração do estudo. Consulte o [guia de configuração](/docs/marketing-api/guides/lift-studies#objective) para saber como definir os objetivos do seu estudo.
-
-É possível ler os objetivos criados para um estudo. Para isso, faça uma chamada `GET` à borda `objectives` do estudo.
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_OBJECTIVE_ID>?fields=results&breakdowns=["cell_id"]'
 ```
 
-Para ver mais detalhes sobre os objetivos, consulte a documentação de referência [Objetivo do estudo de anúncio](/docs/marketing-api/reference/ad-study-objective)
+**Warning:** For more details on objectives, refer to the [Ad Study Objective](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-study-objective) reference documentation.
 
-### Recuperar resultados
+### Retrieve results {#retrieve-results}
+To retrieve results for an objective, you can make a `GET` call to the objective node by specifying `results` in the fields parameter. The `last_updated_results` field also tells you when the results data for this particular objective was last updated.
 
-Para recuperar resultados de um objetivo, você pode fazer uma chamada `GET` para o nó do objetivo especificando `results` no parâmetro "fields". O campo `last_updated_results` também informa quando os dados de resultados desse objetivo específico foram atualizados pela última vez.
+Sample response shown as parsed JSON for ease of reading.
 
-Exemplo de resposta mostrada como JSON analisado para facilitar a leitura.
+Command:
 
-Comando:
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_OBJECTIVE_ID>?fields=results&breakdowns=["cell_id"]'
 ```
 
-  
+The resulting data is a JSON object, containing metrics name and values strings. Please refer to Facebook [Lift Metrics Glossary](https://www.facebook.com/business/help/1092662031214127).
 
-Os dados resultantes são objetos JSON que contêm nomes de métricas e strings de valores. Consulte o [Glossário de métricas de incremento](https://www.facebook.com/business/help/1092662031214127) do Facebook.
-
-Com "buyers":
+With buyers:
 
 ```
 {
-	"results": [
-	"{"cell_id":"<cell_id>",
-	"population_test":2334212,
-	"population_control":123407,
-	"population_reached":1862084,
-	"impressions":19020874,
-	"spend":26059,
-	"buyers_control_raw_scaled":37672.615701199,
-	"buyers_exposed":30085.482427228,
-	"buyers_frequentist_pValue":0.00064950107027983,
-	"conversions_control_raw_scaled":110918.27003534,
-	"conversions_exposed":86961.044050743,
-	"conversions_raw_pValue":0.12863848309723,
-	"conversions_test":104412.89695396,
-	"conversions_control_scaled":104575.81331581,
-	"conversions_incremental":-162.91636184894,
-	"conversions_notExposed":87123.960412592,
-	"conversions_confidence":0.69291721817069,
-	"conversions_multicell_confidence":null,
-	"conversions_incremental_lower":-3470.6251396487,
-	"conversions_incremental_upper":3235.0644420632,
-	"conversions_multicell_rank":null,
-	"conversions_incremental_share":-0.001873440730011,
-	"conversions_CPiC":-159.95324044961,
-	"buyers_test":40732.369934386,
-	"buyers_control_scaled":41990.129061459,
-	"buyers_incremental":-1257.7591270729,
-	"buyers_notExposed":36617.935710157,
-	"buyers_confidence":0.19318944031404,
-	"buyers_multicell_confidence":null,
-	"buyers_incremental_lower":-2905.5296282828,
-	"buyers_incremental_upper":426.25813050358,
-	"buyers_multicell_rank":null,
-	"buyers_incremental_share":-0.041806181107957,
-	"buyers_CPiB":-20.718593440578}"
-	  ],
-	  "id": "<objective_id>"
+  "results": [
+  "{"cell_id":"<cell_id>",
+  "population_test":2334212,
+  "population_control":123407,
+  "population_reached":1862084,
+  "impressions":19020874,
+  "spend":26059,
+  "buyers_control_raw_scaled":37672.615701199,
+  "buyers_exposed":30085.482427228,
+  "buyers_frequentist_pValue":0.00064950107027983,
+  "conversions_control_raw_scaled":110918.27003534,
+  "conversions_exposed":86961.044050743,
+  "conversions_raw_pValue":0.12863848309723,
+  "conversions_test":104412.89695396,
+  "conversions_control_scaled":104575.81331581,
+  "conversions_incremental":-162.91636184894,
+  "conversions_notExposed":87123.960412592,
+  "conversions_confidence":0.69291721817069,
+  "conversions_multicell_confidence":null,
+  "conversions_incremental_lower":-3470.6251396487,
+  "conversions_incremental_upper":3235.0644420632,
+  "conversions_multicell_rank":null,
+  "conversions_incremental_share":-0.001873440730011,
+  "conversions_CPiC":-159.95324044961,
+  "buyers_test":40732.369934386,
+  "buyers_control_scaled":41990.129061459,
+  "buyers_incremental":-1257.7591270729,
+  "buyers_notExposed":36617.935710157,
+  "buyers_confidence":0.19318944031404,
+  "buyers_multicell_confidence":null,
+  "buyers_incremental_lower":-2905.5296282828,
+  "buyers_incremental_upper":426.25813050358,
+  "buyers_multicell_rank":null,
+  "buyers_incremental_share":-0.041806181107957,
+  "buyers_CPiB":-20.718593440578}"
+    ],
+    "id": "<objective_id>"
 }
 ```
-  
 
-Sem "buyers":
+Without buyers:
 
 ```
 {
-	"results": [
-	"{"cell_id":"<cell_id>",
-	"population_test":2334212,
-	"population_control":123407,
-	"population_reached":1862084,
-	"impressions":19020874,
-	"spend":26059,
-	"conversions_control_raw_scaled":110918.27003534,
-	"conversions_exposed":86961.044050743,
-	"conversions_raw_pValue":0.12863848309723,
-	"conversions_test":104412.89695396,
-	"conversions_control_scaled":104575.81331581,
-	"conversions_incremental":-162.91636184894,
-	"conversions_notExposed":87123.960412592,
-	"conversions_confidence":0.69291721817069,
-	"conversions_multicell_confidence":null,
-	"conversions_incremental_lower":-3470.6251396487,
-	"conversions_incremental_upper":3235.0644420632,
-	"conversions_multicell_rank":null,
-	"conversions_incremental_share":-0.001873440730011,
-	"conversions_CPiC":-159.95324044961}"
-	  ],
-	  "id": "<objective_id>"
+  "results": [
+  "{"cell_id":"<cell_id>",
+  "population_test":2334212,
+  "population_control":123407,
+  "population_reached":1862084,
+  "impressions":19020874,
+  "spend":26059,
+  "conversions_control_raw_scaled":110918.27003534,
+  "conversions_exposed":86961.044050743,
+  "conversions_raw_pValue":0.12863848309723,
+  "conversions_test":104412.89695396,
+  "conversions_control_scaled":104575.81331581,
+  "conversions_incremental":-162.91636184894,
+  "conversions_notExposed":87123.960412592,
+  "conversions_confidence":0.69291721817069,
+  "conversions_multicell_confidence":null,
+  "conversions_incremental_lower":-3470.6251396487,
+  "conversions_incremental_upper":3235.0644420632,
+  "conversions_multicell_rank":null,
+  "conversions_incremental_share":-0.001873440730011,
+  "conversions_CPiC":-159.95324044961}"
+    ],
+    "id": "<objective_id>"
 }
 ```
 
-### Detalhar os resultados
+### Breakdown results {#breakdown-results}
+In addition to retrieving the results per objective, you can break down the results by providing the `breakdowns` parameter.
 
-Além de recuperar os resultados por objetivo, você poderá detalhar os resultados ao fornecer o parâmetro `breakdowns`.
-
-cURL
-
+### cURL
 ```
 curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   'https://graph.facebook.com/<API_VERSION>/<STUDY_OBJECTIVE_ID>?fields=results&breakdowns=["cell_id"]'
 ```
 
-  
+The following are the available breakdown dimensions:
 
-Veja a seguir as dimensões de detalhamento disponíveis:
+**Warning:** Studies started after 7/13 will not have breakdowns by gender, age, and country.
 
-Os estudos iniciados após 13 de julho não terão detalhamentos por gênero, idade e país.
+| Breakdown | Values |
+| --- | --- |
+| `age` | `13-17`, `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65+` |
+| `cell_id` | IDs of the available cells in the study. |
+| `gender` | `M` or `F` |
+| `country` | Two-letter country codes (`ISO 3166-1 alpha-2`). Example: `US`, `GB`, `IN`, `AU`.<br><br>Currently supported only when queried in combination with `cell_id`.<br><br>Example: `breakdowns=['cell_id','country']` |
 
-Detalhamento
-
-Valores
-
-`age`
-
-`13-17`, `18-24`, `25-34`, `35-44`, `45-54`, `55-54`, `65+`
-
-`cell_id`
-
-Os IDs das células disponíveis no estudo.
-
-`gender`
-
-`M` ou `F`
-
-`country`
-
-Os códigos do país de duas letras (`ISO 3166-1 alpha-2`). Exemplo: `US`, `GB`, `IN`, `AU`.
-
-Atualmente, só será aceito se consultado em conjunto com `cell_id`.
-
-Exemplo: `breakdowns=['cell_id','country']`
-
-Os resultados retornam vários objetos JSON na matriz com base nos detalhamentos disponíveis. Por exemplo, se você fornecer `cell_id`, os resultados serão detalhados de acordo com o número de células no estudo. Você pode fornecer um ou mais detalhamentos. No entanto, a combinação de detalhamentos deve ter pelo menos 100 conversões dos grupos de teste e controle combinados para que os resultados sejam exibidos.
+The results return multiple JSON objects in the array based on the available breakdowns. For example, if `cell_id` is provided, the results are broken down by the number of cells in the study. You may provide one or more breakdowns; however, the combination of breakdowns must have at least 100 conversions from test and control groups combined for results to display.
 
 ```
 {
@@ -537,22 +388,61 @@ Os resultados retornam vários objetos JSON na matriz com base nos detalhamentos
 }
 ```
 
-[](#)
+## Setup guide for partners {#partners}
+Measurement Partners can set up lift studies on behalf of advertisers. The exposure and opportunity data of the studies are delivered to the partners where they can measure the online and offline sales impact of Facebook advertising.
 
-  
+To set up a study, partners should make a `POST` call to this endpoint:
 
-## Resultados para um registro de data específico
+```
+'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/partner_ad_studies'
+```
 
-É possível especificar um registro de data na sua chamada de API para obter os resultados do estudo relativos a uma data em específico. Observe que a chamada retorna o mesmo resultado que seria apresentado se você fizesse a mesma chamada naquela data sem incluir o campo de registro de data. A data deve corresponder a um dos 30 dias anteriores.
+Partners should provide the following information to create a new study:
 
-cURL
+| Parameter | Description |
+| --- | --- |
+| `name` | Name of the study. |
+| `description` | Brief description about the purpose of the study. |
+| `start_time` | Start time of the campaign active period, when ads will start running. **Study start time must be in the future**. |
+| `end_time` | End time of the campaign active period, when ads will stop running. **Study start time must be in the future**. |
+| `cells` | Cells of the study to describe the test and control groups. |
+| `iso_country` | The [ISO country code](https://en.m.wikipedia.org/wiki/ISO_3166-1) of the study. The country code is used to determine the match keys for third-party data and Facebook users. |
+| `estimated_budget` | The estimated budget of the campaigns that are active in the study. This estimation is used to gauge the power of the study. If a study does not meet the sufficient power threshold, you receive a warning. |
+| `estimated_reach` | The estimated reach of the campaigns that are active in the study. This estimation is used to gauge the power of the study. If a study does not meet the sufficient power threshold, you receive a warning. |
+| `estimated_impressions` | The estimated impressions of the campaigns that are active in the study. This estimation is used to gauge the power of the study. If a study does not meet the sufficient power threshold, you receive a warning. |
 
+**Warning:** Partners do not need to supply objectives.
+
+Here is an example of how a partner can set up a lift study with one test group.
+
+### cURL
+```
+curl \
+  -F 'name="new partner study"' \
+  -F 'description="description of my partner study"' \
+  -F 'start_time=1435622400' \
+  -F 'end_time=1436918400' \
+  -F 'cells=[{name:"test group",description:"description of my test group",treatment_percentage:90,control_percentage:10,adaccounts:[<ACCOUNT_ID1>,<ACCOUNT_ID2>]}]' \
+  -F 'iso_country="us"' \
+  -F 'estimated_budget=400000' \
+  -F 'estimated_reach=600000' \
+  -F 'estimated_impressions=1200000' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/partner_ad_studies'
+```
+
+After the study creation, you may only update `name`, `description`, `start_time`, `end_time`, and `cells` by making a `POST` call to the Study ID. The update rules are the same as regular lift studies.
+
+```
+'https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/<STUDY_ID>'
+```
+
+## Results for a specific date stamp {#datestamp}
+You can specify a date stamp in your API call to obtain study results from a specific date. Note that the call returns the same result that it would if you made the same call on that specific date without including the date stamp field. The date should be within the prior 30 days.
+
+### cURL
 ```
 curl -G \
       -d 'access_token=<ACCESS_TOKEN>' \
       'https://graph.facebook.com/<API_VERSION>/<STUDY_OBJECTIVE_ID>?fields=results&ds=2020-03-01'
 ```
-
-  
-
-[](#)

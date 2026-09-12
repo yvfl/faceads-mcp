@@ -1,53 +1,45 @@
 ---
-title: "Registro de alterações - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/marketing-api-changelog"
-scraped_at: "2026-02-01T13:51:09.617Z"
+title: "Changelog"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog"
+scraped_at: "2026-09-12T17:42:28.347Z"
 ---
 
-# Registro de alterações
+# Changelog
 
-A versão mais recente da Graph API é:
 
-`v24.0`
 
-Este registro documenta as mudanças [com controle de versão](#versioned) e as alterações [fora de ciclo](#outofcycle) na API de Marketing.
+The latest Graph API version is:
 
-### Alterações com controle de versão
+v25.0
 
-As alterações com controle de versão são mudanças incluídas com o lançamento de uma nova [versão](/docs/apps/versions) da API. Em geral, essas alterações são imediatamente aplicadas à versão mais recente e, com frequência, são aplicadas a outras versões em data futura. O registro de alterações que acompanha cada lançamento indica quais mudanças se aplicam à versão atual e quais se aplicam às outras.
+The Marketing API changelog documents [versioned](#versioned) and [out-of-cycle](#outofcycle) changes to the API.
 
-Consulte o [guia de atualização](/docs/apps/upgrading) se quiser saber como atualizar para uma nova versão da API.
+## 05/04/2026
 
-### Alterações fora de ciclo
+### Marketing API Access Tier (formerly Ads Management Standard Access)
 
-As alterações fora de ciclo são mudanças implementadas fora da nossa programação normal de lançamentos com controle de versão. Dessa forma, não costumam ser aplicadas a uma versão específica. Em vez disso, essas alterações costumam ser aplicadas a todas as versões da API.
+- Renamed: "Ads Management Standard Access" → "Marketing API Access Tier"
+- New tier labels: "Standard Access" → "Limited access" | "Advanced Access" → "Full access"
+- Auto-approval threshold lowered: 1,500 → 500 Marketing API calls in 15 days
+- Error rate calculation updated: rolling 500-request window (< 15%)
+- Screen recording requirement removed for tier upgrade submissions
 
-O conteúdo das alterações fora de ciclo, que são registradas a cada 15 dias, é gerado automaticamente com base nas alterações da API e é refletido nos arquivos exibidos na pasta [API spec](https://l.facebook.com/l.php?u=https%3A%2F%2Fgithub.com%2Ffacebook%2Ffacebook-business-sdk-codegen%2Ftree%2Fmain%2Fapi_specs%2Fspecs&h=AT0A7T7vA_a-84z2wbfCEaMM6wTCMT5E7VpKB2xbazsSW0uTzn4hHyhX_7IJYEm5jDydk0xKnP6L5lY_Gb6IN_YBMVOz_XNNb_Uyyba4r2I03BxWr0mOvB2J4ugjsHYyq8Ubk72pn9QBe39948_B130VSKy4KGVmUBIs62J_fmg).
+### Versioned changes {#versioned}
 
-## Versões disponíveis da API de Marketing
+Versioned changes are introduced with the release of a new API [version](https://developers.facebook.com/docs/apps/versions). Versioned changes typically apply to the newest version immediately and often will apply to other versions at a future date. The changelog accompanying each release indicates which changes apply to the current release and which changes apply to other versions.
 
-Version
+Refer to our [Upgrade Guide](https://developers.facebook.com/docs/apps/upgrading) to learn how to upgrade to a new API version.
 
-Date Introduced
+### Out-of-cycle changes {#outofcycle}
 
-Available Until
+Out-of-cycle changes are introduced outside of our normal, versioned release schedule and typically do not apply to a specific version. Instead, out-of-cycle changes usually apply to all API versions immediately.
 
-[v24.0](/docs/marketing-api/marketing-api-changelog/version24.0)
+The content of out-of-cycle changes, captured every two weeks, is automatically generated based on the API changes and is reflected in the files in the [API spec](https://github.com/facebook/facebook-business-sdk-codegen/tree/main/api_specs/specs) folder.
 
-October 8,2025
+## Available Marketing API versions
 
-TBD
-
-[v23.0](/docs/marketing-api/marketing-api-changelog/version23.0)
-
-May 29, 2025
-
-June 9, 2026
-
-[v22.0](/docs/marketing-api/marketing-api-changelog/version22.0)
-
-January 21, 2025
-
-February 10, 2026
-
-[](#)
+| Version | Date Introduced | Available Until |
+| --- | --- | --- |
+| [v25.0](marketing-api-changelog/version25.0.md) | February 18, 2026 | TBD |
+| [v24.0](marketing-api-changelog/version24.0.md) | October 8, 2025 | October 6, 2026 |
+| [v23.0](marketing-api-changelog/version23.0.md) | May 29, 2025 | June 9, 2026 |

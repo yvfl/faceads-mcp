@@ -1,45 +1,45 @@
 ---
-title: "Adequação e segurança para marcas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/brand-safety-and-suitability"
-scraped_at: "2026-02-01T13:50:45.073Z"
+title: "Brand Safety and Suitability"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability"
+scraped_at: "2026-09-12T17:42:28.323Z"
 ---
 
-# Adequação e segurança para marcas
+# Brand Safety and Suitability
 
-A Meta oferece vários controles de adequação para marca que ajudarão você a posicionar anúncios ao lado de conteúdos orgânicos mais adequados à sua marca no Facebook, Instagram e Audience Network da Meta. É possível aplicar um desses controles ou combiná-los. A Meta protege sua marca aplicando os [Padrões da Comunidade do Facebook](https://www.facebook.com/business/brand-safety/media-responsibility) e as [Diretrizes da Comunidade do Instagram](https://www.facebook.com/help/instagram/477434105621119) a todo o conteúdo e todos os publishers. [Saiba mais sobre a adequação para marca](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771).
 
-## Links para a documentação
 
-### [Configuração de integração](/docs/marketing-api/brand-safety-and-suitability/brand-safety-partners)
+Meta offers several brand suitability controls to help you place ads adjacent to organic content that is more suitable for your brand on Facebook, Instagram, and Meta Audience Network. You can apply one of these controls or use them in combination. Meta keeps your brand safe by enforcing [Facebook Community Standards](https://www.facebook.com/business/brand-safety/media-responsibility) and [Instagram Community Guidelines](https://www.facebook.com/help/instagram/477434105621119) for all content and publishers. [Learn more about brand suitability](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771).
 
-Uma visão geral das etapas de configuração inicial necessárias para a participação no programa. Os principais elementos abordados incluem: configurar uma empresa no Gerenciador de Negócios, criar e obter acesso a contas de anúncios e criar um app para acessar a API da Meta.
+## Documentation links
 
-### [Bloquear API de Listas](/docs/marketing-api/brand-safety-and-suitability/block-list)
+### [Integration setup](brand-safety-and-suitability/brand-safety-partners.md)
 
-As listas de bloqueio impedem que seus anúncios sejam exibidos com publishers que você não considera adequados para sua marca ou campanha.
+An overview of initial setup steps required for program participation. The main elements it addresses include: setting up a business in Business Manager, creating, and obtaining access to ad accounts, and creating an app to access Meta's API.
 
-### [API de Listas de Permissão de Conteúdo](/docs/marketing-api/brand-safety-and-suitability/content-allow-lists)
+### [Publisher Block Lists API](brand-safety-and-suitability/block-list.md)
 
-Listas de permissão de conteúdo permitem que você trabalhe com Parceiros de Negócios da Meta de confiança para analisar e personalizar listas de vídeos com adequação para marca para campanhas in-stream veiculadas no Facebook.
+Publisher block lists stop your ads from appearing with publishers you don't consider suitable for your brand or campaign.
 
-### [API de Relatórios de Veiculação de Conteúdo](/docs/marketing-api/brand-safety-and-suitability/content-delivery-report)
+### [Content Block Lists API](brand-safety-and-suitability/content-block-lists.md)
 
-Relatórios de veiculação de conteúdo fornecem transparência com relação ao local de exibição dos anúncios e mostram impressões no nível do conteúdo.
+Content block lists allow advertisers to block their ads from appearing adjacent to content they deem unsuitable.
 
-### [API de Verificação de Feed](/docs/marketing-api/brand-safety-and-suitability/feed-verification)
+### [Content Delivery Reports API](brand-safety-and-suitability/content-delivery-report.md)
 
-A verificação de feed permite que você meça, verifique e entenda a adequação do conteúdo perto dos seus anúncios, para que você possa tomar decisões fundamentadas para alcançar seus objetivos de marketing.
+Content delivery reports provide transparency into where ads appeared and show impressions at the content level.
 
-### [API de Lista de Publishers Parceiros](/docs/marketing-api/brand-safety-and-suitability/publisher-list)
+### [Feed Verification API](brand-safety-and-suitability/feed-verification.md)
 
-As listas de publishers parceiros mostram os publishers que se cadastraram para monetização e que seguem nossas Políticas de Monetização para Parceiros.
+Feed verification allows you to measure, verify, and understand the suitability of content near your ads to help you make informed decisions in order to reach your marketing goals.
 
-### [API de Passback](/docs/marketing-api/brand-safety-and-suitability/passback-api)
+### [Partner-publisher Lists API](brand-safety-and-suitability/publisher-list.md)
 
-Com o Passback, os Parceiros de Negócios da Meta podem compartilhar etiquetas de conteúdo de risco e dados de desempenho da campanha com a Meta. O objetivo é fornecer aos anunciantes e parceiros um mecanismo de envio de feedback sobre o conteúdo, para que a Meta possa agir com base nesse feedback e para que a Meta e os parceiros possam comparar as etiquetas de conteúdo.
+Partner-publisher lists show publishers that have signed up for monetization and follow our Partner Monetization Policies.
 
-### [API de Relatórios de Veiculação do Publisher](/docs/marketing-api/brand-safety-and-suitability/publisher-delivery-report)
+### [Passback API](brand-safety-and-suitability/passback-api.md)
 
-Relatórios de veiculação do publisher fornecem transparência com relação ao local de exibição dos anúncios e mostram impressões no nível do publisher.
+Passback allows Meta Business Partners to share content risk labels and campaign performance data with Meta. The goals are to provide advertisers and partners with a mechanism to give feedback on content, for Meta to be able to take action on that feedback, and for Meta and partners to be able to compare content labels.
 
-[](#)
+### [Publisher Delivery Reports API](brand-safety-and-suitability/publisher-delivery-report.md)
+
+Publisher delivery reports provide transparency into where ads appeared and show impressions at the publisher level.

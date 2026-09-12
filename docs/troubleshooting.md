@@ -1,49 +1,49 @@
 ---
-title: "Solução de problemas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/troubleshooting"
-scraped_at: "2026-02-01T13:50:56.805Z"
+title: "Troubleshooting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/troubleshooting"
+scraped_at: "2026-09-12T17:42:28.406Z"
 ---
 
-# Solução de problemas
+# Troubleshooting
 
-Talvez você enfrente alguns desafios ao trabalhar com a API de Marketing. Veja abaixo os problemas que os usuários podem encontrar e as soluções práticas para ajudar a otimizar sua experiência.
 
-## Solução de erros
 
-Use as técnicas de gerenciamento de erros e as boas práticas abaixo para aumentar a confiabilidade e a eficiência dos seus apps.
+You may encounter issues when working with the Marketing API. Below are issues you may run into, along with practical solutions to resolve them.
 
-### Erros de autorização
+## Error handling
 
-Estes erros podem ocorrer devido a [tokens de acesso](/docs/facebook-login/guides/access-tokens) que estão expirados, são inválidos ou não têm as permissões necessárias. Para resolver isso, garanta que os tokens sejam atualizados regularmente e que os escopos corretos sejam solicitados durante a autorização.
+Use the error handling techniques and best practices below to make your applications more reliable and reduce failed API calls.
 
-### Parâmetros inválidos
+### Authorization errors
 
-O envio de solicitações com parâmetros incorretos ou ausentes pode levar a [erros](/docs/marketing-api/error-reference). Antes de fazer chamadas de API, sempre valide os dados de entrada. Utilizar ferramentas de validação pode reduzir significativamente esses erros.
+Authorization errors often occur due to [access tokens](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens) that are expired, invalid, or lacking the necessary permissions. To mitigate these errors, refresh tokens regularly and request the correct scopes during authorization.
 
-### Recurso não encontrado
+### Invalid parameters
 
-Este erro ocorre quando alguém tenta acessar um recurso que não existe ou foi excluído. Para resolver isso, verifique se os recursos (como campanhas ou conjuntos de anúncios) realmente existem antes de executar operações.
+Sending requests with incorrect or missing parameters can lead to [errors](error-reference.md). Always validate the input data before making API calls. Validation tools reduce parameter errors.
 
-### Limitação de volume
+### Resource not found
 
-A API de Marketing aplica [limites de volume](/docs/marketing-apis/rate-limiting) para evitar abusos. Quando esses limites forem excedidos, você verá mensagens de erro indicando que muitas solicitações foram feitas em um curto espaço de tempo. Empregar estratégias de recuo exponencial pode ajudar a diminuir as taxas de solicitação após atingir o limite.
+This error occurs when you attempt to access a resource that does not exist or has been deleted. To resolve this error, check that resources (such as campaigns or ad sets) exist before performing operations on them.
 
-Para otimizar o desempenho e evitar atingir limites de volume, crie um sistema de fila para solicitações de API. Isso permite um ritmo controlado de solicitações, garantindo a conformidade com os limites da API sem perder desempenho.
+### Rate limiting
 
-### Estratégias de cache
+The Marketing API enforces [rate limits](overview/rate-limiting.md) to prevent abuse. Exceeding these limits results in error messages indicating that you have made too many requests in a short time. Use exponential back-off strategies to slow down request rates after you hit the limit.
 
-Implemente o armazenamento em cache para dados acessados ​​com frequência, como insights sobre o público ou métricas de desempenho de publicidade. Isso reduz o número de chamadas de API e acelera a recuperação de dados, resultando em um app mais eficiente.
+To optimize performance and avoid hitting rate limits, create a queue system for API requests. This allows for controlled pacing of requests, ensuring compliance with the API's limits without sacrificing performance.
 
-### Como gerenciar o controle de versões da API
+### Caching strategies
 
-Acompanhe [atualizações e mudanças](/docs/marketing-api/marketing-api-changelog) na API de Marketing verificando regularmente a documentação. Ao incluir chamadas de API em funções específicas, você prepara seu app para alterações da versão, permitindo atualizações independentes.
+Implement caching for frequently accessed data, such as audience insights or ad performance metrics. Caching reduces the number of API calls and speeds up data retrieval, leading to a more efficient application.
 
-### Registro e monitoramento de erros
+### Managing API versioning
 
-Implemente um registro de erros sólido para rastrear interações da API. Isso ajudará a identificar padrões em erros e permitirá resoluções mais rápidas. Com o uso de ferramentas de monitoramento, é possível alertar os desenvolvedores sobre falhas críticas ou padrões incomuns no uso da API.
+Stay informed about [updates and changes](marketing-api-changelog.md) in the Marketing API by regularly checking the documentation. Placing API calls within version-specific functions can prepare your application for version changes, allowing for independent updates.
 
-### Problemas temporários
+### Error logging and monitoring
 
-Os erros às vezes indicam que o problema é temporário (ou seja, `"is_transient": true`). Isso indica que o problema pode ser corrigido ou resolvido em breve. Por isso, o ideal é aguardar e tentar novamente mais tarde.
+Implement robust error logging to track API interactions. Error logging helps you identify patterns in errors and facilitate quicker resolutions. Using monitoring tools can alert developers to critical failures or unusual patterns in API usage.
 
-[](#)
+### Transient issues
+
+Errors will sometimes indicate that the issue is transient (that is, `"is_transient": true`). Wait, then retry the request later. Transient errors typically resolve on their own.

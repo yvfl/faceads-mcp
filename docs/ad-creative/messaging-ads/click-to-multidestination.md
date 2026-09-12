@@ -1,119 +1,96 @@
 ---
-title: "Vários destinos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/messaging-ads/click-to-multidestination"
-scraped_at: "2026-02-01T14:13:24.696Z"
+title: "Ads that Click to Multidestination"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-multidestination"
+scraped_at: "2026-09-12T17:42:28.275Z"
 ---
 
-# Anúncios de clique com vários destinos
+# Ads that Click to Multidestination
 
-Este guia explica como criar e publicar anúncios de clique com vários destinos usando a API de Marketing.
 
-Os anúncios de clique com vários destinos enviam as pessoas que clicam neles diretamente para conversas com sua empresa no app ou nos apps (Messenger, Instagram ou WhatsApp) que elas preferirem. Esses anúncios podem ser usados para alcançar pessoas em grande escala e fornecer serviço individualizado e com destaque.
 
-Os anúncios com vários destinos podem levar uma pessoa a qualquer combinação destes destinos: bate-papo do Messenger, bate-papo do Instagram e bate-papo do WhatsApp.
+This guide explains how to create and publish ads that click to multidestination using the Marketing API.
 
-Se você quiser criar um anúncio que direcione para um único destino, consulte os artigos a seguir:
+To create a multidestination ad, configure an ad campaign, ad set, ad creative, and ad through the Marketing API. When someone clicks the ad, it opens a conversation with the business in one of the messaging apps (Messenger, Instagram, or WhatsApp) that the person is most likely to respond from.
 
--   [Anúncios de clique para o Messenger](/docs/marketing-api/ad-creative/messaging-ads/click-to-messenger)
-    
--   [Anúncios de clique para o Instagram](/docs/marketing-api/ad-creative/messaging-ads/click-to-instagram)
-    
--   [Anúncios de clique para o WhatsApp](/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
-    
+A multidestination ad can open any combination of these destinations: Messenger chat, Instagram chat, and WhatsApp chat.
 
-### Visão geral da criação de anúncio
+If you'd like to create an ad that only goes to one destination, see:
 
-Este documento descreve as etapas que você precisa seguir ao configurar sua integração de anúncios de clique com vários destinos. Você precisará:
+* [Ads that Click to Messenger](ad-creative/messaging-ads/click-to-messenger.md)
+* [Ads that Click to Instagram](ad-creative/messaging-ads/click-to-instagram.md)  
+* [Ads that Click to WhatsApp](ad-creative/messaging-ads/click-to-whatsapp.md)
 
-1.  [Criar uma campanha de anúncios](#step-1)
-2.  [Criar um conjunto de anúncios que vincula os anúncios à campanha](#step-2)
-3.  [Fornecer um criativo para o tipo de anúncio com vários destinos que será exibido](#step-3)
-4.  [Criar um anúncio vinculando o criativo ao conjunto de anúncios](#step-4)
+### Ad creation overview
 
-## Antes de começar
+This document outlines the steps you need to follow to set up your integration for click to multidestination ads. You will need to:
 
-Este guia considera que você já tem o seguinte:
+1. [Create an ad campaign](#step-1)
+2. [Create an ad set that links your ads to your ad campaign](#step-2)
+3. [Create an ad creative for the Multi Destination ad type you want to serve](#step-3)
+4. [Create an ad by linking your ad creative to your ad set](#step-4)
 
--   [Uma conta de anúncios com a Meta](https://adsmanager.facebook.com/adsmanager/)
-    
--   [Ativos carregados nos servidores da Meta (como imagens ou vídeos) para usar nos anúncios](/docs/messenger-platform/reference/attachment-upload-api)
-    
+## Before you begin
 
-[](#)
+This guide assumes you have:
 
-## Etapa 1: criar uma campanha de anúncios
+* [An ad account with Meta](https://adsmanager.facebook.com/adsmanager/)
+* [Uploaded any assets, such as images or videos, to be used in your ads to Meta servers](https://developers.facebook.com/documentation/business-messaging/messenger-platform/reference/attachment-upload-api)
 
-O primeiro passo é criar a campanha de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/campaigns`, em que `<AD_ACCOUNT_ID>` é a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+## Step 1: Create an ad campaign {#step-1}
 
-### Parâmetros
+Start by creating your ad campaign. To do this, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/campaigns` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Nome
+### Parameters
 
-Descrição
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>Name for the click to multidestination campaign. |
+| `objective`<br><br>enum | **Required.**  <br>Campaign's objective.  <br>Supported objectives are `OUTCOME_ENGAGEMENT`, `OUTCOME_SALES`, and `OUTCOME_TRAFFIC`. |
+| `special_ad_categories`<br><br>list<Object> | **Required.**  <br>Special ad categories associated with the click to multidestination campaign. Currently, special ad categories aren't supported for ads that click to multidestination, so it needs to be `NONE` or empty array. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details. |
+| `status`  <br><br>enum | **Optional.**  <br>Valid options are `PAUSED` and `ACTIVE`.  <br>If this status is `PAUSED`, all its active ad sets and ads will be paused and have an effective status `CAMPAIGN_PAUSED`. |
 
-`name`
+#### Request
 
-string
-
-**Obrigatório.**  
-Nome da campanha de clique com vários destinos.
-
-`objective`
-
-enumeração
-
-**Obrigatório.**  
-Objetivo da campanha.  
-Objetivos compatíveis: `OUTCOME_ENGAGEMENT`, `OUTCOME_SALES` e `OUTCOME_TRAFFIC`.
-
-`special_ad_categories`
-
-lista<Object>
-
-**Obrigatório.**  
-Categorias de anúncios especiais associadas à campanha de clique com vários destinos. No momento, os anúncios de clique com vários destinos não são compatíveis com categorias especiais. Por isso, é necessário definir este campo como `NONE` ou usar uma matriz vazia. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.
-
-`status`
-
-enumeração
-
-**Opcional.**  
-Opções válidas: `PAUSED` e `ACTIVE`.  
-Se o status for `PAUSED`, todos os respectivos conjuntos de anúncios e anúncios ativos serão pausados e terão status efetivo de `CAMPAIGN_PAUSED`.
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=Click to Multi Destination Campaign' \
+  -F 'objective=OUTCOME_ENGAGEMENT' \
+  -F 'status=ACTIVE' \
+  -F 'special_ad_categories=[]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação da campanha recém-criada.
+On success, your app receives a JSON response with the ID of your newly created campaign.
 
-```
+```json
 {
   "id": "<AD_CAMPAIGN_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar uma campanha fazendo uma solicitação `POST` para `/<AD_CAMPAIGN_ID>`.
+You can update a campaign by making a `POST` request to `/<AD_CAMPAIGN_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso uma campanha de clique com vários destinos, faça uma solicitação `GET` para `/<AD_CAMPAIGN_ID>`. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group/#Reading) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to multidestination campaign, you can make a `GET` request to `/<AD_CAMPAIGN_ID>`. See the [Ad Campaign reference](reference/ad-campaign-group.md#Reading) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,status,objective' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "Click to Multi Destination Campaign",
   "status": "ACTIVE",
@@ -122,224 +99,105 @@ v24.0
 }
 ```
 
-[](#)
+## Step 2: Create an ad set {#step-2}
 
-## Etapa 2: criar um conjunto de anúncios
+Once you have an ad campaign, create your ad set. To create an ad set, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adsets` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Quando você já tiver uma campanha, crie um conjunto de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adsets`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `bid_amount`<br><br>unsigned int32 | **Required** if `bid_strategy` is set to `LOWEST_COST_WITH_BID_CAP` or `COST_CAP`.  <br>The maximum amount you want to pay for a result based on your `optimization_goal`. |
+| `bid_strategy`<br><br>enum | **Optional.**  <br>The bid strategy for this campaign to suit your specific business goals. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details.  <br>**Values:** `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP` |
+| `billing_event`<br><br>enum | **Required.**  <br>Must be set to `IMPRESSIONS` for ads that click to multidestination. Meta bills you when people see your ad. |
+| `campaign_id`<br><br>numeric string or integer | **Required.**  <br>A valid click to multidestination campaign you wish to add this ad set to. |
+| `daily_budget`<br><br>int64 | **Required** if `lifetime_budget` is not set.  <br>The daily budget defined in your account currency. Allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. |
+| `destination_type`<br><br>string | **Required.**  <br><br>* Set to `MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP` if you want to use all three destinations (Messenger, WhatsApp, and Instagram).  <br>* Set to `MESSAGING_INSTAGRAM_DIRECT_MESSENGER` if you want to use Messenger and Instagram.  <br>* Set to `MESSAGING_MESSENGER_WHATSAPP` if you want to use Messenger and WhatsApp.  <br>* Set to `MESSAGING_INSTAGRAM_DIRECT_WHATSAPP` if you want to use WhatsApp and Instagram.<br><br>**Note:** If you include WhatsApp in the destinations, please make sure you have WhatsApp business number connected to your page. If you include Instagram in the destinations, please make sure you have Instagram business account connected to your page. |
+| `end_time`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>When creating an ad set with a `daily_budget`, specify `end_time=0` or leave this field empty to set the ad set as ongoing with no end date.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. |
+| `lifetime_budget`<br><br>int64 | **Required** if `daily_budget` is not set.  <br>The lifetime budget of the ad set defined in your account currency. If specified, you must also specify an `end_time`.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. |
+| `name`<br><br>string | **Required.**  <br>The name of the click to multidestination ad set. |
+| `optimization_goal`<br><br>enum | **Required.**  <br>What the ad set is optimizing for. Must be set to `CONVERSATIONS` for ads that click to multidestination. Depending on the campaign's objective, the ad set may be eligible for different optimization goals. |
+| `promoted_object`<br><br>[AdPromotedObject](reference/ad-promoted-object.md) | **Required.**  <br>The object this ad set is promoting across all its ads. For ads that click to multidestination, `promoted_object` has the following conditions:<br><br>* `page_id`: **Required.** The ID of the Facebook Page.<br><br>See [Ad Set, Promoted Object](reference/ad-promoted-object.md) for more details. |
+| `start_time`<br><br>datetime | **Optional.**  <br>The start time of the ad set. This field will default to the current time if no value is provided.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. |
+| `status`<br><br>enum | **Optional.**  <br>The status of the ad set. It can be different from the effective status due to its parent campaign. This field will default to `ACTIVE` if no value is provided.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` |
+| `targeting`<br><br>Targeting object | **Required.**  <br>The targeting structure of the ad. See [Targeting](audiences/reference/basic-targeting.md) for more details. |
+| `time_start`<br><br>datetime | **Optional.**  <br>Interchangeable with `start_time`. |
+| `time_stop`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>Interchangeable with `end_time`. |
 
-Nome
+Visit the [Ad Account Ad Set reference](reference/ad-account/adsets.md) for the complete list of available parameters.
 
-Descrição
+#### Request
 
-`bid_amount`
-
-unsigned int32
-
-**Obrigatório** se bid\_strategy for definido como `LOWEST_COST_WITH_BID_CAP` ou `COST_CAP`.  
-O valor máximo que você deseja pagar por um resultado com base na sua `optimization_goal`.
-
-`bid_strategy`
-
-enumeração
-
-**Opcional.**  
-A estratégia de lance da campanha para atender às suas metas de negócios. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.  
-**Valores:**`LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`
-
-`billing_event`
-
-enumeração
-
-**Obrigatório.**  
-Precisa ser definido como `IMPRESSIONS` em anúncios de clique com vários destinos. A Meta cobra quando seu anúncio é exibido para as pessoas.
-
-`campaign_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Uma campanha de clique com vários destinos válida à qual você quer adicionar o conjunto de anúncios.
-
-`daily_budget`
-
-int64
-
-**Obrigatório** se `lifetime_budget` não for definido.  
-O orçamento diário definido na moeda da sua conta. Permitido apenas em conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) superior a 24 horas.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`destination_type`
-
-string
-
-**Obrigatório.**
-
-  
-
--   Defina como `MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP` se quiser usar os três destinos (Messenger, WhatsApp e Instagram).
-    
--   Defina como `MESSAGING_INSTAGRAM_DIRECT_MESSENGER` se quiser usar o Messenger e o Instagram.
-    
--   Defina como `MESSAGING_MESSENGER_WHATSAPP` se quiser usar o Messenger e o WhatsApp.
-    
--   Defina como `MESSAGING_INSTAGRAM_DIRECT_WHATSAPP` se quiser usar o WhatsApp e o Instagram.
-    
-
-**Observação**: se você incluir o WhatsApp como destino, verifique se há um número de telefone comercial do WhatsApp conectado à sua página. Caso inclua o Instagram como destino, será preciso ter uma conta comercial do Instagram conectada à sua página.
-
-`end_time`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Ao criar um conjunto de anúncios com um `daily_budget`, especifique `end_time=0` ou deixe esse campo vazio para definir que o conjunto está em andamento e não tem data de término.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`lifetime_budget`
-
-int64
-
-**Obrigatório** se `daily_budget` não for definido.  
-O orçamento total do conjunto de anúncios definido na moeda da sua conta. Se for especificado, será preciso definir também um `end_time`.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`name`
-
-string
-
-**Obrigatório.**  
-O nome do conjunto de anúncios de clique com vários destinos.
-
-`optimization_goal`
-
-enumeração
-
-**Obrigatório.**  
-A meta para qual o conjunto de anúncios está sendo otimizado. Precisa ser definido como `CONVERSATIONS` em anúncios de clique com vários destinos. Dependendo do objetivo da campanha, o conjunto de anúncios pode servir a diferentes metas de otimização.
-
-`promoted_object`
-
-[AdPromotedObject](/docs/marketing-api/reference/ad-promoted-object/)
-
-**Obrigatório.**  
-O objeto que o conjunto promove em todos os anúncios. Em anúncios de clique com vários destinos, `promoted_object` inclui as seguintes condições:
-
--   `page_id`: **Obrigatório.** A identificação da Página do Facebook.
-    
-
-Consulte [Ad Set, Promoted Object](/docs/marketing-api/reference/ad-promoted-object/) para saber mais.
-
-`start_time`
-
-datetime
-
-**Opcional.**  
-A hora de início do conjunto de anúncios. Se nenhum valor for fornecido, este campo será padronizado como a hora atual.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`status`
-
-enumeração
-
-**Opcional.**  
-O status do conjunto de anúncios. Pode ser diferente do status efetivo devido à campanha principal. Se nenhum valor for fornecido, este campo será definido como `ACTIVE` por padrão.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-`targeting`
-
-Objeto de direcionamento
-
-**Obrigatório.**  
-A estrutura de direcionamento de um anúncio de clique para o Instagram. Consulte [Direcionamento básico](/docs/marketing-api/audiences/reference/basic-targeting) para saber mais.
-
-`time_start`
-
-datetime
-
-**Opcional.**  
-Intercambiável com `start_time`.
-
-`time_stop`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Intercambiável com `end_time`.
-
-Consulte o artigo [Ad Account Adsets](/docs/marketing-api/reference/ad-account/adsets/) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  -F 'bid_strategy=LOWEST_COST_WITHOUT_CAP' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'daily_budget=<DAILY_BUDGET>' \
+  -F 'destination_type=<DESTINATION_TYPE>' \
+  -F 'name=<AD_SET_NAME>' \
+  -F 'optimization_goal=CONVERSATIONS' \
+  -F 'promoted_object={
+      "page_id": "<PAGE_ID>"
+    }' \
+  -F 'status=ACTIVE' \
+  -F 'start_time=<START_TIME>' \
+  -F 'targeting={
+        "geo_locations": { "countries":["US","CA"] },
+        "device_platforms": ["mobile", "desktop"]
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do conjunto de anúncios recém-criado.
+On success, your app receives a JSON response with the ID of your newly created ad set.
 
-```
+```json
 {
   "id": "<AD_SET_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar um conjunto de anúncios fazendo uma solicitação `POST` para `/<AD_SET_ID>`.
+You can update an ad set by making a `POST` request to `/<AD_SET_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um conjunto de anúncios de clique com vários destinos, faça uma solicitação `GET` para `/<AD_SET_ID>`. Consulte a [referência sobre conjunto de anúncios](/docs/marketing-api/reference/ad-campaign/) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to multidestination ad set, you can make a `GET` request to `/<AD_SET_ID>`. See the [Ad Set reference](reference/ad-campaign.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,destination_type,optimization_goal,bid_strategy' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "<AD_SET_NAME>",
   "destination_type": "<DESTINATION_TYPE>",
   "optimization_goal": "CONVERSATIONS",
-  "bid_strategy": "LOWEST_COST_WITHOUT_CAP'"
+  "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
   "id": "<AD_SET_ID>"
 }
 ```
 
-[](#)
+## Step 3: Create an ad creative {#step-3}
 
-## Etapa 3: gerar um criativo do anúncio
+The ad creative allows you to add assets to your ads. To create an ad creative, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adcreatives` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Com o criativo, é possível adicionar ativos aos seus anúncios. Para gerar um criativo do anúncio, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adcreatives`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
-
-Nome
-
-Descrição
-
-`asset_feed_spec`
-
-**Obrigatório.**  
-Especifique os destinos dos anúncios de clique com vários destinos.
-
-Obrigatório:
-
--   `optimization_type`: precisa ser definido como `DOF_MESSAGING_DESTINATION` em anúncios de clique com vários destinos.
-    
--   `call_to_actions`: matriz dos destinos selecionados em anúncios de clique com vários destinos. Precisa corresponder ao `destination_type` especificado no conjunto de anúncios.
-    
-
-**Messenger**
-
-```
+| Name | Description |
+| --- | --- |
+| `asset_feed_spec` | **Required.**  <br>Specify the destinations of ads that click to Multi Destination<br><br>Required:<br><br>* `optimization_type`: Must be set to `DOF_MESSAGING_DESTINATION` for ads that click to multidestination.<br>* `call_to_actions`: Array of the selected destinations of ads that click to multidestination. It needs to match with the `destination_type` specified in the ad set.<br><br>**Messenger**  <br><br>```
 {
   "type": "MESSAGE_PAGE",
     "value": {
@@ -347,11 +205,7 @@ Obrigatório:
        "link": "https://fb.com/messenger_doc/"
     }
 }
-```
-
-**WhatsApp**
-
-```
+```<br><br>**WhatsApp**<br><br>```
 {
   "type": "WHATSAPP_MESSAGE",
     "value": {
@@ -359,11 +213,7 @@ Obrigatório:
        "link": "https://api.whatsapp.com/send"
     }
 }
-```
-
-**Instagram**
-
-```
+```<br><br>**Instagram**<br><br>```
 {
   "type": "INSTAGRAM_MESSAGE",
     "value": {
@@ -371,67 +221,27 @@ Obrigatório:
        "link": "https://www.instagram.com"
     }
 }
-```
+``` |
+| `name`<br><br>string | **Required.**  <br>The name for your ad creative. |
+| `object_story_spec`<br><br>[AdCreativeObjectStorySpec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) | **Required.**  <br>An object containing information about a message. See [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) for more details.<br><br>Required:<br><br>* `page_id`: The ID of the Facebook Page<br>* `instagram_user_id`: Instagram Account ID. There are three ways to [obtain an Instagram account ID](guides/instagramads/get-started.md): Business Manager owned Instagram account, Page connected Instagram account, and Page backed Instagram account.<br><br>Optional:<br><br>* `link_data`: The spec for a link page post or [carousel ad](guides/videoads.md)<br>* `photo_data`: The spec for a photo page post<br>* `text_data`: The spec for a text page post<br>* `video_data`: The spec for a video page post |
+| `degrees_of_freedom_spec` | **Optional.**  <br>See [Standard Enhancements for Advantage+ Creative](advantage-catalog-ads/standard-enhancements.md) for more details. |
 
-`name`
+Visit the [Ad Creative reference](reference/ad-creative.md) for the complete list of available parameters.
 
-string
+### Filling out page welcome message
 
-**Obrigatório.**  
-O nome do criativo do anúncio.
+The default message that a customer sees is "Hello! Can I get more info on this?". You can create more tailored user experiences for your ads that click to multidestination by customizing your ads' greeting message, icebreakers, and autofill messages in the `page_welcome_message` field under `object_story_spec`.
 
-`object_story_spec`
+For more information about icebreakers, see the [`ice_breakers` reference](https://developers.facebook.com/documentation/business-messaging/messenger-platform/reference/messenger-profile-api/ice-breakers).
 
-[AdCreativeObjectStorySpec](/docs/marketing-api/reference/ad-creative-object-story-spec/)
+#### Limitations
 
-**Obrigatório.**  
-Um objeto que contém informações sobre a mensagem. Consulte [Ad Creative Object Story Spec](/docs/marketing-api/reference/ad-creative-object-story-spec/) para saber mais.
+* Icebreaker titles must not be more than 80 characters.
+* Icebreaker responses must not be more than 300 characters.
+* Message text must not be more than 300 characters.
 
-  
-
-Obrigatório:
-
--   `page_id`: a identificação da Página do Facebook.
-    
--   `instagram_user_id`: a identificação da conta do Instagram. Há três formas de [obter a identificação de uma conta do Instagram](/docs/marketing-api/guides/instagramads/get-started): conta do Instagram de propriedade do Gerenciador de Negócios, conta do Instagram conectada à Página e conta do Instagram associada à Página.
-    
-
-Opcional:
-
--   `link_data`: a especificação para um post da Página com link ou um [anúncio em carrossel](/docs/marketing-api/guides/carousel-ads/).
-    
--   `photo_data`: a especificação para um post da Página com foto.
-    
--   `text_data`: a especificação para um post da Página com texto.
-    
--   `video_data`: a especificação para um post da Página com vídeo.
-    
-
-`degrees_of_freedom_spec`
-
-**Opcional.**  
-Consulte [Aprimoramentos padrão no criativo Advantage+](/docs/marketing-api/advantage-catalog-ads/standard-enhancements/) para saber mais.
-
-Acesse a [referência sobre criativo do anúncio](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-### Como preencher a mensagem de boas-vindas da Página
-
-A mensagem padrão exibida ao cliente é "Olá! Posso obter mais informações sobre isso?". Você pode criar experiências do usuário mais personalizadas em anúncios de clique com vários destinos ajustando a mensagem de saudação, os quebra-gelos e as mensagens de preenchimento automático dos seus anúncios no campo `page_welcome_message` em `object_story_spec`.
-
-Para mais informações sobre quebra-gelos, veja a [`ice_breakers`referência](/docs/messenger-platform/reference/messenger-profile-api/ice-breakers).
-
-#### Limitações
-
--   Os títulos de quebra-gelos não devem ter mais de 80 caracteres.
-    
--   As respostas de quebra-gelos não devem ter mais de 300 caracteres.
-    
--   O texto da mensagem não pode ter mais de 300 caracteres.
-    
-
-#### Exemplo
-
-Crie o objeto `page_welcome_message` para adicionar quebra-gelos com uma mensagem de saudação.
+#### Example
+Create the `page_welcome_message` object to add icebreakers with a greeting message.
 
 ```
 "page_welcome_message": {
@@ -454,69 +264,159 @@ Crie o objeto `page_welcome_message` para adicionar quebra-gelos com uma mensage
 }
 ```
 
-### Exemplos de como gerar um criativo do anúncio
+### Ad creative create examples
 
-Adicione o campo `page_welcome_message` ao criativo da seguinte forma.
+Add the `page_welcome_message` field to the creative as follows.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X POST \
+-F 'name=<CREATIVE_NAME>' \
+-F 'object_story_spec={
+     "page_id": "438346666550309",
+     "link_data": {
+       "name": "<AD_HEADLINE>",
+       "message": "<AD_PRIMARY_TEXT>",
+       "image_hash": "<IMAGE_HASH>"
+       "link": "https://fb.com/messenger_doc/",
+       "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+       "call_to_action": {
+         "type": "MESSAGE_PAGE",
+         "value": {
+           "app_destination": "MESSENGER"
+         }
+       }
+     }
+   }' \
+-F 'asset_feed_spec={
+     "optimization_type": "DOF_MESSAGING_DESTINATION",
+     "call_to_actions": [
+       {
+         "type": "MESSAGE_PAGE",
+         "value": {
+           "app_destination": "MESSENGER",
+           "link": "https://fb.com/messenger_doc/"
+         }
+       },
+       {
+         "type": "WHATSAPP_MESSAGE",
+         "value": {
+           "app_destination": "WHATSAPP",
+           "link": "https://api.whatsapp.com/send"
+         }
+       },
+       {
+         "type": "INSTAGRAM_MESSAGE",
+         "value": {
+           "app_destination": "INSTAGRAM_DIRECT",
+           "link": "https://www.instagram.com"
+         }
+       }
+     ]
+   }' \
+-F 'degrees_of_freedom_spec={
+     "creative_features_spec": {
+       "standard_enhancements": {
+         "enroll_status": "OPT_IN"
+       }
+     }
+   }' \
+-F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do criativo do anúncio recém-gerado.
+On success, your app receives a JSON response with the ID of your newly created ad creative.
 
-```
+```json
 {
   "id": "<AD_CREATIVE_ID>"
 }
 ```
 
-### Como gerar criativos de anúncio usando conteúdo do Instagram
+### Creating ad creatives using Instagram content
 
-#### Posts do Instagram
+#### Instagram posts
 
-Consulte [Usar posts como anúncios do Instagram](/docs/instagram/ads-api/guides/use-posts-as-ads/) para saber mais.
+Refer to [Use Posts as Instagram Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads) for more details.
 
-```
-v24.0
-```
-
-#### Imagens do Instagram
-
-```
-v24.0
-```
-
-### Como gerar criativos do anúncio usando conteúdo do Facebook
-
-Consulte [Usar posts como anúncios do Instagram: posts do Facebook](/docs/instagram/ads-api/guides/use-posts-as-ads/#facebook-posts) para saber mais.
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative from Instagram post' \
+  -F 'object_id=<PAGE_ID>' \
+  -F 'instagram_user_id=<IG_USER_ID>' \
+  -F 'source_instagram_media_id=<INSTAGRAM_POST_ID>' \
+  -F 'call_to_action={
+       "type": "INSTAGRAM_MESSAGE",
+       "value": {
+         "link": "https://www.instagram.com"
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-`object_story_id` é a identificação do post no formato `postOwnerID_postID`, e `instagram_user_id` é uma identificação da conta do Instagram conectada à Página ou a identificação da conta do Instagram associada à Página. Veja mais detalhes em [Set Up Instagram Accounts With Pages](/docs/instagram/ads-api/guides/pages-ig-account).
+#### Instagram images
 
-### Atualização
+```curl
+curl -X POST \
+  -F 'name=Sample ad creative from Instagram image' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_user_id": "<IG_USER_ID>",
+       "link_data": {
+         "message": "<AD_PRIMARY_TEXT>",
+         "picture": "<IMAGE_URL>"
+         "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+         "call_to_action": {
+           "type": "INSTAGRAM_MESSAGE",
+           "value": {
+             "app_destination": "INSTAGRAM_DIRECT"
+           }
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
 
-É possível atualizar um [criativo do anúncio](/docs/marketing-api/reference/ad-creative) fazendo uma solicitação `POST` para `/<AD_CREATIVE_ID>`.
+### Creating ad creatives using Facebook content
 
-### Leitura
-
-Para verificar se você criou com sucesso um criativo do anúncio de clique com vários destinos, faça uma solicitação `GET` para `/<AD_CREATIVE_ID>`. Consulte [Criativo do anúncio](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
+Refer to [Use Posts as Instagram Ads: Facebook Posts](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads#facebook-posts) for more details.
 
 ```
-v24.0
+curl -i -X POST \
+  "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT>/adcreatives
+  ?object_story_id=<postOwnerID_postID>
+  &instagram_user_id=<IG_USER_ID>
+  &call_to_action="{'type':MESSAGE_PAGE,'value':{'app_destination':'MESSENGER'}}"
+  &access_token=<ACCESS_TOKEN>"
 ```
 
-#### Resposta
+Where `object_story_id` is the post ID in the format of `postOwnerID_postID` and `instagram_user_id` is either a Page-connected Instagram account ID or the Page-backed Instagram account ID. See more details in [Set Up Instagram Accounts With Pages](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account).  
 
+### Updating
+
+You can update an [ad creative](reference/ad-creative.md) by making a `POST` request to `/<AD_CREATIVE_ID>`.
+
+### Reading
+
+To verify that you have successfully created a click to multidestination ad creative, you can make a `GET` request to `/<AD_CREATIVE_ID>`. See [Ad Creative](reference/ad-creative.md) for the complete list of available parameters.
+
+#### Request
+
+```curl
+curl -X GET -G \
+  -d 'fields=name,object_story_spec{page_welcome_message},asset_feed_spec' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CREATIVE_ID>
 ```
+
+#### Response
+
+```json
 {
   "name": "<CREATIVE_NAME>",
   "object_story_spec": {
@@ -574,66 +474,46 @@ v24.0
 }
 ```
 
-[](#)
+## Step 4: Create an ad {#step-4}
 
-## Etapa 4: criar um anúncio
+Ads allow you to associate ad creative information with your ad sets. To create an ad, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/ads` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Os anúncios permitem que você associe informações do criativo aos seus conjuntos de anúncios. Para criar um anúncio, envie uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/ads`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name for your ad creative. |
+| `adset_id`<br><br>numeric string or integer | **Required.**  <br>The ID of the ad set. |
+| `creative`<br><br>[AdCreative](reference/ad-creative.md) | **Required.**  <br>The ad creative to be used by this ad. You may supply the `creative_id` of an existing ad creative or create a new ad creative by including all required fields. See [Ad Creative](reference/ad-creative.md) for more details. |
+| `status`<br><br>enum | **Required.**  <br>The configured status of the ad.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` |
 
-Nome
+#### Request
 
-Descrição
-
-`name`
-
-string
-
-**Obrigatório.**  
-O nome do criativo do anúncio.
-
-`adset_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-A identificação do conjunto de anúncios.
-
-`creative`
-
-[AdCreative](/docs/marketing-api/reference/ad-creative/)
-
-**Obrigatório.**  
-O criativo que deve ser usado pelo anúncio. Você pode fornecer o `creative_id` de um criativo existente ou gerar um novo incluindo todos os campos obrigatórios. Consulte [Ad Creative](/docs/marketing-api/reference/ad-creative/) para saber mais.
-
-`status`
-
-enumeração
-
-**Obrigatório.**  
-O status do anúncio.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=<AD_NAME>' \
+  -F 'adset_id=<AD_SET_ID>' \
+  -F 'creative={
+       "creative_id": "<AD_CREATIVE_ID>"
+     }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do anúncio recém-criado.
+On success, your app receives a JSON response with the ID of your newly created ad.
 
-```
+```json
 {
   "id": "<AD_ID>"
 }
 ```
 
-### Chamada para ação
+### Call to action
 
-Também é possível definir uma chamada para ação ao criar um anúncio.
+You can also set a call to action when creating your ad.
 
 ```
 "asset_feed_spec": {
@@ -657,30 +537,31 @@ Também é possível definir uma chamada para ação ao criar um anúncio.
 }
 ```
 
-Consulte [Especificação do feed de ativos](/docs/marketing-api/ad-creative/asset-feed-spec) para ver mais informações.
+See the [Asset Feed Spec documentation](ad-creative/asset-feed-spec.md) for more information.
 
-### Atualização
+### Updating
 
-É possível atualizar um [anúncio](/docs/marketing-api/reference/adgroup) fazendo uma solicitação `POST` para `/<AD_ID>`.
+You can update an [ad](reference/adgroup.md) by making a `POST` request to `/<AD_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um anúncio de clique com vários destinos, faça uma solicitação `GET` para `/<AD_ID>`. Consulte a [referência sobre anúncio](/docs/marketing-api/reference/adgroup) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to multidestination ad, you can make a `GET` request to `/<AD_ID>`. See the [ad reference](reference/adgroup.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=status,adset_id' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "status": "ACTIVE",
   "adset_id": "<AD_SET_ID>",
   "id": "<AD_ID>"
 }
 ```
-
-[](#)

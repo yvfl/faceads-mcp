@@ -1,84 +1,130 @@
 ---
-title: "Anúncios com custo por ação - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/guides/cost-per-action-ads"
-scraped_at: "2026-02-01T14:24:16.774Z"
+title: "Cost Per Action Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/cost-per-action-ads"
+scraped_at: "2026-09-12T17:42:28.321Z"
 ---
 
-# Anúncios com custo por ação
+# Cost Per Action Ads
 
-O custo por ação (CPA, pelas iniciais em inglês) permite que você especifique eventos de conversão e seja cobrado pela quantidade de conversões. O CPA para visualizações de vídeo é também chamado de CPV.
 
-Uma alternativa para o CPA é o [oCPM](/docs/marketing-api/bidding/optimized-cost-per-mille), que cobra pela quantidade de impressões.
 
-## Como funciona
+Cost Per Action (CPA) lets you specify conversion events and get charged by the number of conversions. CPA for video views is also called CPV.
 
-Seu lance é definido para um [conjunto de anúncios](/docs/marketing-api/adset). Estes campos devem seguir as restrições abaixo:
+An alternative to CPA is [oCPM](bidding/guides/optimized-cost-per-mille.md), which charges per impression served.
 
-Nome
+## How it works
 
-Descrição
+Define your bid at the [ad set](reference/ad-campaign.md) level. These fields must follow the restrictions below:
 
-`billing_event`
+| Name | Description |
+| --- | --- |
+| `billing_event` | Defines the action you pay on. Set to `LINK_CLICKS`, `PAGE_LIKES`, `OFFER_CLAIMS`, or `THRUPLAY`. |
+| `optimization_goal` | Defines the action you optimize for. Set to same value as your `billing_event`, `LINK_CLICKS`, `PAGE_LIKES`, `POST_ENGAGEMENT`, `OFFER_CLAIMS`, or `THRUPLAY`. |
+| `bid_amount` | Value you place on the objective, specified in cents, minimum 1 cent. For example, `bid_amount=150` means you would like to bid $1.50 on that action. The `bid_amount` should represent the maximum value you are willing to pay for this action. |
+| `targeting` | For those ads that optimize for connections including `page_like` you must use the `excluded_connections` field in the targeting in order to exclude users who have already performed the one-time conversion for the destination object. See the examples in the section below for how to specify the appropriate excluded connections. |
 
-Define a ação a ser paga. Defina como `LINK_CLICKS`, `PAGE_LIKES`, `OFFER_CLAIMS` ou `THRUPLAY`.
+### Limitations
 
-`optimization_goal`
+* The offsite link click action only supports links to offsite domains and Facebook hosted app domains.
+* CPA billing for non-video view ads is based on one day click through conversions. For CPV, or CPA for video view, ads, Meta bills you on 10-second video views.
+* Offsite link click billing is additionally restricted to link clicks within the advertisement, which are known as *inline*.
 
-Define a ação para a qual você otimiza. Defina como o mesmo valor de `billing_event`, `LINK_CLICKS`, `PAGE_LIKES`, `POST_ENGAGEMENT`, `OFFER_CLAIMS` ou `THRUPLAY`.
+**Note:** Starting on [v9](https://developers.facebook.com/docs/graph-api/changelog/version9.0#bidding), CPA billing for app ads is deprecated, you cannot set both `billing_event` and `optimization_goal` to `APP_INSTALLS`. Use the impression billing events instead. You can still specify `APP_INSTALLS` under `billing_event` or `optimization_goal`, but not under both `billing_event` and `optimization_goal` at the same time.
 
-`bid_amount`
+See [ad set](reference/ad-campaign.md) document on allowed updates to ad sets.
 
-Valor que você atribui ao objetivo, especificado em centavos, mínimo de um centavo. Por exemplo, `bid_amount=150` significa que você quer fazer o lance de US$ 1,50 para esta ação. Ele deve representar o valor máximo que você deseja pagar por esta ação.
+### Examples {#examples}
 
-`targeting`
+#### Create
 
-Para anúncios que otimizam para conexão, incluindo `page_like`, é necessário usar o campo `excluded_connections` no direcionamento para excluir usuários que já realizaram a conversão única para o objeto de destino. Confira os exemplos na seção abaixo para saber mais sobre como especificar as conexões excluídas apropriadas.
+The example below creates a CPA bid ad set. Note that for CPA ad sets, you must set a `promoted_object`.
 
-### Limitações
-
--   A ação de clique no link externo só tem suporte para links de domínios externos e domínios de apps hospedados pelo Facebook.
-    
--   A cobrança de CPA para anúncios sem visualização de vídeo é baseada nas conversões de cliques de um dia. Os anúncios de CPV, ou CPA para visualização de vídeo, são cobrados com base nas visualizações de vídeo por 10 segundos.
-    
--   A cobrança de cliques em links externos está restrita a cliques no link dentro do anúncio, que são conhecidos como _inline_.
-    
-
-A partir da versão [9.0](/docs/graph-api/changelog/version9.0#bidding), a cobrança do CPA para anúncios do app ficou obsoleta. Não será possível definir um evento de cobrança e uma meta de otimização como `APP_INSTALLS`. Como alternativa, recomendamos que você use os eventos de cobrança `impression`. Ainda é possível especificar `APP_INSTALLS` em `billing_event` ou em `optimization_goal`, mas não nos dois ao mesmo tempo.
-
-Consulte o documento [conjunto de anúncios](/docs/marketing-api/adset) sobre atualizações permitidas para conjuntos de anúncios.
-
-### Exemplos
-
-#### Criar
-
-O exemplo abaixo cria um conjunto de anúncios com lances de CPA. Para conjuntos de anúncios com CPA, é preciso definir um `promoted_object`.
-
-```
-v24.0
-```
-
-Depois disso, você poderá criar anúncios e inseri-los neste conjunto de anúncios seguindo [este](/docs/reference/ads-api/guides/chapter-2-objective-connections) o fluxo de criação.
-
-#### Atualizar
-
-Alterar o lance para um conjunto de anúncios com CPA:
-
-```
-v24.0
-```
-
-### Exemplo de CPV
-
-Para criar um CPV de lances de anúncio ou um CPA para visualizações de vídeo, comece criando uma campanha de anúncios com `objective=VIDEO_VIEWS`.
-
-```
-v24.0
+```bash
+curl -X POST \
+  -F 'name="A CPA Ad Set"' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'daily_budget=5000' \
+  -F 'start_time="2025-11-18T14:06:35-0800"' \
+  -F 'end_time="2025-11-25T14:06:35-0800"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'bid_amount=1000' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'targeting={
+       "facebook_positions": [
+         "feed"
+       ],
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       }
+     }' \
+  -F 'user_os="iOS"' \
+  -F 'publisher_platforms="facebook"' \
+  -F 'device_platforms="mobile"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Depois, defina o CPA para `bid_info` de visualizações de vídeo no conjunto de anúncios:
+After you create the ad set, you can create ads and put them into this ad set following the creation flow [here](https://developers.facebook.com/docs/reference/ads-api/guides/chapter-2-objective-connections).
 
-```
-v24.0
+#### Update {#example_update}
+Change the bid to a CPA ad set:
+
+```bash
+curl -X POST \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'optimization_goal="LINK_CLICKS"' \
+  -F 'bid_amount=200' \
+  -F 'targeting={
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "facebook_positions": [
+         "feed"
+       ]
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
 ```
 
-[](#)
+### CPV example {#cpv_example}
+To create an ad bidding CPV, or CPA for video views, first create an ad campaign with `objective=VIDEO_VIEWS`.
+
+```bash
+curl -X POST \
+  -F 'name="Video Views campaign"' \
+  -F 'objective="OUTCOME_ENGAGEMENT"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'is_adset_budget_sharing_enabled=0' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
+```
+
+Then, set the CPA for video views `bid_info` at the ad set:
+
+```bash
+curl \
+  -F 'name=A CPV Ad Set' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'daily_budget=500' \
+  -F 'start_time=2018-02-06T04:45:29+0000' \
+  -F 'end_time=2018-02-13T04:45:29+0000' \
+  -F 'billing_event=VIDEO_VIEWS' \
+  -F 'optimization_goal=VIDEO_VIEWS' \
+  -F 'bid_amount=100' \
+  -F 'targeting={
+    "device_platforms": ["mobile"],
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook"]
+  }' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```

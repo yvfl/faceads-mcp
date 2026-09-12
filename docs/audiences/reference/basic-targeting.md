@@ -1,423 +1,525 @@
 ---
-title: "Direcionamento básico - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/basic-targeting"
-scraped_at: "2026-02-01T14:28:14.761Z"
+title: "Basic Targeting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting"
+scraped_at: "2026-09-12T17:42:28.310Z"
 ---
 
-# Direcionamento básico
+# Basic Targeting
 
-Confira o que inclui o direcionamento básico:
 
--   [Dados demográficos e eventos](#demographics)
-    
--   [Localização](#location)
-    
--   [Interesses](#interests)
-    
--   [Comportamentos](#behaviors)
-    
 
-Há conjuntos distintos de restrições para os anunciantes que veiculam [anúncios de moradia, emprego, crédito, temas sociais, eleições ou política](/docs/marketing-api/special-ad-category/) e que estão baseados nos Estados Unidos ou que direcionam anúncios para esse país.
+Basic targeting includes:
 
-## Dados demográficos e eventos
+* [Demographics and Events](#demographics)
+* [Location](#location)
+* [Interests](#interests)
+* [Behaviors](#behaviors)
 
-Receba dados básicos de [demografia](/docs/marketing-api/audiences/reference/targeting-search#demo) e localização para definir o direcionamento usando a [pesquisa de direcionamento](/docs/marketing-api/audiences/reference/targeting-search). Depois, especifique as opções no parâmetro `targeting`, que contém atributos do [conjunto de anúncios](/docs/reference/ads-api/adset/) para definir quem deve ver o anúncio.
+**Note:** Advertisers running [housing, employment, credit ads, issues, election, or political ads](audiences/special-ad-category.md) who are based in the United States or running ads targeted to the United States have different sets of restrictions.
 
-**Observação**: será preciso especificar pelo menos um país no direcionamento, a menos que você use um [público personalizado](/docs/marketing-api/reference/custom-audience).
+## Demographics and events {#demographics}
 
-### Direcionamento por dados demográficos
+Get basic [demographic](audiences/reference/targeting-search.md#demo) and location-based targeting data to define targeting from [Targeting Search](audiences/reference/targeting-search.md), then specify options in the `targeting` spec, which contains [ad set](reference/ad-campaign.md) attributes defining who should see the ad.
 
-```
-v24.0
-```
+**Note:** You must specify at least one country in targeting, unless you use a [Custom Audience](reference/custom-audience.md).
 
-#### Campos
+### Targeting by demographic
 
-Nome
-
-Descrição
-
-`genders`
-
-matriz
-
-Direcionamento baseado em gênero. O padrão é todos. `1` direciona para o gênero masculino, `2` direciona para o gênero feminino.
-
-`age_min`
-
-int
-
-Idade mínima. O padrão é 18 anos. Se usado, deve ser 13 ou mais. Se o app tiver configurações personalizadas de restrições de idade, essas informações serão usadas nos anúncios com objetivos APP\_INSTALL. Por exemplo, se a idade mínima do app for 18 anos, e você configurar `age_min` como 13, o direcionamento de anúncios usará a idade mínima do app.
-
-`age_max`
-
-int
-
-Idade máxima. Se usado, deve ser 65 ou menos.
-
-[](#)
-
-## Localização
-
-Pesquise e recupere valores para fazer o direcionamento por localização usando a [pesquisa de direcionamento](/docs/marketing-api/audiences/reference/targeting-search). Esse direcionamento tem dois parâmetros: `geo_locations` para direcionar por localizações e, opcionalmente, `excluded_geo_locations` para excluir áreas.
-
-Use `country_groups` com `geo_locations` para direcionar para maiores regiões geográficas, como Europa ou América do Norte.
-
-Using `radius` can cause an error, code: 100, subcode 1815946, when targeting multiple locations. We recommend creating an ad for each location or not using `radius` in your call.
-
-### Campos
-
-Nome
-
-Descrição
-
-`countries`
-
-matriz
-
-Direcionamento de país. Exige uma matriz de códigos de países. Consulte [Pesquisa de direcionamento, Países](/docs/reference/ads-api/get-autocomplete-data/#countries).  
-**Exemplo**: `'countries': ['US']`
-
-`regions`
-
-matriz
-
-Estado, província ou região. Para ver os valores disponíveis, consulte [Pesquisa de direcionamento, Regiões](/docs/reference/ads-api/get-autocomplete-data/#regions). Limite: 200.  
-**Exemplo**: `'regions': [{'key':'3847'}]`
-
-`cities`
-
-matriz
-
-Especifique `key`, `radius` e `distance_unit`. Para `key`, consulte [Pesquisa de direcionamento, Cidades](/docs/reference/ads-api/get-autocomplete-data/#cities). `radius` é a distância em torno das cidades, de 10 a 50 milhas ou de 17 a 80 quilômetros. `distance_unit` é milha ou quilômetro. Limite: 250.  
-**Exemplo**: `'cities': [{'key':'2430536', 'radius':12, 'distance_unit':'mile'}]`
-
-`zips`
-
-matriz
-
-Para direcionar por código postal, consulte a [API de pesquisa de direcionamento](/docs/reference/ads-api/get-autocomplete-data/#zipcode). Limite: 50.000 (antes 2.500) Se você fornecer mais de 2.500 valores, criaremos uma matriz conhecida como `location_cluster`, que representa um conjunto de códigos postais.  
-**Exemplo**: `'zips':[{'key':'US:94304'},{'key':'US:00501'}]`
-
-Para ler um `location_cluster` e ver as localizações direcionadas: `GET /location_cluster_ID`
-
-`places`
-
-matriz
-
-Forneça um [local](https://developers.facebook.com/docs/graph-api/reference/place) específico. Limite: 200.  
-**Exemplo:**`"places":[{"key":129672430416115,"name":"SFO", "radius":10, "distance_unit":"mile"}]`
-
-`custom_locations`
-
-matriz
-
-Disponível para todos os objetivos. Forneça a localização exata em latitude e longitude ou endereço do centro de uma área. Especifique também o raio da sua localização de 0,63 a 50 milhas, ou de 1 a 80 quilômetros. `distance_unit` é milhas ou quilômetros. O padrão é milha. Limite: 200. Não é possível usar somente a caixa postal com `address_string`. É preciso fornecer, no mínimo, um endereço físico (rua).  
-**Exemplo:**`'custom_locations':[{'address_string': '1601 Willow Road, Menlo Park, CA', 'radius': 5},{'latitude': 36, 'longitude': -121.0, 'radius': 5, 'distance_unit': 'kilometer'},]`
-
-`custom_locations.latitude`
-
-float
-
-Latitude da localização
-
-`custom_locations.longitude`
-
-float
-
-Longitude da localização
-
-`custom_locations.name`
-
-string
-
-Nome do endereço. Você pode usar com os valores de `latitude` e `longitude` para direcionamento por localização geográfica sem fornecer `address_string`
-
-`custom_locations.radius`
-
-float
-
-O raio em torno da latitude/longitude, em milhas, exceto se especificado o contrário em `distance_unit`. De 0,63 a 50 milhas, ou 1 a 80 quilômetros.
-
-`custom_locations.distance_unit`
-
-string
-
-**Opcional.**
-
-`kilometer` ou `mile`. O padrão é `mile`.
-
-`custom_locations.address_string`
-
-string
-
-Endereço na latitude/longitude, como 1601 Willow Rd, Menlo Park, CA. Formato sugerido: número nome da rua, cidade, estado/província, país. Excluir códigos postais.
-
-`geo_markets`
-
-matriz
-
-Representa códigos geográficos que usam mercados DMA e/ou Comscore. Limite: 2.500.  
-**Exemplo:**`'geo_markets':[{'key': 'DMA:501', 'name': 'New York'},{'key': COMSCORE_MARKET:2001', 'name': 'New York, NY'}, {'key': 'DMA:543', 'name': 'Springfield-Holyoke'},]`
-
-`electoral_district`
-
-matriz
-
-Chave para distritos eleitorais. Consulte distritos em [Pesquisa de direcionamento, Eleitoral](/docs/marketing-api/targeting-search#electoral).  
-**Exemplo**: `'electoral_districts':[{'key':'US:AK00'},{'key':'US:CA01'},{'key':'US:NY14'}]`
-
-`location_types`
-
-matriz
-
-A matriz `['home', 'recent']` é a única opção disponível. Se nenhuma matriz `location_types` for fornecida, o padrão será `['home', 'recent']`.
-
--   `recent`: pessoas que têm a área selecionada como localização recente, conforme determinado nos dados do dispositivo móvel. Não disponível para excluir localizações.
-    
--   `home`: pessoas que têm a "cidade atual" declarada no perfil do Facebook localizada em uma área. O Facebook valida essa declaração usando o IP e informações das localizações de perfis de amigos.
-    
-
-`country_groups`
-
-matriz
-
-Regiões geográficas globais e áreas de comércio livre. Consulte [Pesquisa de direcionamento, Grupos de países](/docs/reference/ads-api/get-autocomplete-data/#country_group).
-
-Forneça a matriz com códigos de grupos de países:
-
--   `worldwide`: mundial.
-    
--   `africa`: África.
-    
--   `afta`: Área de Livre Comércio ASEAN.
-    
--   `android_app_store`: apps pagos compatíveis com países na loja de apps Android.
-    
--   `android_free_store`: apps gratuitos compatíveis com países na Play Store (Android).
-    
--   `apec`: Cooperação Econômica Ásia-Pacífico.
-    
--   `asia`: Ásia.
-    
--   `caribbean`: Caribe.
-    
--   `central_america`: América Central.
-    
--   `cisfta`: Área de Livre Comércio da Comunidade de Estados Independentes.
-    
--   `eea`: Espaço Econômico Europeu.
-    
--   `emerging_markets`: países em mercados emergentes.
-    
--   `europe`: Europa.
-    
--   `gcc`: Conselho de Cooperação do Golfo.
-    
--   `itunes_app_store`: países compatíveis com a App Store (Apple).
-    
--   `mercosur`: MERCOSUL.
-    
--   `nafta`: Acordo de Livre Comércio da América do Norte.
-    
--   `north_america`: América do Norte.
-    
--   `oceania`: Oceania.
-    
--   `south_america`: América do Sul.
-    
-
-  
-
-**Exemplo**: `'country_groups': ['asia','mercosur']`
-
-### Exemplos
-
-#### Direcionamento por país
-
-```
-curl -X POST \ -F 'name="My Reach Ad Set"' \ -F 'optimization_goal="REACH"' \ -F 'billing_event="IMPRESSIONS"' \ -F 'bid_amount=2' \ -F 'daily_budget=1000' \ -F 'campaign_id="<AD_CAMPAIGN_ID>"' \ -F 'targeting={ "geo_locations": { "countries": [ "US" ] }, "facebook_positions": [ "feed" ] }' \ -F 'status="PAUSED"' \ -F 'promoted_object={ "page_id": "<PAGE_ID>" }' \ -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/v24.0/act_<AD_ACCOUNT_ID>/adsets
+```html
+curl -X POST \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+      "geo_locations": {"countries":["US"]},
+      "industries": [{"id":6009003307783,"name":"Accounting and finance"}],
+      "life_events": [{"id":6003054185372,"name":"Recently Moved"}],
+      "relationship_statuses": [2,4]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-#### Direcionamento por localização com exclusões
+#### Fields
 
-```
-v24.0
-```
+| Name | Description |
+| --- | --- |
+| `genders`<br><br>array | Genders to target. Defaults to all. `1` targets males, `2` targets females. |
+| `age_min`  <br><br>int | Minimum age. Defaults to 18. If used, must be 13 or higher. If the app has custom settings for age restrictions, the app's age restrictions will be used for ads with APP_INSTALL goals. For example, if you set `age_min` to 13 but your app's age minimum is set to 18, 18 will be used in ads targeting. |
+| `age_max`<br><br>int | Maximum age. If used, must be 65 or lower. |
+| `user_age_unknown`<br><br>boolean | Includes people on WhatsApp whose age is unknown.<br><br>Applies only to the WhatsApp Status placement<br><br>Starting May 2026, if the WhatsApp Status placement is included and this field is not set, it defaults to true.<br><br>Setting it to false allows businesses to exclude [people on WhatsApp whose age is unknown](https://www.facebook.com/business/help/717368264947302?id=176276233019487). Businesses will be able to opt out of including people on WhatsApp whose age is unknown at any time. |
 
-#### Direcionamento por código postal
+## Location {#location}
 
-```
-v24.0
-```
+Search and retrieve values for location targeting with [Targeting Search](audiences/reference/targeting-search.md). This targeting has two parameters: `geo_locations` to target locations, and optionally, `excluded_geo_locations` to exclude areas.
 
-#### Direcionamento por localizações personalizadas, mercados geográficos e tipos de localização
+Use `country_groups` for `geo_locations` to target broader geographic regions such as Europe or North America.
 
-O código a seguir configura o direcionamento para:
+**Warning:** Using `radius` can cause an error, code: 100, subcode 1815946, when targeting multiple locations. We recommend creating an ad for each location or not using `radius` in your call.
 
--   5 milhas em torno de 1601 Willow Road, Menlo Park, CA
-    
--   5 quilômetros em torno de latitude: 36, longitude –121,0
-    
--   DMAs (501 e 543) e COMSCORE\_MARKETS (2001 e 2054)
-    
+### Fields
 
-```
-v24.0
-```
+| Name | Description |
+| --- | --- |
+| `countries`<br><br>array | Country targeting. Requires array of country codes, see [Targeting Search, Countries](audiences/reference/targeting-search.md#countries).  <br>**Example**: `'countries': ['US']` |
+| `regions`<br><br>array | State, province, or region. Available values, see [Targeting Search, Regions](audiences/reference/targeting-search.md#regions). Limit: 200.  <br>**Example**: `'regions': [{'key':'3847'}]` |
+| `cities`<br><br>array | Specify `key`, `radius`, and `distance_unit`. For `key`, see [Targeting Search, Cities](audiences/reference/targeting-search.md#cities). `radius` is a distance around cities, from 10 to 50 miles or 17 to 80 kilometers. `distance_unit` is mile or kilometer. Limit: 250.  <br>**Example**: `'cities': [{'key':'2430536', 'radius':12, 'distance_unit':'mile'}]` |
+| `zips`<br><br>array | Target Zip Code, See [targeting search API](audiences/reference/targeting-search.md#zipcode). Limit: 50,000 (formerly 2,500). If you provide more than 2,500, the system creates an array known as `location_cluster` which represents a set of zip codes.  <br>**Example**: `'zips':[{'key':'US:94304'},{'key':'US:00501'}]`<br><br>To read a `location_cluster` and see the locations targeted: `GET /location_cluster_ID` |
+| `places`<br><br>array | Provide a specific [place](https://developers.facebook.com/docs/graph-api/reference/place). Limit: 200.  <br>**Example:** `"places":[{"key":129672430416115,"name":"SFO", "radius":10, "distance_unit":"mile"}]` |
+| `custom_locations`<br><br>array | Available for all objectives. Provide exact location in latitude and longitude or address as the center of an area. Also specify radius for your location from .63 to 50 miles, or 1 to 80 kilometers. `distance_unit` is miles or kilometers; default is mile. Limit: 200. PO Box alone is not supported in `address_string`. You must provide at minimum, a street address.  <br>**Example:** `'custom_locations':[{'address_string': '1601 Willow Road, Menlo Park, CA', 'radius': 5},{'latitude': 36, 'longitude': -121.0, 'radius': 5, 'distance_unit': 'kilometer'},]` |
+| `custom_locations.latitude`<br><br>float | Latitude of location |
+| `custom_locations.longitude`<br><br>float | Longitude of location |
+| `custom_locations.name`<br><br>string | Name for address. You can use with `latitude` and `longitude` values for geo location targeting without providing `address_string` |
+| `custom_locations.radius`<br><br>float | Radius around latitude/longitude, in miles unless otherwise in `distance_unit`. From 0.63 to 50 miles, or 1 to 80 kilometers. |
+| `custom_locations.distance_unit`<br><br>string | **Optional.**<br><br>`kilometer` or `mile`; default `mile` |
+| `custom_locations.address_string`<br><br>string | Address at latitude/longitude, such as 1601 Willow Rd, Menlo Park, CA. Suggested format: street number street name, city, state/province, country. Exclude postal codes. |
+| `geo_markets`<br><br>array | Geomarkets using Comscore Markets. Limit: 2500.  <br>**Example:** `'geo_markets':[{'key': 'COMSCORE_MARKET:2001', 'name': 'New York, NY'}, {'key': 'COMSCORE_MARKET:2051', 'name': 'New Orleans, LA'},]` |
+| `electoral_district`<br><br>array | Key for electoral districts. Get districts at [Targeting Search, Electoral](audiences/reference/targeting-search.md#electoral).  <br>**Example**: `'electoral_districts':[{'key':'US:AK00'},{'key':'US:CA01'},{'key':'US:NY14'}]` |
+| `location_types`<br><br>array | The array `['home', 'recent']` is the only option available. If no `location_types` array is provided, it will default to `['home', 'recent']`.<br><br>* `recent`: People whose recent location is in a selected area, as determined from mobile device data. Not available to exclude locations.<br>* `home`: People whose stated location in their Facebook profile "current city" is in an area. Facebook validates this by IP and information from their friends' profile locations. |
+| `country_groups`<br><br>array | Global geographical regions and free trade areas. See [Targeting Search, Country Groups](audiences/reference/targeting-search.md#country_group).<br><br>Provide array of country group codes:<br><br>* `worldwide`: Worldwide.<br>* `africa`: Africa.<br>* `afta`: ASEAN Free Trade Area.<br>* `android_app_store`: paid apps supporting countries in Android app store.<br>* `android_free_store`: free apps supporting countries in Android app store.<br>* `apec`: Asia-Pacific Economic Cooperation.<br>* `asia`: Asia<br>* `caribbean`: Caribbean.<br>* `central_america`: Central America.<br>* `cisfta`: Commonwealth of Independent States Free Trade Area.<br>* `eea`: European Economic Area.<br>* `emerging_markets`: countries in Emerging Markets<br>* `europe`: Europe.<br>* `gcc`: Gulf Cooperation Council.<br>* `itunes_app_store`: supported countries for iTunes app store.<br>* `mercosur`: MERCOSUR.<br>* `nafta`: North American Free Trade Agreement.<br>* `north_america`: North America.<br>* `oceania`: Oceania.<br>* `south_america`: South America.<br><br>**Example**: `'country_groups': ['asia','mercosur']` |
 
-#### Pesquisa e direcionamento
+### Examples
 
-Para direcionar homens entre 20 e 24 anos em um raio de 10 milhas de Menlo Park (CA) ou que moram no Texas ou no Japão:
+#### Target by countries
 
-##### Etapa 1
-
-Primeiro, receba o código de país do Japão:
-
-```
-v24.0
-```
-
-##### Etapa 2
-
-Receba o código de região do Texas:
-
-```
-v24.0
-```
-
-##### Etapa 3
-
-Pesquise o código de cidade de Menlo Park (CA):
-
-```
-v24.0
-```
-
-##### Etapa 4
-
-Forneça `genders` e idade como `age_min` e `age_max`.
-
-##### Etapa 5
-
-Nossas especificações de direcionamento estão prontas com códigos de país, região e cidade:
-
-```
-v24.0
-```
-
-#### Direcionamento por várias cidades
-
-Defina `custom_type` como `multi_city` e `country` ou `country_group`, conforme descrito anteriormente.
-
-```
-v24.0
+```html
+curl -X POST \
+  -F 'name="My Reach Ad Set"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "facebook_positions": [
+         "feed"
+       ]
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v24.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-##### Parâmetros
+#### Location targeting with exclusions {#locations}
 
-Nome
-
-Descrição
-
-`min_population`
-
-int
-
-O limite mínimo de população usado na escolha das cidades para direcionamento.
-
-`max_population`
-
-int
-
-O limite máximo de população usado na escolha das cidades para direcionamento.
-
-[](#)
-
-## Direcionamento por interesse
-
-Direcionamento com base em interesses na linha do tempo de alguém, Páginas curtidas ou palavras-chave associadas a Páginas ou apps usados por alguém. Consulte [Pesquisa de direcionamento, Interesses](https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search#interests).
-
-Para direcionar pessoas interessadas em futebol, primeiro consulte:
-
-```
-v24.0
-```
-
-Adicione o interesse por `name` e `id` para uma especificação de direcionamento em que `path` é o caminho desse interesse nas ferramentas para anúncios.
-
-```
-v24.0
-```
-
-Este é outro exemplo:
-
-```
-v24.0
+```html
+curl -X POST \
+  -F 'name="My Reach Ad Set"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "excluded_geo_locations": {
+         "regions": [
+           {
+             "key": "3847"
+           }
+         ]
+       },
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "facebook_positions": [
+         "feed"
+       ]
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Campos
+#### Target by zip codes
 
-Nome
-
-Descrição
-
-`interests`
-
-matriz
-
-Matriz com os campos `id` e `name` (opcional):  
-`'interests':[{id: 6003139266461, 'name': 'Movies'}, {id: 6003139266462}, 6003139266463]`
-
-[](#)
-
-## Direcionamento por comportamento
-
-Direcionamento com base em atividades digitais, dispositivos usados pela pessoa, intenção de compra ou compras anteriores e viagem. Visualize as opções em `Browse`, como "viajantes frequentes". Consulte [Pesquisa de direcionamento, Comportamentos](https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search#behaviors).
-
-```
-v24.0
+```html
+curl -X POST \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+      "geo_locations":{
+          "zips":[{"key":"US:94304"},{"key":"US:00501"}]}
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Adicione o comportamento à especificação `targeting`:
+#### Target by custom locations, geomarkets, and location types
 
+The following code sets up targeting for:
+
+- 5 miles around 1601 Willow Road, Menlo Park, CA
+- 5 kilometers around latitude: 36, longitude: -121.0
+- COMSCORE_MARKETS 2001 and 2051
+
+```html
+curl -X POST \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {
+      "custom_locations": [
+        {"address_string":"1601 Willow Road, Menlo Park, CA","radius":"5"},
+        {
+          "latitude": "36",
+          "longitude": "-121.0",
+          "radius": "5",
+          "distance_unit": "kilometer"
+        }
+      ],
+      "geo_markets": [
+        {"key":"COMSCORE_MARKET:2001","name":"New York, NY"},
+        {"key":"COMSCORE_MARKET:2051","name":"New Orleans, LA"}
+      ],
+      "location_types": ["recent","home"]
+    }
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
-v24.0
+
+#### Search and targeting
+
+To target males age 20-24 within 10 miles of Menlo Park, CA, or living in Texas or in Japan:
+
+##### Step 1
+
+First, get Japan's country code:
+
+```html
+curl -G \
+  -d 'location_types=["country"]' \
+  -d 'type=adgeolocation' \
+  -d 'q=japan' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
 ```
 
-Outro exemplo:
+##### Step 2
+Get Texas's region code:
 
+```html
+curl -G \
+  -d 'location_types=["region"]' \
+  -d 'type=adgeolocation' \
+  -d 'q=texas' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
 ```
-v24.0
+
+##### Step 3
+Search Menlo Park, CA city code:
+
+```html
+curl -G \
+  -d 'location_types=["city"]' \
+  -d 'type=adgeolocation' \
+  -d 'q=menlo' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
 ```
 
-## Campos
+##### Step 4
+Provide `genders` and age as `age_min` and `age_max`.
 
-Nome
+##### Step 5
+The targeting spec is ready with country, region, and city codes:
 
-Descrição
+```html
+curl \
+  -F 'name=My First AdSet' \
+  -F 'daily_budget=10000' \
+  -F 'bid_amount=300' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=REACH' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'promoted_object={"page_id":"<PAGE_ID>"}' \
+  -F 'targeting={
+    "age_max": 24,
+    "age_min": 20,
+    "device_platforms": ["mobile"],
+    "genders": [1],
+    "geo_locations": {
+      "countries": ["JP"],
+      "regions": [{"key":"3886"}],
+      "cities": [
+        {
+          "key": "2420605",
+          "radius": 10,
+          "distance_unit": "mile"
+        }
+      ]
+    },
+    "publisher_platforms": ["facebook","audience_network"]
+  }' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
 
-`behaviors`
+#### Target multiple cities
 
-matriz
+Set `custom_type` to `multi_city` and define either `country` or `country_group` as described before.
 
-Matriz com os campos `id` e `name` (opcional):  
-`'behaviors':[{id: 6004386044572, 'name': 'Android Owners (All)'}, {id: 6004386044573}, 6004386044574]`
+```html
+curl \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {
+      "custom_locations": [
+        {
+          "custom_type": "multi_city",
+          "min_population": 500000,
+          "max_population": 1000000,
+          "country": "BR"
+        },
+        {"custom_type":"multi_city","country_group":"Europe"}
+      ],
+      "location_types": ["recent","home"]
+    }
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
 
-[](#)
+##### Parameters
 
-## Saiba mais
+| Name | Description |
+| --- | --- |
+| `min_population`<br><br>int | The minimum population threshold on which the cities are chosen for targeting. |
+| `max_population`<br><br>int | The maximum population threshold on which the cities are chosen for targeting. |
 
--   [Pesquisa de direcionamento](https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search): consulte as opções de direcionamento para anúncios nativos do Facebook.
-    
--   [Direcionamento por público](/docs/marketing-apis/audiences-api)
-    
--   [Categoria de anúncio especial](/docs/marketing-api/special-ad-category/)
-    
+## Interest targeting {#interests}
 
-Outro direcionamento:
+Target based on interests from someone's timeline, from Pages liked or from keywords associated with Pages or apps someone uses. See [Targeting Search, Interests](audiences/reference/targeting-search.md#interests).
 
--   [Audience Network](/docs/reference/ads-api/audience-network): exibe anúncios no Audience Network e amplia o alcance dos seus anúncios com link ou de app.
-    
+To target people interested in soccer, first query:
 
-[](#)
+```html
+curl -G \
+  -d 'type=adinterest' \
+  -d 'q=soccer' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
+```
+
+Add this interest by `name` and `id` to a targeting spec, where `path` is the path of this interest in ads tools.
+
+```html
+curl -X POST \
+  -F 'name="My First AdSet"' \
+  -F 'daily_budget=10000' \
+  -F 'bid_amount=300' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'campaign_id="<CAMPAIGN_ID>"' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'targeting={
+       "facebook_positions": [
+         "feed"
+       ],
+       "geo_locations": {
+         "countries": [
+           "US"
+         ],
+         "regions": [
+           {
+             "key": "4081"
+           }
+         ],
+         "cities": [
+           {
+             "key": 777934,
+             "radius": 10,
+             "distance_unit": "mile"
+           }
+         ]
+       },
+       "genders": [
+         1
+       ],
+       "age_max": 24,
+       "age_min": 20,
+       "publisher_platforms": [
+         "facebook",
+         "audience_network"
+       ],
+       "device_platforms": [
+         "mobile"
+       ],
+       "flexible_spec": [
+         {
+           "interests": [
+             {
+               "id": "<INTEREST_ID>",
+               "name": "<INTEREST_NAME>"
+             }
+           ]
+         }
+       ]
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+Here's another example:
+
+```html
+curl \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "interests": [
+      {"id":6003139266461,"name":"Movies"},
+      {"id":6003397425735,"name":"Tennis"},
+      {"id":6003659420716,"name":"Cooking"}
+    ]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+### Fields
+
+| Name | Description |
+| --- | --- |
+| `interests`<br><br>array | Array  with `id` and optional `name` fields:  <br>`'interests':[{id: 6003139266461,<br>'name': 'Movies'}, {id: 6003139266462}, 6003139266463]` |
+
+## Behavioral targeting {#behaviors}
+Target based on digital activities, devices people use, past or intended purchases, and travel. View options at `Browse` such as Frequent Travelers. See [Targeting Search API](audiences/reference/targeting-search.md#behaviors).
+
+```html
+curl -G \
+  -d 'type=adTargetingCategory' \
+  -d 'class=behaviors' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
+```
+
+Add the behavior to `targeting` spec:
+
+```html
+curl \
+  -F 'name=My First AdSet' \
+  -F 'daily_budget=10000' \
+  -F 'bid_amount=300' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=REACH' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'promoted_object={"page_id":"<PAGE_ID>"}' \
+  -F 'targeting={
+    "age_max": 24,
+    "age_min": 20,
+    "behaviors": [{"id":6002714895372,"name":"All frequent travelers"}],
+    "device_platforms": ["mobile"],
+    "genders": [1],
+    "geo_locations": {
+      "countries": ["JP"],
+      "regions": [{"key":"3886"}],
+      "cities": [
+        {
+          "key": "2420605",
+          "radius": 10,
+          "distance_unit": "mile"
+        }
+      ]
+    },
+    "interests": [{"id":6003107902433,"name":"Association football (Soccer)"}],
+    "publisher_platforms": ["facebook","audience_network"]
+  }' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+Another example:
+
+```html
+curl -X POST \
+  -F 'name="My AdSet"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "facebook_positions": [
+         "feed"
+       ],
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "behaviors": [
+         {
+           "id": 6007101597783,
+           "name": "Business Travelers"
+         },
+         {
+           "id": 6004386044572,
+           "name": "Android Owners (All)"
+         }
+       ]
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+## Fields
+
+| Name | Description |
+| --- | --- |
+| `behaviors`<br><br>array | Array  with `id` and optional `name` fields:  <br>`'behaviors':[{id: 6004386044572,<br>'name': 'Android Owners (All)'}, {id: 6004386044573}, 6004386044574]` |
+
+## Learn more
+
+- [Search Targeting](audiences/reference/targeting-search.md) - Query for Facebook's native ads targeting options.
+- [Audience Targeting](audiences/guides/custom-audiences.md)
+- [Special Ad Category](audiences/special-ad-category.md)  
+
+Other targeting:
+
+- [Audience Network](audience-network.md) - Run ads on Audience Network and extend the reach of your link or app ads

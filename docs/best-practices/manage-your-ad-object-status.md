@@ -1,233 +1,141 @@
 ---
-title: "Gerenciar o status do seu objeto de anúncio - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/best-practices/manage-your-ad-object-status"
-scraped_at: "2026-02-01T14:02:59.708Z"
+title: "Manage Your Ad Object's Status"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices/manage-your-ad-object-status"
+scraped_at: "2026-09-12T17:42:28.317Z"
 ---
 
-# Gerenciar o status do seu objeto de anúncio
+# Manage Your Ad Object's Status
 
-A campanha de anúncios, o conjunto de anúncios e os anúncios se enquadram em um dos seguintes tipos de status:
 
--   Live
-    
--   Arquivado
-    
--   Excluído
-    
+Ad Campaign, Ad Set, and Ads have one of the following status types:
 
-Para mais informações, consulte o artigo [Excluído X Arquivado no Blog do desenvolvedor de anúncios](/ads/blog/post/2014/09/24/deleted-vs-archived/).
+* Live
+* Archived
+* Deleted
 
-## Live
+For background, see [Ads Developer Blog, Deleted versus Archived](https://developers.facebook.com/ads/blog/post/2014/09/24/deleted-vs-archived/).
 
-Os objetos de anúncios publicados contêm os seguintes status:
+## Live {#active}
 
--   `ACTIVE`
-    
--   `PAUSED`
-    
--   `PENDING_REVIEW`
-    
--   `CREDIT_CARD_NEEDED`
-    
--   `PREAPPROVED`
-    
--   `DISABLED`
-    
--   `PENDING_PROCESS`
-    
--   `WITH_ISSUES`
-    
+Live ad objects can have the following status:
 
-[](#)
+* `ACTIVE`
+* `PAUSED`
+* `PENDING_REVIEW`
+* `CREDIT_CARD_NEEDED`
+* `PREAPPROVED`
+* `DISABLED`
+* `PENDING_PROCESS`
+* `WITH_ISSUES`
 
-## Arquivado
+## Archived {#archived}
 
-Defina o objeto do anúncio como `ARCHIVED` ao configurar o campo `status` como `ARCHIVED`. Quando um status de objeto for definido como `ARCHIVED`, você poderá continuar a consultar os detalhes e as estatísticas baseadas no ID do objeto. Entretanto, há um máximo de objetos que podem ser arquivados. Então, será necessário respeitar o limite e alterar o status para `DELETED` quando você não precisar mais de um objeto.
+Set the ad object to `ARCHIVED` by setting `status` field to `ARCHIVED`. When an object status is set to `ARCHIVED`, you can continue to query the details and stats based on the object id. However, there is a limit on the number of objects you can archive. So you should respect this limit and change status to `DELETED` when you no longer need an object.
 
-Um objeto `ARCHIVED` contém somente dois campos alteráveis: `name` e `status`. Além disso, `status` só pode ser alterado para `DELETED`.
+An `ARCHIVED` object has only two fields you can change: `name` and `status`. You can also only change `status` to `DELETED`.
 
-[](#)
+## Deleted {#deleted}
 
-## Excluído
+Set the ad object to `DELETED` by either setting `status` field to `DELETED` or sending an `HTTP DELETE` to that object. Once an object status is set to `DELETED`, you cannot set it back to `ARCHIVED`.
 
-Defina o objeto de anúncio como `DELETED`. Isso pode ser feito ao configurar o campo `status` como `DELETED` ou ao enviar um `HTTP DELETE` a esse objeto. Se o status do objeto for definido como `DELETED`, não será possível revertê-lo para `ARCHIVED`.
+If you keep the deleted object ID, you can continue to retrieve stats or object details by querying the object ID. However you cannot retrieve the deleted objects as a connection object from a non-deleted node or object. For example, `<API_VERSION>/<AD_ID>/insights` works for a deleted object but `<API_VERSION>/act_<AD_ACCOUNT_ID>/insights?level=ad` does not return stats for the deleted object.
 
-Se você mantiver o ID do objeto excluído, é possível continuar a recuperar as estatísticas ou os detalhes do objeto consultando o ID do objeto. No entanto, você não pode recuperar os objetos excluídos como um objeto de conexão de um nó ou objeto não excluído. Por exemplo, `<API_VERSION>/<AD_ID>/insights` funciona para um objeto excluído, mas `<API_VERSION>/act_<AD_ACCOUNT_ID>/insights?level=ad` não retorna as estatísticas desse objeto.
+After you delete an ad, it may still track impressions, clicks, and actions for 28 days after the date of last delivery. You can query insights for `DELETED` objects using the `ad.effective_status` filter.
 
-Se você excluir um anúncio, ele ainda poderá rastrear impressões, cliques e ações por 28 dias após a data da última veiculação. É possível consultar insights sobre objetos `DELETED` por meio do filtro `ad.effective_status`.
+If you have an ad set with two ads in it, and you delete one ad, the following two queries do not return the same results:
 
-Se você tiver um conjunto com dois anúncios e excluir um deles, as duas consultas a seguir não retornarão os mesmos resultados:
-
-```
-v24.0
+```text
+https://graph.facebook.com/v25.0/<AD_SET_ID>/insights
+https://graph.facebook.com/v25.0/<AD_ID>/insights
 ```
 
-O conjunto de anúncios retorna as estatísticas dos anúncios excluídos e não excluídos. No entanto, ao consultar anúncios no conjunto de anúncios, você visualiza apenas um anúncio:
+The ad set returns stats for both the deleted and the non-deleted ads in it. However when you query for ads in the ad set, you only see one ad:
 
-```
-v24.0
-```
-
-Para evitar esse cenário, você deve excluir os anúncios 28 dias após a última data de veiculação para garantir que as estatísticas não sofram mais alterações. Além disso, você deve armazenar as estatísticas ou os números de identificação desses objetos no seu próprio sistema antes de excluí-los. Esta recomendação é opcional:
-
--   Se o app não mostrar os detalhes das estatísticas ou
-    
--   Você não se importa se a soma do detalhamento das estatísticas não corresponde ao objeto principal devido a alguns objetos derivados excluídos.
-    
-
-Exceto `name`, não é possível alterar os campos de um objeto `DELETED`.
-
-[](#)
-
-## Gerenciar status
-
-Normalmente, o status do objeto é gerenciado desta forma:
-
--   Você cria objetos de anúncio, eles são publicados e começam a ser veiculados
-    
--   Quando você exclui um objeto, nós o excluímos automaticamente
-    
--   Quando você atinge o limite para objetos atingidos, não é mais possível arquivar mais objetos.
-    
--   Para reduzir o limite, é necessário mover os objetos excluídos que foram arquivados ao estado `deleted`.
-    
-
-O status dos objetos de anúncio funciona desta maneira para a respectiva hierarquia:
-
--   Se o status de uma campanha estiver definido como `with_issues`, `paused`, `archived`, ou `deleted`, todos os objetos abaixo dela herdarão automaticamente esse status.
-    
--   Se você definir uma campanha de anúncios como `deleted`, não será possível recuperar os conjuntos ou anúncios contidos nela sem especificar as identificações correspondentes.
-    
--   Caso o status de um anúncio esteja definido como `with_issues`, `paused`, `archived` ou `deleted`, o conjunto de anúncios ou a campanha do anúncio em questão manterá o status original e ficará disponível para recuperação.
-    
-
-Os seguintes limites se aplicam a objetos `ARCHIVED` de uma determinada conta de anúncios:
-
--   100.000 para campanhas de anúncios
-    
--   100.000 para conjuntos de anúncios
-    
--   100.000 para anúncios
-    
-
-Se você ler as bordas de `archived`, será necessário filtrar especificamente os objetos arquivados, já que não os retornamos por padrão. Caso leia as estatísticas de um objeto de anúncio, incluiremos as estatísticas correspondentes de todos os objetos subordinados, independentemente de ter o status `active`, `archived` ou `deleted`. Portanto, você não precisa do filtro de insighs sobre objetos derivados.
-
-[](#)
-
-## Comparações de status diferentes
-
-Há diferenças entre os objetos com status `ACTIVE` ou `PAUSED` e aqueles com status `ARCHIVED` ou `DELETED`. Estas são as principais diferenças.
-
-Consulta
-
-Live
-
-Arquivado
-
-Excluído
-
-Existe no banco de dados
-
-Sim
-
-Sim
-
-Sim
-
-Número máximo por conta de anúncio
-
-[Com limites](/docs/reference/ads-api/adaccount#limits)
-
-100.000
-
-Ilimitado
-
-Consulta como bordas sem filtro
-
-Sim
-
-Não
-
-Não
-
-Consulta como bordas com filtro de status
-
-Sim para os objetos de status contidos no filtro
-
-Sim se o filtro de status contiver `ARCHIVED`
-
-Não se o filtro de status não contiver `DELETED` – se contiver, resultará em erro
-
-Consulta pelo próprio número de identificação
-
-Sim
-
-Sim
-
-Sim
-
-Estatísticas agregadas em `/<PARENT_OBJECT_ID>/insights`
-
-Sim
-
-Sim
-
-Sim
-
-Estatísticas incluídas na lista de resultados de `/<PARENT_OBJECT_ID>/insights?level=<OBJECT_LEVEL>`
-
-Sim
-
-Não
-
-Não
-
-As estatísticas incluídas na lista de resultados de `/<PARENT_OBJECT_ID>/insights` com [filtragem de delivery\_info](/docs/marketing-api/insights/#delete_archive)
-
-Sim para os objetos de status contidos no filtro
-
-Sim para os objetos de status contidos no filtro
-
-Não
-
-Insights exibidos com `/<OBJECT_ID>/insights`
-
-Sim
-
-Sim
-
-Sim
-
-O status pode ser alterado para
-
-Qualquer status válido
-
-`DELETED`
-
-Não pode ser alterado
-
-Para definir um anúncio a ser arquivado:
-
-```
-v24.0
+```text
+https://graph.facebook.com/v25.0/<AD_SET_ID>/ads
 ```
 
-Para excluir um anúncio:
+To avoid this scenario, you should delete ads 28 days after their last date of delivery to ensure stats no longer change. Also you should store the stats or ids of those objects in your own system before you delete them. This recommendation is optional:
 
-```
-v24.0
+- If your application does not show the breakdown of stats, or
+- You do not care if the sum of breakdowns of stats do not match that of the parent object, due to some deleted child objects.
+
+You cannot change any field, except `name`, for a `DELETED` object.
+
+## Manage status {#how}
+
+Typically, you manage object status as follows:
+
+* You create ad objects, they run and start delivering
+* When you delete an object, the system removes it automatically
+* When you reach the limit for archived objects, you can no longer archive more objects.
+* You should move archived deleted objects to the `DELETED` state to reduce the limit.
+
+The status on ad objects works this way for the hierarchy of ad objects:
+
+* If the status of a campaign is set to `WITH_ISSUES`, `PAUSED`, `ARCHIVED`, or `DELETED` for a campaign, all the objects below it automatically inherit that status.
+* If you set an ad campaign to `DELETED`, you cannot retrieve the ad sets or ads below that campaign without explicitly specifying the IDs.
+* If the status of an ad is set to `WITH_ISSUES`, `PAUSED`, `ARCHIVED`, or `DELETED`, the ad set or ad campaign containing that ad keeps its original status and is available for retrieval.
+
+The following limits apply to `ARCHIVED` objects for a given ad account:
+
+* 100,000 for Ad Campaigns
+* 100,000 for Ad Sets
+* 100,000 for Ads
+
+If you read `archived` edges, you must specifically filter for the archived objects since they are not returned by default. If you read stats for an ad object, the response includes the stats of all children objects, no matter if the child is `active`, `archived`, or `deleted`. Therefore you need no filter for insights on child objects.
+
+## Comparisons of different statuses {#comp}
+Objects with statuses such as `ACTIVE`, `PAUSED` differ from those with `ARCHIVED` status, and `DELETED`. Here are the major differences.
+
+| Query | Live | ARCHIVED | DELETED |
+| --- | --- | --- | --- |
+| Exists in database | Yes | Yes | Yes |
+| Maximum number per ad account | [With limits](reference/ad-account.md#limits) | 100,000 | No limit |
+| Query as edges without filter | Yes | No | No |
+| Query as edges with status filter | Yes for objects of status contained in the filter | Yes if status filter contains `ARCHIVED`. | No if status filter does not contain `DELETED`, and error if it does. |
+| Query by its own ID | Yes | Yes | Yes |
+| Stats aggregated in `/<PARENT_OBJECT_ID>/insights` | Yes | Yes | Yes |
+| Stats included in the result list of `/<PARENT_OBJECT_ID>/insights?level=<OBJECT_LEVEL>` | Yes | No | No |
+| Stats included in the result list of `/<PARENT_OBJECT_ID>/insights` with [delivery_info filtering](insights.md#delete_archive) | Yes for objects of status contained in the filter | Yes for objects of status contained in the filter | No |
+| Insights shown with `/<OBJECT_ID>/insights` | Yes | Yes | Yes |
+| Status can be changed to | Any valid status | `DELETED` | Cannot change |
+
+To set an ad to be archived:
+
+```bash
+curl -X POST \
+  -d "status=ARCHIVED" \
+  -d "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
 
-Para recuperar subobjetos de um objeto publicado, por exemplo, todos os anúncios publicados de uma campanha exceto aqueles com status `ARCHIVED` ou `DELETED`:
+To delete an ad:
 
-```
-v24.0
-```
-
-Para recuperar os subobjetos `ARCHIVED` de um objeto publicado, por exemplo, todos os anúncios `ARCHIVED` de um conjunto, você precisará do filtro de status:
-
-```
-v24.0
+```bash
+curl -X POST \
+  -d "status=DELETED" \
+  -d "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
 
-[](#)
+To retrieve live subobjects of a live object, for example, all live ads of an ad campaign, not including `ARCHIVED` or `DELETED` ads:
+
+```bash
+curl -X GET \
+  -d 'fields="name"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>/ads
+```
+
+To retrieve `ARCHIVED` subobjects of a live object, for example, all `ARCHIVED` ads of an ad set, requires the status filter:
+
+```bash
+curl -X GET \
+  -d 'effective_status=[
+       "ARCHIVED"
+     ]' \
+  -d 'fields="name"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>/ads
+```

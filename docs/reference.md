@@ -1,8 +1,11 @@
 ---
 title: "Referência da API - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/reference"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference"
 scraped_at: "2026-02-01T13:51:01.312Z"
+stale: true
 ---
+
+> **Conteúdo defasado.** Esta página vem da coleta de 01/02/2026. A Meta responde HTTP 500 no endpoint markdown dela desde então, então a coleta atual não conseguiu atualizá-la. Confira na fonte antes de confiar em detalhe de campo: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference
 
 # Referência da API de Marketing
 

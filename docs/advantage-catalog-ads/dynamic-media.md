@@ -1,92 +1,79 @@
 ---
-title: "Mídia dinâmica - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/dynamic-media"
-scraped_at: "2026-02-01T14:17:15.787Z"
+title: "Allow product video in Advantage+ catalog ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/dynamic-media"
+scraped_at: "2026-09-12T17:42:28.296Z"
 ---
 
-# Mídia dinâmica
+# Allow product video in Advantage+ catalog ads
 
-A partir de setembro de 2025, vamos atualizar a mídia dinâmica para que seja ativada por padrão para os anúncios de catálogo Advantage+. Você poderá notar uma exibição mais frequente de vídeos nos anúncios. Para optar pela exibição de vídeos em anúncios, você pode continuar usando o `media_type_automation` e definir como `OPT_OUT` conforme necessário.
 
-Com a mídia dinâmica, os anunciantes podem usar ativos de vídeo do seu catálogo nos anúncios de catálogo Advantage+.
+When **Allow product video** is enabled, advertisers can deliver video assets from their catalog instead of product images in Advantage+ catalog ads when it's likely to improve their cost per result. Allow product video is on by default, but you can use `media_type_automation` to control whether videos surface in ads and set to `OPT_OUT` as needed.
 
-## Antes de começar
+## Before you begin
 
-Você precisará do seguinte:
+You will need:
 
--   Um catálogo de produtos com produtos cadastrados
-    
--   Um vídeo para cada produto em formato de URL de vídeo disponível para baixar
-    
+* A product catalog with existing products
+* A video for each product in a downloadable video URL format. A minimum of 20 products is recommended, but there are no required minimums. Each video size should not exceed 200MB. There are no length restrictions.
 
-Consulte a [documentação sobre anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads) para saber mais sobre como isso funciona.
+See the [specs and supported formats](https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields) for the `video` field.
 
-[](#)
+See the [Advantage+ catalog ads](advantage-catalog-ads.md) to learn more about how they work.
 
-## Limitações
+## Add videos to your catalog
 
--   Recomendamos ter pelo menos 20 produtos, mas não há quantidade mínima obrigatória.
-    
--   Cada vídeo não pode exceder 200 MB. Não há restrições de tempo.
-    
--   [Os vídeos devem estar em um dos seguintes formatos](/docs/commerce-platform/catalog/fields/): `3g2`, `3gp`, `3gpp`, `asf`, `avi`, `dat`, `divx`, `dv`, `f4v`, `flv`, `gif`, `m2ts`, `m4v`, `mkv`, `mod`, `mov`, `mp4`, `mpe`, `mpeg`, `mpeg4`, `mpg`, `mts`, `nsv`, `ogm`, `ogv`, `qt`, `tod`, `ts`, `vob` ou `wmv`.
-    
--   O `video_fetch_status` pode aparecer como `NO_STATUS` até que o vídeo seja usado em um anúncio ou em outro evento que exija seu disparo.
-    
+You can add videos to products in your catalog using a catalog feed file, manual upload via Commerce Manager, automatic import from your website or other sources, or the catalog batch API.
 
-[](#)
+See the Business Help Center for:
 
-## Adicionar vídeos ao catálogo
+* [Adding videos with a feed or manually in Commerce Manager](https://www.facebook.com/business/help/412185511855836)
+* [Automatically adding videos from your website or other sources](http://facebook.com/business/help/376197728597548)
 
-Há 3 formas de adicionar vídeos a produtos em um catálogo: arquivo de feed do catálogo, API em lote do catálogo e carregamento manual pelo Gerenciador de Comércio.
+### Add videos with the catalog feed file
 
-### Adicionar vídeos com o arquivo de feed do catálogo
+**Note:** For feeds, instead of the **video[0].url** column, you can create a column called `video` and add tags to the video. The `video` column can contain multiple video URLs per product and multiple tags per URL encoded in a JSON format. If you choose to use a tag column for the product set filter, you'll need to add this column to the feed file too.
 
-#### Etapa 1. Preparar o arquivo de feed do catálogo
+**Example video column format:**
 
-Você pode usar um dos seguintes processos para implementar o arquivo de feed do catálogo.
-
--   **Processo 1: alterar o feed principal**
-    
-    -   Adicione uma coluna **video\[0\].url** ao arquivo de feed de catálogo existente, especifique o URL do vídeo somente para os produtos selecionados e deixe as demais linhas de produto vazias.
-        
-    -   É possível adicionar mais de um vídeo para o mesmo produto com colunas adicionais: **video\[1\].url**, **video\[2\].url**, **video\[3\].url** e assim por diante.
-        
-    -   As tags podem ser adicionadas aos vídeos em colunas separadas. Por exemplo: **video\[0\].tag\[0\]**, **video\[0\].tag\[1\]**, **video\[1\].tag\[0\]** e assim por diante.
-        
-    
--   **Processo 2: incluir feed complementar**  
-    prepare outro arquivo de feed de catálogo para complementar o feed atualmente carregado. Este feed complementar só pode adicionar ou substituir vídeos a produtos já existentes. Adicione uma coluna **video\[0\].url** e uma coluna de ID para associar o vídeo ao ID do produto.
-    
-
-**Opcional:**  
-Em vez de usar a coluna **video\[0\].url**, você pode criar uma coluna chamada `video` e adicionar uma tag ao vídeo. A coluna `video` pode incluir diversos URLs de vídeo por produto e várias tags por URL codificadas em formato JSON. Se optar por usar uma coluna de tag para o filtro de produtos, será necessário adicioná-la ao arquivo de feed também.
-
-**Exemplo de formato de coluna de vídeo:**  
-`[{"url": "http://www.jaspersmarket-example1.com/video-file.avi", "tag": ["Optional Tag1", "Optional Tag2"]},{"url": "http://www.jaspersmarket-example2.com/video-file.avi", "tag": ["Optional Tag1", "Optional Tag2"]}]`  
-  
-
-Para feeds XML, é possível adicionar URLs de vídeo usando tags `<video>` da seguinte forma:
-
-```
-<video><url>https://{URL1}</url><tag>video_product_set1</tag><tag>video_product_set2 </tag></video><video><url>https://{URL2}</url><tag>video_product_set1</tag></video>
+```json
+[
+  {"url": "http://www.jaspersmarket-example1.com/video-file.avi", "tag": ["<OPTIONAL_TAG_1>", "<OPTIONAL_TAG_2>"]},
+  {"url": "http://www.jaspersmarket-example2.com/video-file.avi", "tag": ["<OPTIONAL_TAG_1>", "<OPTIONAL_TAG_2>"]}
+]
 ```
 
-### Consulte dados de vídeo da API do item do produto
+For an XML feed, video URLs can be added using `video` tags like:
 
-Os campos `videos`, `videos_metadata` e `video_fetch_status` estão disponíveis nas APIs do catálogo para gerar detalhes sobre os vídeos de produtos associados.
-
+```xml
+<video>
+    <url>https://<URL_1></url>
+    <tag>video_product_set1</tag>
+    <tag>video_product_set2 </tag>
+</video>
+<video>
+    <url>https://<URL_2></url>
+    <tag>video_product_set1</tag>
+</video>
 ```
-v24.0
+
+### Query video data from the product item API
+
+The `videos`, `videos_metadata`, and `video_fetch_status` fields are available on the catalog APIs to retrieve catalog product video details.
+
+**Note:** The `video_fetch_status` may show as `NO_STATUS` until the video is used in an ad or another event triggers video processing.
+
+```html
+curl -i GET \
+  "http://graph.facebook.com/v25.0/<PRODUCT_ITEM_ID>?fields=videos,videos_metadata,video_fetch_status"
 ```
 
-Para saber mais sobre os vídeos, consulte os detalhes do [Item de produto](/docs/marketing-api/reference/product-item).
+For more details on video information, see the [Product Item](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-item) details.
 
-### Adicionar vídeos com a API em lote de catálogo
+### Add videos with the catalog batch API
 
-É possível promover alterações em produtos usando o [ponto de extremidade `/{product_catalog_id}/items_batch`](/docs/marketing-api/reference/product-catalog/items_batch). Você pode fazer uma chamada de API `POST` com o campo `video`, que é uma matriz de URLs.
+Updates to product items are supported using the [`/{product-catalog-id}/items_batch` endpoint](reference/product-catalog/items_batch.md). You can make a `POST` API call with the `video` field, which is an array of URLs.
 
-```
+```json
 curl \
   -d @body.json \
   -H "Content-Type: application/json"
@@ -120,8 +107,8 @@ curl \
         "link": "http://www.images.example.com/t-shirts/1.png",
         "item_group_id": "product-group-1",
         "video": [
-          {"url": "http://www.jaspersmarket-example1.com/video-file.avi", "tag": ["Optional Tag1", "Optional Tag2"]}, 
-          {"url": "http://www.jaspersmarket-example2.com/video-file.avi", "tag": ["Optional Tag1", "Optional Tag2"]}
+          {"url": "http://www.jaspersmarket-example1.com/video-file.avi", "tag": ["<OPTIONAL_TAG_1>", "<OPTIONAL_TAG_2>"]},
+          {"url": "http://www.jaspersmarket-example2.com/video-file.avi", "tag": ["<OPTIONAL_TAG_1>", "<OPTIONAL_TAG_2>"]}
         ]
       }
     },
@@ -144,165 +131,204 @@ curl \
 }
 ```
 
-[Veja este exemplo no Explorador da Graph API](https://developers.facebook.com/tools/explorer/145634995501895/?method=POST&path=%7Bcatalog_id%7D%2Fitems_batch&version=v17.0&item_type=PRODUCT_ITEM&requests=[%0A%20%20%7B%0A%20%20%20%20%22method%22%3A%20%22UPDATE%22%2C%0A%20%20%20%20%22data%22%3A%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22id-3%22%2C%0A%20%20%20%20%20%20%22price%22%3A%20%22250%20USD%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22title-3%22%2C%0A%20%20%20%20%20%20%22description%22%3A%20%22description%22%2C%0A%20%20%20%20%20%20%22image_link%22%3A%20%22https%3A%2F%2Fgoogle.com%22%2C%0A%20%20%20%20%20%20%22brand%22%3A%20%22NIKE%22%2C%0A%20%20%20%20%20%20%22availability%22%3A%20%22in%20stock%22%2C%0A%20%20%20%20%20%20%22condition%22%3A%20%22new%22%2C%0A%20%20%20%20%20%20%22link%22%3A%20%22https%3A%2F%2Fgoogle.com%22%2C%0A%20%20%20%20%20%20%22google_product_category%22%3A%20%22Apparel%20%26%20Accessories%20%3E%20Clothing%22%2C%0A%20%20%20%20%20%20%22video%22%3A%20[%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Ftemplates-lime-nitro.shakr.com%2FV2%2Fbf2f6b1%2Fdemo.mp4%3Fq%3D1141%22%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Ftemplates-lime-nitro.shakr.com%2FV2%2Fbf2f6b1%2Fdemo.mp4%3Fq%3D1142%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20]%0A%20%20%20%20%7D%0A%20%20%7D%0A]).
+## Create ads with product video
 
-[](#)
+When creating ads, there are three types of options that leverage video from the catalog:
 
-## Criar anúncios com mídia dinâmica
+* Carousel/Collection (recommended)
+* Single image
+* Prioritize video (only available for single video format)
 
-Na criação de anúncios, há três opções que usam vídeos do catálogo:
+**Note:** Enabling **Allow product video** with the API is similar to [enabling **Allow product video** in Ads Manager](https://www.facebook.com/business/help/1425663274646029).
 
--   Mídia dinâmica de coleção/carrossel (recomendada)
-    
--   Exibir vídeo quando disponível (apenas para vídeo único)
-    
--   Imagem única com mídia dinâmica
-    
+### Ads with Allow product video enabled
 
-**Observação:** selecionar "mídia dinâmica" com a API é semelhante a selecionar as opções de **Mídia dinâmica** no Gerenciador de Anúncios. A partir de setembro de 2025, os anúncios de catálogo Advantage+ usarão mídia dinâmica por padrão.
+When creating an ad creative object with the `act_<AD_ACCOUNT_ID>/adcreatives` endpoint:
 
-### Anúncios de mídia dinâmica
+* Advantage+ catalog ads deliver catalog product videos by default. Set `media_type_automation` to `OPT_OUT` to turn off catalog product videos from surfacing in ads.
+* The `media_type_automation` key works with carousel, collection, and single image formats.
 
-Ao criar um objeto de criativo de anúncio com o ponto de extremidade `act_<AD_ACCOUNT_ID>/adcreatives`
-
--   A partir de setembro de 2025, os anúncios de catálogo Advantage+ começarão a veicular vídeos de produtos do catálogo por padrão. É possível definir `media_type_automation` como `OPT_out` para desativar os vídeo de produtos do catálogo em anúncios.
-    
--   A chave `media_type_automation` funciona com formatos de carrossel, coleção e imagem única.
-    
-
-```
-v24.0
-```
-
-Da mesma forma, ao criar um objeto de anúncio de catálogo Advantage+ usando o ponto de extremidade `act_<AD_ACCOUNT_ID>/ads`, o anúncio começará a veicular os vídeos de produtos do catálogo disponíveis por padrão. É possível definir `media_type_automation` como `OPT_out` para desativar os vídeo de produtos do catálogo em anúncios.
-
-```
-v24.0
+```html
+curl -X POST \
+-F 'name=Product video ad creative' \
+-F 'object_story_spec={
+    ...
+  }' \
+-F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "media_type_automation": {
+        "enroll_status": "OPT_IN"
+      }
+    }
+  }' \
+-F 'product_set_id=<PRODUCT_SET_ID>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-#### Anúncios de mídia dinâmica (com formato de coleção)
+Likewise, if creating an Advantage+ catalog ad object with the `act_<AD_ACCOUNT_ID>/ads` endpoint, the ad delivers available catalog product videos by default. Set the `media_type_automation` key to `OPT_OUT` to turn off catalog product videos from surfacing in ads.
 
--   Mídia dinâmica substitui apenas conteúdo principal. Miniaturas de produto em experiências pré-clique e instantâneas sempre serão imagens.
-    
--   Ao decidir por mídia dinâmica, se o vídeo do produto estiver disponível, substituiremos a mídia principal de vídeo dinâmica por um vídeo do produto. Os anúncios de catálogo Advantage+ no formato de coleção terão mídia dinâmica ativada por padrão e começarão a veicular vídeos de produtos do catálogo a partir de setembro de 2025. É possível definir `media_type_automation` como `OPT_out` para desativar os vídeo de produtos do catálogo em anúncios.
-    
--   A mídia dinâmica só substitui a mídia principal de vídeo dinâmica se ativada. No momento, uma imagem ou vídeo principal estáticos não serão substituídos por um vídeo de produto, ou seja, a _experiência de apresentação de imagens_ é substituída por um vídeo de produto.
-    
-
-**Exemplo de especificação do criativo para coleção com mídia dinâmica**
-
-```
-v24.0
-```
-
-#### Anúncios de mídia dinâmica (exibir vídeos quando disponíveis)
-
-Em `object_story_spec`, altere `format_option` para `single_video`. Essa opção só está disponível para formato de imagem/vídeo individual.
-
-```
-v24.0
-```
-
-#### Anúncios com mídia dinâmica (imagem única com mídia dinâmica)
-
-Em `object_story_spec`, a `format_option` de `single_image` mostrará mídia dinâmica quando `media_type_automation` for selecionado.
-
-A partir de setembro de 2025, os anúncios de catálogo Advantage+ que usarem `format_option` de `single_image` terão mídia dinâmica ativada por padrão e exibirão vídeos de produtos do catálogo disponíveis nos anúncios. É possível definir `media_type_automation` como `OPT_out` para desativar os vídeo de produtos do catálogo em anúncios.
-
-```
-v24.0
+```html
+curl -X POST \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Product video ad creative",
+    "object_story_spec": {
+      ...
+    },
+    "degrees_of_freedom_spec": {
+      "creative_features_spec": {
+        "media_type_automation": {
+          "enroll_status": "OPT_IN"
+        }
+      }
+    },
+    "product_set_id": "<PRODUCT_SET_ID>"
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-### Opcional: ativar ou desativar o corte automático de vídeo
+#### Allow product video (collection)
 
-Use o campo `video_crop_style` para controlar o corte automático de vídeo. Os valores disponíveis são `AUTO` ou `NONE`.
+* **Allow product video** only replaces hero media. Product thumbnails in the pre-click experience and in Instant Experiences will always be images.
+* If **Allow product video** is enabled and a product video is available, the hero media is replaced with a product video. A static hero image or video is not replaced by a product video. However, *the image slideshow experience* is replaced with a product video when one is available.
 
-Para desativar o corte automático de vídeo, defina `video_crop_style` como `NONE` ou remova as personalizações nas configurações de `media_type_automation`.
+**Example creative spec for collection with the Allow product video feature enabled**
 
-```
-v24.0
-```
-
-O corte automático se aplica apenas a vídeos que não atendem aos requisitos de tamanho do posicionamento. No momento, esse recurso serve principalmente para ajustar o vídeo à área visível do player.
-
-Quando um vídeo corresponder à taxa de proporção do posicionamento do anúncio, ele será retornado. Se todas as taxas de proporção de um determinado vídeo de produto forem fornecidas, o corte automático não será aplicado. Caso contrário, o anúncio selecionará um vídeo do item e verificará a configuração de corte automático: `AUTO` retorna o vídeo cortado automaticamente e `NONE` mostra o vídeo original.
-
-[](#)
-
-## Insights de mídia dinâmica
-
-As métricas de engajamento de vídeo do Gerenciador de Anúncios também podem ser consultadas na API. Use a tabela a seguir para ver uma comparação.
-
-Métrica do Gerenciador de Anúncios
-
-Campo da API de Insights sobre Anúncios
-
-Impressões
-
-`impressions`
-
-Reproduções contínuas do vídeo por 2 segundos
-
-`video_continuous_2_sec_watched_actions:video_view`
-
-Custo por reprodução contínua de 2 segundos do vídeo (BRL)
-
-`cost_per_2_sec_continuous_video_view:video_view`
-
-Reproduções do vídeo por no mínimo 3 segundos
-
-`actions:video_view`
-
-Custo por reprodução de 3 segundos do vídeo (BRL)
-
-`cost_per_action_type:video_view`
-
-ThruPlays
-
-`video_thruplay_watched_actions:video_view`
-
-Custo por ThruPlay (BRL)
-
-`cost_per_thruplay:video_view`
-
-Alcance
-
-`reach`
-
-Valor gasto (BRL)
-
-`spend`
-
-Reproduções do vídeo até 25%
-
-`video_p25_watched_actions:video_view`
-
-Reproduções do vídeo até 50%
-
-`video_p50_watched_actions:video_view`
-
-Reproduções do vídeo até 75%
-
-`video_p75_watched_actions:video_view`
-
-Reproduções do vídeo até 95%
-
-`video_p95_watched_actions:video_view`
-
-Reproduções do vídeo até 100%
-
-`video_p100_watched_actions:video_view`
-
-Reproduções do vídeo
-
-`video_play_actions:video_view`
-
-### Exemplo de solicitação
-
-```
-v24.0
+```html
+curl -X POST \
+-F 'name=Product video ad creative' \
+-F 'object_story_spec={
+      "template_data": {
+          ...
+          "format_option": "collection_video",
+          "link": "https://fb.com/canvas_doc/<CANVAS_ID>",
+          "message": "Your Collection Ad",
+          ...
+    }
+  }' \
+-F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "media_type_automation": {
+        "enroll_status": "OPT_IN"
+      }
+    }
+  }' \
+-F 'product_set_id=<PRODUCT_SET_ID>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Para saber mais, consulte a documentação [API de Insights](/docs/marketing-api/insights).
+#### Allow product video (Prioritize video)
 
-[](#)
+In the `object_story_spec`, change `format_option` to `single_video`. This is only available for single image/video format.
+
+```html
+curl -X POST \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Product video ad creative",
+    "object_story_spec": {
+      "page_id": "<PAGE_ID>",
+      "template_data": {
+        ...
+        "format_option": "single_video",
+        ...
+      }
+    },
+    "product_set_id": "<PRODUCT_SET_ID>"
+    }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+#### Allow product video (Single image with allow product video enabled)
+
+In the `object_story_spec`, the `format_option` of `single_image` will allow product video when opted into `media_type_automation`.
+
+```html
+curl -X POST \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+ "name": "Product video ad creative",
+ "object_story_spec": {
+   "page_id": "<PAGE_ID>",
+   "template_data": {
+     "format_option": "single_image"
+   }
+ },
+ "degrees_of_freedom_spec": {
+   "creative_features_spec": {
+     "media_type_automation": {
+       "enroll_status": "OPT_IN"
+     }
+   }
+ }
+},
+    "product_set_id": "<PRODUCT_SET_ID>"
+    }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Optional: Opt into or out of automatic video cropping
+
+Use the `video_crop_style` field to control automatic video cropping. The available values are `AUTO` or `NONE`.
+
+To opt out of automatic video cropping, set `video_crop_style` to `NONE`, or remove customizations from the `media_type_automation` settings.
+
+```html
+curl -X POST \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Product video ad creative",
+    "object_story_spec": {
+      ...
+    },
+    "degrees_of_freedom_spec": {
+      "creative_features_spec": {
+        "media_type_automation": {
+          "customizations": {
+            "video_crop_style": "NONE"
+          },
+          "enroll_status": "OPT_IN"
+        }
+      }
+    },
+  "product_set_id": "<PRODUCT_SET_ID>"
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+Auto-crop only applies to videos that don't meet the placement size requirements. Auto-crop primarily fits the video into the player's viewport.
+
+If a video matches the aspect ratio for the ad placement, that video is returned. If you provide all aspect ratios for a product video, auto-crop does not apply. Otherwise, the ad selects a video and checks the auto-crop setting: `AUTO` returns the auto-cropped video and `NONE` returns the original video.
+
+## Video engagement insights
+
+Video engagement metrics from Ads Manager can also be queried on the API. Use the following chart for comparison.
+
+| Ads Manager metric | Ads Insights API field |
+| --- | --- |
+| Impressions | `impressions` |
+| 2-second continuous video plays | `video_continuous_2_sec_watched_actions:video_view` |
+| Cost per 2-second continuous video play (BRL) | `cost_per_2_sec_continuous_video_view:video_view` |
+| 3-second video plays | `actions:video_view` |
+| Cost per 3-second video play (BRL) | `cost_per_action_type:video_view` |
+| ThruPlays | `video_thruplay_watched_actions:video_view` |
+| Cost per ThruPlay (BRL) | `cost_per_thruplay:video_view` |
+| Reach | `reach` |
+| Amount spent (BRL) | `spend` |
+| Video plays at 25% | `video_p25_watched_actions:video_view` |
+| Video plays at 50% | `video_p50_watched_actions:video_view` |
+| Video plays at 75% | `video_p75_watched_actions:video_view` |
+| Video plays at 95% | `video_p95_watched_actions:video_view` |
+| Video plays at 100% | `video_p100_watched_actions:video_view` |
+| Video plays | `video_play_actions:video_view` |
+
+### Example Request
+
+```html
+curl GET \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  -d 'fields=impressions,video_continuous_2_sec_watched_actions,actions,video_thruplay_watched_actions' \
+https://graph.facebook.com/v25.0/<AD_ID>/insights
+```
+
+For more information, see the [Insights API](insights.md) documentation.

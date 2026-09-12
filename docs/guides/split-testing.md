@@ -1,49 +1,43 @@
 ---
-title: "Teste A/B - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/split-testing"
-scraped_at: "2026-02-01T14:00:02.228Z"
+title: "Split Testing"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/split-testing"
+scraped_at: "2026-09-12T17:42:28.344Z"
 ---
 
-# Teste A/B
+# Split Testing
 
-Teste diferentes estratégias publicitárias com públicos mutuamente exclusivos para identificar a que apresenta melhor desempenho. A API automatiza a divisão de públicos, garante que não haja sobreposição entre os grupos e ajuda a testar diferentes variáveis. Teste o impacto dos diversos tipos de público, técnicas de otimização de veiculação, posicionamentos de anúncios, criativos de anúncios, orçamentos e muito mais. Você ou seu parceiro de marketing podem criar, iniciar e analisar os resultados dos testes em um único local. Consulte a [referência Estudo de anúncio](/docs/marketing-api/reference/ad-study/).
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/17626074_747032625468100_4897318699574231040_n.png?_nc_cat=110&ccb=1-7&_nc_sid=34156e&_nc_ohc=IcCQSsX7MuEQ7kNvwFM0B60&_nc_oc=Admxdn6gPJftejqy3gBJO3PEq3jkjHeddTia8kWPo5zWNEwo7mMH8Xl-1iDiM0HldJhRKwBkVxi-rmFoYQ198OSo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=RfbmaQMATM6SUiQREfox-Q&oh=00_AfumUm1w0gRwz4JIHvsepnNZgvkPzuPiOC-KBZbLXI6IUQ&oe=698529A6)
 
-## Orientações
+Test different advertising strategies on mutually exclusive audiences to see what works.
+The API automates audience division, ensures no overlap between groups and helps you to test different variables. Test the impact of different audience types, delivery optimization techniques, ad placements, ad creative, budgets, and more. You or your marketing partner can create, initiate, and view test results in one place. See [Ad Study Reference](reference/ad-study.md).
 
--   **Defina KPIs** com seu parceiro de marketing ou equipe interna ao criar o teste.
-    
--   **Nível de confiança**: determine o nível antes de criar um teste. Os testes com alcance mais abrangente, programações mais longas ou orçamentos mais elevados tendem a produzir resultados estatisticamente mais significativos.
-    
--   **Selecione apenas uma variável por teste.** Dessa maneira, é possível determinar a causa mais provável da diferença de desempenho.
-    
--   **Tamanhos de teste comparáveis**: ao testar métricas de volume, como o número de conversões, é necessário fazer escala dos resultados e dos tamanhos de público para que ambos os tamanhos de teste sejam comparáveis.
-    
+## Guidelines
 
-## Restrições de testes
+* **Define KPIs** with your marketing partner or internal team before you create a test.
+* **Confidence level:** Determine this before creating a test. Tests with larger reach, longer schedules, or higher budgets tend to deliver more statistically significant results.
+* **Select only one variable per test.** This helps determine the most likely cause of difference in performance.
+* **Comparable test sizes** When you test for volume metrics, such as number of conversions, you should scale results and audience sizes so both test sizes are comparable.
 
--   Máximo de estudos simultâneos por anunciante: 100
-    
--   Máximo de células por estudo: 150
-    
--   Máximo de entidades de anúncio por célula: 100
-    
+## Test restrictions
 
-### Teste de variável
+* Max concurrent studies per advertiser: 100
+* Max cells per study: 150
+* Max ad entities per cell: 100
 
-_Recomendamos testar somente uma variável por vez, embora seja possível testar diversos tipos de variável._ Isso preserva a integridade científica do teste e ajuda a identificar a diferença específica que gera um melhor desempenho.
+### Variable testing
 
-Por exemplo, considere um teste com os conjuntos de anúncios A e B. Se A usar conversões como método de otimização da veiculação _e_ posicionamentos automáticos, e B aplicar cliques no link para a otimização da veiculação _e_ posicionamentos personalizados, não será possível determinar se os métodos de otimização ou os posicionamentos diferentes provocaram um desempenho melhor.
+*While you can test many different types of variables, test only one variable at a time.* This preserves the scientific integrity of your test, and helps you identify the specific difference that drives better performance.
 
-Nesse exemplo, se os dois conjuntos de anúncios usarem conversões para otimização de veiculação, mas tiverem posicionamentos diferentes, você saberá que a estratégia de posicionamento foi responsável pelas diferenças de desempenho.
+For example, consider a split test with ad set A and ad set B. If A uses conversions as its delivery optimization method *and* automatic placements, while B uses link clicks for delivery optimization *and* custom placements, you cannot determine if the different delivery optimization methods or the different placements drove better performance.
 
-Para configurar o teste no nível do conjunto de anúncios:
+In this example, if both ad sets used conversions for delivery optimization, but had different placements, you know that placement strategy is responsible for differences in performance.
+
+To set up this test at the ad set level:
 
 ```
 curl \
 -F 'name="new study"' \
--F 'description="test creative"' \ 
+-F 'description="test audience"' \
 -F 'start_time=1478387569' \
 -F 'end_time=1479597169' \
 -F 'type=SPLIT_TEST' \
@@ -51,14 +45,13 @@ curl \
 -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies
 ```
 
-### Como testar estratégias
-
-É possível testar duas ou mais estratégias, uma em relação à outra. Por exemplo, os anúncios com o objetivo de conversões têm um impacto maior sobre seu marketing de resposta direta do que o objetivo de visitas ao site? Para configurar o teste no nível da campanha:
+### Testing strategies
+You can test two or more strategies against one another. For example, do ads with the conversion objective have a greater impact on your direct response marketing than a website visits objective? To setup this test at the campaign level:
 
 ```
 curl \
 -F 'name="new study"' \
--F 'description="test creative"' \ 
+-F 'description="campaign comparison"' \
 -F 'start_time=1478387569' \
 -F 'end_time=1479597169' \
 -F 'type=SPLIT_TEST' \
@@ -66,14 +59,55 @@ curl \
 -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/ad_studies
 ```
 
-### Como avaliar os testes
+### Creative testing
+Creative Tests help you explore and evaluate different creatives by running a controlled split test across 2–5 treatment cells. Use the Business Ad Studies endpoint to publish a multicell creative test and assign one ad (creative variant) per cell.
 
-Para determinar o teste de melhor desempenho, escolha uma estratégia ou variável que alcance a **métrica de eficiência** mais alta com base no seu objetivo da campanha. Por exemplo, para testar o objetivo de conversões, o conjunto de anúncios que alcançar o **menor custo por ação (CPA) terá o melhor desempenho**.
+To opt into a Creative Test, include the `creative_test_config` field in your request. Use it to define the test budget by configuring either `daily_budget` or `lifetime_budget_percentage`.
 
-Evite avaliar testes com tamanhos de grupos assimétricos ou tamanhos de público significativamente diferentes. Nesse caso, aumente o tamanho e os resultados de uma das partes, para que ela seja comparável em relação aos outros testes. Caso seu orçamento não seja proporcional ao tamanho do grupo de teste, considere o volume de resultados, além da eficiência.
+#### Fields
+Include these fields in a Creative Test POST request.
 
-Você deve também usar um modelo de atribuição que faça sentido para o negócio e estar em conformidade com ele, antes de iniciar um teste A/B. Se for necessário reavaliar seu modelo de atribuição atual, contate seu representante do Facebook e solicite a realização de um estudo de incrementalidade. Isso poderá mostrar o verdadeiro impacto causal dos seus esforços de marketing da marca e de conversão.
+##### Required fields
+* `name`: Study name (string).
+* `type`: Must be `SPLIT_TEST_V2`.
+* `creative_test_config`: Required to opt into Creative Testing and define budget:
+     * Provide either `daily_budget` or `lifetime_budget_percentage`.
+* `cells`: Array of 2–5 cells:
+    * `name`: Cell name (string).
+    * `treatment_percentage`: Integer percentage for the cell. All cells must sum to 100.
+    * `ads`: Array containing exactly one ad ID (string) for that cell (one creative variant per cell).
+* `start_time`: Study start time (Unix timestamp, seconds).
+* `end_time`: Study end time (Unix timestamp, seconds).
+* `cooldown_start_time`: Must match `start_time` (Unix timestamp, seconds).
+* `observation_end_time`: Must match `end_time` (Unix timestamp, seconds).
 
-### Orçamento
+##### Optional fields
+* `description`: Study description (string).
 
-Você pode usar orçamentos personalizados com os testes A/B e optar por testar vários orçamentos, uns em relação aos outros. No entanto, o orçamento afeta diretamente o alcance nos grupos de teste. Se os grupos de teste apresentarem grandes diferenças de alcance ou tamanho de público, aumente o orçamento para melhorar os resultados e tornar o teste comparável.
+#### Example request
+
+```
+curl \
+-F 'name="Spring Promo Creative test"' \
+-F 'description="Measures performance between two creative concepts for the Spring Promo campaign: a static image ad vs a short video ad"' \
+-F 'type=SPLIT_TEST_V2' \
+-F 'cells=[{name:"group a",treatment_percentage:50, ads:["<AD_ID>"]},{name:"group b",treatment_percentage:50,ads:["<AD_ID>"]}]' \
+-F 'creative_test_config={"daily_budget":15000}' \
+-F 'start_time=1773957600' \
+-F 'cooldown_start_time=1773957600' \
+-F 'end_time=1774562400' \
+-F 'observation_end_time=1774562400' \
+-F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/v<API_VERSION>/<BUSINESS_ID>/ad_studies
+```
+
+### Evaluating tests
+
+To determine the test that performs the best, choose a strategy or variable that achieves the highest **efficiency metric** based on your campaign objective. For example, to test the conversions objective, the ad set that achieves the **lowest cost-per-action (CPA) performs the best**.
+
+Avoid evaluating tests with uneven test group sizes, or significantly different audience sizes. In this case, you should increase the size and results of one split so that it is comparable to your other tests. If your budget is not proportionate to the size of the test group you should consider the volume of outcomes in addition to efficiency.
+
+You should also use an attribution model that makes sense for your business, and to agree upon it before initiating a split test. If your current attribution model needs reevaluation, contact your Facebook representative to run a lift study. This can show the true causal impact of your conversion and brand marketing efforts.
+
+### Budgeting
+
+You can use custom budgets with your split tests, and choose to test different budgets against each other. However, budget directly impacts reach for your test groups. If your test groups result in large differences in reach or audience size, you increase budget to improve your results and make your test comparable.

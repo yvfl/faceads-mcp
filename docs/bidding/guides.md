@@ -1,29 +1,30 @@
 ---
-title: "Guias - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/guides"
-scraped_at: "2026-02-01T13:54:59.720Z"
+title: "Bidding Guides"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides"
+scraped_at: "2026-09-12T17:42:28.320Z"
 ---
 
-# Guias de lances
+# Bidding Guides
 
-Use estes guias para lances e otimização.
 
-### [Otimização do orçamento da campanha](/docs/marketing-api/bidding-and-optimization/campaign-budget-optimization)
+Use these guides for bidding and optimization.
 
-A estratégia de lance é a função central que você escolhe para controlar a relação entre o custo e a eficiência. Cada estratégia afeta seus lances e custos de maneira diferente.
+### [Campaign budget optimization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/campaign-budget-optimization)
 
-### [Anúncios de custo por mil otimizado](/docs/marketing-api/bidding/optimized-cost-per-mille)
+Bid strategy is the core function you choose to control your cost efficiency. Different bid strategies can affect your bids and your cost differently.
 
-Priorize suas metas de marketing e veicule automaticamente anúncios para atingir esses objetivos da forma mais eficaz possível.
+### [Optimized cost per mille ads](bidding/guides/optimized-cost-per-mille.md)
 
-### [Anúncios com custo por ação](/docs/marketing-api/cost-per-action-ads)
+Prioritize your marketing goals then automatically deliver ads towards these goals in the most effective way possible.
 
-Especifique eventos de conversão e pague pela quantidade de conversões.
+### [Cost per action ads](bidding/guides/cost-per-action-ads.md)
 
-### [Alcance e frequência](/docs/marketing-api/reachandfrequency)
+Specify conversion events and get charged by the amount of conversions.
 
-Dê um lance em um alcance de público único previsto para seus anúncios no Facebook e no Instagram e controle a frequência de exibição.
+### [Reach and frequency](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency)
 
-### [Multiplicadores de lances](/docs/marketing-api/bidding-and-optimization/bid-multiplier)
+Bid on a predicted unique audience reach for your ads on Facebook and Instagram and control display frequency.
 
-Com os multiplicadores de lances, você pode reduzir a quantidade de segmentação de público necessária porque é possível manter uma estratégia de lances diferenciada em um único conjunto de anúncios com um público direcionado.
+### [Bid multipliers](bidding-and-optimization/bid-multiplier.md)
+
+Bid multipliers enable you to reduce the amount of audience segmentation required because it allows you to maintain a nuanced bidding strategy within a single ad set with one targeted audience.

@@ -1,40 +1,37 @@
 ---
-title: "Regras de anúncio de ROAS - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/guides/roas-ad-rules"
-scraped_at: "2026-02-01T13:56:41.557Z"
+title: "ROAS Ad Rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/roas-ad-rules"
+scraped_at: "2026-09-12T17:42:28.290Z"
 ---
 
-# Regras de anúncio de ROAS
+# ROAS Ad Rules
 
-Em métricas relacionadas ao retorno sobre o investimento em publicidade (ROAS), é importante usar uma combinação de filtros para especificar exatamente como calcular a métrica em questão. Os filtros importantes incluem `attribution_window`, `time_preset` (janela de lookback) e `hours_since_creation`. "ROAS" significa retorno sobre o investimento em publicidade.
 
-Por exemplo, digamos que você pretenda calcular o ROAS de compra no app para celular de clique de 7 dias, mas queira apenas 7 dias de dados maduros:
 
--   Defina uma `attribution_window` de `7D_CLICK`.
-    
--   Defina uma `time_preset` de `LAST_ND_14_8`.
-    
+For ROAS (Return on Ad Spend) metrics, use a combination of filters to specify exactly how to compute the ROAS metric. Important filters include `attribution_window`, `time_preset` (lookback window), and `hours_since_creation`.
 
-Serão atribuídos todos os valores de compra no app para celular em um período de 7 dias referentes a usuários que clicaram no anúncio durante a janela de lookback, sem contabilizar os 7 dias mais recentes, já que eles incluem dados imaturos. Se o usuário tiver clicado no anúncio ontem, não o incluiremos no cálculo do ROAS, já que ainda haverá 6 dias de compras potenciais.
+For example, if you want to compute 7D Click Mobile App Purchase ROAS, but only want 7 days of mature data:
 
-"Valores de compra" são os valores dos eventos de compra no app para celular e de compra de conversão no site (Pixel do Facebook) para as respectivas métricas de ROAS. Na API, esses seriam os valores de compra das métricas de contagem de `app_custom_event.fb_mobile_purchase` e `offsite_conversion.fb_pixel_purchase`, respectivamente.
+- Set `attribution_window` of `7D_CLICK`
+- Set `time_preset` of `LAST_ND_14_8`
 
-Se a janela de atribuição incluir janelas de clique e visualização, o ROAS calculado será a soma dos valores. Por exemplo, se a `attribution_window` for `1D_VIEW_7D_CLICK`, calcularemos a soma do valor do ROAS de `1D_VIEW` e `7D_CLICK`. Isso ocorre porque as duas atribuições não são vinculadas e podem ser somadas corretamente sem sobreposição.
+This attributes all mobile app purchase values within 7 days of users who clicked on the ad in the lookback window, excluding the most recent 7 days because those 7 days include immature data. If a user clicked on the ad yesterday, the ROAS computation does not include that user, because that user still has 6 days of potential purchases.
 
-Para usar essa métrica da melhor forma possível, o ideal é incluir também um filtro baseado em tempo a fim de garantir que tenham decorrido dias suficientes para a geração de dados maduros. Se o caso de uso exigir dados maduros, recomendamos a aplicação de um filtro como `hours_since_creation` para garantir que o conjunto de anúncios esteja em veiculação há tempo suficiente.
+Purchase values are the values of Mobile App Purchase events and Website Conversion Purchase (Meta Pixel) events for the respective ROAS metrics. In the API, this would mean the purchase values of the `app_custom_event.fb_mobile_purchase` and `offsite_conversion.fb_pixel_purchase` count metrics, respectively.
 
-Veja um exemplo de regra:
+If the attribution window includes both click and view windows, the computed ROAS is the sum of the values. For example, if the `attribution_window` is `1D_VIEW_7D_CLICK`, the system takes the `1D_VIEW` ROAS value and `7D_CLICK` ROAS value and computes the sum. This sum is valid because the two attributions are disjoint and can correctly be added together without overlap.
 
--   Aumento do orçamento em 20% se o ROAS de compra no site de clique de 7 dias for maior que `0.50` (50%)
-    
--   Para 7 dias de dados maduros
-    
--   Verificação uma vez por dia
-    
+An optimal use of this metric also includes some time-based filter, to make sure enough days have elapsed for there to be mature data. If the use case requires mature data, add a `hours_since_creation` filter to ensure that the ad set has been running long enough.
 
-Como essas regras são muito específicas, elas geralmente se aplicam a uma lista específica de conjuntos de anúncios, como `id` = `123`. Usamos `8*24` para horas desde a criação a fim de obter pelo menos um dia inteiro de dados maduros.
+Here's an example rule that:
 
-```
+- Increases budget by 20%, if the 7D Click Website Purchase ROAS is greater than `0.50` (50%)
+- For 7 days of mature data
+- Checking once per day
+
+Since these rules are heavily specific, they usually apply to a specific list of ad sets, such as `id` = `123`. Using `8*24` for hours since creation provides at least one full day of mature data.
+
+```bash
 curl \
 -F 'name=Test Website ROAS Rule' \
 -F 'schedule_spec={
@@ -87,16 +84,14 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Veja um exemplo de regra:
+Here's an example rule that:
 
--   Ajusta o lance diariamente para alcançar um valor desejado do ROAS (0,80) de compra no app para celular de visualização e clique de 1 dia
-    
--   Com uma janela de tolerância de 5% definida por um filtro de intervalo no valor do ROAS
-    
+- Scales bid daily towards a target 1D View 1D Click Mobile App Purchase ROAS value of 0.80
+- With a 5% tolerance window set by a range filter on the ROAS value.
 
-Como mencionamos antes, para obter apenas dados maduros, use predefinições de tempo que não incluam os dados de hoje, como `LAST_7D` e `LAST_14D`.
+Again, to get only mature data, use time presets that do not include today's data, such as `LAST_7D` and `LAST_14D`.
 
-```
+```bash
 curl \
 -F 'name=Test Mobile App ROAS Rule' \
 -F 'schedule_spec={

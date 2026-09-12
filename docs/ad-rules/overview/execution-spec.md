@@ -1,174 +1,48 @@
 ---
-title: "Especificação de execução - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/overview/execution-spec"
-scraped_at: "2026-02-01T14:25:23.060Z"
+title: "Execution Spec"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/overview/execution-spec"
+scraped_at: "2026-09-12T17:42:28.293Z"
 ---
 
-# Especificação de execução
+# Execution Spec
 
-A `execution_spec` de uma regra determina a ação que se aplica a todos os objetos que passam pela avaliação. [Regras baseadas em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules) e [regras baseadas em gatilho](/docs/marketing-api/ad-rules/trigger-based-rules) aceitam diferentes ações. As ações estão listadas em `execution_type`.
 
-Tipo de execução
 
-Descrição
+The `execution_spec` of a rule determines the action that applies to all objects that pass evaluation. [Schedule](ad-rules/guides/scheduled-based-rules.md) and [Trigger Based Rules](ad-rules/guides/trigger-based-rules.md) support different actions. Actions are listed under `execution_type`.
 
-`NOTIFICATION`
-
-Envia uma notificação com joias para o criador desta regra ou para a lista de usuários especificada em `user_ids`, se essa opção for fornecida.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`, `TRIGGER`
-
-`PAUSE`
-
-Pausa os objetos.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`, `TRIGGER`
-
-`UNPAUSE`
-
-Retoma os objetos.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`, `TRIGGER`
-
-`CHANGE_BUDGET`
-
-Muda os orçamentos com base em um [`change_spec`](/docs/marketing-api/ad-rules-examples/change-spec) definido. Isso aplica-se apenas a conjuntos de anúncios.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`
-
-`CHANGE_CAMPAIGN_BUDGET`
-
-Muda os orçamentos com base em um [`change_spec`](/docs/marketing-api/ad-rules-examples/change-spec) definido. Isso aplica-se apenas a campanhas de anúncios.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`
-
-`CHANGE_BID`
-
-Muda os lances com base em um [`change_spec`](/docs/marketing-api/ad-rules-examples/change-spec) definido. Isso aplica-se apenas a conjuntos de anúncios.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`
-
-`ROTATE`
-
-Pausa o anúncio atualmente ativo e ativa o próximo anúncio por identificação no conjunto de anúncios. Requer um filtro de `id` para os conjuntos de anúncios e um filtro de `entity_type` para um anúncio.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`
-
-[`REBALANCE_BUDGET`](/docs/marketing-api/ad-rules-examples/rebalance-budget)
-
-Pausa os objetos que correspondem aos critérios de avaliação e reequilibra seus orçamentos para o resto com base em um `rebalance_spec` definido. Isso aplica-se apenas a conjuntos de anúncios.
-
-  
-
-**Tipos de avaliação compatíveis:**`SCHEDULE`
-
-`PING_ENDPOINT`
-
-Envia um ping para a assinatura do app via Webhooks. Consulte [Trigger Based Rules](/docs/marketing-api/ad-rules/trigger-based-rules) para obter mais detalhes sobre a configuração.
-
-  
-
-**Tipos de avaliação compatíveis:**`TRIGGER`
+| Execution Type | Description |
+| --- | --- |
+| `NOTIFICATION` | Sends a jeweled notification to this rule's creator, or the list of users specified in `user_ids`, if this option is provided.<br><br>**Supported Evaluation Types:** `SCHEDULE`, `TRIGGER` |
+| `PAUSE` | Pauses the objects.<br><br>**Supported Evaluation Types:** `SCHEDULE`, `TRIGGER` |
+| `UNPAUSE` | Unpauses the objects.<br><br>**Supported Evaluation Types:** `SCHEDULE`, `TRIGGER` |
+| `CHANGE_BUDGET` | Changes the budgets based on a defined [`change_spec`](ad-rules/overview/change-spec.md). This applies to ad sets only.<br><br>**Supported Evaluation Types:** `SCHEDULE` |
+| `CHANGE_CAMPAIGN_BUDGET` | Changes the budgets based on a defined [`change_spec`](ad-rules/overview/change-spec.md). This applies to ad campaigns only.<br><br>**Supported Evaluation Types:** `SCHEDULE` |
+| `CHANGE_BID` | Changes the bids based on a defined [`change_spec`](ad-rules/overview/change-spec.md). This applies to ad sets only.<br><br>**Supported Evaluation Types:** `SCHEDULE` |
+| `ROTATE` | Pauses the currently active ad, and activates the next ad by ID in the ad set. Requires an `id` filter of ad sets, and an `entity_type` filter of an ad.<br><br>**Supported Evaluation Types:** `SCHEDULE` |
+| [`REBALANCE_BUDGET`](ad-rules/guides/rebalance-budget.md) | Pauses the objects that match the evaluation criteria, and rebalances their budgets towards the rest based on a defined `rebalance_spec`. This applies to ad sets only.<br><br>**Supported Evaluation Types:** `SCHEDULE` |
+| `PING_ENDPOINT` | Sends a ping to the application's subscription via Webhooks. See [Trigger Based Rules for more details on setup](ad-rules/guides/trigger-based-rules.md).<br><br>**Supported Evaluation Types:** `TRIGGER` |
 
 ## `execution_options`
 
-Talvez você precise fornecer informações adicionais para realizar algumas dessas ações. O `execution_spec` fornece uma matriz de `execution_options` opcional para especificar esses parâmetros adicionais. A matriz contém uma lista de objetos `execution_option`, que são dicionários com chaves de `field`, `value` e `operator` assim como [objetos de `filter` da especificação de avaliação](/docs/marketing-api/ad-rules/evaluation-spec).
+You may need to provide additional information to perform some of these actions. The `execution_spec` provides an optional `execution_options` array to specify these additional parameters. The array contains a list of `execution_option` objects, which are dictionaries with keys of `field`, `value`, and `operator` just like [Evaluation Spec's `filter` objects](ad-rules/overview/evaluation-spec.md).
 
-[Regras baseadas em gatilho](/docs/marketing-api/ad-rules/trigger-based-rules) não exigem nenhuma opção de execução.
+**Note:** [Trigger Based Rules](ad-rules/guides/trigger-based-rules.md) do not require any execution options.
 
-Veja a seguir as opções de execução compatíveis, quais valores de `execution_type` são aceitos e como estruturá-las. Atualmente, o único operador compatível para todas as opções é `EQUAL`.
+Below, see supported execution options, which `execution_type` values they support, and how to structure them. Currently, the only supported operator for all options is `EQUAL`.
 
-Campo de opção de execução
-
-Descrição
-
-`user_ids`\*
-
-Destinatários de notificações com joias para `NOTIFICATION` ou destinatários para emails de resumo de [Regras baseadas em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules) para cada `execution_type`.
-
-  
-
-**Tipos de execução compatíveis:** TODOS OS `execution_type` aceitos por [Regras baseadas em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules)
-
-  
-
-**Valor (exemplo):**`array ([123, 456])`
-
-[`change_spec`](/docs/marketing-api/ad-rules-examples/change-spec)
-
-Especifica `amount`, `limit`, `unit` e `target_field`. Obrigatório como um dicionário para os tipos compatíveis. Se `target_field` existir, a escala de lance ou orçamento baseada na diferença entre o valor atual do campo-alvo e o valor-alvo especificado em `amount`. O `target_field` deve ser um filtro de insights válido.
-
-  
-
-**Tipos de execução compatíveis:**`CHANGE_BUDGET`, `CHANGE_BID`
-
-  
-
-**Valor (exemplo):**[Ad Rules Change Spec Examples](https://developers.facebook.com/docs/marketing-api/ad-rules-examples/change-spec)
-
-`rebalance_spec`
-
-Aceita diferentes opções que determinam como os orçamentos são reequilibrados. Veja este [exemplo](https://developers.facebook.com/docs/marketing-api/ad-rules-examples/rebalance-budget) para obter mais detalhes.
-
-  
-
-**Tipos de execução compatíveis:**`REBALANCE_BUDGET`
-
-  
-
-**Valor (exemplo):**[Rebalance Budget Ad Rules](https://developers.facebook.com/docs/marketing-api/ad-rules-examples/rebalance-budget)
-
-`execution_count_limit`
-
-Especifica o número máximo de vezes que uma ação de alteração de orçamento/lance é realizada para cada objeto de anúncio da regra. Se não for especificado, será definido como sem limite por padrão.
-
-  
-
-**Tipos de execução compatíveis:**`CHANGE_BUDGET`, `CHANGE_BID`
-
-  
-
-**Valor (exemplo):** int (123)
-
-`action_frequency`
-
-Especifica a quantidade mínima de minutos até que a mesma ação possa ser tomada em um objeto por uma regra. Por exemplo, se o valor for `10080` para uma regra `CHANGE_BUDGET`, e o orçamento foi aumentado por essa regra para o objeto A, essa regra não aumentará o orçamento do objeto A por pelo menos uma semana, mesmo que esse objeto passe na avaliação da regra durante essa semana.
-
-  
-
-**Tipos de execução compatíveis:**`CHANGE_BUDGET`, `CHANGE_BID`
-
-  
-
-**Valor (exemplo):** int (123)
-
-[](#)
+| Execution Option Field | Description |
+| --- | --- |
+| `user_ids`* | Jeweled notification recipients for `NOTIFICATION`, or recipients for [Schedule Based Rules](ad-rules/guides/scheduled-based-rules.md) summary emails for each `execution_type`.<br><br>**Supported Execution Types:** ALL `execution_type` supported by [Schedule Based Rules](ad-rules/guides/scheduled-based-rules.md)<br><br>**Value (Example):** `array ([123, 456])` |
+| [`change_spec`](ad-rules/overview/change-spec.md) | Specifies `amount`, `limit`, `unit`, and `target_field`. Required as a dictionary for the supported types. If `target_field` exists, the bid or budget scale based on the difference between the current value of the target field and the target value specified in `amount`. The `target_field` must be a valid Insights filter.<br><br>**Supported Execution Types:** `CHANGE_BUDGET`, `CHANGE_BID`<br><br>**Value (Example):** [Ad Rules Change Spec Examples](ad-rules/overview/change-spec.md) |
+| `rebalance_spec` | Supports different options that determine how budgets are rebalanced. See [example](ad-rules/guides/rebalance-budget.md) for more details.<br><br>**Supported Execution Types:** `REBALANCE_BUDGET`<br><br>**Value (Example):** [Rebalance Budget Ad Rules](ad-rules/guides/rebalance-budget.md) |
+| `execution_count_limit` | Specifies the maximum number of times a budget/bid change action is taken for each individual ad object for the rule. If not specified, it defaults to no limit.<br><br>**Supported Execution Types:** `CHANGE_BUDGET`, `CHANGE_BID`<br><br>**Value (Example):** int (123) |
+| `action_frequency` | Specifies the minimum amount of minutes until the same action can be taken on an object by a rule. For example, if value is `10080` for a `CHANGE_BUDGET` rule, and budget was just increased by that rule for object A. That rule does not increase the budget for object A for at least a week, even if object A passes the rule evaluation during that week.<br><br>**Supported Execution Types:** `CHANGE_BUDGET`, `CHANGE_BID`<br><br>**Value (Example):** int (123) |
 
 ## `user_ids`
+If `user_ids` are provided for [Schedule Based Rules](ad-rules/guides/scheduled-based-rules.md):
 
-Se `user_ids` for fornecido para [regras baseadas em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules):
+- we generate a daily email to summarize actions performed by your rule within the last 24 hours
+- we send the information to the list of users specified under `user_ids`
+- the email is sent at 12:30AM, using the ad account's time zone
 
--   enviamos um email diário para resumir as ações realizadas pela sua regra nas últimas 24 horas;
-    
--   enviamos as informações para a lista de usuários especificados em `user_ids`;
-    
--   o email é enviado às 00:30, usando o fuso horário da conta de anúncios.
-    
-
-Este resumo de email agrega notificações de todas as regras nas quais cada usuário está inscrito. Se nenhuma ação for realizada por qualquer uma das regras inscritas, o usuário não receberá um email para esse dia.
-
-[](#)
+This summary email aggregates notifications for all rules to which each user is subscribed. If no actions are performed by any of the subscribed rules, the user does not get an email for that day.

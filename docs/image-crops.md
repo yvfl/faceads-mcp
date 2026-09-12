@@ -1,50 +1,63 @@
 ---
-title: "Corte de imagem - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/image-crops"
-scraped_at: "2026-02-01T14:04:51.022Z"
+title: "Image Crops"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/image-crops"
+scraped_at: "2026-09-12T17:42:28.345Z"
 ---
 
-# Cortes de imagem
+# Image Crops
 
-Forneça taxas de proporção para imagens em diferentes posicionamentos de anúncio. O Facebook corta sua imagem de acordo com as especificações fornecidas. Caso você não disponibilize as proporções de corte, usaremos nossos padrões para exibição. Consulte a [Ad, Image](/docs/reference/ads-api/adimage/). Por exemplo, carregue uma imagem para usar no criativo do anúncio:
 
+
+Provide aspect ratios for images in different ad placements. Facebook crops your image to the specifications you provide. If you provide no cropping, Facebook displays the image using its defaults. See [Ad Image](reference/ad-image.md). For example, upload an image to use in ad creative:
+
+```bash
+curl \
+  -F 'filename=@<IMAGE_PATH>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adimages
 ```
-v24.0
+
+Then, provide ad creative by referencing the image hash returned in the previous call along with cropping.
+
+```bash
+curl -X POST \
+  -F 'name="Image crop creative"' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "link_data": {
+         "image_crops": {
+           "100x100": [[0,0],[100,100]]
+         },
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<URL>",
+         "message": "<AD_MESSAGE>"
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Depois, forneça o criativo do anúncio referenciando o hash da imagem retornado na chamada anterior junto com o corte.
+Crops contains key-value pairs, where the key is a `crop key` and value is the pixel dimensions of the crop. For all supported keys, see [Ads Image Crops Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-image-crops).
 
-```
-v24.0
-```
+Provide value as `(x, y)` coordinates for the upper-left and bottom-right corners of the cropping rectangle. `crop key` describes an aspect ratio. The aspect ratio of the box specified by width and height must be as close as possible to the aspect ratio in `crop key`.
 
-Os cortes contêm pares de chaves-valor, sendo a chave uma `crop key` e o valor as dimensões em pixels do corte. Para conferir todas as chaves compatíveis, consulte o artigo de referência [Ads Image Crops](/docs/marketing-api/reference/ads-image-crops).
+An image's origin `(0, 0)` is at the upper-left corner. The point, `(width - 1, height - 1)` is at the bottom-right corner.
 
-Forneça um valor como coordenadas `(x, y)` para os cantos superior esquerdo e inferior direito do retângulo de corte. `crop key` descreve uma taxa de proporção. A taxa de proporção da caixa especificada pela largura e altura deve ser o mais próximo possível da proporção em `crop key`.
+## Specification {#requirements}
 
-A origem de uma imagem (`(0, 0)`) fica no canto superior esquerdo. O ponto, `(width - 1, height - 1)`, fica no canto inferior direito.
+When you use this feature, **provide cropping for all placements where an ad may appear**. For example, if you provide cropping for the Right Hand Column and you also want to use the ad in News Feed, provide cropping for the News Feed placement.
 
-## Especificação
+## Limitations {#limits}
 
-Quando usado, **esse recurso deve ser aplicado a todos os posicionamentos onde um anúncio pode aparecer**. Por exemplo, se você fornecer informações de proporção para a coluna da direita e quiser usar o mesmo anúncio no Feed de Notícias, será necessário informar o corte para o posicionamento do feed também.
+Image crops are only supported for ad creatives with `image_file` or `image_hash`. `Page posts` are not supported. Values must adhere to these constraints:
 
-## Limitações
+* Points specified by `(x, y)` must lie within the image. A rectangle that extends beyond the bounds of the image is invalid.
+* The rectangle must be the same aspect ratio as specified by the crop key.
+* Coordinates cannot contain negative values.
+* Facebook Stories do not support image crops.
 
-Os cortes de imagem funcionam apenas para criativos de anúncio com `image_file` ou `image_hash`. `Page posts` não são compatíveis. Os valores precisam obedecer a estas restrições:
-
--   Os pontos especificados por `(x, y)` precisam estar dentro da imagem. Um retângulo que se estende além dos limites da imagem é considerado inválido.
-    
--   O retângulo deve ter a mesma proporção especificada pela chave de corte.
-    
--   As coordenadas não podem conter valores negativos.
-    
--   Os Facebook Stories não são compatíveis com cortes de imagem.
-    
-
-Por exemplo:
+For example:
 
 ```
 Example:{"100x100": [ [330, 67], [1080, 817] ]}
 ```
-
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=352014542184278&version=1763669742)

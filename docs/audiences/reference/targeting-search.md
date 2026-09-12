@@ -1,60 +1,43 @@
 ---
-title: "Pesquisa de direcionamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-search"
-scraped_at: "2026-02-01T14:24:30.821Z"
+title: "Targeting Search"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-search"
+scraped_at: "2026-09-12T17:42:28.315Z"
 ---
 
-# Pesquisa de direcionamento
+# Targeting Search
 
-Direcione [conjuntos de anúncios](/docs/reference/ads-api/adset/) com base em diferentes critérios fornecidos por você nas especificações de direcionamento. A maioria dos direcionamentos consiste em valores predefinidos, como país "Japão" ou cidade "Tóquio".
 
-Encontre os valores válidos com API de Marketing, Pesquisa de direcionamento: `https://graph.facebook.com/{API_VERSION}/search`. Insira a string de consulta no formato `UTF8`.
 
-## Status da opção de direcionamento
+Target [Ad sets](reference/ad-campaign.md) on a number of criteria you provide in targeting specs. Most targets are predefined values, such as country "Japan" or city "Tokyo".
 
-Para verificar o status atual e/ou planejado dos objetos de direcionamento, use o parâmetro `targeting_option_list`:
+Find valid values with Marketing API, Targeting Search: `https://graph.facebook.com/{API_VERSION}/search`. You must provide your query string in `UTF8` format.
+
+## Targeting option status {#targetingstatus}
+To verify current and/or planned status of targeting objects, use the `targeting_option_list` parameter:
 
 ```
 curl -G \
-  -d 'targeting_option_list=[<TARGETING_OPTION_ ID>,<TARGETING_OPTION_ID>]' 
-  -d 'type=targetingoptionstatus'  
+  -d 'targeting_option_list=[<TARGETING_OPTION_ID>,<TARGETING_OPTION_ID>]'
+  -d 'type=targetingoptionstatus'
   https://graph.facebook.com/<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
-{"data":[{"id":"<TARGETING_OPTION_ ID>","current_status":"NON-DELIVERABLE"},{"id":"<TARGETING_OPTION_ID>","current_status":"NON-DELIVERABLE","future_plan":[{"key":"2018-05-10T00:00:00+0000","value":"DEPRECATING"}]}]
+{"data":[{"id":"<TARGETING_OPTION_ID>","current_status":"NON-DELIVERABLE"},{"id":"<TARGETING_OPTION_ID>","current_status":"NON-DELIVERABLE","future_plan":[{"key":"2018-05-10T00:00:00+0000","value":"DEPRECATING"}]}]
 ```
 
-### Campos de retorno
+### Return fields
 
-Campo
+| Field | Value |
+| --- | --- |
+| `current_status` | * `NORMAL`<br>* `NON-DELIVERABLE` - Does not deliver, though the ad set may continue to deliver according to predetermined rules.<br>* `DEPRECATING` - Ad sets targeted at this objective continue to deliver, but the object can't be used to create new or update ad sets. When updated, ad sets with this term will be rejected, unless the term is removed.<br>* `NON-DELIVERABLE-IN-EXCLUSION` - The object can't be used in targeting exclusions.<br>* `UNKNOWN` |
+| `future_plan` | Map of timestamp to status. Returns a map of dates and planned statuses, which are the same values as available under `current_status`. |
 
-Valor
+## Geographic {#geo}
 
-`current_status`
-
--   `NORMAL`
-    
--   `NON-DELIVERABLE`: não veicula, embora o conjunto de anúncios possa continuar a ser veiculado de acordo com regras pré-definidas.
-    
--   `DEPRECATING`: os conjuntos de anúncios direcionados a esse objetivo continuam a ser veiculados, mas o objeto não poder ser usado para atualizar nem criar conjuntos. Ao serem atualizados, os conjuntos de anúncios com esse termo serão rejeitados, a menos que ele seja removido.
-    
--   `NON-DELIVERABLE-IN-EXCLUSION`: o objeto não pode ser usado em exclusões de direcionamento.
-    
--   `UNKNOWN`
-    
-
-`future_plan`
-
-Um mapeamento do registro de data e hora e do status. Retorna um mapa das datas e dos status planejados, que são os mesmos valores disponíveis em `current_status`.
-
-[](#)
-
-## Geografia
-
-Pesquise o direcionamento por país, grupo de países, cidade, estado, código postal e outras áreas geográficas em `type=adgeolocation`. Você pode especificar parâmetros opcionais com `type=adgeolocation`. Para encontrar o código do país dos Estados Unidos:
+Search targeting by country, country group, city, state, zip code, and other geographic areas at `type=adgeolocation`. You can specify optional parameters with `type=adgeolocation`. To find the United States' country code:
 
 ```
 curl -G \
@@ -65,93 +48,61 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
   "data": [
     {
-      "key": "GB", 
-      "name": "United Kingdom", 
-      "type": "country", 
-      "supports_city": false, 
+      "key": "GB",
+      "name": "United Kingdom",
+      "type": "country",
+      "supports_city": false,
       "supports_region": false
-    }, 
+    },
     {
-      "key": "AE", 
-      "name": "United Arab Emirates", 
-      "type": "country", 
-      "supports_city": false, 
+      "key": "AE",
+      "name": "United Arab Emirates",
+      "type": "country",
+      "supports_city": false,
       "supports_region": false
-    }, 
+    },
     {
-      "key": "UM", 
-      "name": "United States Minor Outlying Islands", 
-      "type": "country", 
-      "supports_city": false, 
+      "key": "UM",
+      "name": "United States Minor Outlying Islands",
+      "type": "country",
+      "supports_city": false,
       "supports_region": false
     }
   ]
 }
 ```
 
-`key` é um número fixo único por categoria, como países ou grupos de países. Outros campos, incluindo `name`, estão sujeitos a alterações. Use `key` para definir as [especificações de direcionamento](/docs/marketing-api/buying-api/targeting).
+`key` is a fixed number unique in per category, such as countries or country groups. Other fields, including `name`, are subject to change. Use `key` to define [Targeting Specs](audiences/reference/basic-targeting.md).
 
-Na resposta:
+In the response:
 
--   Se `supports_region` for `true`, o país terá códigos de regiões.
-    
--   Se `supports_city` for `true`, o país terá códigos de cidades.
-    
+- if `supports_region` is `true`, this country has region codes
+- if `supports_city` is `true`, this country has city codes
 
-Nome
+| Name | Description |
+| --- | --- |
+| `location_types`<br><br>type: array | `country`, `country_group`, `region`, `city`, `zip`, `geo_market`, or `electoral_district`, latter only in US. <br>`location_types` is preferred over `type=adcountry`, and so on. |
+| `region_id`<br><br>type: int | Region to search from |
+| `country_code`<br><br>type: string | Country to search from: `country_code=US` |
 
-Descrição
+### Countries {#countries}
 
-`location_types`
+Every country you can target has a country code. Optional parameters for `type=adgeolocation&location_types=['country']`:
 
-Tipo: matriz
+| Name | Description |
+| --- | --- |
+| `q`<br><br>type: string | The string to autocomplete values. To list all countries with `location_types=['country']`, leave this blank `q=`, and set limit to a large number `limit=1000` |
+| `match_country_code`<br><br>type: boolean | Defaults to `false`.<br><br>Find country by country code. Match Country by `country_code` versus `name` |
 
-`country`, `country_group`, `region`, `city`, `zip`, `geo_market` ou `electoral_district`, este apenas nos EUA.  
-`location_types` é preferencial em relação a `type=adcountry` e assim por diante.
+### Country group {#country_group}
 
-`region_id`
-
-Tipo: número inteiro
-
-Região da pesquisa.
-
-`country_code`
-
-Tipo: string
-
-País da pesquisa: `country_code=US`.
-
-### Países
-
-Cada país que pode ser usado no direcionamento apresenta um código do país. Parâmetros opcionais para `type=adgeolocation&location_types=['country']`:
-
-Nome
-
-Descrição
-
-`q`
-
-Tipo: string
-
-String para preencher automaticamente os valores. Para listar todos os países com `location_types=['country']`, deixe `q=` em branco e defina um limite para um número elevado, `limit=1000`.
-
-`match_country_code`
-
-Tipo: booliano
-
-O padrão é `false`.
-
-Encontre o país pelo código do país. Faça a correspondência do país por `country_code` versus `name`.
-
-### Grupo de países
-
-Todos os grupos de países possuem um código para realizar a pesquisa e consultar a lista de países. Para todos os grupos de países denominados `mercosur`:
+All country groups have a code to search and get a list of countries. For all country groups named `mercosur`:
 
 ```
 curl -G \
@@ -162,7 +113,7 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -186,11 +137,11 @@ A resposta:
 }
 ```
 
-Se `is_worldwide` for `true`, o grupo de países será mundial. Se `supports_region` for `true`, o grupo de países terá códigos de regiões. Se `supports_city` for `true`, o grupo terá códigos de cidades.
+If `is_worldwide` is `true`, this is a worldwide country group. If `supports_region` is `true`, the country group has region codes. If `supports_city` is `true`, the group has city codes.
 
-### Regiões
+### Regions {#regions}
 
-Para pesquisar todas as regiões que iniciam com o código `al`:
+To search for all regions starting the code `al`:
 
 ```
 curl -G \
@@ -201,7 +152,7 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -246,25 +197,19 @@ A resposta:
 }
 ```
 
-Opções para `type=adgeolocation&location_types=['region']`:
+Options for `type=adgeolocation&location_types=['region']`:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `q`<br><br>type: string | String to autocomplete values. To get all countries with `location_types=['region']`: provide no parameters, `q=`, and set the limit to a large number, `limit=1000` |
 
-Descrição
+If `supports_region` is `true`, you can target this region. If `supports_city` is `true`, the region has city codes.
 
-`q`
+### Cities {#cities}
 
-Tipo: string
+**Since March 2019, several cities have been reclassified to other roles, but you can continue to use `city`. The search will return results that were formerly cities.**
 
-String para preencher automaticamente os valores. Para ver todos os países com `location_types=['region']`, não forneça nenhum parâmetro, `q=` e defina um limite para um número elevado, `limit=1000`.
-
-Se o parâmetro `supports_region` for `true`, você poderá fazer o direcionamento para essa região. Se `supports_city` for `true`, a região terá códigos de cidades.
-
-### Cidades
-
-**Desde março de 2019, reclassificamos várias cidades para outras funções, mas você pode continuar usando `city`. A pesquisa retornará resultados que antes eram cidades.**
-
-Para pesquisar os códigos de todas as cidades que começam por `Manhattan`:
+To search codes for all cities starting with `Manhattan`:
 
 ```
 curl -G \
@@ -275,7 +220,7 @@ curl -G \
      https://graph.facebook.com/VERSION/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -340,70 +285,39 @@ A resposta:
    ...
 ```
 
-Se `supports_region` for verdadeiro, a região dessa cidade estará disponível para direcionamento. Se o parâmetro `supports_city` for definido como `true`, essa cidade estará disponível para direcionamento.
+If `supports_region` is true, the region for this city is available for targeting. If `supports_city` is set `true`, this city is available for targeting.
 
-### Áreas geográficas
+### Geographic areas {#geoarea}
 
-É possível usar outras áreas geográficas no direcionamento. Algumas dessas áreas ainda não estão definidas, como observado abaixo.
+You can target additional geographic areas. Some of these areas are not yet defined, as noted below.
 
-Área
+| Area | Description |
+| --- | --- |
+| `LARGE_GEO_AREA` | Known commonly as a district or governorate covering hundreds of square kilometers or more. Example: `Akkar` in `Lebanon`. |
+| `MEDIUM_GEO_AREA` | Known commonly as a county, covering more than one city. Example: `Henrico` county in the state of `Virginia` in `United States` |
+| `SMALL_GEO_AREA` | Known commonly as a residential area near a city or town. Example: `El Rosario` near Marbella in `Spain`. |
+| `SUBCITY` | Such as a borough. Example: `Brooklyn` in `New York`. |
+| `NEIGHBORHOOD` | Area within a city. Example: `Barton Estates, Irving` in `Texas`. |
+| `SUBNEIGHBORHOOD` | Not yet available. |
+| `METRO_AREA` | Densely populated area surrounding a larger city. Not yet available. |
 
-Descrição
+The hierarchy of geographical areas is as follows, from largest to smallest:
 
-`LARGE_GEO_AREA`
+* `REGION`
+* `LARGE_GEO_AREA`
+* `MEDIUM_GEO_AREA`
+* `SMALL_GEO_AREA`
+* `METRO_AREA`
+* `CITY`
+* `SUBCITY`
+* `NEIGHBORHOOD`
+* `SUBNEIGHBORHOOD`
 
-Conhecido como um distrito ou divisão administrativa que abrange centenas de quilômetros quadrados ou mais. Exemplo: `Akkar` em `Lebanon`.
+### Zip code {#zipcode}
 
-`MEDIUM_GEO_AREA`
+You can also search zip codes to target on Facebook. For zip code search, use `adgeolocation` with `location_types=['zip']`. Visit the [Meta Helpcenter](https://www.facebook.com/business/help/1544670369157045) to view a list of countries with supported Zip codes.
 
-Conhecido como um município, abrangendo mais de uma cidade. Exemplo: condado de `Henrico` no estado de `Virginia` em `United States`.
-
-`SMALL_GEO_AREA`
-
-Conhecida como uma área residencial perto de uma cidade ou um município. Exemplo: `El Rosario` próximo de Marbella em `Spain`.
-
-`SUBCITY`
-
-Como um bairro. Exemplo: `Brooklyn` em `New York`.
-
-`NEIGHBORHOOD`
-
-Área em uma cidade. Exemplo: `Barton Estates, Irving` em `Texas`.
-
-`SUBNEIGHBORHOOD`
-
-Ainda não disponível.
-
-`METRO_AREA`
-
-Área densamente povoada em volta de uma cidade maior. Ainda não disponível.
-
-A hierarquia das áreas geográficas é a seguinte, da maior para a menor:
-
--   `REGION`
-    
--   `LARGE_GEO_AREA`
-    
--   `MEDIUM_GEO_AREA`
-    
--   `SMALL_GEO_AREA`
-    
--   `METRO_AREA`
-    
--   `CITY`
-    
--   `SUBCITY`
-    
--   `NEIGHBORHOOD`
-    
--   `SUBNEIGHBORHOOD`
-    
-
-### Código postal
-
-Também é possível pesquisar códigos postais para direcionamento no Facebook. Para fazer a pesquisa por código postal, recomendamos usar `adgeolocation` com `location_types=['zip']`. Consulte a lista de países com códigos postais compatíveis na [Central de Ajuda da Meta](https://www.facebook.com/business/help/1544670369157045).
-
-Para pesquisar códigos postais que começam por `9`:
+Search zip codes starting with `9`:
 
 ```
 curl -G \
@@ -414,7 +328,7 @@ curl -G \
   https://graph.facebook.com/LATEST-API-VERSION/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -475,9 +389,9 @@ A resposta:
 }
 ```
 
-### Localidades
+### Locales {#locale}
 
-Localidades para as quais é possível direcionar anúncios por códigos de localidades. Para pesquisar todas as localidades que começam por `en`:
+Targetable locales by locale codes. To search for all locales starting with `en`:
 
 ```
 curl -G \
@@ -487,22 +401,22 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
 {
       "data": [
         {
-          "key": 51, 
+          "key": 51,
           "name": "English (Upside Down)"
-        }, 
+        },
         {
-          "key": 6, 
+          "key": 6,
           "name": "English (US)"
-        }, 
+        },
         {
-          "key": 24, 
+          "key": 24,
           "name": "English (UK)"
         }
       ]
@@ -510,57 +424,29 @@ A resposta:
 }
 ```
 
-Nome
+| Name | Description |
+| --- | --- |
+| `q`<br><br>type: string | String to autocomplete values. To get all locales, leave this blank, `q=`, and set the limit to a large number `limit=1000` |
 
-Descrição
+### Geomarket codes
 
-`q`
+To get these, specify `type=adgeolocation` and `location_types=['geo_market']` in your query. To search for Comscore codes that start with "New":
 
-Tipo: string
-
-String para preencher automaticamente os valores. Para ver todas as localidades, deixe este campo em branco (`q=`) e defina um limite alto (`limit=1000`).
-
-### Códigos de mercados geográficos
-
-Para ver esses códigos, especifique `type=adgeolocation` e `location_types=['geo_market']` na sua consulta. Para buscar códigos DMA e Comscore que comecem com "New":
-
+```html
+curl -G \
+  -d 'location_types=["geo_market"]' \
+  -d 'type=adgeolocation' \
+  -d 'q=New' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/search
 ```
-v24.0
-```
 
-O resultado:
+The result:
 
-```
+```json
 {
   "data": [
     {
-      "key": "DMA:622",
-      "name": "New Orleans",
-      "type": "geo_market",
-      "country_code": "US",
-      "country_name": "United States",
-      "supports_region": true,
-      "supports_city": true
-    },
-    {
-      "key": "DMA:501",
-      "name": "New York",
-      "type": "geo_market",
-      "country_code": "US",
-      "country_name": "United States",
-      "supports_region": true,
-      "supports_city": true
-    },
-    {
-      "key": "DMA:533",
-      "name": "Hartford & New Haven",
-      "type": "geo_market",
-      "country_code": "US",
-      "country_name": "United States",
-      "supports_region": true,
-      "supports_city": true
-    },
-{
       "key": "COMSCORE_MARKET:2051",
       "name": "New Orleans, LA",
       "type": "geo_market",
@@ -595,9 +481,9 @@ O resultado:
 }
 ```
 
-### Distritos eleitorais
+### Electoral districts {#electoral}
 
-Para pesquisar municípios eleitorais para direcionamento, especifique `type=adgeolocation` e `location_types=['electoral_district']`. Para pesquisar distritos eleitorais na Califórnia:
+To search for Electoral Districts to target, specify `type=adgeolocation` and `location_types=['electoral_district']`. To search for Electoral Districts in California:
 
 ```
 curl -G \
@@ -608,7 +494,7 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -639,9 +525,9 @@ A resposta:
 }
 ```
 
-### Metadados de localizações geográficas
+### Geo locations metadata {#geo-meta}
 
-Você pode usar outros parâmetros opcionais com `type=adgeolocationmeta`:
+You can use additional optional parameters with `type=adgeolocationmeta`:
 
 ```
 curl -G \
@@ -654,59 +540,59 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta é um objeto JSON com metadados das localizações geográficas especificadas:
+The response is a JSON object with metadata for geo locations specified:
 
 ```
 {
   "data": {
     "countries": {
       "US": {
-        "key": "US", 
-        "type": "country", 
-        "name": "United States", 
-        "supports_city": true, 
+        "key": "US",
+        "type": "country",
+        "name": "United States",
+        "supports_city": true,
         "supports_region": true
-      }, 
+      },
       "JP": {
-        "key": "JP", 
-        "type": "country", 
-        "name": "Japan", 
-        "supports_city": true, 
+        "key": "JP",
+        "type": "country",
+        "name": "Japan",
+        "supports_city": true,
         "supports_region": true
       }
-    }, 
+    },
     "regions": {
       "10": {
-        "key": "10", 
-        "type": "region", 
-        "name": "Dubai", 
-        "country_code": "AE", 
-        "supports_city": true, 
+        "key": "10",
+        "type": "region",
+        "name": "Dubai",
+        "country_code": "AE",
+        "supports_city": true,
         "supports_region": false
       }
-    }, 
+    },
     "cities": {
       "2418779": {
-        "key": "2418779", 
-        "type": "city", 
-        "name": "Danville", 
-        "region_id": 3847, 
-        "region": "California", 
-        "country_code": "US", 
-        "supports_city": true, 
+        "key": "2418779",
+        "type": "city",
+        "name": "Danville",
+        "region_id": 3847,
+        "region": "California",
+        "country_code": "US",
+        "supports_city": true,
         "supports_region": true
       }
-    }, 
+    },
     "zips": {
       "US:90210": {
-        "key": "US:90210", 
-        "type": "zip", 
-        "name": "90210", 
-        "primary_city": "Beverly Hills", 
-        "region_id": 3847, 
-        "region": "California", 
-        "country_code": "US", 
-        "supports_city": true, 
+        "key": "US:90210",
+        "type": "zip",
+        "name": "90210",
+        "primary_city": "Beverly Hills",
+        "region_id": 3847,
+        "region": "California",
+        "country_code": "US",
+        "supports_city": true,
         "supports_region": true
       }
     }
@@ -714,45 +600,19 @@ A resposta é um objeto JSON com metadados das localizações geográficas espec
 }
 ```
 
-Opções:
+Options:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `countries`<br><br>type: string | Array of country codes |
+| `regions`<br><br>type: integer | Array of region codes |
+| `country_groups`<br><br>type: string | Array of country group codes |
+| `cities`<br><br>type: integer | Array of city keys |
+| `zips`<br><br>type: string | Array of full zip codes. For example `US:92103` |
 
-Descrição
+### Radius suggestions {#radius}
 
-`countries`
-
-Tipo: string
-
-Matriz de códigos de países
-
-`regions`
-
-Tipo: número inteiro
-
-Matriz de códigos de regiões
-
-`country_groups`
-
-Tipo: string
-
-Matriz de códigos de grupos de países
-
-`cities`
-
-Tipo: número inteiro
-
-Matriz de chaves de cidades
-
-`zips`
-
-Tipo: string
-
-Matriz de códigos postais completos. Por exemplo, `US:92103`
-
-### Sugestões de raio
-
-Para fazer o direcionamento em torno de uma localização específica, use `suggested_radius` para alcançar pessoas suficientes em um raio sugerido:
+To target around a specific location, get a suggested radius reach enough people with `suggested_radius`:
 
 ```
 curl -G \
@@ -763,7 +623,7 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta é um objeto JSON com `suggested_radius` e `distance_unit`.
+The response is JSON object with `suggested_radius` and `distance_unit`.
 
 ```
 {
@@ -776,7 +636,7 @@ A resposta é um objeto JSON com `suggested_radius` e `distance_unit`.
 }
 ```
 
-Exemplo de busca por `suggested_radius` com uma `distance_unit` especificada:
+Example fetching `suggested_radius` with a `distance_unit` specified:
 
 ```
 curl -G \
@@ -786,6 +646,7 @@ curl -G \
   -d 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
+
 ```
 {
   "data": [
@@ -797,43 +658,19 @@ curl -G \
 }
 ```
 
-Use estes parâmetros:
+Use these parameters:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `latitude`<br><br>type: float | **Required.**<br><br>Latitude of the location |
+| `longitude`<br><br>type: float | **Required.**<br><br>Longitude of the location |
+| `distance_unit`<br><br>type: string | **Optional.**<br><br>Unit of measurement, `mile` or `kilometer` |
 
-Descrição
+See also [Local Awareness Ads](guides/event-ads.md) to use with suggestions.
 
-`latitude`
+## Interests {#interests}
 
-tipo: float
-
-**Obrigatório.**
-
-A latitude da localização.
-
-`longitude`
-
-tipo: float
-
-**Obrigatório.**
-
-A longitude da localização.
-
-`distance_unit`
-
-Tipo: string
-
-**Opcional.**
-
-A unidade de medida, `mile` ou `kilometer`.
-
-Além disso, saiba como usar os [anúncios de Divulgação nas Imediações](/docs/reference/ads-api/guides/local-awareness) com sugestões.
-
-[](#)
-
-## Interesses
-
-Envie uma solicitação `GET` ao ponto de extremidade `/search`. Além disso, defina `type` como `adinterest` e `q` como o interesse específico a ser pesquisado:
+Send a `GET` request to the `/search` endpoint and set `type` to `adinterest` and `q` to the specific interest to search:
 
 ```
 curl -G \
@@ -843,41 +680,20 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta retornará os campos a seguir:
+The response will return the following fields:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `id`<br><br>_integer_ | Facebook ID of interest targeting |
+| `locale`<br><br>_string_ | If available, retrieve content in language of a particular locale in the format `language_TERRITORY`. Default `en_US` |
+| `name`<br><br>_string_ | Name of interest |
+| `path`<br><br>_array of strings_ | Includes category and any parent categories for targeting |
 
-Descrição
+### Interest suggestions {#interest_suggestions}
 
-`id`
+Send a `GET` request to the `/search` endpoint and set `type` to `adinterestsuggestion` to get a list of suggested interests related to your interest.
 
-_número inteiro_
-
-Número de identificação do Facebook do direcionamento por interesse.
-
-`locale`
-
-_string_
-
-Se esse campo estiver disponível, recupere o conteúdo no idioma de uma determinada localidade com o formato `language_TERRITORY`. O padrão é `en_US`.
-
-`name`
-
-_string_
-
-Nome do interesse.
-
-`path`
-
-_matriz de strings_
-
-Inclui a categoria e todas as categorias principais do direcionamento.
-
-### Sugestões de interesses
-
-Envie uma solicitação `GET` ao ponto de extremidade `/search` e configure `type` como `adinterestsuggestion` para consultar a lista de interesses sugeridos relacionados ao seu interesse.
-
-#### Exemplo de consulta
+#### Sample query
 
 ```
 curl -G \
@@ -887,7 +703,7 @@ curl -G \
   https://graph.facebook.com/<API_VERSION>/search
 ```
 
-#### Exemplo de resposta
+#### Sample response
 
 ```
 {
@@ -951,26 +767,16 @@ curl -G \
   }
 ```
 
-As opções incluem:
+Options include:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `interest_list`<br><br>type: array of strings | **Required.**<br><br>List of terms you want suggestions for. Case sensitive. |
 
-Descrição
+#### Limitations
 
-`interest_list`
-
-Tipo: matriz de strings
-
-**Obrigatório.**
-
-Lista de termos para os quais você quer ver sugestões. Diferencia maiúsculas de minúsculas.
-
-#### Limitações
-
--   Nem todos os interesses disponíveis serão retornados em uma pesquisa.
-    
--   Os interesses podem ser renomeados a qualquer momento. A validação por nome poderá falhar quando isso acontecer. Por isso, recomendamos validar interesses por `interest_fbid_list` em vez de nome. Verifique se os termos são válidos ao fazer a consulta com `type=adinterestvalid` e com o interesse que será validado:
-    
+* Not all available interests will be returned in a search.
+* Interests may be renamed at any time, and validating by name may fail when this happens. Therefore, validate interests by `interest_fbid_list` rather than by name. Check if terms are valid, by querying with `type=adinterestvalid` and the interest to validate:
 
 ```
 curl -G \
@@ -980,7 +786,7 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
@@ -999,31 +805,16 @@ A resposta:
 }
 ```
 
-Opções:
+Options:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `interest_list`<br><br>type: array of strings | **Required, if there is no `interest_fbid_list`.**<br><br>List of terms to validate. Case sensitive. |
+| `interest_fbid_list`<br><br>type: array of IDs | **Required, if there is no `interest_list`.**<br><br>List of IDs to validate. |
 
-Descrição
+### Interests {#interest_browse}
 
-`interest_list`
-
-Tipo: matriz de strings
-
-**Obrigatório, se não houver `interest_fbid_list`**.
-
-Uma lista de termos para validar. Diferencia maiúsculas de minúsculas.
-
-`interest_fbid_list`
-
-Tipo: matriz de identificações
-
-**Obrigatório, se não houver `interest_list`**.
-
-Uma lista de identificações para validar.
-
-### Interesses
-
-Para pesquisar interesses em potencial para o direcionamento, envie uma solicitação `GET` ao ponto de extremidade `/search` com `type` definido como `adTargetingCategory` e `class` como `interests`.
+To browse possible interests to target, send a `GET` request to the `/search` endpoint with `type` set to  `adTargetingCategory` and `class` to `interests`.
 
 ```
 curl -G \
@@ -1033,16 +824,13 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-#### Limitações
+#### Limitations
 
--   Nem todos os interesses disponíveis serão retornados em uma pesquisa.
-    
+* Not all available interests will be returned in a search.
 
-[](#)
+## Behaviors {#behaviors}
 
-## Comportamentos
-
-Direcione anúncios com base nas ações ou no comportamento de compra anterior de um usuário. Recupere todas as opções possíveis de direcionamento por comportamento com `type=adTargetingCategory&class=behaviors`.
+Target based on a user's actions or past purchase behavior. Retrieve all possible behavior targeting options with `type=adTargetingCategory&class=behaviors`.
 
 ```
 curl -G \
@@ -1052,61 +840,23 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta contém o seguinte:
+The response contains the following:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name`<br><br>type: string | Name of behavior targeting |
+| `id`<br><br>type: integer | Facebook ID of behavior targeting |
+| `audience_size_lower_bound`<br><br>_integer_ | Estimated lower bound target audience size |
+| `audience_size_upper_bound`<br><br>_integer_ | Estimated upper bound target audience size |
+| `path`<br><br>type: array of strings | Category and any parent categories for this targeting |
+| `description`<br><br>type: string | Describes target audience |
+| `type`<br><br>type: string | Targeting category class |
 
-Descrição
+## Demographics {#demo}
 
-`name`
+This includes workplace, education, job title types and relationship status types. You can also target based on recency of a life event: 3 months, 6 months, and 1 year. You can reference schools to target by an id and name.
 
-Tipo: string
-
-Nome do direcionamento por comportamento.
-
-`id`
-
-Tipo: número inteiro
-
-O número de identificação do Facebook do direcionamento por comportamento.
-
-`audience_size_lower_bound`
-
-_número inteiro_
-
-O tamanho mínimo estimado do público-alvo.
-
-`audience_size_upper_bound`
-
-_número inteiro_
-
-O tamanho máximo estimado do público-alvo.
-
-`path`
-
-Tipo: matriz de strings
-
-Categoria e todas as categorias principais deste direcionamento.
-
-`description`
-
-Tipo: string
-
-Descreve o público-alvo.
-
-`type`
-
-Tipo: string
-
-Classe da categoria de direcionamento.
-
-[](#)
-
-## Dados demográficos
-
-Inclui o local de trabalho, educação, tipos de cargo e tipos de status de relacionamento. Você também pode direcionar pela data mais recente de um acontecimento: 3 meses, 6 meses e 1 ano. Pode fazer referência a uma instituição de ensino para direcionar por ID e nome.
-
-Para pesquisar todas as instituições que começam por `ha`:
+To search for all schools starting with `ha`:
 
 ```
 curl -G \
@@ -1116,24 +866,24 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
-{
+ {
   "data": [
     {
-      "name": "Harvard University", 
+      "name": "Harvard University",
       "id": 105930651606,
       "coverage": 8395398,
       "subtext": "Cambridge, Massachusetts"
-    }, 
+    },
     {
-      "name": "Hajvery University", 
+      "name": "Hajvery University",
       "id": 148971135122588,
       "coverage": 124162
-    }, 
+    },
     {
-      "name": "Harvard-Westlake School", 
+      "name": "Harvard-Westlake School",
       "id": 107799365910274,
       "coverage": 14106
     }
@@ -1141,9 +891,9 @@ A resposta:
 }
 ```
 
-### Cursos de graduação
+### Education majors {#education_majors}
 
-Faça o direcionamento de cursos de graduação por ID e nome. Para pesquisar todos os cursos de graduação que iniciam por `ph`:
+Target majors by an id and name. To search for all majors that start with `ph`:
 
 ```
 curl -G \
@@ -1153,23 +903,23 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
   "data": [
     {
-      "name": "Photography", 
+      "name": "Photography",
       "id": 108170975877442,
       "coverage": 613618
-    }, 
+    },
     {
-      "name": "Physics", 
+      "name": "Physics",
       "id": 109279729089828,
       "coverage": 942491
-    }, 
+    },
     {
-      "name": "Philosophy", 
+      "name": "Philosophy",
       "id": 108026662559095,
       "coverage": 701271
     }
@@ -1177,9 +927,9 @@ A resposta:
 }
 ```
 
-### Empregador
+### Work employer {#workemployer}
 
-Faça referência a empregadores que podem ser direcionados de acordo com ID e nome. Para pesquisar todos os empregadores que começam por `mic`:
+Reference targetable employers by id and name. To search for all work employer starting with `mic`:
 
 ```
 curl -G \
@@ -1189,23 +939,23 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
   "data": [
     {
-      "name": "Western Michigan University", 
+      "name": "Western Michigan University",
       "id": 10022826163,
       "coverage": 24366
-    }, 
+    },
     {
-      "name": "University of Michigan", 
+      "name": "University of Michigan",
       "id": 21105780752,
       "coverage": 17357
-    }, 
+    },
     {
-      "name": "Michigan State University - SPARTANS", 
+      "name": "Michigan State University - SPARTANS",
       "id": 8891783019,
       "coverage": 65853
     }
@@ -1213,9 +963,9 @@ A resposta:
 }
 ```
 
-### Cargo
+### Job title {#jobtitle}
 
-Todo cargo informado pelo usuário disponível para direcionamento tem uma identificação e um nome. Para ver todos os cargos que incluem `Business Analyst`:
+Every self-declared, targetable job title has an id and name. To get all job titles that include `Business Analyst`:
 
 ```
 curl -G \
@@ -1225,18 +975,18 @@ curl -G \
   https://graph.facebook.com/v<API_VERSION>/search
 ```
 
-A resposta:
+The response:
 
 ```
 {
    "data": [
     {
-      "name": "Business Analyst", 
+      "name": "Business Analyst",
       "id": 105763692790962,
       "coverage": 282124
-    }, 
+    },
     {
-      "name": "Financial Analyst", 
+      "name": "Financial Analyst",
       "id": 112930925387573,
       "coverage": 212889
     }
@@ -1244,197 +994,58 @@ A resposta:
 }
 ```
 
-A resposta contém estes campos:
-
-Nome
-
-Descrição
-
-`name`
-
-Tipo: string
-
-Nome do direcionamento demográfico.
-
-`id`
-
-Tipo: número inteiro
-
-Número de identificação do Facebook do direcionamento demográfico.
-
-`coverage`
-
-Tipo: número inteiro
-
-Tamanho estimado do público-alvo.
-
-`subtext`
-
-Tipo: string
-
-Descrição do público-alvo.
-
-* * *
-
-Os parâmetros a seguir são comuns para essa API. Para ver os tipos específicos de parâmetro de entrada, veja os detalhes abaixo.
-
-Nome do parâmetro
-
-Descrição
-
-`q`
-
-**Obrigatório para a maioria dos tipos de pesquisa**.
-
-String para preencher automaticamente os valores.
-
-`type`
-
-**Obrigatório.**
-
-Tipo dos dados com preenchimento automático a serem recuperados. Veja abaixo.
-
-`list`
-
-**Opcional.**
-
-Recupere os números de identificação global do Facebook preferenciais em vez dos códigos FIPS. Compatível para `adzipcode`.
-
-Quando for usado, o valor precisará ser igual a `GLOBAL`.
-
-`limit`
-
-**Opcional.**
-
-Máximo de resultados apresentados. O padrão é 8.
-
-Com base na categoria de dados com preenchimento automático, insira o `type` apropriado. Para recuperar as localidades, especifique `type=adlocale`. As categorias válidas são:
-
-Valor do parâmetro "type"
-
-Descrição
-
-[adeducationschool](#demo)
-
-Direcionamento por faculdade com preenchimento automático.
-
-[adeducationmajor](#demo)
-
-Direcionamento por curso de graduação na faculdade com preenchimento automático.
-
-[adgeolocation](#geo)
-
-Preenchimento automático combinado de país, cidade, estado e código postal.
-
-adgeolocation.adcountry
-
-Preenchimento automático de país.
-
-adgeolocation.adzipcode
-
-Preenchimento automático de código postal.
-
-adgeolocation.[adgeolocationmeta](#geo-meta)
-
-Metadados adicionais para geolocalizações.
-
-adgeolocation.[adradiussuggestion](#radius)
-
-Mostra o raio recomendado em torno da localização.
-
-[adinterest](#interests)
-
-Direcionamento por localidade com preenchimento automático.
-
-adinterest.[adinterestsuggestion](#interest_suggestions)
-
-Sugestões com base no direcionamento por interesse.
-
-adinterest.[adinterestvalid](/docs/marketing-api/audiences/reference/detailed-targeting#validation)
-
-Valida a string como uma opção válida de direcionamento por interesse.
-
-[adlocale](#locale)
-
-Direcionamento por localidade com preenchimento automático.
-
-adTargetingCategory
-
-Parâmetro `q` ignorado. Veja todas as opções de direcionamento possíveis para a classe com o parâmetro `class`.  
-Valores possíveis de `class`: `interests`, `behaviors`, `demographics`, `life_events`, `industries`, `income`, `family_statuses`, `user_device`, `user_os`.
-
-[adworkemployer](#workemployer)
-
-Valores com preenchimento automático para empregador.
-
-[adworkposition](#jobtitle)
-
-Valores com preenchimento automático para cargo.
-
-### Navegação por dados demográficos
-
-Recupere todas as opções possíveis de direcionamento demográfico com `type=adTargetingCategory` e uma `class`.
-
-Nome
-
-Descrição
-
-`class`
-
-Tipo: string
-
-Especifique uma destas opções: `life_events`, `industries`, `income`, `family_statuses`, `user_device`. A especificação `demographics` recupera todas as opções.
-
-  
-
-**As opções de direcionamento demográfico não estão disponíveis em todos os países**. O Facebook poderá apresentar resultados diferentes, inclusive resultados em branco, dependendo da configuração do país de origem do usuário cujo token de acesso está sendo usado para fazer esta chamada de API.
-
-A resposta contém estes campos:
-
-Nome
-
-Descrição
-
-`name`
-
-Tipo: string
-
-Nome do direcionamento demográfico.
-
-`id`
-
-Tipo: número inteiro
-
-O número de identificação do Facebook do direcionamento demográfico.
-
-`audience_size_lower_bound`
-
-_número inteiro_
-
-O tamanho mínimo estimado do público-alvo.
-
-`audience_size_upper_bound`
-
-_número inteiro_
-
-O tamanho máximo estimado do público-alvo.
-
-`description`
-
-Tipo: string
-
-Descrição do público-alvo.
-
-`type`
-
-Tipo: string
-
-Tipo de dados demográficos. É útil se você recuperar todos os dados demográficos.
-
-`path`
-
-Tipo: matriz de strings
-
-Inclui a categoria e todas as categorias principais que se enquadram no direcionamento.
-
-[](#)
+The response has these fields:
+
+| Name | Description |
+| --- | --- |
+| `name`<br><br>type: string | Name of demographic targeting |
+| `id`<br><br>type: integer | Facebook ID of demographic targeting |
+| `coverage`<br><br>type: int | Estimated target audience size |
+| `subtext`<br><br>type: string | Description for target audience |
+
+The following are common parameters for this API. For type-specific input parameters, see the details below.
+
+| Parameter Name | Description |
+| --- | --- |
+| `q` | **Required for most search types.**<br><br>String to autocomplete values. |
+| `type` | **Required.**<br><br>Type of autocomplete data to retrieve. See below |
+| `list` | **Optional.**<br><br>Retrieve preferred Facebook global ID's instead of FIPS codes. Supported for `adzipcode`<br><br>When used, value must equal `GLOBAL` |
+| `limit` | **Optional.**<br><br>Maximum results to return, defaults 8 |
+
+Based on the category of autocomplete data, provide the appropriate `type`. To retrieve locales, specify `type=adlocale`. Valid categories are:
+
+| Value for the type parameter | Description |
+| --- | --- |
+| [adeducationschool](#demo) | Autocomplete college targeting |
+| [adeducationmajor](#demo) | Autocomplete college major targeting |
+| [adgeolocation](#geo) | Autocomplete combined for country, city, state, and zip |
+| adgeolocation.adcountry | Autocomplete for country |
+| adgeolocation.adzipcode | Autocomplete for zip code |
+| adgeolocation.[adgeolocationmeta](#geo-meta) | Additional metadata for geolocations |
+| adgeolocation.[adradiussuggestion](#radius) | Returns recommended radius around location |
+| [adinterest](#interests) | Autocomplete locale targeting |
+| adinterest.[adinterestsuggestion](#interest_suggestions) | Suggestions based on interest targeting |
+| adinterest.[adinterestvalid](audiences/reference/detailed-targeting.md#validation) | Validates string as valid interest targeting option |
+| [adlocale](#locale) | Autocomplete locale targeting |
+| adTargetingCategory | Parameter `q` ignored. See all possible targeting options for class with parameter `class`.  <br>Possible values of `class`: `interests`, `behaviors`, `demographics`, `life_events`,  `industries`, `income`, `family_statuses`, `user_device`, `user_os` |
+| [adworkemployer](#workemployer) | Autocomplete values for work employer |
+| [adworkposition](#jobtitle) | Autocomplete values for job title |
+
+### Demographic browse {#demo_browse}
+Retrieve all possible demographic targeting options with `type=adTargetingCategory` and a `class`.
+
+| Name | Description |
+| --- | --- |
+| `class`<br><br>type: string | Specify one: `life_events`, `industries`, `income`, `family_statuses`, `user_device`. Specifying `demographics` retrieves all.<br><br>**Demographic targeting options are not available in all countries.** Facebook may return different results, including empty results, depending on the home country setting of the user whose access token is being used to make this API call. |
+
+The response contains these fields:
+
+| Name | Description |
+| --- | --- |
+| `name`<br><br>type: string | Name of the demographic targeting |
+| `id`<br><br>type: integer | Facebook ID of the demographic targeting |
+| `audience_size_lower_bound`<br><br>_integer_ | Estimated lower bound target audience size |
+| `audience_size_upper_bound`<br><br>_integer_ | Estimated upper bound target audience size |
+| `description`<br><br>type: string | Description of the target audience |
+| `type`<br><br>type: string | Type of demographic. Useful if you retrieve all demographics. |
+| `path`<br><br>type: array of strings | Includes the category and any parent categories the targeting falls into |

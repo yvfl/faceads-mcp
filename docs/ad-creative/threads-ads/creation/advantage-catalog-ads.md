@@ -1,95 +1,77 @@
 ---
-title: "Anúncios de catálogo Advantage+ - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/threads-ads/creation/advantage-catalog-ads"
-scraped_at: "2026-02-01T15:45:08.130Z"
+title: "Threads Advantage+ Catalog Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation/advantage-catalog-ads"
+scraped_at: "2026-09-12T17:42:28.285Z"
 ---
 
-# Anúncios de catálogo Advantage+ do Threads
+# Threads Advantage+ Catalog Ads
 
-Os [anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads/get-started) estão disponíveis para o Threads. Para garantir que um anúncio de catálogo Advantage+ seja veiculado no Threads, inclua `instagram` e `threads` em `publisher_platforms` no seu conjunto de anúncios. Depois, use o posicionamento `threads_stream` do Threads. Não se esqueça de selecionar também o posicionamento `stream` do Instagram.
 
-Para criar um [criativo modelo](/docs/marketing-api/advantage-catalog-ads/get-started#step-3--provide-an-ad-creative) para [anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads) no Threads, defina `template_data` em `object_story_spec` para `threads_stream`. Também especifique o `product_set_id` no `promoted_object` do seu nível de conjunto de anúncios para promover os produtos do conjunto.
 
-### Limitações
+[Advantage+ catalog ads](advantage-catalog-ads/get-started.md) are available for Threads. To ensure an Advantage+ Catalog Ad is delivered to Threads, include both `instagram` and `threads` under `publisher_platforms` in your ad set. Then, use the Threads `threads_stream` placement; remember you must select the Instagram `stream` placement too.
 
--   No momento, imagens e carrosséis de imagens são o único formato de criativo compatível com os anúncios de catálogo Advantage+. Não há compatibilidade com [apresentação multimídia, vídeo e cartões estáticos](/docs/marketing-api/advantage-catalog-ads/get-started#build-a-template-creative).
-    
--   O engajamento com anúncios (responder, citar, salvar, compartilhar) está desabilitado para anúncios de catálogo Advantage+ no Threads.
-    
--   `OUTCOME_APP_PROMOTION` não é um objetivo compatível.
-    
+To create a [template creative](advantage-catalog-ads/get-started.md#step-3--provide-an-ad-creative) for [Advantage+ catalog ads](advantage-catalog-ads.md) on Threads, set `template_data` under `object_story_spec` for `threads_stream`. Also, ensure that you specify the `product_set_id` in `promoted_object` for your ad set level to promote products from that product set.
 
-## Como criar um criativo para anúncio de catálogo Advantage+ do Threads
+### Limitations
 
--   Confira os [requisitos de mídia](/docs/marketing-api/ad-creative/threads-ads/creation#media-requirements) para ver as especificações de imagem compatíveis.
-    
--   Para saber mais sobre os parâmetros e suas descrições para a criação de anúncios de catálogo Advantage+ do Threads, consulte a [seção sobre criação de criativos para esse tipo de anúncio](/docs/marketing-api/advantage-catalog-ads/get-started#step-3--provide-an-ad-creative). Todos os parâmetros são aceitos e esperam o mesmo comportamento para o Threads e o Instagram. Entretanto, observe o comportamento especial:
-    
-    -   Os anúncios de catálogo Advantage+ do Threads não renderizam vídeos de produtos do catálogo e sempre usam imagens de produtos do catálogo por padrão.
-        
-    -   Os anúncios de catálogo Advantage+ do Threads sempre procuram imagens em uma categoria e depois aplicam a colagem 2x2 como padrão.
-        
-    -   Os anúncios de catálogo Advantage+ com cartões estáticos antes de todos os anúncios desse tipo (também conhecidos como cartões de entrada) não são veiculados no Threads. Os anúncios de catálogo Advantage+ com cartões estáticos depois de todos os anúncios desse tipo são veiculados no Threads, mas os cartões estáticos não são exibidos.
-        
-    -   Os anúncios de catálogo Advantage+ do Threads usam sempre uma imagem única e um carrossel de imagens como padrão, mesmo para catálogos com vídeos e com a opção de formato de vídeo ou apresentação multimídia.
-        
-    
+* Images and image carousels are the only supported creative formats for Advantage+ catalog ads at this time. [Slideshow, video, and static cards](advantage-catalog-ads/get-started.md#build-a-template-creative) are not currently supported.
+* Ad engagement (reply, quote, save, share) is disabled for Advantage+ catalog ads in Threads at this time.
+* `OUTCOME_APP_PROMOTION` is not a supported objective at this time.
 
-### Parâmetros
+## Create a Threads Advantage+ catalog ad creative
 
-Nome
+* See the [media requirements](ad-creative/threads-ads/creation.md#media-requirements) for supported image specifications.
+* See the [ad creative creation section for Advantage+ catalog ad creatives](advantage-catalog-ads/get-started.md#step-3--provide-an-ad-creative) for more information on the parameters and parameter descriptions for Threads Advantage+ catalog ad creation. All parameters are supported and expect the same behavior for Threads as Instagram but note the special behavior:
+    * Threads Advantage+ catalog ads will not render catalog product videos and will always default to catalog product images.
+    * Threads Advantage+ catalog ads always follow the behavior of looking for the images in a category, and then defaulting to the 2x2 collage.
+    * Advantage+ catalog ads with static cards before all the Advantage+ catalog ads (also known as entry cards) will not be delivered to Threads. Advantage+ catalog ads with static cards after all the Advantage+ catalog ads will be delivered to Threads, but the static cards will not be displayed.
+    * Threads Advantage+ catalog ads will always default to single image and image carousel, even for catalogs with videos and with the format option as video or slideshow.
 
-Descrição do comportamento no Threads
+### Parameters
 
-`child_attachments`  
-([Criação de anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads/get-started#build-a-template-creative))
+| Name | Description of Threads Behavior |
+| --- | --- |
+| `child_attachments`  <br>([Advantage+ Catalog Ad Creation](advantage-catalog-ads/get-started.md#build-a-template-creative)) | Static cards appearing before all Advantage+ catalog ads will cause the ad to not be delivered to Threads. Ads with the static card appearing after the ads will still deliver to Threads. |
+| `preferred_video_tags`  <br>([Advantage+ Catalog Ad Creation](advantage-catalog-ads/get-started.md#build-a-template-creative)) | Won't be used as Threads Advantage+ catalog ads will not render catalog product videos and will always default to catalog product images. |
+| `format_option`  <br>([Allow product video](advantage-catalog-ads/allow-product-video.md#create-ads-with-product-video)) | When the format is `single_video`, the ad will deliver on Threads as a single image. When the format is `carousel_slideshows` all items in the slideshow will render as static images instead. When the format is `collection_video`, all items in the slideshow will render as static images instead. The `carousel_images_single_item` and `carousel_images_multi_items` formats will be rendered as expected (as static image and image carousel, respectively). |
+| `media_type_automation`  <br>([Allow product video](advantage-catalog-ads/allow-product-video.md#create-ads-with-product-video)) | Even when `media_type_automation` is set to `OPT_IN`, Threads Advantage+ catalog ads will not render catalog product videos and will always default to catalog product images. |
 
-Cartões estáticos que aparecerem antes de todos os anúncios de catálogo Advantage+ farão com que o anúncio não seja veiculado no Threads. Anúncios com o cartão estático aparecendo após os anúncios ainda serão veiculados no Threads.
+### Example request
 
-`preferred_video_tags`  
-([Criação de anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads/get-started#build-a-template-creative))
+The `product` variable in the request below is a [template parameter](advantage-catalog-ads/get-started.md#use-product-feed-data-in-your-template) which makes it possible to use the product feed data in the template.
 
-Não são usados, pois os anúncios de catálogo Advantage+ do Threads não renderizam vídeos de produtos do catálogo e sempre usam imagens de produtos do catálogo por padrão.
-
-`format_option`  
-([Mídia dinâmica](/docs/marketing-api/advantage-catalog-ads/dynamic-media#create-ads-with-dynamic-media))
-
-Quando o formato for `single_video`, o anúncio será veiculado no Threads como uma imagem única. Quando o formato for `carousel_slideshows`, todos os itens da apresentação multimídia serão renderizados como imagens estáticas. Quando o formato for `collection_video`, todos os itens da apresentação multimídia serão renderizados como imagens estáticas. Os formatos `carousel_images_single_item` e `carousel_images_multi_items` serão renderizados conforme o esperado (como imagem estática e carrossel de imagens, respectivamente).
-
-`media_type_automation`  
-([Mídia dinâmica](/docs/marketing-api/advantage-catalog-ads/dynamic-media#create-ads-with-dynamic-media))
-
-Mesmo quando `media_type_automation` for definido como `OPT_IN`, os anúncios de catálogo Advantage+ do Threads não renderizarão vídeos de produtos do catálogo e sempre usarão imagens de produtos do catálogo por padrão.
-
-### Exemplo de solicitação
-
-A variável `product` na solicitação abaixo é um [parâmetro de modelo](/docs/marketing-api/advantage-catalog-ads/get-started#use-product-feed-data-in-your-template) que permite o uso dos dados de feed de produtos no modelo
-
-```
-v24.0
+```bash
+curl \
+  -F 'name=Advantage+ Catalog Ads Template Creative Sample' \
+  -F 'object_story_spec={
+    "instagram_user_id": "<IG_USER_ID>",
+    "threads_user_id": "<THREADS_USER_ID>",
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "description": "Description {{product.description}}",
+      "link": "<LINK>",
+      "message": "Test {{product.name | titleize}}",
+      "name": "Headline {{product.price}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-### Exemplo de resposta
+### Example response
 
-A resposta a essa chamada é o ID de um novo criativo do modelo de anúncios de catálogo Advantage+.
+The response to this call is the ID of a new Advantage+ catalog ads template creative.
 
-```
+```json
 {
   "id":"<AD_CREATIVE_ID>"
 }
 ```
 
-[](#)
+## Learn more
 
-## Saiba mais
-
--   [Anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads)
-    
--   [Anúncios de catálogo Advantage+ – Introdução](/docs/marketing-api/advantage-catalog-ads/get-started)
-    
--   [Anúncios de catálogo Advantage+ do Instagram](/docs/instagram/ads-api/guides/advantage-catalog-ads/)
-    
--   [Criação de anúncios do Threads: requisitos de mídia](/docs/marketing-api/ad-creative/threads-ads/creation#media-requirements)
-    
-
-[](#)
+* [Advantage+ Catalog Ads](advantage-catalog-ads.md)
+* [Advantage+ Catalog Ads - Get Started](advantage-catalog-ads/get-started.md)
+* [Instagram Advantage+ Catalog Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/advantage-catalog-ads)
+* [Threads Ads Creation: Media Requirements](ad-creative/threads-ads/creation.md#media-requirements)

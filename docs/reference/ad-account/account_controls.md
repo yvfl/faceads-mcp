@@ -1,29 +1,26 @@
 ---
-title: "Graph API Referência v24.0: Ad Account Account Controls"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/account_controls"
-scraped_at: "2026-02-01T15:44:18.786Z"
+title: "Ad Account Account Controls"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/account_controls"
+scraped_at: "2026-09-12T17:42:28.356Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Account Controls
 
-[](#)
 
-## Leitura
 
-Get default fields on an [AdAccountBusinessConstraints](/docs/marketing-api/reference/ad-account-business-constraints/) node associated with this [AdAccount](/docs/marketing-api/reference/ad-account). Refer to the [AdAccountBusinessConstraints](/docs/marketing-api/reference/ad-account-business-constraints/) reference for a list of these fields and their descriptions.
+## Reading
 
-### Exemplo
+Get default fields on an [AdAccountBusinessConstraints](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account-business-constraints) node associated with this [AdAccount](reference/ad-account.md). Refer to the [AdAccountBusinessConstraints](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account-business-constraints) reference for a list of these fields and their descriptions.
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Faccount_controls&version=v24.0)
+#### Example
 
+### HTTP
 ```
-GET /v24.0/{ad-account-id}/account_controls HTTP/1.1
+GET /v25.0/{ad-account-id}/account_controls HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -43,6 +40,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -54,6 +53,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -68,6 +69,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -81,144 +84,82 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Faccount_controls&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Este ponto de extremidade não tem nenhum parâmetro.
+#### Parameters
 
-### Campos
+This endpoint doesn't have any parameters.
 
-A leitura desta borda retornará um resultado formatado em JSON:
+#### Fields
+
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
-```
-
-#### `data`
-
-Uma lista de nós [AdAccountBusinessConstraints](/docs/marketing-api/reference/ad-account-business-constraints/).
-
-#### `paging`
-
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
-
-### Error Codes
-
-Erro
-
-Descrição
-
-200
-
-Permissions error
-
-100
-
-Invalid parameter
-
-190
-
-Invalid OAuth 2.0 Access Token
-
-[](#)
-
-## Criando
-
-You can make a POST request to `account_controls` edge from the following paths:
-
--   [`/act_{ad_account_id}/account_controls`](/docs/marketing-api/reference/ad-account/account_controls/)
-
-When posting to this edge, an [AdAccountBusinessConstraints](/docs/marketing-api/reference/ad-account-business-constraints/) will be created.
-
-### Parâmetros
-
-Parâmetro
-
-Descrição
-
-`audience_controls`
-
-JSON or object-like arrays
-
-audience\_controls
-
-Obrigatório
-
-`age_min`
-
-int64
-
-`geo_locations`
-
-JSON or object-like arrays
-
-`excluded_geo_locations`
-
-JSON or object-like arrays
-
-`exclusions`
-
-JSON or object-like arrays
-
-`placement_controls`
-
-JSON or object-like arrays
-
-This field contains another field called placement\_exclusion that provides information on which placements need to be excluded while targeting. All the other placements will be included. Each placement is denoted by a string that concatenates the publisher platform of the placement and a position inside the publisher platform, separated by an underscore. What is provided as parameter is a list of placements. For e.g. If we want to exclude the rewarded videos position from the audience network publisher platform, we provide the field as follows: { "placement\_controls": { "placement\_exclusions": \["audience\_network\_rewarded\_video"\] } } Only a few placements are allowed to be excluded: audience\_network\_classic (native, banner & interstitial positions of audience network) audience\_network\_rewarded\_video (rewarded videos of audience network) audience\_network\_instream\_video (instream videos of audience network) facebook\_marketplace (marketplace section inside facebook) facebook\_rhc (right hand column inside facebook)
-
-`placement_exclusions`
-
-array<enum {AUDIENCE\_NETWORK\_CLASSIC, AUDIENCE\_NETWORK\_REWARDED\_VIDEO, AUDIENCE\_NETWORK\_INSTREAM\_VIDEO, FACEBOOK\_MARKETPLACE, FACEBOOK\_RIGHT\_HAND\_COLUMN}>
-
-`campaign_ids_to_set_ap`
-
-array<numeric string>
-
-### Return Type
-
-Struct {
-
-`id`: string,
-
-`success`: bool,
-
-`error_code`: string,
-
-`error_message`: string,
-
+{
+"data": [],
+"paging": {}
 }
+```
 
-### Error Codes
+##### data
 
-Erro
+A list of [AdAccountBusinessConstraints](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account-business-constraints) nodes.
 
-Descrição
+##### paging
 
-100
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-Invalid parameter
+#### Error Codes
 
-2641
+| Error Code | Description |
+| --- | --- |
+| 200 | Permissions error |
+| 100 | Invalid parameter |
+| 190 | Invalid OAuth 2.0 Access Token |
 
-Your ad includes or excludes locations that are currently restricted
+## Creating
 
-200
+### /act_{ad_account_id}/account_controls
+You can make a POST request to *account_controls* edge from the following paths:
 
-Permissions error
+- [/act_{ad_account_id}/account_controls](reference/ad-account/account_controls.md)
 
-[](#)
+When posting to this edge, an [AdAccountBusinessConstraints](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account-business-constraints) will be created.
 
-## Atualizando
+#### Parameters
 
-Use the [`POST /act_<AD_ACCOUNT_ID>/account_controls`](#Creating) endpoint to update the [AdAccountBusinessConstraints](/docs/marketing-api/reference/ad-account-business-constraints/) associated with this [AdAccount](/docs/marketing-api/reference/ad-account).
+| Parameter | Description |
+| --- | --- |
+| `audience_controls`<br><br>*JSON or object-like arrays* | audience_controls<br><br>**[required]**<br><br><br>`age_min` *int64*<br><br>`geo_locations` *JSON or object-like arrays*<br><br>`excluded_geo_locations` *JSON or object-like arrays*<br><br>`exclusions` *JSON or object-like arrays* |
+| `placement_controls`<br><br>*JSON or object-like arrays* | This field contains another field called placement_exclusion that provides information on which placements need to be excluded while targeting. All the other placements will be included. Each placement is denoted by a string that concatenates the publisher platform of the placement and a position inside the publisher platform, separated by an underscore. What is provided as parameter is a list of placements. For e.g. If we want to exclude the rewarded videos position from the audience network publisher platform, we provide the field as follows: { "placement_controls": { "placement_exclusions": ["audience_network_rewarded_video"] } } Only a few placements are allowed to be excluded: audience_network_classic (native, banner & interstitial positions of audience network) audience_network_rewarded_video (rewarded videos of audience network) audience_network_instream_video (instream videos of audience network) facebook_marketplace (marketplace section inside facebook) facebook_rhc (right hand column inside facebook)<br><br><br>`placement_exclusions` *array<enum {AUDIENCE_NETWORK_CLASSIC, AUDIENCE_NETWORK_REWARDED_VIDEO, AUDIENCE_NETWORK_INSTREAM_VIDEO, FACEBOOK_MARKETPLACE, FACEBOOK_RIGHT_HAND_COLUMN}>*<br><br>`campaign_ids_to_set_ap` *array<numeric string>* |
 
-Não é possível executar esta operação neste ponto de extremidade.
+#### Return Type
 
-[](#)
+```
+Struct  {
+id: string,
+success: bool,
+error_code: string,
+error_message: string,
+}
+```
 
-## Excluindo
+#### Error Codes
 
-Não é possível executar esta operação neste ponto de extremidade.
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 2641 | Your ad includes or excludes locations that are currently restricted |
+| 200 | Permissions error |
 
-[](#)
+## Updating
+
+Use the [`POST /act_<AD_ACCOUNT_ID>/account_controls`](#Creating) endpoint to update the [AdAccountBusinessConstraints](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account-business-constraints) associated with this [AdAccount](reference/ad-account.md).
+
+You can't perform this operation on this endpoint.
+
+## Deleting
+
+You can't perform this operation on this endpoint.

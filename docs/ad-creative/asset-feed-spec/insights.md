@@ -1,82 +1,60 @@
 ---
-title: "Insights - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/insights"
-scraped_at: "2026-02-01T14:16:30.522Z"
+title: "Insights"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/insights"
+scraped_at: "2026-09-12T17:42:28.270Z"
 ---
 
 # Insights
 
-Você pode ler insights sobre conjuntos e objetos de anúncios usando o [criativo dinâmico](/docs/marketing-api/ad-creative/asset-feed-spec/dynamic-creative), a [personalização de ativo de posicionamento](/docs/marketing-api/dynamic-creative/placement-asset-customization) e a [personalização de ativo de segmento](/docs/marketing-api/dynamic-creative/segment-asset-customization).
 
-No Gerenciador de Anúncios, é possível visualizar os detalhamentos no nível do ativo. Ao usar a API, você pode obter os seguintes detalhamentos:
 
--   `body_asset`
-    
--   `description_asset`
-    
--   `image_asset`
-    
--   `title_asset`
-    
--   `call_to_action_asset`
-    
--   `link_url_asset`
-    
--   `video_asset`
-    
--   `ad_format_asset`
-    
+You can read insights for ad set and ad objects using [Dynamic Creative](ad-creative/asset-feed-spec/dynamic-creative.md), [Placement Asset Customization](dynamic-creative/placement-asset-customization.md), and [Segment Asset Customization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization).
 
-É possível combinar essas opções nos seus resultados com os [detalhamentos](/docs/marketing-api/insights/breakdowns) a seguir:
+In Ads Manager, you can view your asset level breakdowns. Using the API, you can get the following breakdowns:
 
--   `age`
-    
--   `gender`
-    
--   `age`, `gender`
-    
+* `body_asset`
+* `description_asset`
+* `image_asset`
+* `title_asset`
+* `call_to_action_asset`
+* `link_url_asset`
+* `video_asset`
+* `ad_format_asset`
 
-No momento, para o processo de **criativo dinâmico**, mostramos apenas detalhamentos no nível do ativo do criativo, como métricas por `image`, `title`, `body` e `video`. Os insights sobre anúncios com veiculação completa podem ser encontrados sob `By Dynamic Creative Asset` no Gerenciador de Anúncios.
+You can combine these in your results with these [breakdowns](insights/breakdowns.md):
 
-## Criar uma consulta
+* `age`
+* `gender`
+* `age`, `gender`
 
-Obtenha os seguintes campos na sua consulta:
+For **Dynamic Creative**, we currently show only creative-asset level breakdowns such as metrics by `image`, `title`, `body`, `video`. Insights on full delivered ads are found in Ads Manager under `By Dynamic Creative Asset`.
 
-Campo
+## Build your query
 
-Descrição
+Get the following fields in your query:
 
-`actions`
+| Field | Description |
+| --- | --- |
+| `actions` | Number of actions taken on your ad, grouped by action type. |
+| `clicks` | Total number of clicks on your ad. |
+| `impressions` | Number of times your ad was served. |
 
-Número de ações realizadas no anúncio, agrupadas por tipo.
+Facebook supports different values derived from the fields above. For example you can also retrieve `ctr` and `actions_per_impressions`.
 
-`clicks`
+## Examples
+To retrieve insights for an **ad** with the `body_asset` breakdown:
 
-Número total de cliques no anúncio.
-
-`impressions`
-
-Número de vezes que o anúncio foi exibido.
-
-O Facebook aceita diferentes valores derivados dos campos acima. Por exemplo, você pode recuperar `ctr` e `actions_per_impressions`.
-
-[](#)
-
-## Exemplos
-
-Para recuperar insights sobre um **anúncio** com o detalhamento `body_asset`:
-
-```
-curl -G 
--d "breakdowns=body_asset" 
--d "fields=impressions" 
--d "access_token=<ACCESS_TOKEN>" 
+```bash
+curl -G
+-d "breakdowns=body_asset"
+-d "fields=impressions"
+-d "access_token=<ACCESS_TOKEN>"
 https://graph.facebook.com/<API_VERSION>/<AD_ID>/insights
 ```
 
-A resposta será semelhante a esta:
+A sample response looks like this:
 
-```
+```json
 {
   "data": [
     {
@@ -106,19 +84,19 @@ A resposta será semelhante a esta:
   }}
 ```
 
-Para recuperar insights sobre um **conjunto de anúncios** detalhados por `image_asset` e `age`:
+To retrieve insights for an **ad set** broken down by `image_asset` and `age`:
 
-```
-curl -G 
--d "breakdowns=image_asset,age" 
--d "fields=impressions" 
--d "access_token=<ACCESS_TOKEN>" 
+```bash
+curl -G
+-d "breakdowns=image_asset,age"
+-d "fields=impressions"
+-d "access_token=<ACCESS_TOKEN>"
 https://graph.facebook.com/<API_VERSION>/<ADSET_ID>/insights
 ```
 
-A resposta será semelhante a esta:
+A sample response looks like this:
 
-```
+```json
 {
   "data": [
     {
@@ -148,5 +126,3 @@ A resposta será semelhante a esta:
       "after": "MwZDZD"
     }
 ```
-
-[](#)

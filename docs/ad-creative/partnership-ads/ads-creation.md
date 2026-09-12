@@ -1,69 +1,66 @@
 ---
-title: "Criação de anúncios em parceria - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/partnership-ads/ads-creation"
-scraped_at: "2026-02-01T14:13:40.131Z"
+title: "Partnership Ads Creation"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/ads-creation"
+scraped_at: "2026-09-12T17:42:28.279Z"
 ---
 
-# Criação de anúncios em parceria
+# Partnership Ads Creation
 
-Os anúncios de conteúdo de marca agora são chamados de anúncios em parceria.
 
-Com os anúncios em parceria, os anunciantes exibem anúncios com criadores de conteúdo, marcas e outras empresas. Os anúncios mostram a conta do anunciante e do parceiro no cabeçalho e aproveitam os sinais das duas contas para melhorar a classificação e o desempenho.
 
-Os criadores de conteúdo ou parceiros precisam ter uma [conta profissional](https://l.facebook.com/l.php?u=https%3A%2F%2Fhelp.instagram.com%2F138925576505882&h=AT13uXzCC-tt2XXN2C2d_ypWTb_HFGFTA9_HY0bGqgppMy4YpN1lFNeNcER_Kwtx1BUTjpw5N2sEMZXKUNZ-QpGZ5KZXgJm13LaUZq-n2aZSz5Zyfm4qUDwrmNsT0Wql5yIJESjGts3-RvXVpYFejvHRDHMeXwjjSNGMt_JaDfA) no Instagram para usar anúncios em parceria e atender aos requisitos para [conteúdo de marca e anúncios em parceria no Instagram](https://l.facebook.com/l.php?u=https%3A%2F%2Fhelp.instagram.com%2F1372533836927082&h=AT391YTzlE5gwUNY5mt_5qR_SZjy6yduciWS-MGnI7NVD1BJZn_C871FdV_QilIzbJm7mEMDEzrzwLpEUFZboMYqdm_keU4GEVXbRvDV7feI512JiK3JYU7BY744iyVMwNzCAiCs1hSmSOnWfto2RMpVFSPoriuOm2B-SOGLv7U) e [anúncios em parceria no Facebook](https://www.facebook.com/business/help/906775900606811).
+Partnership ads allow you to run ads with creators, brands, and other businesses. The ad features brands and partner accounts in its header, and the ads use signals from both accounts for improved ranking and incremental performance.
 
-Por meio das [APIs com permissões no nível da conta de anúncios em parceria](/docs/instagram-api/guides/branded-content/account-level-permissioning), os anunciantes podem gerenciar relações de anúncios em parceria com seus parceiros no nível da conta e veicular anúncios em parceria sem permissões adicionais no nível do conteúdo.
+There are several options for creating partnership ads:
 
-**Observação:** se duas contas do Instagram/Facebook forem de propriedade da mesma empresa e um funcionário tiver acesso aos anúncios de ambos os ativos, será possível veicular anúncios em parceria sem a necessidade de permissões.
+* Boost existing media or posts with the existing media ID or an ad code
+* Get creator content recommendations that Meta predicts will be the best performing partnership ads for objectives
+* Make yourself the ad's primary identity and the creator as the secondary identity, or vice versa
+* Add the following capabilities to your ads:
+    * Placement Asset Customization
+    * Advantage+ Creative
+    * Click to Message Destinations
+    * Advantage+ Catalog Ads
+    * Testimonials
+    * Lead Generation
 
-Siga as instruções abaixo se não houver permissão entre o anunciante e o parceiro no nível da conta. Para ver mais informações, consulte [Post-Level Permissioning](/docs/instagram-api/guides/branded-content/post-level-permissioning).
+## Before you start
 
--   Use um código de anúncio em parceria para criar um anúncio usando as APIs de criação de anúncios.
-    
--   Peça que os criadores de conteúdo deem aos anunciantes permissão para promover posts de conteúdo orgânico de marca como anúncios em parceria (aplicável apenas a posts de conteúdo orgânico de marca).
-    
+You need:
 
-## Antes de começar
+* To meet the [eligibility requirements for Instagram partnership ads and branded content](https://help.instagram.com/1372533836927082) and [Facebook partnership ads](https://www.facebook.com/business/help/906775900606811)
+* The ID for your brand's [Instagram professional account](https://help.instagram.com/138925576505882)
+* The username for the Instagram professional account (optional)
+* A Page access token with the `ADVERTISE` role on the Page linked to the Instagram professional account
+* Advanced Access for all permissions if you will be retrieving media and creating ads on behalf of an Instagram professional account that you do not own or administer
+* [Partnership ads account-level permissioning](ad-creative/partnership-ads/account-level-permissioning.md) for the creator approved by the brand or post-level permissioning for the brand approved by the creator in order for the ad to deliver
 
-Você precisará do seguinte:
+### Permissions
 
--   A identificação da conta profissional do Instagram da sua marca
-    
--   O nome de usuário da conta profissional do Instagram (opcional)
-    
--   Um token de acesso à Página solicitado por uma pessoa que pode executar a tarefa `ADVERTISE` na Página vinculada à conta profissional do Instagram
-    
--   As seguintes permissões:
-    
-    -   `ads_management`
-        
-    -   `business_management`
-        
-    -   `instagram_basic`
-        
-    -   `instagram_branded_content_ads_brand`
-        
-    -   `pages_read_engagement`
-        
-    -   `pages_show_list`
-        
-    
--   Para obter mídia e criar anúncios em nome de uma conta profissional do Instagram que não é sua nem é administrada por você, será preciso ter **acesso avançado** para todas as permissões.
-    
--   O anunciante precisa da permissão `create_ads` para criar anúncios em uma conta do Instagram.
-    
--   Para que o anúncio seja veiculado, o criador de conteúdo precisa aprovar as [permissões no nível da conta de anúncios em parceria](/docs/instagram-api/guides/branded-content/account-level-permissioning).
-    
--   Se o anunciante publicar o anúncio sem permissões, o anúncio será publicado com estado de veiculação pendente. O criador receberá uma solicitação da marca para aprovar as permissões. Depois da aprovação, o anúncio começará a ser veiculado.
-    
+To create partnership ads, you need the following permissions:
 
-### Requisitos
+* `ads_management`
+* `business_management`
+* `instagram_basic`
+* `instagram_branded_content_ads_brand`
+* `pages_read_engagement`
+* `pages_show_list`
+* `create_ads` (for the Instagram account that is creating the ad)
 
--   O criador do conteúdo de marca precisa ter [habilitado a mídia para a criação de anúncio](https://developers.facebook.com/docs/instagram-api/guides/branded-content/post-level-permissioning).
-    
-    OU
-    
--   A marca deve ter aprovado a [permissão no nível da conta com o criador](https://developers.facebook.com/docs/instagram-api/guides/branded-content/account-level-permissioning).
-    
+### Permission levels
 
-[](#)
+#### Account-level permissioning
+
+Through the [Instagram](ad-creative/partnership-ads/account-level-permissioning.md) and [Facebook](ad-creative/partnership-ads/fb-account-level-permissioning.md) partnership ads account-level permissions, you can manage relationships with partners at the account level and run partnership ads without additional permissions at the content level.
+
+**Note:** If two Instagram or Facebook accounts are owned by the same business and an employee has ads access to both assets, they can run partnership ads without partnership ad permissions.
+
+#### Post-level permissioning
+
+Post-level permissioning applies when an account-level permission does not exist between you and your partner. In that case:
+
+* Use a partnership ad code to create an ad using the ads creation APIs.
+* Request creators provide permission to promote their organic branded content posts as partnership ads (applicable only with organic branded content posts).
+
+See [Post-Level Permissioning](ad-creative/partnership-ads/post-level-permissioning.md) for more information.
+
+**Note:** If you publish the ad without permissions in place, Meta publishes the ad in a pending delivery state. The creator receives a permission request from the brand, which, once approved, allows the ad to be delivered.

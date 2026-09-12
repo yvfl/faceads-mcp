@@ -1,196 +1,140 @@
 ---
-title: "Marketing mix modeling - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/insights/marketing-mix-modeling"
-scraped_at: "2026-02-01T13:59:47.182Z"
+title: "Marketing Mix Modeling Breakdown on Insights API"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/marketing-mix-modeling"
+scraped_at: "2026-09-12T17:42:28.346Z"
 ---
 
-# Detalhamento de marketing mix modeling na API de Insights
+# Marketing Mix Modeling Breakdown on Insights API
 
-O detalhamento de marketing mix modeling na API de Insights é uma opção de autoatendimento para extração de dados que pode ser usada para exportar dados de anúncios da Meta de forma rápida e fácil sem passar por um dos nossos Parceiros de Marketing Science nem por agências de terceiros e Parceiros de Métricas para Aplicativos.
 
-As chamadas de API são integradas na API de Insights usando o parâmetro `breakdowns=mmm`. **Observação:** não é possível combinar essa opção com diferentes `breakdowns` nem `action_breakdowns`.
 
-As respostas contêm métricas e detalhamentos semelhantes aos resultados da exportação de dados de marketing mix modeling na interface Relatórios de Anúncios. Os dados de marketing mix modeling estão disponíveis apenas no nível do conjunto de anúncios (equivalente ao parâmetro `level=adset`). No momento, as métricas compatíveis com dados de marketing mix modeling são `impressions` e `spend`. **Observação:**`spend` é uma métrica estimada. Consulte [API de Insights, Métricas obsoletas e estimadas](/docs/marketing-api/insights/estimated-in-development#estimated) para ver mais informações.
+The marketing mix modeling breakdown on the Insights API is a self-service data extraction option you can use in order to export Meta ads data quickly and easily without going through a Meta Marketing Science Partner or third-party agencies and mobile measurement partners.
 
-### Permissões
+The API calls are built into the Insights API using the `breakdowns=mmm` parameter. **Note:** It is not supported in combination with other `breakdowns` or `action_breakdowns`.
 
-Você precisará das seguintes permissões para sua conta de anúncios:
+The responses contain similar metrics and breakdowns as results from the Marketing Mix Modeling Data Export in Ads Reporting. Marketing mix modeling data is available only on the ad set level (equivalent to the `level=adset` parameter). Currently, the supported metrics for marketing mix modeling data are `impressions` and `spend`. **Note:** The `spend` metric is estimated. See [Insights API, Estimated and Deprecated Metrics](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/estimated-in-development#estimated) for more information.
 
--   `ads_read`
-    
+### Permissions
 
-## Consultas de exportação assíncronas (preferenciais)
+You will need the following permissions for your ad account:
 
-Executar uma consulta de exportação assíncrona usando o parâmetro `export_format=csv` resulta em um arquivo baixado com nomes de colunas que correspondem aos nomes no Gerenciador de Anúncios.
+* `ads_read`
 
-**Observação:** o `time_increment` pode ser definido para 1 dia (ou seja, `1`), Caso contrário, `all_time` será usado por padrão.
+## Export marketing mix modeling data
 
-### Exemplo de solicitação
+Marketing mix modeling data is retrieved as an asynchronous CSV export. Send a `POST` to the `/insights` endpoint with `breakdowns=mmm` and `export_format=csv`. The call returns a `report_run_id`; once the job finishes, download the results from the report run's `async_report_url` field. The CSV uses column names that match those in Ads Manager.
 
-```
-v24.0
-```
+**Note:** A request with `breakdowns=mmm` that does not include `export_format=csv` returns an error. The legacy flow of reading results from `GET /<report_run_id>/insights` is no longer supported—marketing mix modeling results are delivered only as a CSV file.
 
-[](#)
+The Insights API uses default values for parameters you don't specify. We recommend setting the `time_range` or `date_preset` parameter, and using `time_increment` to control granularity.
 
-## Recuperação dos dados de marketing mix modeling
+**Note:** The `time_increment` can be set to 1 day (i.e., `1`), otherwise `all_time` will be used by default.
 
-Envie uma chamada de API `GET` para o ponto de extremidade `/insights` com `breakdowns=mmm`.
+### 1. Submit the export job
 
-```
-v24.0
-```
-
-**Observação:** a API de Insights usa valores-padrão para parâmetros não especificados na chamada. Recomendamos usar os parâmetros `time_range` e `date_preset`. Para ampliar ainda mais o detalhamento da resposta, use `time_increment`.
-
-### Exemplo de solicitação
-
-Recuperação dos dados de modelagem diária de marketing mix da última semana:
-
-```
-v24.0
+```html
+curl -X POST \
+  -F "access_token=<ACCESS_TOKEN>" \
+  -F "breakdowns=mmm" \
+  -F "export_format=csv" \
+  -F "level=adset" \
+  -F "date_preset=last_7d" \
+  -F "time_increment=1" \
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/insights"
 ```
 
-Para saber mais sobre a API de Insights e entender como integrar a API de Marketing, consulte [Guia de início rápido da API de Insights](/docs/marketing-api/insights).
+The endpoint responds with the report run ID:
 
-[](#)
-
-## Perguntas sobre o Gerenciador de Negócios
-
-Um caso de uso comum é recuperar dados de marketing mix modeling para um único Gerenciador de Negócios. Essa operação não é diretamente compatível porque a API de Insights funciona para contas de anúncios e níveis inferiores.
-
-Para baixar dados de um Gerenciador de Negócios, primeiro você precisa consultar as contas de anúncios disponíveis com os pontos de extremidade `/owned_ad_accounts` e `/client_ad_accounts`. Depois, itere as identificações de contas de anúncios individuais retornadas para consultar os dados de marketing mix modeling de cada conta.
-
-### Exemplos de solicitação
-
-Usar `/owned_ad_accounts`
-
-```
-v24.0
+```json
+{ "report_run_id": "<REPORT_RUN_ID>" }
 ```
 
-Usar `/client_ad_accounts`
+### 2. Poll for completion
+
+```html
+curl -X GET \
+  -F "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<REPORT_RUN_ID>?fields=async_status,async_percent_completion"
+```
+
+When `async_status` is `Job Completed`, proceed to download.
+
+### 3. Download the CSV
+
+```html
+curl -X GET \
+  -F "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<REPORT_RUN_ID>?fields=async_report_url"
+```
+
+Follow the returned `async_report_url` to download the CSV file.
+
+**Note:** If you open the URL directly and the download fails with the error "Sorry, this content isn't available right now", manually append your access token as a parameter by adding `&access_token=<ACCESS_TOKEN>` to the end of the URL.
+
+For more information about the Insights API and how to onboard to the Marketing API, see the [Insights API Quickstart](insights.md).
+
+## Querying at the Business Manager Level
+
+A common use case is to retrieve marketing mix modeling data for a single Business Manager. This operation isn't directly supported because the Insights API works on the ad account level and below.
+
+To download data for a Business Manager you first need to query available ad accounts with the `/owned_ad_accounts` and `/client_ad_accounts` endpoints. Then iterate over the returned individual ad account IDs to query the marketing mix modeling data for each ad account.
+
+### Example requests
+
+Using `/owned_ad_accounts`
 
 ```
-v24.0
+curl GET \
+  -F "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<BUSINESS_ID>/owned_ad_accounts"
 ```
 
-[](#)
+Using `/client_ad_accounts`
 
-## Limites e boas práticas
+```
+curl GET \
+  -F "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<BUSINESS_ID>/client_ad_accounts"
+```
 
-O detalhamento dos dados de marketing mix modeling gera uma resposta grande, com um número significativo de registros. Isso pode fazer com que suas solicitações expirem durante o cálculo.​ Para resolver esse problema, diminua o tamanho da solicitação usando os parâmetros `time_range` e `filtering` e consulte o tempo total em seções. Para saber mais, leia [Limites e boas práticas da API de Insights](/docs/marketing-api/insights/best-practices).
+## Limits and best practices
 
-Apenas um `filtering` específico compatível para consultar os dados de marketing mix modeling. Somente as combinações de operadores listadas abaixo são permitidas para cada campo. Qualquer outro uso de `filtering` retornará um erro.
+The granularity of marketing mix modeling data causes the response to have a large number of records as well as a substantial record size. This can cause your requests to time out during computation. To mitigate this, decrease the size of the request by using the `time_range` and `filtering` parameters and query for the total time range in sections. To learn more, see [Insights API Limits & Best Practices](insights/best-practices.md).
 
-Campo
+Only specific `filtering` supported for querying the marketing mix modeling data. Only these listed operator combinations are allowed for a field; other usages of `filtering` will return an error.
 
-Operadores permitidos
+| Field | Allowed Operators |
+| --- | --- |
+| `campaign.id` | `IN`, `NOT_IN` |
+| `campaign.name` | `CONTAIN`, `NOT_CONTAIN` |
+| `adset.id` | `IN`, `NOT_IN` |
+| `adset.name` | `CONTAIN`, `NOT_CONTAIN` |
+| `country` | `IN` |
+| `region` | `IN` |
+| `dma` | `IN` |
+| `device_platform` | `IN` |
+| `publisher_platform` | `IN` |
+| `platform_position` | `IN` |
 
-`campaign.id`
+We recommend leveraging the Marketing Mix Modeling Data Export in Ads Reporting to export historical data if the API is not needed.
 
-`IN`, `NOT_IN`
+Marketing mix modeling requests always run as asynchronous CSV export jobs (see [Export marketing mix modeling data](#export-marketing-mix-modeling-data) above). The `POST` returns a `report_run_id`; query it for `async_status` and, once the job completes, download the results from `async_report_url`. **Note:** Some requests can still time out even as an asynchronous job—narrow the `time_range` and use `filtering` to reduce the result size. For more information, see [Insights API Asynchronous Jobs](insights/best-practices.md#asynchronous).
 
-`campaign.name`
+You may encounter slightly different column header mappings and column header ordering than the Marketing Mix Modeling Data Export in Ads Reporting. You also have full flexibility to join the marketing mix modeling breakdown's default data with other tables queried from the API.
 
-`CONTAIN`, `NOT_CONTAIN`
-
-`adset.id`
-
-`IN`, `NOT_IN`
-
-`adset.name`
-
-`CONTAIN`, `NOT_CONTAIN`
-
-`country`
-
-`IN`
-
-`region`
-
-`IN`
-
-`dma`
-
-`IN`
-
-`device_platform`
-
-`IN`
-
-`publisher_platform`
-
-`IN`
-
-`platform_position`
-
-`IN`
-
-Recomendamos o uso da exportação de dados de marketing mix modeling na interface Relatórios de Anúncios para gerar dados históricos caso a API não seja necessária.
-
-Como alternativa, você pode usar o fluxo de trabalhos assíncronos da API de Insights. Isso cria um trabalho que calcula os dados de forma assíncrona. O ponto de extremidade responderá com o `id` de uma execução de relatório de anúncios, que você poderá usar para consultar o status do trabalho e recuperar os dados computados. **Observação:** algumas solicitações podem expirar, mesmo como um trabalho assíncrono. Para saber mais, consulte [Trabalhos assíncronos da API de Insights](/docs/marketing-api/insights/best-practices#asynchronous).
-
-Você pode encontrar mapeamentos e ordenação de cabeçalhos de coluna um pouco diferentes da exportação de dados de marketing mix modeling na interface Relatórios de Anúncios. Você também tem total flexibilidade para combinar os dados-padrão do detalhamento de marketing mix modeling com outras tabelas consultadas a partir da API.
-
-Índice da coluna
-
-Tipo padrão de cabeçalhos de coluna do detalhamento de marketing mix modeling
-
-0
-
-`account_id`
-
-1
-
-`campaign_id`
-
-2
-
-`adset_id`
-
-3
-
-`date_start`
-
-4
-
-`date_stop`
-
-5
-
-`impressions`
-
-6
-
-`spend`
-
-7
-
-`country`
-
-8
-
-`region`
-
-9
-
-`dma`
-
-10
-
-`device_platform`
-
-11
-
-`platform_position`
-
-12
-
-`publisher_platform`
-
-13
-
-`creative_media_type`
-
-[](#)
+| Column Index | Default Column Headers from Marketing Mix Modeling Breakdown |
+| --- | --- |
+| 0 | `account_id` |
+| 1 | `campaign_id` |
+| 2 | `adset_id` |
+| 3 | `date_start` |
+| 4 | `date_stop` |
+| 5 | `impressions` |
+| 6 | `spend` |
+| 7 | `country` |
+| 8 | `region` |
+| 9 | `dma` |
+| 10 | `device_platform` |
+| 11 | `platform_position` |
+| 12 | `publisher_platform` |
+| 13 | `creative_media_type` |

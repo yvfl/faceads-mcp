@@ -1,71 +1,65 @@
 ---
-title: "Teste e solução de problemas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/testing-troubleshooting"
-scraped_at: "2026-02-01T14:12:21.581Z"
+title: "Testing and Troubleshooting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/testing-troubleshooting"
+scraped_at: "2026-09-12T17:42:28.343Z"
 ---
 
-# Teste e solução de problemas
+# Testing and Troubleshooting
 
-Use esta API para criar e excluir leads de teste.
 
-## Como usar a ferramenta de teste
 
-Use [esta ferramenta](/tools/lead-ads-testing) para criar e excluir leads de teste dos seus formulários. **No entanto, não é possível usar a ferramenta no modo de desenvolvimento**.
+Use this API to create and delete test leads.
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/12809151_1065557623487088_1026878730_n.png?_nc_cat=106&ccb=1-7&_nc_sid=34156e&_nc_ohc=XpQmFE9JzccQ7kNvwEfMUME&_nc_oc=AdmoBI37Vm9CyNKw1X04Tstzr70eFxMMspD8N_CczJKOuru1TEcICpcSH-FHGbwF8f4jFUc9uMLx9uTP5JiWFT_P&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_AfuKO-_ZwhNbuq4Hs4sxilvAtaly_qaeo-XR13Uu6Qci4Q&oe=69854531)
+## Using the testing tool
 
-Você pode criar um lead de teste por formulário. É preciso excluir um lead existente para criar um novo.
+You can use [this tool](https://developers.facebook.com/tools/lead-ads-testing) to create and delete test leads for your forms; **however, you cannot use the tool in developer mode**.
 
-[](#)
+You can create one test lead per form. You'll need to delete an existing lead in order to create a new one.
 
-## Depurar a integração da atualização em tempo real
+## Debug real-time update integration
 
-Use esta ferramenta para testar se a integração com os Webhooks do Facebook foi bem-sucedida. Consulte as etapas a seguir se quiser usar a ferramenta para depurar a integração.
+Use this tool to test if your integration with Facebook's Webhooks is successful. Here are the steps to use this tool to debug your integration.
 
-Os leads criados com a ferramenta são orgânicos, sem associação a anúncios. É possível criar somente um lead por formulário. Por isso, se quiser recriar um lead no mesmo formulário, clique em **Excluir lead** primeiro e, depois, crie-o novamente.
+**Warning:** The leads created using this tool are organic leads that are not associated with any ad. Only one lead can be created per form. Therefore, to re-create a lead for the same form, click **Delete Lead** to first delete, then lead, and then re-create it.
 
-1.  Acesse a [**ferramenta de teste**](https://developers.facebook.com/tools/lead-ads-testing).
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13178084_274726416198162_1283779901_n.png?_nc_cat=110&ccb=1-7&_nc_sid=34156e&_nc_ohc=WNFCn0dkSe4Q7kNvwEvGUjT&_nc_oc=AdlCR8jKAQe2WvQ4ziM7PKNZrwgbgMAoxeNWUJcJHEzpr2VLbtO2UN4RXnLm6o4-2Y385fBscFQ_wTf2Dcv0-5KX&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_Afsnm0BlwpWV6OQ79JQVgLcl7zHJfLvJQXpX-1rj4D00Fw&oe=69853D03) O menu suspenso lista todas as páginas a que você tem acesso de anunciante.  
-  
-6.  Selecione uma página no menu suspenso.
-  
-8.  Em **Formulário**, selecione a opção que será usada para criar um lead.
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13178154_1750917341788948_849702040_n.png?_nc_cat=111&ccb=1-7&_nc_sid=34156e&_nc_ohc=miDqfJJcBuEQ7kNvwF0RRa2&_nc_oc=Admx3DzjQukjSd0EDV-KzWqG4lTOon4C1pNDUIsM2V3FRMtFntWTzVM1wb3zKOx9vRW0hc38FssfbAGYHIloqdr6&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_AftAR5P00u5Ja8nbHB6JxAF6IsPY3hVtmu8pRuzjHQAjPw&oe=698516FC)11.  Clique em **Criar lead** para iniciar o processo de criação. Por padrão, o lead criado contém dados fictícios.
-  
-13.  Clique em **Ver prévia do Formulário** para personalizar os dados enviados.
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13065827_1282098528485992_1296150406_n.png?_nc_cat=111&ccb=1-7&_nc_sid=34156e&_nc_ohc=itX9qJBm4kUQ7kNvwFvTtvI&_nc_oc=Adn7QseEujpgyzlbpx9eHa69OtFxZkIPJiM-izcOqk3oKMlYOfBfDecOKkCAm7r6qSK8mGM-AA4UAURzr5aG8hEd&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_AfvG36lBmzXl3HgqPXjDUVosbnfB33YbHvFBVFbFejQTEw&oe=6985486E)16.  Digite os dados desejados no nível do formulário para criar um lead com o conteúdo personalizado.
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13065894_712305012240818_265737728_n.png?_nc_cat=100&ccb=1-7&_nc_sid=34156e&_nc_ohc=Z-JR84wKSxcQ7kNvwEdptAv&_nc_oc=Adn0KXNsm7JHBYH9Io5FlTpnzI-7gfo3gDH2bNygmsufEKLsEDC7uchmlt8D6R6Vs2i2v4Ga73nAjHt8ztBtkzVh&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_AfvlPqfQK9CFiPsJCtS47IZovrM9SDjD4Lf2Atfa8Ag51Q&oe=698523C1)19.  Depois de criar o lead, você verá o botão **Acompanhar status**.
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13176370_176892369376657_768033325_n.png?_nc_cat=110&ccb=1-7&_nc_sid=34156e&_nc_ohc=zmw58iiLVv8Q7kNvwFf4I6f&_nc_oc=AdkbjCbNIPiBKQlX73UUufeHAqxzFj8pxSs4mexjD9YTgi5ZeEMe0IsElxl1Hy0ypkgTWlM8fBc-jjB8ZyT4lp5e&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_Afsio26rU57xtBWb0tazL3C8MdHrXjJz9_SX7bvx282hAg&oe=69853274)22.  Clique em **Acompanhar status** para ver o status dos leads. Demora alguns segundos para a atualização em tempo real ser disparada no seu ponto de extremidade. Enquanto isso, você verá a atualização com status **pendente**. Clique em **Acompanhar status** até você ver a mudança.
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13178161_1708581306046720_203889188_n.png?_nc_cat=104&ccb=1-7&_nc_sid=34156e&_nc_ohc=PBxETedReA0Q7kNvwFvJalH&_nc_oc=AdnaqlnRSnm5QmgTgFTWnhc6qSpisn2FC90VWwbuGRbF0F8vk28Pqs3isvsnH-aZB1N-7N1TC6LYq5FZsMKIyFjH&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_Afv26x27ZS3e9dbxsdTIrzaNKUUTSgLXHF4KwG5Ub_E9Fg&oe=69854CB6)
+- Go to the [**testing tool**](https://developers.facebook.com/tools/lead-ads-testing).
 
-Ao enviar o lead para seu ponto de extremidade, o campo de status será alterado. Se a atualização em tempo real for disparada, o status será definido como **sucesso**.  
-  
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/13178152_1017179411701324_1932390415_n.png?_nc_cat=108&ccb=1-7&_nc_sid=34156e&_nc_ohc=eL57u-5VRPAQ7kNvwFO57H9&_nc_oc=Adn42_353YYnHdDAHksajVdrUAdcxnNc2D3o1d_CiuAUJ6oivsjB3PqhAPSRr-9C-LvsjxQUnhAar5HvTgqYf3_B&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=ASeOkx1Q4gyRV07Unk0GpA&oh=00_AftD4OjEvy5MVsC6fMnl5sWH2lnCMz4DNjHXb6MskK_FcA&oe=6985339E) Nesse caso, você também verá a carga na tabela. A carga apresentada é uma cópia do que o Facebook envia ao ponto de extremidade; portanto, você deve visualizar o conteúdo e gerenciar o JSON. Se houver problemas durante o envio da atualização, o status será alterado para **falha**. Nesse caso, a coluna error\_code exibirá informações sobre o motivo da falha.
+The drop-down lists all the pages you have advertiser access to.
 
-### Teste de lead
+- Select a page from the drop-down.
 
-Depois de [configurar webhooks para seu app](/docs/graph-api/webhooks/getting-started), é possível testar os leads usando o botão Testar. O botão aparece no painel de webhooks do app.
+- In the **Form** drop-down, select a form to use for creating a lead.
 
-[](#)
+- Click **Create Lead** to create a lead. By default, the lead that gets created has dummy data within it.
 
-## Criar leads de teste
+- Click **Preview Form** to customize the data being sent.
 
-Para criar leads de teste, envie uma solicitação `POST` a `/{FORM_ID}/test_leads`.
+- Enter the desired data on the form level to create a lead with custom content.
 
-Para que a solicitação seja bem-sucedida, é necessário atender aos seguintes requisitos:
+- Once the lead is created, the **Track Status** button appears.
 
--   Não devem existir outros leads de teste para o formulário de anúncio de lead.
-    
--   Você deve ter a [função](/docs/graph-api/reference/page/roles/) de `Advertiser` ou superior na página de criação do formulário.
-    
--   Use o token de acesso à Página na chamada de API.
-    
+- Click **Track Status**, to see the status of the leads. It takes a few seconds for the RTU to be fired to your endpoint. Until then, you see the RTU in **pending** status. Click **Track Status** again until you see the status change.
+
+Once the lead is pushed to your endpoint, the status field changes. If the RTU was fired successfully, the status changes to **success**.
+
+For the success cases, you also see the payload in the table. The payload shown here is a copy of what Facebook sends to your endpoint, so you should see the content and handle the JSON.
+
+If there was an issue during sending the RTU, then the status changes to **failed**. In such cases, the `error_code` column gives details about the reason for the failure.
+
+
+### Lead testing
+
+You can test your leads via the Test button after you [setup Webhooks for your app](https://developers.facebook.com/docs/graph-api/webhooks/getting-started). The button is inside the Webhooks dashboard for the app.
+
+## Create test leads
+
+You can create a test lead by making a `POST` request to `/{FORM_ID}/test_leads`.
+
+For this request to succeed, the following requirements must be met:
+
+* You should not have existing test leads for the specified Lead Ad form.
+* You must have a [page role](https://developers.facebook.com/docs/graph-api/reference/page/roles) of `Advertiser` or above on the page under which the form was created.
+* You need to use the Page access token in your API call.
 
 ```
 curl \
@@ -73,12 +67,10 @@ curl \
   "https://graph.facebook.com/API_VERSION/FORM_ID/test_leads"
 ```
 
-É possível personalizar o conteúdo do lead ao passar os seguintes parâmetros:
+You can customize the test lead content by passing the following parameters:
 
--   `field_data`: um parâmetro de vetor com pares de `name` e `values`.
-    
--   `custom_disclaimer_responses`: um parâmetro de vetor com pares de `checkbox_key` e `is_checked`.
-    
+* `field_data`: A vector parameter with `name` and `values` pairs.
+* `custom_disclaimer_responses`: A vector parameter with `checkbox_key` and `is_checked` pairs.
 
 ```
 curl \
@@ -88,13 +80,10 @@ curl \
   "https://graph.facebook.com/API_VERSION/FORM_ID/test_leads"
 ```
 
-Os leads criados a partir das chamadas acima são fictícios e, portanto, não estão associados a nenhum anúncio.
+The leads created from the above calls are fake leads and are therefore not associated with any ads.
 
-[](#)
-
-## Ler leads de teste
-
-É possível ler os leads de teste associados ao formulário de anúncios de lead fazendo uma chamada `GET` para o ponto de extremidade `{FORM_ID}/test_leads`.
+## Read test leads
+You can read the test leads associated with a Lead Ads form by making a `GET` call to the `{FORM_ID}/test_leads` endpoint.
 
 ```
 curl \
@@ -102,11 +91,8 @@ curl \
   "https://graph.facebook.com/API_VERSION/FORM_ID/test_leads"
 ```
 
-[](#)
-
-## Excluir leads de teste
-
-Se você quiser excluir e reenviar um lead durante o teste da sua integração, faça a seguinte chamada de API:
+## Delete test leads
+If you are testing your integration, to delete a lead so that you can resubmit, make the following API call:
 
 ```
 curl -X DELETE \
@@ -114,6 +100,4 @@ curl -X DELETE \
   "https://graph.facebook.com/<API_VERSION>/<LEAD_ID>"
 ```
 
-Vale lembrar que apenas o proprietário pode excluir um lead.
-
-[](#)
+**Warning:** Only the owner of the lead can delete the lead.

@@ -1,132 +1,85 @@
 ---
-title: "Visão geral - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/overview"
-scraped_at: "2026-02-01T13:57:27.960Z"
+title: "Audiences Overview"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/overview"
+scraped_at: "2026-09-12T17:42:28.309Z"
 ---
 
-# Visão geral dos públicos
+# Audiences Overview
 
-O direcionamento de público ajuda a exibir seus anúncios para as pessoas que interessam a você. Há duas abordagens gerais possíveis para a criação de um público-alvo:
 
--   **Específica**: você define um conjunto relativamente rigoroso de parâmetros, e nós criamos um público com base nessas definições. Essa abordagem inclui públicos personalizados, semelhantes e dinâmicos.
-    
--   **Ampla**: você usa nosso sistema de veiculação para encontrar as melhores pessoas a quem exibir seu anúncio. Forneça restrições básicas, como dados demográficos ou localização, para que possamos exibir os anúncios às pessoas que atendem a esses atributos.
-    
 
-Este documento fornece uma visão geral das opções de direcionamento de público oferecidas pela API de Marketing.
+Audience targeting helps you show your ads to the people you care about. There are two general approaches you can take when creating a target audience:
 
-## Públicos personalizados
+* **Specific** — You set a relatively strict set of parameters, and we create an audience within those parameters. This approach includes Custom Audiences, Lookalike Audiences, and Dynamic Audiences.
+* **Broad** — You rely on our delivery system to find the best people to show your ad to. Provide basic restrictions, such as demographics or location, and we deliver ads to people who meet those attributes.
 
-Beginning September 2, 2025, we will start to roll out more proactive restrictions on custom audiences that may suggest information not permitted under our terms. For example, any custom audience or lookalike audience suggesting specific health conditions (e.g., "arthritis", "diabetes") or financial status (e.g., "credit score", "high income") will be flagged and prevented from being used to run ad campaigns.
+This document provides an overview of the audience targeting options offered by the Marketing API.
+
+## Custom Audiences
+
+**Warning:** Beginning September 2, 2025, we will start to roll out more proactive restrictions on custom audiences that may suggest information not permitted under our terms. For example, any custom audience or lookalike audience suggesting specific health conditions (e.g., "arthritis", "diabetes") or financial status (e.g., "credit score", "high income") will be flagged and prevented from being used to run ad campaigns.
 
 **What these restrictions mean for your campaigns:**
 
--   You won't be able to use flagged custom audiences when creating new campaigns.
--   If you have an active campaign using flagged custom audiences, you should edit or pause it and choose a different audience to avoid performance and delivery issues.
+* You won't be able to use flagged custom audiences when creating new campaigns.
+* If you have an active campaign using flagged custom audiences, you should edit or pause it and choose a different audience to avoid performance and delivery issues.
 
 **For API developers:**
 
--   Beginning September 2, 2025, `operation_statu`s will return `471` to signal if your custom audiences have been flagged.
+* Beginning September 2, 2025, `operation_statu`s will return `471` to signal if your custom audiences have been flagged.
 
 More information on this update and how to resolve flagged custom audiences can be found [here](https://www.facebook.com/business/help/1055828013359808).
 
-A opção de público personalizado permite que você crie seu próprio público a partir de um conjunto de fontes diferentes, incluindo listas de clientes, tráfego do site ou do app e engajamento no Facebook.
+A Custom Audience is an option that lets you create your own audience from a set of different sources, including customer lists, website, or app traffic, and engagement on Facebook.
 
-Alguns casos podem exigir a criação de [regras](/docs/marketing-api/audiences/overview/audience-rules) para determinar se uma pessoa deve ser adicionada ao seu público personalizado.
+Some audiences may require that you create [audience rules](audiences/guides/audience-rules.md) to determine whether someone should be added to your Custom Audience.
 
-### Permissões
+### Permissions
 
-É preciso receber a permissão [`ads_management`](/docs/permissions/reference/ads_management/) para criar e atualizar públicos personalizados.
+The [`ads_management`](https://developers.facebook.com/docs/permissions/reference/ads_management) permission is required to create and update custom audiences.
 
-### Tipos de público personalizado
+### Custom audience types
 
-#### [Públicos personalizados a partir de um arquivo de cliente](/docs/marketing-api/audiences-api)
+#### [Customer File Custom Audiences](audiences/guides/custom-audiences.md)
 
-Crie públicos personalizados para direcionamento a partir de informações dos clientes. Isso inclui endereço de email, telefone, nome, data de nascimento, gênero, localização, [número de identificação do usuário do app](/docs/graph-api/reference/user), [número de identificação do usuário no escopo da Página](/docs/app-events/bots-for-messenger), Identificador de Anunciante da Apple ou [ID de publicidade do Android](https://l.facebook.com/l.php?u=https%3A%2F%2Fdeveloper.android.com%2Fgoogle%2Fplay-services%2Fid.html&h=AT3rOx_qWm3NY45eNAKHR0Vixq7GBoEWqagJIEqh2LOzySDEvyUZ9WL9t6zxkSjiwePoGVZGhQsR-2k0l9cS5SmqdhPqmabyjV2_SApHrbHiLYxruijViyGbThRPNPPaavV2ZmuWm7IMuxAi_c9JTj364D79voZsCTYZolxKLuw).
+Build target Custom Audiences from customer information. This includes email addresses, phone numbers, names, dates of birth, gender, locations, [App User IDs](https://developers.facebook.com/docs/graph-api/reference/user), [Page Scoped User IDs](https://developers.facebook.com/docs/app-events/bots-for-messenger), Apple's Advertising Identifier (IDFA), or [Android Advertising ID](https://developer.android.com/google/play-services/id.html).
 
-#### [Públicos personalizados de engajamento](/docs/marketing-api/audiences-api/engagement)
+#### [Engagement Custom Audiences](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/engagement)
+Build audiences based on people who engaged with your content on Facebook or Instagram. Currently supported audience types include Page, Instagram business profile, Lead ad, and Instant Experiences ad.
 
-Crie públicos com base nas pessoas que interagiram com seu conteúdo no Facebook ou no Instagram. No momento, os tipos de público compatíveis incluem Página, perfil comercial do Instagram, anúncio de lead e anúncio de experiências instantâneas.
+#### [Mobile App Custom Audiences](audiences/guides/mobile-app-custom-audiences.md)
+Build audiences based on peoples' actions in your app that meet your criteria. This solution uses logged named events through our [Facebook SDKs](https://developers.facebook.com/docs/app-ads/sdk), [App Events API](https://developers.facebook.com/docs/app-events), or via [Mobile Measurement Partners](https://developers.facebook.com/docs/app-ads/measuring/measurement-partners).
 
-#### [Públicos personalizados de app para celular](/docs/marketing-api/audiences-api/mobile-apps)
+#### [Website Custom Audiences](audiences/guides/website-custom-audiences.md)
+Create Custom Audiences of users who visited or took specific actions on your website using [Facebook Pixel](https://developers.facebook.com/docs/facebook-pixel), JavaScript [Tag API](https://developers.facebook.com/docs/ads-for-websites/tag-api), and audience rules. Once you create a Custom Audience with website data, reference it in ad targeting as you do with standard [Custom Audiences](reference/custom-audience.md).
 
-Crie públicos com base nas ações das pessoas no app que atendem aos seus critérios. Essa solução usa eventos registrados com nome por meio dos [SDKs do Facebook](/docs/app-ads/sdk), da [API de Eventos do App](/docs/app-events) ou dos [Parceiros de Métricas para Aplicativos](/docs/app-ads/measuring/measurement-partners).
+#### [Offline Custom Audiences](audiences/guides/offline-custom-audiences.md)
+Group people who visited your store, made calls to your customer service, or took action offline together and target them with Facebook ads. Custom Audiences from Offline Conversions are based on conversion events uploaded to an Offline Event Set.
 
-#### [Públicos personalizados do site](/docs/marketing-api/audiences-api/websites)
+#### [Dynamic Audiences](audiences/guides/dynamic-product-audiences.md)
+Dynamic Ads enables you to show people ads based on their cross-device purchasing intent. You can collect signals of user intent from mobile apps and websites then use this data to build an audience for targeting prospective customers.
 
-Crie públicos personalizados de usuários que acessaram seu site ou realizaram ações específicas nele usando o [pixel do Facebook](/docs/facebook-pixel), a [API de Tag](/docs/ads-for-websites/tag-api) do JavaScript e as regras de público. Depois de criar um público personalizado com dados do site, faça referência a ele para direcionar o anúncio como você faria com o tipo padrão de [público personalizado](/docs/reference/ads-api/custom-audience-targeting).
+#### [Lookalike Audiences](audiences/guides/lookalike-audiences.md)
+Target people most like your already established customers. Lookalike audiences take several sets of people as "seeds" then Facebook builds an audience of similar people. You can use lookalikes for any business objective — targeting people similar to your customers for fan acquisition, site registration, off-Facebook purchases, coupon claims, or simply to drive awareness of a brand.
 
-#### [Públicos personalizados offline](/docs/marketing-api/audiences-api/offline)
+### Sharing a Custom Audience
 
-Agrupe as pessoas que visitaram sua loja, ligaram para seu atendimento ao cliente ou realizaram ações offline e direcione anúncios do Facebook para elas. Os públicos personalizados de conversões offline são baseados em eventos de conversão carregados em um conjunto de eventos offline.
+You may choose to share your Custom Audience with another business, such as a partner managing and running your ads. There are specific requirements and APIs you should follow when doing so. Learn more about [Business-to-Business Functions](https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/business-to-business).
 
-#### [Públicos dinâmicos](/docs/marketing-api/dynamic-product-ads/product-audiences)
+### Custom Audiences Deletion {#custom-audiences-deletion}
 
-Os públicos dinâmicos permitem que você exiba anúncios às pessoas com base nas intenções de compra em todos os dispositivos. É possível coletar sinais da intenção do usuário em apps para celular e sites e usar esses dados para criar um público de clientes em potencial para direcionamento.
+For all advertisers beginning June 8, 2021, and going forward, we will automatically be moving audiences to the "Expiring Audience" stage once they have been inactive for over two years. This means that once an audience meets the threshold of not being used in an active ad set for over two years, it will be automatically flagged as an "Expiring Audience", and the `delete_time` field will be marked with the estimated deletion time (i.e., 90 days from the time of flagging) when the audience is scheduled to be deleted.
 
-#### [Públicos semelhantes](/docs/marketing-api/audiences/guides/lookalike-audiences)
+You will then be able to either proactively delete the audience or use the audience in an active ad set to prevent deletion. You can see which of your audiences are in the expiring stage at any time by filtering on their `operation_status` or `delete_time` fields.
 
-Exiba anúncios a pessoas parecidas com seus clientes já estabelecidos. Os públicos semelhantes usam vários conjuntos de pessoas como "sementes". Depois, o Facebook cria um público com pessoas semelhantes. Use semelhantes para qualquer objetivo da empresa: direcionamento de pessoas parecidas com seus clientes para fins de aquisição de fãs, registro no site, compras fora do Facebook, resgates de cupom ou apenas para impulsionar o reconhecimento de uma marca.
+For [Customer List Custom Audiences](audiences/guides/custom-audiences.md), specifically, you will need to provide us with your instructions before we take any action. Once audiences are moved to the "Expiring Audience" stage and flagged, you will need to provide your instructions by either using the flagged audience in an active ad set, which we will consider an instruction to retain the audience, or by deciding not to use the flagged audience in an active ad set, which we will consider an instruction to delete the audience.
 
-### Como compartilhar um público personalizado
+#### Custom Audience
+[**Endpoint:** `GET /{CUSTOM_AUDIENCE_ID}`](reference/custom-audience.md)
 
-Você pode optar por compartilhar seu público personalizado com outra empresa, como um parceiro que gerencia e veicula seus anúncios. Para isso, você deve usar APIs e requisitos específicos. Saiba mais sobre [Funções entre empresas](/docs/marketing-api/businessmanager/business-to-business).
+The `operation_status` field of custom audiences now has an `EXPIRING` status option that will be added to audiences that have not been used in an active ad set the last 2 years. When an audience has been marked as expiring, the `delete_time` field tells you when the audience will be deleted.
 
-### Como excluir públicos personalizados
-
-Para todos os anunciantes: a partir de 8 de junho de 2021, o status "Público a expirar" será aplicado automaticamente quando um público ficar inativo por mais de dois anos. Em outras palavras, se um público não for usado em um conjunto de anúncios ativo por mais de dois anos, ele será sinalizado automaticamente como um "Público a expirar". Além disso, quando o público for programado para exclusão, o campo `delete_time` será marcado com o tempo estimado para que isso aconteça (ou seja, 90 dias a partir do momento da sinalização).
-
-Depois disso, você poderá excluir proativamente o público ou usá-lo em um conjunto de anúncios ativo para evitar a exclusão. É possível ver quais dos seus públicos estão na fase de expiração a qualquer momento. Para isso, use os filtros nos campos `operation_status` ou `delete_time`.
-
-Especificamente para [públicos personalizados da lista de clientes](/docs/marketing-api/audiences/guides/custom-audiences), você precisará fornecer as instruções antes de realizarmos qualquer ação. Assim que um público for sinalizado e movido para o estágio "Público prestes a expirar", você poderá usá-lo em um conjunto de anúncios ativos, e isso será entendido como uma instrução para que ele seja retido. Caso você decida não usar o público, isso será considerado uma instrução para que ele seja excluído.
-
-#### Público personalizado
-
-[**Ponto de extremidade:**`GET /{CUSTOM_AUDIENCE_ID}`](/docs/marketing-api/reference/custom-audience)
-
-O campo `operation_status` de públicos personalizados agora tem uma opção de status `EXPIRING` que será adicionada a públicos que não tiverem sido usados em um conjunto de anúncios ativo nos últimos 2 anos. Quando um público for marcado como "prestes a expirar", o campo `delete_time` indicará a data de exclusão.
-
-**Exemplo de resposta**
-
-```
-delete_time: 1620543600 // Unix time in secs for 9 May 2021
-operation_status: {
-  “status”: 100
-  “description”: "If an audience hasn't been used in an active ad set for over 2 years, it will begin to expire. Expiring audiences that remain unused for 90 days will be deleted."
-}
-```
-
-#### Conta de anúncios
-
-[**Ponto de extremidade:**`GET /act_{AD_ACCOUNT_ID]/customaudiences`](/docs/marketing-api/reference/ad-account/customaudiences)
-
-Agora você pode filtrar públicos personalizados para ver quais têm o `operation_status` de `EXPIRING` ou quais têm um campo `delete_time` indicando que o público será excluído em breve. Esses novos filtros retornarão as identificações dos públicos.
-
-**Exemplos de solicitação**
-
-```
-GET /act_217284683/customaudiences?filtering=[{"field":"delete_time","operator":"GREATER_THAN","value":0}]&fields=["name", "operation_status","delete_time"]
- 
-GET /act_217284683/customaudiences?filtering=[{"field":"operation_status.code","operator":"IN","value":[100]}]&fields=["name", "operation_status","delete_time"]']
-```
-
-**Ponto de extremidade:**`GET /act_{AD_ACCOUNT_ID}/saved_audiences`
-
-Agora você pode filtrar públicos salvos por `delete_time` para ver quais serão excluídos em breve. Esse filtro retornará as identificações dos públicos.
-
-**Exemplo de solicitação**
-
-```
-GET /act_217284683/saved_audiences?filtering=[{"field":"delete_time","operator":"GREATER_THAN","value":0}]
-```
-
-#### Públicos salvos
-
-[**Ponto de extremidade:**`GET /{SAVED_AUDIENCE_ID}`](/docs/marketing-api/reference/saved-audience)
-
-O campo `operation_status` para públicos salvos agora tem uma opção de status `EXPIRING` que será adicionada a públicos que não tiverem sido usados em um conjunto de anúncios ativo nos últimos 2 anos. Quando um público for marcado como "prestes a expirar", o campo `delete_time` indicará a data de exclusão.
-
-**Exemplo de resposta**
+**Example Response**
 
 ```
 delete_time: 1620543600 // Unix time in secs for 9 May 2021
@@ -136,54 +89,74 @@ operation_status: {
 }
 ```
 
-#### Perguntas frequentes
+#### Ad Account
+[**Endpoint:** `GET /act_{AD_ACCOUNT_ID]/customaudiences`](reference/ad-account/customaudiences.md)
 
-[Which audiences will be impacted by this change?](#faq_834753803829558)
+You can now filter custom audiences to see those that have an `operation_status` of `EXPIRING` or those that have a `delete_time` indicating the audience will be deleted soon. These new filters will return the audience IDs.
+
+**Example Requests**
+
+```
+GET /act_217284683/customaudiences?filtering=[{"field":"delete_time","operator":"GREATER_THAN","value":0}]&fields=["name", "operation_status","delete_time"]
+
+GET /act_217284683/customaudiences?filtering=[{"field":"operation_status.code","operator":"IN","value":[100]}]&fields=["name", "operation_status","delete_time"]']
+```
+
+**Endpoint:** `GET /act_{AD_ACCOUNT_ID}/saved_audiences`
+
+You can now filter saved audiences by `delete_time` to see those that will be deleted soon. This filter returns the audience IDs.
+
+**Example Request**
+
+```
+GET /act_217284683/saved_audiences?filtering=[{"field":"delete_time","operator":"GREATER_THAN","value":0}]
+```
+
+#### Saved Audiences
+[**Endpoint:** `GET /{SAVED_AUDIENCE_ID}`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/saved-audience)
+
+The `operation_status` field for saved audiences now has an `EXPIRING` status option that will be added to audiences that have not been used in an active ad set the last 2 years. When an audience has been marked as expiring, the `delete_time` field tells you when the audience will be deleted.
+
+**Example Response**
+
+```
+delete_time: 1620543600 // Unix time in secs for 9 May 2021
+operation_status: {
+  "status": 100
+  "description": "If an audience hasn't been used in an active ad set for over 2 years, it will begin to expire. Expiring audiences that remain unused for 90 days will be deleted."
+}
+```
+
+#### FAQ
+
+**Which audiences will be impacted by this change?**
 
 Any Custom Audience, Lookalike Audience, or Saved Audience which has not been used in any active ad sets in over two years will be included in this update. **Note:** This is a rolling change going forward.
 
-[Link permanente](#faq_834753803829558)
-
-[Is there any action I can take to prevent my flagged audiences from being deleted on the planned deletion date?](#faq_2904555683152585)
+**Is there any action I can take to prevent my flagged audiences from being deleted on the planned deletion date?**
 
 If you do not wish for the identified audiences to be deleted, you will be required to include the audiences marked as “Expiring Audience” in an active ad set prior to the deletion date shown in the `delete_time` field, which is 90 days after the audience is flagged, to keep it from being deleted.
 
-For [Customer List Custom Audiences](/docs/marketing-api/audiences/guides/custom-audiences), specifically, you will need to provide us with your instructions by either using the flagged audience in an active ad set, which we will consider an instruction to retain the audience, or by deciding not to use the flagged audience in an active ad set, which we will consider an instruction to delete the audience.
+For [Customer List Custom Audiences](audiences/guides/custom-audiences.md), specifically, you will need to provide us with your instructions by either using the flagged audience in an active ad set, which we will consider an instruction to retain the audience, or by deciding not to use the flagged audience in an active ad set, which we will consider an instruction to delete the audience.
 
-[Link permanente](#faq_2904555683152585)
-
-[When does the system automatically delete an audience?](#faq_1999620396847212)
+**When does the system automatically delete an audience?**
 
 The system will automatically delete the audience that has had an `EXPIRING` status for more than 90 days.
 
-[Link permanente](#faq_1999620396847212)
+## Targeting
 
-[](#)
+Targeting Specs are [ad set](reference/ad-campaign.md) attributes that define who sees an ad. Basic or core targeting includes:
 
-## Direcionamento
+* [Demographics and Events](audiences/reference/basic-targeting.md#demographics)
+* [Location](audiences/reference/basic-targeting.md#location)
+* [Interests](audiences/reference/basic-targeting.md#interests)
+* [Behaviors](audiences/reference/basic-targeting.md#behaviors)
 
-As especificações de direcionamento são atributos do [conjunto de anúncios](/docs/reference/ads-api/adset) que definem quem vê o anúncio. O direcionamento básico ou principal inclui o seguinte:
+Typically, you get data to define targeting from a [Targeting Search](audiences/reference/targeting-search.md), then specify options in a [Targeting Spec](audiences/reference/advanced-targeting.md). You must specify at least one country in targeting, unless you use [Custom Audiences](reference/custom-audience.md).
 
--   [Dados demográficos e eventos](/docs/marketing-api/buying-api/targeting#demographics)
-    
--   [Localização](/docs/marketing-api/buying-api/targeting#location)
-    
--   [Interesses](/docs/marketing-api/buying-api/targeting#interests)
-    
--   [Comportamentos](/docs/marketing-api/buying-api/targeting#behaviors)
-    
+**Note:** Advertisers running housing, employment, and credit ads, who are based in the United States or running ads targeted to the United States have different sets of restrictions. See [**Special Ad Category**](audiences/special-ad-category.md).
 
-Normalmente, você consulta dados para definir o direcionamento a partir de uma [pesquisa de direcionamento](/docs/reference/ads-api/get-autocomplete-data). Depois, define as opções nas [especificações de direcionamento](/docs/reference/ads-api/targeting-specs). Você precisará especificar pelo menos um país no direcionamento, exceto se usar [públicos personalizados](/docs/marketing-api/custom-audience-targeting).
+## See also
 
-Haverá conjuntos distintos de restrições para os anunciantes que veicularem anúncios de moradia, emprego e crédito que estiverem baseados nos Estados Unidos ou que veicularem anúncios direcionados a esse país. Consulte [**Categorias de anúncio especial**](/docs/marketing-api/special-ad-category/).
-
-[](#)
-
-## Veja também
-
--   [Sobre públicos personalizados](https://www.facebook.com/business/help/744354708981227?id=2469097953376494)
-    
--   [Sobre os públicos semelhantes](https://www.facebook.com/business/help/164749007013531?id=401668390442328)
-    
-
-[](#)
+* [Help Center: Custom Audiences](https://www.facebook.com/business/help/744354708981227?id=2469097953376494)
+* [Help Center: Lookalike Audiences](https://www.facebook.com/business/help/164749007013531?id=401668390442328)

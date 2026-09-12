@@ -1,45 +1,41 @@
 ---
-title: "Noções básicas sobre otimização de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/ad-optimization-basics"
-scraped_at: "2026-02-01T13:51:27.546Z"
+title: "Ad optimization basics"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics"
+scraped_at: "2026-09-12T17:42:28.336Z"
 ---
 
-# Noções básicas sobre otimização de anúncios
+# Ad optimization basics
 
-A API de Marketing oferece pontos de extremidade para gerenciar públicos e analisar insights sobre campanhas publicitárias. Entender esses pontos de extremidade e as respectivas funcionalidades é importante para desenvolvedores iniciantes e experientes que buscam otimizar as estratégias de publicidade.
 
-## Pontos de extremidade para otimização de anúncios
 
-### O ponto de extremidade `customaudiences`
+The Marketing API offers endpoints to manage audiences and analyze ad campaign insights. Use these endpoints to optimize your advertising strategies.
 
-O [ponto de extremidade `customaudiences`](/docs/marketing-api/reference/ad-account/customaudiences) permite que você crie e gerencie públicos personalizados e semelhantes, adaptando anúncios a segmentos específicos de usuários com base em dados demográficos, interesses e comportamentos.
+## Ad optimization endpoints
 
-**Exemplo de solicitação da API**
+### The `customaudiences` endpoint
 
-```
-v24.0
-```
+The [`customaudiences` endpoint](reference/ad-account/customaudiences.md) allows you to create and manage custom and lookalike audiences, tailoring ads to specific user segments based on demographics, interests, and behaviors.
 
-### O ponto de extremidade `insights`
+**Example API request**
 
-O [ponto de extremidade `insights`](/docs/marketing-api/reference/ad-account/insights) fornece análises valiosas sobre o desempenho de campanhas, conjuntos de anúncios e anúncios, permitindo que você monitore métricas essenciais como impressões, cliques e conversões.
-
-**Exemplo de solicitação da API**
-
-```
-v24.0
+```bash
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences \
+  -F 'name=My Custom Audience' \
+  -F 'subtype=CUSTOM' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-[](#)
+### The `insights` endpoint
 
-[
+The [`insights` endpoint](reference/ad-account/insights.md) provides analytics about the performance of campaigns, ad sets, and ads, allowing you to track key metrics such as impressions, clicks, and conversions.
 
-→
+**Example API request**
 
-Avançar
-
-Monitoring and Analytics
-
-](/docs/marketing-api/get-started/ad-optimization-basics/monitoring-and-analytics)
-
-[](#)
+```bash
+curl -X GET \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/insights \
+  -F 'fields=impressions,clicks,spend' \
+  -F 'time_range={"since":"2023-01-01","until":"2023-12-31"}' \
+  -F 'access_token=<ACCESS_TOKEN>'
+```

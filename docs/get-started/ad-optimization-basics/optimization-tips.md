@@ -1,110 +1,72 @@
 ---
-title: "Dicas para otimização - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/ad-optimization-basics/optimization-tips"
-scraped_at: "2026-02-01T14:06:55.060Z"
+title: "Optimization Tips"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/ad-optimization-basics/optimization-tips"
+scraped_at: "2026-09-12T17:42:28.336Z"
 ---
 
-# Dicas para otimização
+# Optimization Tips
 
-Maximizar a eficácia das campanhas publicitárias usando a API de Marketing requer uma abordagem estratégica que englobe direcionamento de público, alocação de orçamento, criativos do anúncio e otimização em tempo real. Este documento contém dicas práticas que atendem tanto a profissionais de marketing iniciantes quanto experientes.
 
-Ao implementar estas boas práticas e dicas de otimização, você pode aumentar a eficácia das suas campanhas, garantindo que elas não só alcancem seu público-alvo, mas também gerem engajamento e conversões significativas.
 
-## Direcionamento de público
+Maximizing the effectiveness of advertising campaigns using the Marketing API requires a strategic approach that encompasses audience targeting, budget allocation, ad creatives, and real-time optimization. This document contains actionable tips that cater to both new and experienced marketers.
 
-### Uso de públicos personalizados
+By implementing these best practices and optimization tips, you can enhance the effectiveness of your ad campaigns, ensuring they not only reach your target audience but also increase engagement and conversions.
 
-Aproveite a capacidade de criar [públicos personalizados](/docs/marketing-api/audiences/overview) com base nas interações dos usuários com sua empresa, como visitantes do site ou usuários do app. Isso garante que seus anúncios alcancem indivíduos que já estejam familiarizados com suas ofertas.
+## Audience targeting
 
-### Segmentação do público
+### Use custom audiences
+Use [custom audiences](audiences/overview.md) based on user interactions with your business, such as website visitors or app users. Custom Audiences ensure that your ads reach individuals who are already familiar with your offerings.
 
-Use [filtros de dados demográficos](/docs/marketing-api/audiences/reference/basic-targeting), como idade, gênero, localização e interesses, para segmentar seu público. Adaptar seus anúncios a segmentos específicos aumenta a probabilidade de engajamento e conversões.
+### Segment your audience
+Use [demographic filters](audiences/reference/basic-targeting.md)—age, gender, location, and interests—to segment your audience. Tailoring your ads to specific segments increases the likelihood of engagement and conversions.
 
-### Públicos semelhantes
+### Lookalike audiences
+Create [lookalike audiences](audiences/guides/lookalike-audiences.md) to reach new potential customers that resemble your best existing customers. Lookalike audiences help you reach more potential customers.
 
-Crie [públicos semelhantes](/docs/marketing-api/audiences/guides/lookalike-audiences) para alcançar novos clientes potenciais que se assemelhem aos seus melhores clientes atuais. Isso pode ajudar a expandir seu alcance de forma eficaz.
+## Budget allocation
 
-[](#)
+### Set clear objectives
+Clearly define the objective of each campaign (for example, brand awareness or lead generation) and allocate budgets accordingly. Different objectives may require different budget strategies.
 
-## Alocação de orçamento
+### Monitor performance
+Regularly review campaign performance metrics to adjust budgets based on which ads or ad sets are performing best. Shift funds towards the highest-performing areas to maximize ROI.
 
-### Definição de objetivos claros
+### Daily budget management
+Consider setting [daily budgets](bidding/overview/budgets.md) for campaigns to control spending and prevent overspending. This approach allows for flexibility in adjusting budgets based on performance trends.
 
-Defina claramente o objetivo de cada campanha (por exemplo, reconhecimento da marca ou geração de leads) e aloque orçamentos com base nessas especificações. Cada objetivo pode exigir uma estratégia orçamentária diferente.
+## Ad creatives
 
-### Monitoramento do desempenho
+### High-quality visuals
+Invest in high-quality images and videos. High-quality visuals can increase click-through rates. Optimize your creatives for both desktop and mobile viewing.
 
-Analise regularmente as métricas de desempenho da campanha para ajustar orçamentos com base em quais anúncios ou conjuntos de anúncios apresentam melhor desempenho. Direcione as finanças para as áreas com melhor desempenho para maximizar o ROI.
+### A/B testing
+Continuously test different ad creatives, headlines, and calls to action. A/B testing helps identify which variations perform best with your audience, enabling data-driven decisions for future campaigns.
 
-### Gerenciamento de orçamento diário
+### Dynamic creatives
+Use dynamic ad formats that automatically show the best-performing creative variations based on user behavior. Dynamic creatives can increase engagement.
 
-Considere definir [orçamentos diários](/docs/marketing-api/bidding/overview/budgets) para as campanhas a fim de controlar as finanças e evitar gastos excessivos. Essa abordagem permite flexibilidade no ajuste dos orçamentos com base nas tendências de desempenho.
+## Real-time data for optimization
 
-[](#)
+### Leverage the Insights API
+Use the [Insights API](insights.md) to gather real-time data about ad performance. Analyze metrics such as impressions, clicks, and conversions to make informed adjustments quickly.
 
-## Criativos do anúncio
+### Adjust targeting mid-campaign
+If certain demographics are performing better than others, use real-time data to adjust targeting parameters mid-campaign. Adjusting targeting mid-campaign can improve overall campaign effectiveness.
 
-### Elementos visuais de alta qualidade
+### Regular reporting
+Set up regular reporting dashboards to monitor campaign performance. This helps in identifying trends and potential areas for improvement, allowing for ongoing optimization.
 
-Invista em imagens e vídeos de alta qualidade. Elementos visuais atraentes chamam a atenção e podem levar a taxas de cliques mais altas. Não se esqueça de otimizar seus criativos para visualização no desktop e no celular.
+## Conversions API
 
-### Testes A/B
+The [Conversions API](https://developers.facebook.com/documentation/ads-commerce/conversions-api) creates a connection between marketing data from an advertiser's server, website platform, mobile app, or CRM to Meta systems that optimize ad targeting, decrease cost per result and measure outcomes.
 
-Teste continuamente diferentes criativos do anúncio, títulos e chamadas para ação. Os testes A/B ajudam a identificar quais variações repercutem mais no seu público, permitindo decisões baseadas em dados para campanhas futuras.
+Rather than maintaining separate connection points for each data source, advertisers are able to leverage the Conversions API to send multiple event types and simplify their technology stack.
 
-### Criativos dinâmicos
+To learn more about the Conversions API, see the [Conversions API documentation](https://developers.facebook.com/documentation/ads-commerce/conversions-api).
 
-Use formatos de anúncios dinâmicos que mostrem automaticamente as variações de criativo com melhor desempenho com base no comportamento do usuário. Essa personalização pode melhorar significativamente as taxas de engajamento.
+## Learn more
 
-[](#)
-
-## Dados em tempo real para otimização
-
-### API de Insights
-
-Use a [API de Insights](/docs/marketing-api/insights) para coletar dados em tempo real sobre o desempenho dos anúncios. Analise métricas como impressões, cliques e conversões para fazer ajustes rapidamente.
-
-### Ajustes de direcionamento em tempo real
-
-Se determinados dados demográficos estiverem com desempenho melhor que outros, use dados em tempo real para ajustar os parâmetros de direcionamento ao longo da campanha. Essa abordagem ágil pode melhorar a eficácia geral da campanha.
-
-### Relatórios regulares
-
-Configure painéis de relatórios regulares para monitorar o desempenho da campanha. Isso ajuda a identificar tendências e potenciais áreas de melhoria, permitindo uma otimização contínua.
-
-[](#)
-
-## API de Conversões
-
-A [API de Conversões](/docs/marketing-api/conversions-api/) conecta dados de marketing do anunciante de um servidor, site, plataforma, app para celular ou CRM aos sistemas da Meta que otimizam o direcionamento de anúncios, reduzem os custos e mensuram os resultados.
-
-Em vez de manter pontos de conexão separados para cada fonte de dados, os anunciantes podem usar a API de Conversões para enviar vários tipos de eventos e simplificar a pilha de tecnologia.
-
-Para saber mais sobre a API de Conversões, consulte a [documentação aqui](/docs/marketing-api/conversions-api/).
-
-[](#)
-
-## Saiba mais
-
--   [Públicos](/docs/marketing-api/audiences)
-    
--   [API de Insights](/docs/marketing-api/insights)
-    
--   [Lances](/docs/marketing-api/bidding)
-    
--   [API de Conversões](/docs/marketing-api/conversions-api/)
-    
-
-[](#)
-
-[
-
-←
-
-Voltar
-
-Monitoring and Analytics
-
-](/docs/marketing-api/get-started/ad-optimization-basics/monitoring-and-analytics)
-
-[](#)
+* [Audiences](audiences.md)
+* [Insights API](insights.md)
+* [Bidding](bidding.md)
+* [Conversions API](https://developers.facebook.com/documentation/ads-commerce/conversions-api)

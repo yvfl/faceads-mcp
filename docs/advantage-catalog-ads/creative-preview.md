@@ -1,105 +1,98 @@
 ---
-title: "Prévia dos aprimoramentos padrão - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/creative-preview"
-scraped_at: "2026-02-01T14:18:19.912Z"
+title: "Standard Enhancements Preview"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/creative-preview"
+scraped_at: "2026-09-12T17:42:28.296Z"
 ---
 
-# Prévia dos aprimoramentos padrão
+# Standard Enhancements Preview
 
-A partir da versão 22.0 da API de Marketing, as prévias dos [aprimoramentos padrão](/docs/marketing-api/advantage-catalog-ads/standard-enhancements/) não estarão mais disponíveis. Em vez disso, você poderá obter prévias de recursos individuais do criativo Advantage+ seguindo as instruções descritas no artigo [Introdução ao criativo Advantage+](/docs/marketing-api/creative/advantage-creative/get-started).
 
-Os sub-recursos no pacote de aprimoramentos padrão para anúncios de imagem única incluem `image_template`, `image_touchups`, `text_optimizations` e `inline_comment`. Para anúncios de vídeo único, os sub-recursos são `video_auto_crop`, `text_optimizations` e `inline_comment`.
 
-A API de Prévia para criativos Advantage+ é compatível com a geração de prévias antes e depois da publicação do anúncio.
+**Warning:** Starting with Marketing API v22.0, previews for [standard enhancements](advantage-catalog-ads/standard-enhancements.md) will no longer be available. Instead, you can get the previews of individual Advantage+ Creative features by following the instructions in [Get Started with Advantage+ Creative](creative/advantage-creative/get-started.md).
 
--   Forneça a identificação do criativo ou do anúncio para ver as prévias de anúncios publicados.
-    
--   Forneça as especificações do criativo para ver as prévias de anúncios não publicados.
-    
+The sub-features within the standard enhancement bundle for single image ads include `image_template`, `image_touchups`, `text_optimizations`, and `inline_comment`. For single video ads, the sub-features are `video_auto_crop`, `text_optimizations`, and `inline_comment`.
 
-## Funcionalidade atual
+The Advantage+ Creative Preview API supports generating previews for ads both before and after publishing the ad.
 
-Consulte a [documentação da API de Prévia](/docs/marketing-api/generatepreview/v15.0) para saber mais sobre a funcionalidade atual.
+* Provide the creative ID or ad ID to see previews of published ads
+* Provide the creative spec to see previews of unpublished ads
 
-1.  Forneça a identificação do criativo ou do anúncio e o posicionamento.
-    ```
-    v24.0
-    ```
-    
-2.  Receba a resposta do iframe.
-    ```
-    {
-      "data": [
-        {
-          "body": "<PREVIEW_LINK>",
-        }
-      ]
-    }
-    ```
-    
-3.  Clique no link para ver as prévias.
+## Existing functionality
 
-[](#)
+See the [Ad Preview documentation](https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview/v15.0) for more information on the existing functionality.
 
-## Funcionalidade atualizada
+- Provide the creative or ad ID and placement
+```html
+curl -X GET \
+-d 'ad_format="DESKTOP_FEED_STANDARD"' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
+```
 
-1.  Forneça a identificação do criativo ou do anúncio e o posicionamento **com os novos parâmetros**.
-    ```
-    v24.0
-    ```
-    
-2.  Receba a resposta do iframe.
-    ```
-    {
-      "data": [
-        {
-          "body": "<preview link>",
-          "transformation_spec": {
-            "standard_enhancements": [
-              {
-                "body": "<preview link>",
-                "optimization_type_description": "Vary image aspect ratio",
-                "status": "eligible"
-              },
-              {
-                "body": "<preview link>",
-                "optimization_type_description": "Image templates for Feed",
-                "status": "eligible"
-              }
-            ]
-          }
-        }
-      ]
-    }
-    ```
-    
-3.  Clique no link para ver as prévias.
+- Receive the iframe response.
+```json
+{
+"data": [
+{
+"body": "<PREVIEW_LINK>",
+}
+]
+}
+```
 
-### Parâmetros
+- Click on the link to see the previews.
 
-Consulte a [documentação da API de Prévia](/docs/marketing-api/generatepreview/v16.0) para ver os parâmetros atuais. Os novos parâmetros aparecem listados abaixo.
+## Updated functionality
 
-Nome
+- Provide the creative or ad ID and placement **with new parameters**.
+```html
+curl -X GET \
+-d 'ad_format="DESKTOP_FEED_STANDARD"' \
+-d 'access_token=<ACCESS_TOKEN>' \
+-d 'creative_feature=standard_enhancements'\
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
+```
 
-Descrição
+- Receive the iframe response.
+```json
+{
+"data": [
+{
+"body": "<preview link>",
+"transformation_spec": {
+"standard_enhancements": [
+{
+"body": "<preview link>",
+"optimization_type_description": "Vary image aspect ratio",
+"status": "eligible"
+},
+{
+"body": "<preview link>",
+"optimization_type_description": "Image templates for Feed",
+"status": "eligible"
+}
+]
+}    }
+]
+}
+```
 
-`creative_feature`
+- Click on the link to see the previews.
 
-Recurso para criativos que será aplicado à prévia.  
-**Valores possíveis:**`standard_enhancements`
+### Parameters
 
-### Limitações
+See the [Ad Preview documentation](https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview/v16.0) for existing parameters. New parameters are listed below.
 
--   No momento, as prévias para criativos Advantage+ são exibidas apenas nos posicionamentos `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `INSTAGRAM_REELS` e `INSTAGRAM_STORY`.
-    
--   As prévias de anúncios de imagem em `MOBILE_FEED_STANDARD` podem aparecer cortadas, mesmo que não tenham sido aplicados recortes manuais, porque o posicionamento só é compatível com algumas taxas de proporção. Consulte [Taxas de proporção compatíveis com posicionamentos no Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/682655495435254?id=271710926837064&helpref=faq_content) para saber mais sobre as taxas de proporção que podem ser usadas em cada posicionamento.
-    
--   As transformações nos aprimoramentos padrão a seguir não são compatíveis com o recurso de prévia:
-    
-    -   Comentário inline
-        
-    -   Liquidez de texto
-        
-    
+| Name | Description |
+| --- | --- |
+| `creative_feature` | The Creative feature to apply to the preview.  <br>**Possible values:** `standard_enhancements` |
 
-[](#)
+### Limitations
+
+* Advantage+ Creative previews are currently only supported on the `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `INSTAGRAM_REELS` and `INSTAGRAM_STORY` placements.
+
+* Image ad previews on `MOBILE_FEED_STANDARD` may appear cropped, even without manual crops, because the placement supports a limited range of aspect ratios. See [Aspect ratios supported by placements in Meta Ads Manager](https://www.facebook.com/business/help/682655495435254?id=271710926837064&helpref=faq_content) for more information about aspect ratio support for each placement.
+
+* The following transformations in Standard Enhancements do not have preview support:
+    * Inline Comment
+    * Text Liquidity

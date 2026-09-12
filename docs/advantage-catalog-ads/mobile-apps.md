@@ -1,53 +1,34 @@
 ---
-title: "Anúncios de Catálogo Advantage+ para celular - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/mobile-apps"
-scraped_at: "2026-02-01T14:17:05.044Z"
+title: "Advantage+ Catalog Ads for Mobile Apps"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/mobile-apps"
+scraped_at: "2026-09-12T17:42:28.298Z"
 ---
 
-# Anúncios de Catálogo Advantage+ de app para celular
+# Advantage+ Catalog Ads for Mobile Apps
 
-É possível configurar Anúncios de Catálogo Advantage+ para celular com SDKs do Facebook. Incorpore o deep linking e o deep linking diferido ao app para proporcionar a melhor experiência possível às pessoas.
 
-## Etapa 1: configurar o SDK do Facebook para Celular (iOS ou Android)
 
-Integre o SDK do Facebook para [iOS](/docs/ios/getting-started) ou [Android](/docs/android/getting-started).
+You can set up Advantage+ catalog ads on mobile with Facebook SDKs. You should incorporate deep linking and deferred deep linking into your app to send people who use your app directly to relevant content.
 
-[](#)
+## Step 1: Set up the Facebook SDK for iOS or Android
 
-## Etapa 2: configurar Eventos do App para celular
+Integrate the Facebook SDK for [iOS](https://developers.facebook.com/docs/ios/getting-started) or [Android](https://developers.facebook.com/docs/android/getting-started).
 
-Na web, use os eventos de Pixel da Meta, como `ViewContent`, para rastrear as interações de eventos. Em celulares, é possível rastrear os mesmos eventos com Eventos do App.
+## Step 2: Set up mobile app events
 
-Envie os mesmos três eventos obrigatórios do app e do Pixel: `ViewContent`, `AddToCart` e `Purchase`. Para funcionar corretamente, os Anúncios de Catálogo Advantage+ precisam desses eventos.
+On the web, use Meta Pixel events such as `ViewContent` for tracking event interactions. On mobile you can track the same events with App Events.
 
-Evento para iOS
+You must send the same three required events from your app as you do from your Pixel: `ViewContent`, `AddToCart`, and `Purchase`. Advantage+ catalog ads requires these events to work correctly.
 
-Evento para Android
+| iOS Event | Android Event | Web Equivalent |
+| --- | --- | --- |
+| `FBSDKAppEventNameViewedContent` | `AppEventsConstants::<br>EVENT_NAME_VIEWED_CONTENT` | `ViewContent` |
+| `FBSDKAppEventNameAddedToCart` | `AppEventsConstants::<br>EVENT_NAME_ADDED_TO_CART` | `AddToCart` |
+| `[[FBSDKAppEvents shared] logPurchase:(double) currency:(NSString *) parameters:(NSDictionary *)];` | `AppEventsConstants::<br>EVENT_NAME_PURCHASED` | `Purchase` |
 
-Equivalente para a web
+For example, a `ViewContent` event fires when someone views a product in an app:
 
-`FBSDKAppEventNameViewedContent`
-
-`AppEventsConstants:: EVENT_NAME_VIEWED_CONTENT`
-
-`ViewContent`
-
-`FBSDKAppEventNameAddedToCart`
-
-`AppEventsConstants:: EVENT_NAME_ADDED_TO_CART`
-
-`AddToCart`
-
-`[[FBSDKAppEvents shared] logPurchase:(double) currency:(NSString *) parameters:(NSDictionary *)];`
-
-`AppEventsConstants:: EVENT_NAME_PURCHASED`
-
-`Purchase`
-
-Por exemplo, um evento `ViewContent` é disparado quando alguém visualiza um produto no app:
-
-Objective-CAndroid SDK
-
+### Objective-C
 ```
 [[FBSDKAppEvents shared] logEvent:FBSDKAppEventNameViewedContent
   valueToSum:54.23
@@ -59,6 +40,7 @@ Objective-CAndroid SDK
 ];
 ```
 
+### Android SDK
 ```
 Bundle parameters = new Bundle();
 parameters.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
@@ -70,12 +52,9 @@ logger.logEvent(AppEventsConstants.EVENT_NAME_VIEWED_CONTENT,
                 parameters);
 ```
 
-  
+You can also provide a JSON array of values for product ID when an event occurs for multiple products. For example, you can send multiple products with the `Purchase` event.
 
-Também é possível fornecer uma matriz de valores em JSON de IDs de produto quando ocorrer um evento em diversos produtos. Por exemplo, você pode enviar vários produtos com o evento `Purchase`.
-
-Objective-CAndroid SDK
-
+### Objective-C
 ```
 [[FBSDKAppEvents shared] logPurchase:54.23 currency : @"USD" parameters:@{
   FBSDKAppEventParameterNameContentID   : @"['1234','5678']",
@@ -84,6 +63,7 @@ Objective-CAndroid SDK
 ];
 ```
 
+### Android SDK
 ```
 Bundle parameters = new Bundle();
 parameters.putString(AppEventsConstants.EVENT_PARAM_CURRENCY, "USD");
@@ -95,194 +75,115 @@ logger.logEvent(AppEventsConstants.EVENT_NAME_PURCHASED,
                 parameters);
 ```
 
-### Diversas identificações de conteúdo
+### Multiple content IDs
 
-Se houver várias identificações de conteúdo, forneça uma matriz JSON com escape, por exemplo:
+If you have multiple content IDs, you provide an escaped JSON array, for example:
 
 ```
 "[\"1234\",\"5678\"]"
 ```
 
-### Parâmetros opcionais
+### Optional parameters
 
-Para cada evento do app, é possível enviar parâmetros adicionais. Envie-os quando alguém fizer uma compra:
+For every app event, you can send additional parameters; you should send them when someone makes a purchase:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `_valueToSum`  <br><br>string | **Optional.**  <br>Value of the product or purchase amount |
+| `fb_currency`  <br><br>string | **Optional.**  <br>Currency of the product or purchase amount |
 
-Descrição
+### Using a Mobile Measurement Partner (MMP)
 
-`_valueToSum`
+If you use an approved Mobile Measurement Partner (MMP) to report events to Facebook, you can adjust your implementation to also send the required events. While this process varies by MMP, typically it looks like this:
 
-string
+1. Adjust your integration to report the [three required events to the MMP](#mmprequiredevents), along with the required parameters.
+2. With your MMP, map your event names to the Facebook event names.
+3. [Test App Events](#test-your-app-events).
 
-**Opcional.**  
-Valor do produto ou da compra
+### Required events for MMP {#mmprequiredevents}
 
-`fb_currency`
+The following events are **required**:
 
-string
+| Name | Description |
+| --- | --- |
+| `fb_mobile_content_view` | When an Accounts Center account has viewed a product |
+| `fb_mobile_add_to_cart` | When someone adds an item to the cart |
+| `fb_mobile_purchase` | When someone purchases an item or items |
 
-**Opcional.**  
-A moeda usada no valor do produto ou da compra
+You must also send two additional parameters for Advantage+ catalog ads to function:
 
-### Como usar um Parceiro de Métricas para Aplicativos
+* The ID of the item viewed, added to cart or purchased
+* Whether the ID is a `product` or `product_group`
 
-Se você usar um Parceiro de Métricas para Aplicativos (MMP, pelas iniciais em inglês) aprovado para relatar eventos ao Facebook, poderá ajustar sua implementação para enviar também os eventos obrigatórios. O processo varia de acordo com o MMP, mas normalmente é assim:
+The additional parameters available are:
 
-1.  Ajuste sua integração para relatar os [três eventos obrigatórios ao MMP](#mmprequiredevents), bem como os parâmetros necessários.
-2.  Com o MMP, mapeie o nome dos seus eventos em relação aos do Facebook.
-3.  [Teste os Eventos do App](#testing-app-events).
+| Name | Description |
+| --- | --- |
+| `fb_content_type`<br><br>string | Either `product` or `product_group` |
+| `fb_content_id`  <br><br>string | **Required.**  <br>A string containing a JSON-encoded array of the retailer's product or product group IDs |
+| `_valueToSum`<br><br>string | **Optional.**  <br>Value of the product purchased |
+| `fb_currency`<br><br>string | **Optional.**  <br>Currency of the product or purchase amount |
 
-### Eventos obrigatórios para o MMP
+**Note:** You should also send `_valueToSum` and `fb_currency` parameters when someone purchases items.
 
-Os eventos a seguir são **obrigatórios**.
+### Test your app events
 
-Nome
+To test if your integration works, use the [App Ads Helper](https://developers.facebook.com/tools/app-ads-helper/) to see the events and parameters reported to Facebook in realtime.
 
-Descrição
+1. Select an app.
+2. You will see two tools at the bottom of the page. Select **Test App Events**.
+3. There are two options: either see events being reported by you or by a specific Advertising ID. In most cases, selecting **Me** is sufficient. Make sure you have Facebook installed on your device and that you are logged in.
+4. As you perform actions in your app, events appear in the tool with their parameters.
 
-`fb_mobile_content_view`
+You see these three event names if your integration is successful:
 
-Quando uma conta da Central de Contas visualizou um produto.
+* `FB_MOBILE_CONTENT_VIEW`
+* `FB_MOBILE_ADD_TO_CART`
+* `FB_MOBILE_PURCHASE`
 
-`fb_mobile_add_to_cart`
+Learn more about [iOS](getting-started-app-events-ios) and [Android](getting-started-app-events-android) app events.
 
-Quando um item foi adicionado ao carrinho.
+To verify your app events function, you can check recent events in [Facebook Events Manager](https://www.facebook.com/events_manager2).
 
-`fb_mobile_purchase`
+## Step 3: Set up deep linking
 
-Quando itens foram comprados.
+By providing deep links in your product feed, anyone who interacts with your ad on Facebook can go directly to a specific location of your app. For instance, when someone clicks an ad in Facebook on mobile, they see the product in your mobile app. See [Deep Linking](https://developers.facebook.com/docs/app-ads/deep-linking) and [Verify Deep Linking](https://developers.facebook.com/tools/app-ads-helper) for more information.
 
-Você também precisa enviar estes dois parâmetros adicionais para que os Anúncios de Catálogo Advantage+ funcionem:
+### Fallback to web versus App Store
 
--   A identificação do item visualizado, adicionado ao carrinho ou comprado
-    
--   Se a identificação é um `product` ou `product_group`
-    
+If you use deep links, you can specify fallback behavior if someone does not have your app installed. When you provide deep links in your product feed, people without your app see the web URL for the product in the ad.
 
-Os parâmetros adicionais disponíveis são os seguintes:
+Since your likely goal is to increase catalog sales, you probably want people to see product pages, rather than install your app. Therefore, we default to web URLs, though you can specify different behavior for more control. Set the fallback behavior to `applink_treatment` when you create your Advantage+ catalog ad and use one of these options:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `web_only` | Always send someone to the given web URL. This overrides any deep links in your feed. |
+| `deeplink_with_web_fallback` | If the app is installed and we have your corresponding deep links, send someone to your app. If one of these conditions is unfulfilled, send them to the website URL. |
+| `deeplink_with_appstore_fallback` | If the app is installed and we have corresponding deep link information, send someone to the app. If the app is not installed, send them to the app store for the app. |
 
-Descrição
+## Step 4: Set up product feed
 
-`fb_content_type`
+Now you need to provide actual deep links for your Advantage+ catalog ads. See [Product Catalog, Deep Linking](https://developers.facebook.com/documentation/ads-commerce/catalog#deep-linking) for more information.
 
-string
+## Step 5: Track specs {#trackingspecs}
 
-`product` ou `product_group`
+To measure conversion events from both your website and mobile apps, make sure any Advantage+ catalog ads have the correct [Tracking Specs](tracking-specs.md) set for these events:
 
-`fb_content_id`
+| Event | Tracking Spec |
+| --- | --- |
+| `offsite_conversion` | `{ 'action.type': 'offsite_conversion', 'fb_pixel': FB_PIXEL_ID }` |
+| `app_custom_event` | `{'action.type':'app_custom_event','application':APP_ID}` |
+| `mobile_app_install` | `{'action.type':'mobile_app_install','application':APP_ID}` |
 
-string
+Facebook can then track any events occurring from an Advantage+ catalog ad, regardless of whether someone views your website or app. To set these tracking specs:
 
-**Obrigatório.**  
-Uma string com uma matriz codificada em JSON das identificações de produto ou grupo de produtos do varejista
-
-`_valueToSum`
-
-string
-
-**Opcional.**  
-O valor do produto comprado
-
-`fb_currency`
-
-string
-
-**Opcional.**  
-A moeda usada no valor do produto ou da compra
-
-**Observação:** quando itens forem comprados, envie também os parâmetros `_valueToSum` e `fb_currency`.
-
-### Como testar Eventos do App
-
-O [Auxiliar para Anúncios no Aplicativo](/tools/app-ads-helper/) é a forma mais fácil de testar se a integração funcionou, para ver os eventos e parâmetros informados ao Facebook em tempo real.
-
-1.  Selecione um app.
-2.  Você verá duas ferramentas na parte inferior da página. Selecione **Testar os eventos do app**.
-3.  Há duas opções: ver os eventos sendo relatados por você ou por uma identificação do anunciante específica. Na maioria dos casos, basta selecionar **Eu**. Verifique se você tem o Facebook instalado no dispositivo e se fez login.
-4.  À medida que você realiza ações no app, os eventos serão exibidos na ferramenta com os respectivos parâmetros.
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2178-6/12679502_792532450852779_556573488_n.png?_nc_cat=108&ccb=1-7&_nc_sid=34156e&_nc_ohc=xkK65sgL7IcQ7kNvwH3_R45&_nc_oc=AdleNjM36d2UMGWROf-C_mU2vJQBnVAMgPLYJv3vxGjLnt8lYMIzutJhkvsGoRwJcn5aZgP1wD8Jg1YXkD7fj_1b&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=HUkMAS7vEU972hgdvFgBsw&oh=00_AftR16a6Flj7bZpRi9o6j4EPwiER11eUhcqa0SgO0eXuZA&oe=69853E5C)
-
-Você verá estes três nomes de eventos se a integração for concluída:
-
--   `FB_MOBILE_CONTENT_VIEW`
-    
--   `FB_MOBILE_ADD_TO_CART`
-    
--   `FB_MOBILE_PURCHASE`
-    
-
-Saiba mais sobre os eventos do app para [iOS](getting-started-app-events-ios) e para [Android](getting-started-app-events-android).
-
-Para verificar a função de eventos do app, confira os eventos recentes no
-
-[Gerenciador de Eventos do Facebook](https://www.facebook.com/events_manager2)
-
-.
-
-[](#)
-
-## Etapa 3: configurar deep linking
-
-Ao fornecer deep links no feed de produtos, qualquer pessoa que interagir com o anúncio no Facebook poderá ir diretamente a um local específico no app. Por exemplo, se alguém clicar em um anúncio enquanto usa o Facebook em um dispositivo móvel, essa pessoa verá o produto no seu app para celular. Para ver mais informações, consulte [Deep Linking](/docs/app-ads/deep-linking) e [Verify Deep Linking](https://developers.facebook.com/tools/app-ads-helper).
-
-### Fallback para web em comparação com App Store
-
-Ao usar deep links, você pode especificar o comportamento de fallback se alguém não tiver o app instalado. Ao fornecer deep links no feed de produtos, quem não tiver o app verá a URL da web do produto no anúncio.
-
-Sua meta provavelmente é aumentar as vendas do catálogo. Por isso, talvez você prefira que as pessoas vejam as páginas dos produtos, e não o app para instalação. Portanto, nosso padrão são as URLs da web, embora seja possível especificar um comportamento diferente para ter mais controle. Defina o comportamento de fallback como `applink_treatment` ao criar o Anúncio de Catálogo Advantage+ e use uma destas opções:
-
-Nome
-
-Descrição
-
-`web_only`
-
-Sempre encaminha alguém à URL da web especificada. Substitui todos os deep links do seu feed.
-
-`deeplink_with_web_fallback`
-
-Encaminha alguém ao seu app se ele estiver instalado e houver deep links correspondentes. Caso uma dessas condições não seja atendida, encaminha à URL do site.
-
-`deeplink_with_appstore_fallback`
-
-Encaminha alguém ao app se ele estiver instalado e houver informações de deep link correspondentes. Caso o aplicativo não esteja instalado, encaminha à loja de aplicativos correspondente.
-
-[](#)
-
-## Etapa 4: configurar feed de produtos
-
-Forneça agora deep links para Anúncios de Catálogo Advantage+. Para ver mais informações, consulte [Product Catalog, Deep Linking](/docs/marketing-api/dynamic-product-ads/product-catalog#deep-linking).
-
-[](#)
-
-## Etapa 5: definir especificações de rastreamento
-
-Para mensurar eventos de conversão do site e dos apps para celular, verifique se todos os Anúncios de Catálogo Advantage+ têm as [especificações de rastreamento](/docs/marketing-api/tracking-specs) adequadas definidas para estes eventos:
-
-Evento
-
-Especificação de rastreamento
-
-`offsite_conversion`
-
-`{ 'action.type': 'offsite_conversion', 'fb_pixel': FB_PIXEL_ID }`
-
-`app_custom_event`
-
-`{'action.type':'app_custom_event','application':APP_ID}`
-
-`mobile_app_install`
-
-`{'action.type':'mobile_app_install','application':APP_ID}`
-
-O Facebook pode rastrear todos os eventos com origem em um Anúncio de Catálogo Advantage+ independentemente de alguém visualizar o site ou app. Para definir as especificações de rastreamento:
-
+```bash
+curl \
+  -F 'tracking_spec=[
+    {"action.type":["app_custom_event"],"application":["101"]},
+    {"action.type":["offsite_conversion"],"offsite_pixel":["<PIXEL_ID>"]},
+    {"action.type":["mobile_app_install"],"application":["101"]}
+  ]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
-
-[](#)

@@ -1,406 +1,251 @@
 ---
-title: "Direcionamento avançado - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/advanced-targeting"
-scraped_at: "2026-02-01T14:13:50.987Z"
+title: "Advanced targeting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/advanced-targeting"
+scraped_at: "2026-09-12T17:42:28.310Z"
 ---
 
-# Direcionamento avançado
+# Advanced targeting
 
-O direcionamento avançado abrange:
 
--   [dispositivos móveis](#mobile) e [posicionamento](/docs/marketing-api/audiences/reference/placement-targeting);
-    
--   [direcionamento demográfico avançado](#demographic);
-    
-    -   [educação e local de trabalho](#education-and-workplace);
-        
-    
--   [públicos personalizados](#custom_audiences);
-    
--   [locais](#locales);
-    
--   [alcance de pessoas interessadas em cidades e regiões selecionadas](#reach-people-interested-in-selected-cities-and-regions).
-    
--   [direcionamento por categoria ampla](#broadcategories);
-    
--   [expansão do direcionamento](/docs/marketing-api/audiences/reference/targeting-expansion);
-    
--   [direcionamento flexível](/docs/marketing-api/audiences/reference/flexible-targeting).
-    
 
-É possível usar combinações das opções avançadas de direcionamento nos seus [públicos personalizados](/docs/reference/ads-api/custom-audience-targeting/) e semelhantes. Por padrão, o Facebook usa `ORs` para fazer combinações. Saiba mais sobre [direcionamento básico ou principal](/docs/marketing-api/buying-api/targeting).
+Advanced targeting includes:
 
-Caso você use `flexible_spec`, também será preciso fornecer um dos seguintes dados em `targeting`:
+* [Mobile](#mobile) and [Placement](audiences/reference/placement-targeting.md)
+* [Advanced Demographic Targeting](#demographic)
+    * [Education and workplace](#education-and-workplace)
+* [Custom Audiences](#custom_audiences)
+* [Locales](#locales)
+* [Reach People Interested in Selected Cities and Regions](#reach-people-interested-in-selected-cities-and-regions)
+* [Broad Category Targeting](#broadcategories)
+* [Targeting Expansion](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion)
+* [Flexible Targeting](audiences/reference/flexible-targeting.md)
 
--   `geo_locations` (campo de direcionamento geográfico por país, região, cidade, código postal)
-    
--   `custom_audiences`
-    
--   `product_audience_specs`
-    
--   `dynamic_audience_ids`
-    
+You can use any combination of these advanced targeting options in your own [custom audiences](reference/custom-audience.md) and lookalikes. By default, Facebook `ORs` combinations together. Learn more about [core or basic targeting](audiences/reference/basic-targeting.md).
 
-### Limitações
+**Warning:** If you use `flexible_spec`, you must also provide one of the following under `targeting`:
 
--   Haverá conjuntos distintos de restrições para os anunciantes que veicularem anúncios de moradia, emprego e crédito que estiverem baseados nos Estados Unidos ou que veicularem anúncios direcionados a esse país. Consulte [**Categoria de anúncio especial**](/docs/marketing-api/special-ad-category/).
-    
--   Consulte nosso [guia sobre restrições de direcionamento](/docs/marketing-api/audiences/reference/targeting-restrictions) para ver mais limitações.
-    
+* `geo_locations` (geographical targeting field from country, region, city, zip)
+* `custom_audiences`
+* `product_audience_specs`
+* `dynamic_audience_ids`
 
-## Dispositivos móveis
+### Limitations
 
-Esta seção é útil para [anúncios de instalação de app para celular](/docs/reference/ads-api/mobile-app-ads).
+* Advertisers running housing, employment, and credit ads, who are based in the United States or running ads targeted to the United States have different sets of restrictions. See [**Special Ad Category**](audiences/special-ad-category.md).
+* See our [Targeting Restrictions guide](audiences/reference/targeting-restrictions.md) for more limitations.
+
+## Mobile
+
+Mobile targeting is useful for [Mobile App Install ads](mobile-app-ads.md).
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "user_device": ["Galaxy S6","One m9"],
+    "user_os": ["android"]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Você pode combinar categorias, como iPod OU iPad OU iPhone.
+You can combine categories, such as iPod OR iPad OR iPhone.
 
-**Uma categoria não exclui a outra**. Ao selecionar iOS, você direcionará para todos os dispositivos que usam esse sistema operacional, incluindo iPhone e iPod, mesmo se não especificar `user_device`.
+**These categories are not mutually exclusive**. If you select iOS you target all devices running iOS, including iPhone and iPod, without specifying `user_device`.
 
-**Para anúncios com o objetivo de reconhecimento da marca**, não será possível direcionar com base no tipo de dispositivo móvel, como celulares comuns ou aparelhos Samsung, nem com base no número de versão do iOS. Só é possível escolher Android, iOS ou todos os celulares.
+**For Brand Awareness Objective ads**, you can't target based on mobile device type, such as feature phones or Samsung, or based on iOS version number. You can only choose Android or iOS, or all mobile phones.
 
-### Campos disponíveis
+### Available fields
 
-Campo
+| Field | Description |
+| --- | --- |
+| `user_os`<br><br>type: array | **Required.**<br><br>One or more values from OS option table below. Possible values are at [Targeting Search API](audiences/reference/targeting-search.md) with `type=adTargetingCategory` and `class=user_os`. You cannot target the minimum version of one platform with the other platform. However you can target both platforms without specifying minimal versions of either.  <br><br>**Valid:**  <br>- `['iOS', 'Android']`  <br>- `['iOS']`  <br>- `['Android_ver_4.2_and_above']`  <br>- `['iOS_ver_8.0_to_9.0']`<br><br>**Invalid:**  <br>- `['Android', 'iOS_ver_8.0_and_above']`  <br>- `['iOS', 'Android_ver_4.0_and_above']` |
+| `user_device`<br><br>type: array | **Optional.**<br><br>Devices must match the value in `user_os`. Get possible values at [Targeting Search API](audiences/reference/targeting-search.md) with `type=adTargetingCategory` and `class=user_device`. |
+| `excluded_user_device`<br><br>type: array | **Optional.**<br><br>Devices to exclude. Devices must match the value in `user_os`. Get possible values at [Targeting Search API](audiences/reference/targeting-search.md) with `type=adTargetingCategory` and `class=user_device`. |
+| `wireless_carrier`<br><br>type: array | **Optional.**<br><br>Allowed value is `Wifi`. Target mobile users currently on Wi-Fi networks. |
 
-Descrição
+### Operating system options
 
-`user_os`
+| Field | Description |
+| --- | --- |
+| `iOS`<br><br>type: string | iOS devices, including iPhone, iPad, and iPod |
+| `iOS_ver_x.x_and_above`<br><br>type: string | iOS devices running OS version x.x and above.<br><br>**Options:** 2.0, 3.0, 4.0, 4.3, 5.0, 6.0, 7.0, 8.0, 9.0.<br>**Example:** `iOS_ver_4.0_and_above`<br><br>For Meta App Ads:<br><br>* SKAdNetwork and Meta's Aggregated Event Measurement ad sets only support version range from `iOS_ver_14.0_and_above`.<br>* Non-SKAdNetwork or Meta's Aggregated Event Measurement ad set only support iOS version range from `iOS_ver_2.0_to_14.4`. |
+| `iOS_ver_x.x_to y.y`<br><br>type: string | iOS devices running OS versions x.x to y.y.<br><br>**Options:** 2.0, 3.0, 4.0, 4.3, 5.0, 6.0, 7.0, 8.0, 9.0.<br><br>**Example:** `iOS_ver_8.0_to_9.0`, where x.x must be less than y.y |
+| `Android`<br><br>type: string | Android devices |
+| `Android_ver_x.x_and_above`<br><br>type: string | Android devices running version x.x and above.<br><br>**Options:** 2.0, 2.1, 2.2, 2.3, 3.0, 3.1, 3.2, 4.0, 4.1, 4.2., 4.3, 4.4, 5.0, 5.1, 6.0, 7.0, 7.1, and 8.0.<br><br>**Example:** `Android_ver_4.0_and_above` |
+| `Android_ver_x.x_to y.y`<br><br>type: string | Android devices running versions x.x to y.y.<br><br>**Options:** 2.0, 2.1, 2.2, 2.3, 3.0, 3.1, 3.2, 4.0, 4.1, 4.2., 4.3, 4.4, 5.0, 5.1, 6.0, 7.0, 7.1, and 8.0.<br><br>**Example:** `Android_ver_4.2_to_8.0`, where x.x must be less than y.y |
 
-tipo: matriz
+## Advanced demographic targeting {#demographic}
 
-**Obrigatório.**
+Target based on relationships, education, finances, and life events.
 
-Um ou mais valores da tabela de opções de sistema operacional abaixo. Os valores possíveis estão na [API de Pesquisa de Direcionamento](/docs/marketing-api/audiences/reference/targeting-search) com `type=adTargetingCategory` e `class=user_os`. Você não pode direcionar anúncios para a versão mínima de uma plataforma na outra plataforma. Contudo, você pode direcionar anúncios às duas plataformas sem especificar as versões mínimas delas.
+### Examples
 
-  
-
-**Valores válidos:**  
-\- `['iOS', 'Android']`  
-\- `['iOS']`  
-\- `['Android_ver_4.2_and_above']`  
-\- `['iOS_ver_8.0_to_9.0']`
-
-**Valores inválidos:**  
-\- `['Android', 'iOS_ver_8.0_and_above']`  
-\- `['iOS', 'Android_ver_4.0_and_above']`
-
-`user_device`
-
-tipo: matriz
-
-**Opcional.**
-
-Os dispositivos devem corresponder ao valor em `user_os`. Veja os valores possíveis na [API de Pesquisa de Direcionamento](/docs/marketing-api/audiences/reference/targeting-search) com `type=adTargetingCategory` e `class=user_device`.
-
-`excluded_user_device`
-
-tipo: matriz
-
-**Opcional.**
-
-Dispositivos que serão excluídos. Os dispositivos devem corresponder ao valor em `user_os`. Veja os valores possíveis na [API de Pesquisa de Direcionamento](/docs/marketing-api/audiences/reference/targeting-search) com `type=adTargetingCategory` e `class=user_device`.
-
-`wireless_carrier`
-
-tipo: matriz
-
-**Opcional.**
-
-O valor permitido é `Wifi`. Direcionado aos usuários de dispositivos móveis que estão conectados a redes Wi-Fi.
-
-### Opções de sistema operacional
-
-Campo
-
-Descrição
-
-`iOS`
-
-tipo: string
-
-Dispositivos com iOS, entre eles iPhone, iPad e iPod.
-
-`iOS_ver_x.x_and_above`
-
-tipo: string
-
-Dispositivos com iOS que executam a versão x.x e superior do sistema operacional.
-
-  
-
-**Opções**: 2.0, 3.0, 4.0, 4.3, 5.0, 6.0, 7.0, 8.0 e 9.0. **Exemplo**: `iOS_ver_4.0_and_above`
-
-  
-
-Para anúncios de apps da Meta:
-
--   Os conjuntos de anúncios da SKAdNetwork e de Mensuração de Eventos Agregados da Meta são compatíveis somente com versões no intervalo `iOS_ver_14.0_and_above`.
-    
--   Os conjuntos de anúncios da SKAdNetwork ou de Mensuração de Eventos Agregados da Meta são compatíveis somente com versões no intervalo `iOS_ver_2.0_to_14.4`.
-    
-
-`iOS_ver_x.x_to y.y`
-
-tipo: string
-
-Dispositivos com iOS que executam as versões x.x a y.y do sistema operacional.
-
-  
-
-**Opções**: 2.0, 3.0, 4.0, 4.3, 5.0, 6.0, 7.0, 8.0 e 9.0.
-
-**Exemplo**: `iOS_ver_8.0_to_9.0`, em que x.x deve ser menor que y.y.
-
-`Android`
-
-tipo: string
-
-Dispositivos com Android
-
-`Android_ver_x.x_and_above`
-
-tipo: string
-
-Dispositivos com Android que executam a versão x.x e superior.
-
-  
-
-**Opções**: 2.0, 2.1, 2.2, 2.3, 3.0, 3.1, 3.2, 4.0, 4.1, 4.2, 4.3, 4.4, 5.0, 5.1, 6.0, 7.0, 7.1 e 8.0.
-
-**Exemplo**: `Android_ver_4.0_and_above`
-
-`Android_ver_x.x_to y.y`
-
-tipo: string
-
-Dispositivos com Android que executam as versões x.x a y.y.
-
-  
-
-**Opções**: 2.0, 2.1, 2.2, 2.3, 3.0, 3.1, 3.2, 4.0, 4.1, 4.2, 4.3, 4.4, 5.0, 5.1, 6.0, 7.0, 7.1 e 8.0.
-
-**Exemplo**: `Android_ver_4.2_to_8.0`, em que x.x. deve ser menor que y.y.
-
-[](#)
-
-## Direcionamento demográfico avançado
-
-Direcionamento com base em relacionamentos, educação, finanças e acontecimentos.
-
-### Exemplos
-
-Primeiro, consulte `life_events`:
+First query `life_events`:
 
 ```
-v24.0
+curl -G \
+  -d 'type=adTargetingCategory' \
+  -d 'class=life_events' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/search
 ```
 
-Adicione os resultados a `targeting_spec`:
+Add these to `targeting_spec`:
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My First AdSet"' \
+  -F 'daily_budget=10000' \
+  -F 'bid_amount=300' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'targeting={
+       "facebook_positions": [
+         "feed"
+       ],
+       "age_max": 24,
+       "age_min": 20,
+       "behaviors": [
+         {
+           "id": 6002714895372,
+           "name": "All travelers"
+         }
+       ],
+       "device_platforms": [
+         "mobile"
+       ],
+       "genders": [
+         1
+       ],
+       "geo_locations": {
+         "countries": [
+           "US"
+         ],
+         "regions": [
+           {
+             "key": "4081"
+           }
+         ],
+         "cities": [
+           {
+             "key": 777934,
+             "radius": 10,
+             "distance_unit": "mile"
+           }
+         ]
+       },
+       "interests": [
+         {
+           "id": "<INTEREST_ID>",
+           "name": "<INTEREST_NAME>"
+         }
+       ],
+       "life_events": [
+         {
+           "id": 6002714398172,
+           "name": "Newlywed (1 year)"
+         }
+       ],
+       "publisher_platforms": [
+         "facebook",
+         "audience_network"
+       ]
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Agora direcionamos:
+This example targets:
 
--   Localização – Japão, Estados Unidos (raio de 10 milhas de Menlo Park, Califórnia) ou Estados Unidos (Texas)
-    
--   Idade – de 20 a 24 anos
-    
--   Gênero – masculino
-    
--   Interesses – futebol
-    
--   Comportamentos – apenas viajantes frequentes
-    
--   Acontecimento – recém-casados (um ano)
-    
--   Propriedade da residência – locatários
-    
+* Location: Japan or United States: Menlo Park (+10 mi) California or United States: Texas
+* Age: 20 - 24
+* Gender: male
+* Interests: Association football (Soccer)
+* Behaviors: All frequent travelers
+* Life Event: Newlywed (1 year)
+* Home Ownership: Renters
 
-Este é outro exemplo de direcionamento por localização, dados demográficos, status de relacionamento e interesses:
+Here's another example targeting by location, demographic, relationship status and interests:
 
 ```
-v24.0
+curl \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "age_max": 43,
+    "age_min": 18,
+    "genders": [1],
+    "geo_locations": {
+      "regions": [{"key":"3847"}],
+      "cities": [
+        {
+          "key": "2430536",
+          "radius": 12,
+          "distance_unit": "mile"
+        }
+      ]
+    },
+    "interests": [{"id":6003139266461,"name":"Movies"}],
+    "relationship_statuses": [
+      2,
+      3,
+      4
+    ]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Opções possíveis
-
-Nome
-
-Descrição
-
-`relationship_statuses`
-
-tipo: matriz
-
-Matriz de números inteiros que representam o status de relacionamento.
-
-`1` – solteiro(a)
-
-`2` – em um relacionamento
-
-`3` – casado(a)
-
-`4` – noivo(a)
-
-`6` – não especificado
-
-  
-
-**Padrão**: `ALL` se você especificar "Null" (Nulo) ou não informar um valor.
-
-**Restrições**: não use `0`.
-
-`life_events`
-
-tipo: matriz
-
-Matriz de objetos com o campo "id" e o campo opcional "name": `[{'id': 123, 'name': 'foo'}, {'id': 456}, 789]`
-
-`industries`
-
-tipo: matriz
-
-Matriz de objetos com o campo "id" e o campo opcional "name".
-
-`income`
-
-tipo: matriz
-
-Matriz de objetos com o campo "id" e o campo opcional "name".
-
-`family_statuses`
-
-tipo: matriz
-
-Matriz de objetos com o campo "id" e o campo opcional "name".
-
-### Trabalho e educação
-
-Use a [API de Pesquisa de Direcionamento](/docs/marketing-api/audiences/reference/targeting-search#demo) para todas as opções.
-
-Nome
-
-Descrição
-
-`education_schools`
-
-tipo: matriz
-
-Escolas, faculdades e instituições.
-
-  
-
-**Limite**: 200 instituições de ensino.
-
-**Exemplo**: `[{id: 105930651606, 'name': 'Harvard University'}, {id: 105930651607}, 105930651608]`
-
-`education_statuses`
-
-tipo: matriz
-
-Matriz de números inteiros para o direcionamento com base no nível de escolaridade.
-
-`1` – HIGH\_SCHOOL (Ensino Médio)
-
-`2` – UNDERGRAD (graduação incompleta)
-
-`3` – ALUM (ex-estudante)
-
-`4` – HIGH\_SCHOOL\_GRAD (Ensino Médio completo)
-
-`5` – SOME\_COLLEGE (faculdade não especificada)
-
-`6` – ASSOCIATE\_DEGREE (diploma de associado)
-
-`7` – IN\_GRAD\_SCHOOL (pós-graduação incompleta)
-
-`8` – SOME\_GRAD\_SCHOOL (pós-graduação não especificada)
-
-`9` – MASTER\_DEGREE (mestrado completo)
-
-`10` – PROFESSIONAL\_DEGREE (diploma profissional)
-
-`11` – DOCTORATE\_DEGREE (doutorado completo)
-
-`12` UNSPECIFIED (não especificado)
-
-`13` – SOME\_HIGH\_SCHOOL (instituição de Ensino Médio não especificada)
-
-`college_years`
-
-tipo: matriz
-
-Matriz de números inteiros. Formatura na faculdade.
-
-  
-
-**Limite**: o primeiro ano permitido é 1980.
-
-`education_majors`
-
-tipo: matriz
-
-Graduações.
-
-  
-
-**Exemplo**: `[{'id': 123, 'name': 'Computer Science'}, {'id': 456}, 789]`
-
-**Limite**: 200
-
-`work_employers`
-
-tipo: matriz
-
-Empresa, organização ou local de trabalho.
-
-  
-
-**Exemplo**: `[{'id':'50431654','name':'Microsoft'}, {'id':50431655}, 50431656]`
-
-**Limite**: 200
-
-`work_positions`
-
-tipo: matriz
-
-Cargo informado pelo usuário.
-
-  
-
-**Exemplo**: `[{'id':105763692790962, 'name':'Contractor'}, {'id':105763692790963}, 105763692790964]`
-
-**Limite**: 200
-
-[](#)
-
-## Públicos personalizados
-
-Crie um [público personalizado](/docs/marketing-api/reference/custom-audience) e adicione usuários. Você pode usar o público para fazer o direcionamento, seja para inclusão ou exclusão. Inclua até 500 públicos personalizados em `custom_audiences` e 500 em `excluded_custom_audiences`.
-
-O campo `excluded_custom_audiences` em targeting\_specs não é o mesmo que `excluded_custom_audiences` no público personalizado APP\_COMBINATION.
-
-Campo
-
-Descrição
-
-`custom_audiences`
-
-tipo: matriz
-
-Matriz de identificações ou objetos de público. Somente no campo `'id'`: `[123, 456]` ou `[{'id': 123}, {'id': 456}]`
-
-`excluded_custom_audiences`
-
-tipo: matriz
-
-Matriz de identificações ou objetos de público. Somente no campo `'id'`: `[123, 456]` ou `[{'id': 123}, {'id': 456}]`
+### Possible options
+
+| Name | Description |
+| --- | --- |
+| `relationship_statuses`<br><br>type: array | Array of integers representing relationship status.<br><br>`1`: single<br><br>`2`: in_relationship<br><br>`3`: married<br><br>`4`: engaged<br><br>`6`: not specified<br><br>**Default:** `ALL`, if you specify Null or do not provide a value.<br><br>**Restrictions:** Do not use `0`. |
+| `life_events`<br><br>type: array | Array of objects with 'id' and optional 'name' fields: `[{'id': 123, 'name': 'foo'}, {'id': 456}, 789]` |
+| `industries`<br><br>type: array | Array of objects with 'id' and optional 'name' fields |
+| `income`<br><br>type: array | Array of objects with 'id' and optional 'name' fields |
+| `family_statuses`<br><br>type: array | Array of objects with 'id' and (optional) 'name' fields |
+
+### Education and work {#education-and-workplace}
+Use [Targeting Search API](audiences/reference/targeting-search.md#demo) for all options.
+
+| Name | Description |
+| --- | --- |
+| `education_schools`<br><br>type: array | Schools, colleges, and institutions.<br><br>**Limit:** 200 education schools.<br><br>**Example:** `[{id: 105930651606, 'name': 'Harvard University'}, {id: 105930651607}, 105930651608]` |
+| `education_statuses`<br><br>type: array | Array of integers to target based on education level.<br><br>`1`: HIGH_SCHOOL<br><br>`2`: UNDERGRAD<br><br>`3`: ALUM<br><br>`4`: HIGH_SCHOOL_GRAD<br><br>`5`: SOME_COLLEGE<br><br>`6`: ASSOCIATE_DEGREE<br><br>`7`: IN_GRAD_SCHOOL<br><br>`8`: SOME_GRAD_SCHOOL<br><br>`9`: MASTER_DEGREE<br><br>`10`: PROFESSIONAL_DEGREE<br><br>`11`: DOCTORATE_DEGREE<br><br>`12`: UNSPECIFIED<br><br>`13`: SOME_HIGH_SCHOOL |
+| `college_years`<br><br>type: array | Array of integers. College graduation<br><br>**Limit:** Earliest year allowed is 1980 |
+| `education_majors`<br><br>type: array | Majors.<br><br>**Example:** `[{'id': 123, 'name': 'Computer Science'}, {'id': 456}, 789]`<br><br>**Limit:** 200 |
+| `work_employers`<br><br>type: array | Company, organization, or workplace<br><br>**Example:** `[{'id':'50431654','name':'Microsoft'}, {'id':50431655}, 50431656]`<br><br>**Limit:**  200 |
+| `work_positions`<br><br>type: array | Self-declared work. <br><br>**Example:** `[{'id':105763692790962, 'name':'Contractor'}, {'id':105763692790963}, 105763692790964]`<br><br>**Limit:** 200 |
+
+## Custom audiences {#custom_audiences}
+
+Create a [custom audience](reference/custom-audience.md) and add users. You can use the audience in targeting, either for inclusion or exclusion. Include up to 500 custom audiences in `custom_audiences` and 500 custom audiences in `excluded_custom_audiences`.
+
+**Note:** `excluded_custom_audiences` in `targeting_specs` is different than `excluded_custom_audiences` in `APP_COMBINATION` Custom Audience.
+
+| Field | Description |
+| --- | --- |
+| `custom_audiences`<br><br>type: array | Array of audience IDs or audience objects. `'id'` field only: `[123, 456]`, or `[{'id': 123}, {'id': 456}]` |
+| `excluded_custom_audiences`<br><br>type: array | Array of audience IDs or audience objects. `'id'` field only: `[123, 456]`, or `[{'id': 123}, {'id': 456}]` |
 
 ```
 targeting:{
@@ -415,205 +260,272 @@ targeting:{
  }
 ```
 
-[](#)
+## Locales
 
-## Localidades
+Provide granular targeting on locale:
 
-Insira um direcionamento detalhado na localidade:
+| Field | Description |
+| --- | --- |
+| `locales`<br><br>type: array | Locales, see [Targeting Search, Locales](audiences/reference/targeting-search.md#locale). Indices in a sub-array 'locales'. Target Accounts Center accounts with language other than common language for a location. Provide an ID for the language, such as 5 for German. Limit: 50. See mapping of virtual 'locales' to language sets at [Targeting Search, Locale](audiences/reference/targeting-search.md#locale) with `type=adlocale`. |
 
-Campo
+## Reach people interested in selected cities and regions
 
-Descrição
+This feature expands upon our existing location targeting feature, by enabling advertisers to reach people who have shown intent to travel to, make purchases in, or general interest in the cities and regions you've selected, within the same country.  
 
-`locales`
+* To opt in, set the `geo` parameter under `individual_setting` in `targeting_automation` to `1`.
+* To opt out, set the `geo` parameter under `individual_setting` in  `targeting_automation` to `0`.
 
-tipo: matriz
-
-Consulte a seção [Localidades em Pesquisa de direcionamento](/docs/reference/ads-api/get-autocomplete-data/#locale). Índices na submatriz "locales". Direcione o anúncio a contas da Central de Contas com idioma diferente do idioma comum para a localização. Forneça um ID para o idioma, como 5 para "alemão". Limite: 50. Confira o mapeamento de "localidades" virtuais para conjuntos de idiomas na seção sobre [localidades em Pesquisa de direcionamento](/docs/reference/ads-api/get-autocomplete-data/#locale) com `type=adlocale`.
-
-[](#)
-
-## Como alcançar pessoas interessadas em cidades e regiões selecionadas
-
-Esse recurso expande o direcionamento por localização, permitindo que anunciantes alcancem pessoas que demonstraram interesse ou intenção de viajar e fazer compras nas cidades e regiões que você selecionou, dentro do mesmo país.
-
--   Para aceitar, defina o parâmetro `geo` dentro de `individual_setting` em `targeting_automation` como `1`.
-    
--   Para recusar, defina o parâmetro `geo` dentro de `individual_setting` em `targeting_automation` como `0`.
-    
-
-```
-"targeting": { "age_range": [25, 35], "geo_locations": { "countries": ["GB"], "cities": [{"key":"2430536", "radius":12, "distance_unit":"mile"}] }, "targeting_automation": { "individual_setting": { "geo": 1 } } }
-```
-
-#### Limitações
-
-Esse recurso funciona quando você selecionou cidades ou regiões no seu direcionamento por localização (ou seja, o campo `geo_locations`).
-
-#### Exemplo de solicitação
-
-```
-v24.0
+```json
+"targeting": {
+  "age_range": [25, 35],
+  "geo_locations": {
+    "countries": ["GB"],
+    "cities": [{"key":"2430536", "radius":12, "distance_unit":"mile"}]
+  },
+  "targeting_automation": {
+    "individual_setting": {
+      "geo": 1
+    }
+  }
+}
 ```
 
-Para mais informações sobre o recurso, veja [Como alcançar pessoas interessadas nas cidades e regiões selecionadas](https://www.facebook.com/business/help/726389026372510).
+#### Limitations
 
-[](#)
+This feature works when you have selected cities or regions in your location targeting (i.e., `geo_locations` field).
 
-## Habilitar sugestões de idade e gênero
+#### Example request
 
-No momento, este recurso está disponível para anunciantes selecionados. Nos próximos meses, ele será lançado para todos os anunciantes.
-
-Para usar idade ou gênero como sugestões, configure o parâmetro `individual_setting` no campo `targeting_automation`. Essa configuração também será retornada ao recuperar o conjunto de anúncios, se existir no adset.
-
-#### Limitações
-
--   Esse recurso só está disponível nos objetivos `OUTCOME_SALES` e `APP_INSTALLS`.
-    
--   Se você habilitar as sugestões de idade e gênero, os anúncios serão mostrados além dessas configurações quando isso for melhorar o desempenho dos anúncios.
-    
-
-### Idade como sugestão
-
-Defina o parâmetro `age` dentro de `individual_setting` em `targeting_automation` como `1`. Depois, inclua o campo `age_range` na especificação do público.
-
-#### Exemplo de solicitação
-
-```
-{ "geo_locations": { "countries": [ "US" ] }, "age_min": 18, "age_range": [25, 35], "targeting_automation": { "individual_setting": { "age": 1 } } }
+```bash
+curl -X POST \
+  -F 'name="advantage audience test"' \
+  -F 'is_autobid="true"' \
+  -F 'daily_budget="100"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'campaign_id="<CAMPAIGN_ID>"' \
+  -F 'targeting={
+    "age_range": [25,35],
+    "geo_locations":
+      {
+        "cities": [{"key":"2430536","radius":12,"distance_unit":"mile"}]
+      },
+    "targeting_automation": {"individual_setting": {"geo": 1 } }}' \
+  -F 'access_token="<ACCESS_TOKEN>"' \
+https://facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Gênero como sugestão
+For more information about the feature, see [How to reach people interested in your selected cities and regions](https://www.facebook.com/business/help/726389026372510).
 
-Defina o parâmetro `gender` dentro de `individual_setting` em `targeting_automation` como `1`.
+## Enable age and gender suggestions
 
-#### Exemplo de solicitação
+**Warning:** Currently, this feature is available to select advertisers but will gradually roll out to all advertisers in the coming months.
 
-```
-{ "geo_locations": { "countries": [ "US" ] }, "age_min": 21, "genders":[1], "targeting_automation": { "individual_setting": { "gender": 1 } } }
-```
+To use age or gender as suggestions, simply configure the `individual_setting` parameter in the `targeting_automation` field. The API also returns this setting when you retrieve the ad set, if it exists for the ad set.
 
-### Criar conjunto de anúncios com sugestões
+#### Limitations
 
-#### Exemplo de solicitação
+* This feature is only available for the `OUTCOME_SALES` and `APP_INSTALLS` objectives.
+* When using age and gender suggestions, Meta shows ads beyond these settings when doing so is likely to improve ad performance.
 
-```
-v24.0
-```
+### Age as a suggestion
 
-#### Exemplo de resposta
+Set the `age` parameter under `individual_setting` in `targeting_automation` to `1`. Then, include the `age_range` field in your audience specification.
 
-```
-{ "id": "<AD_SET_ID>", }
-```
+#### Example request
 
-### Recuperar conjunto de anúncios com sugestões
-
-#### Exemplo de solicitação
-
-```
-v24.0
-```
-
-#### Exemplo de resposta
-
-```
-{ "targeting": { "age_max": 65, "age_min": 19, "age_range": [ 25, 35 ], "genders": [ 1 ], "geo_locations": { "countries": [ "US" ], "location_types": [ "home", "recent" ] }, "targeting_relaxation_types": { "lookalike": 0, "custom_audience": 0 }, "targeting_automation": { "advantage_audience": 0, "individual_setting": { "age": 1, "gender": 1 } } }, "id": "<AD_SET_ID>", }
+```json
+{
+  "geo_locations": {
+    "countries": [
+      "US"
+    ]
+  },
+  "age_min": 18,
+  "age_range": [25, 35],
+  "targeting_automation": {
+    "individual_setting": {
+      "age": 1
+    }
+  }
+}
 ```
 
-[](#)
+### Gender as a suggestion
 
-## Direcionamento por categoria ampla personalizada
+Set the `gender` parameter under `individual_setting` in `targeting_automation` to `1`.
 
-Use categorias amplas para fazer um direcionamento personalizado criado ou permitido especificamente para sua conta. Para incluir as categorias "culinária" e "proprietário de pequena empresa":
+#### Example request
+
+```html
+{
+  "geo_locations": {
+    "countries": [
+      "US"
+    ]
+  },
+  "age_min": 21,
+  "genders":[1],
+  "targeting_automation": {
+    "individual_setting": {
+      "gender": 1
+    }
+  }
+}
+```
+
+### Create an ad set with suggestions
+
+#### Example request
+
+```html
+ curl -X POST \
+  -F 'name="advantage audience test"' \
+  -F 'is_autobid="true"' \
+  -F 'daily_budget="100"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'campaign_id="<CAMPAIGN_ID>"' \
+  -F 'promoted_object={"pixel_id": "<PIXEL_ID>","custom_event_type": "PURCHASE"}' \
+  -F 'targeting={
+    "age_min": 18,
+    "age_range": [25,35],
+    "genders":[1],
+    "geo_locations": {
+      "countries": ["US"]
+    },
+    "targeting_automation": {"individual_setting": {"age": 1, "gender": 1 } }}' \
+  -F 'access_token="<ACCESS_TOKEN>"' \
+https://facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+#### Example response
+
+```html
+{
+  "id": "<AD_SET_ID>",
+}
+```
+
+### Retrieve an ad set with suggestions
+
+#### Example request
+
+```html
+curl -X GET \
+  -d 'fields="targeting"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_SET_ID>/
+```
+
+#### Example response
+
+```html
+{
+  "targeting": {
+    "age_max": 65,
+    "age_min": 19,
+    "age_range": [
+      25,
+      35
+    ],
+    "genders": [
+      1
+    ],
+    "geo_locations": {
+      "countries": [
+        "US"
+      ],
+      "location_types": [
+        "home",
+        "recent"
+      ]
+    },
+    "targeting_relaxation_types": {
+      "lookalike": 0,
+      "custom_audience": 0
+    },
+    "targeting_automation": {
+      "advantage_audience": 0,
+      "individual_setting": {
+        "age": 1,
+        "gender": 1
+      }
+    }
+  },
+  "id": "<AD_SET_ID>",
+}
+```
+
+## Custom broad category targeting {#broadcategories}
+
+Use Broad Categories for custom targeting created or permissioned specifically for your account. To include the cooking category and small business owner category:
 
 ```
-v24.0
+curl \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "user_adclusters": [
+      {"id":6002714885172,"name":"Cooking"},
+      {"id":6002714898572,"name":"Small Business Owners"}
+    ]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Para fazer o direcionamento de acordo com uma categoria ampla, a localização e os dados demográficos:
+To target based on BCT plus location and demographics:
 
 ```
-v24.0
+curl \
+  -F 'name=My AdSet' \
+  -F 'optimization_goal=REACH' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "relationship_statuses": [2],
+    "user_adclusters": [{"id":6002714886772,"name":"Food & Dining"}]
+  }' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-A seguinte opção está disponível:
+You have options:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `user_adclusters`<br><br>type: array | Array of ID-name pairs for __BCT clusters__. See below for information on retrieving BCT's. Limit: 50 ID-name pairs. |
 
-Descrição
-
-`user_adclusters`
-
-tipo: matriz
-
-Matriz de pares de nomes de identificação com **clusters de categorias amplas**. Veja as informações abaixo sobre como recuperar categorias amplas. Limite: 50 pares de nomes e identificações.
-
-Para consultar esse direcionamento por conta de anúncios, faça uma solicitação `HTTP GET`:
+To query this targeting for Ad account, make an `HTTP GET`:
 
 ```
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/broadtargetingcategories
 ```
 
-A resposta é uma matriz de pares chave-valor JSON.
+The response is an array of JSON key-value pairs:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: long | Use the broad category ID in the ad targeting spec |
+| `name`<br><br>type: string | Name of broad category |
+| `parent_category`<br><br>type: string | Parent category of broad category |
+| `size_lower_bound`<br><br>type: int | Lower bound audience size of broad category |
+| `size_upper_bound`<br><br>type: int | Upper bound audience size of broad category |
+| `type`<br><br>type: int | 6=BCT |
+| `type_name`<br><br>type: string | BCT |
 
-Descrição
+## Resources
 
-`id`
-
-Tipo: longo
-
-O ID da categoria ampla é usado para a especificação de direcionamento do anúncio.
-
-`name`
-
-tipo: string
-
-Nome da categoria ampla.
-
-`parent_category`
-
-tipo: string
-
-Categoria principal da categoria ampla.
-
-`size_lower_bound`
-
-tipo: número inteiro
-
-Tamanho mínimo do público da categoria ampla.
-
-`size_upper_bound`
-
-tipo: número inteiro
-
-Tamanho máximo do público da categoria ampla.
-
-`type`
-
-tipo: número inteiro
-
-6 = categoria ampla.
-
-`type_name`
-
-tipo: string
-
-Categoria ampla.
-
-[](#)
-
-## Recursos
-
--   [Pesquisa de direcionamento](/docs/reference/ads-api/get-autocomplete-data/)
-    
--   [Reach Estimate](/docs/marketing-api/reference/reach-estimate/)
-    
--   [Targeting Description](/docs/marketing-api/audiences/reference/targeting-description)
-    
--   [Custom Audience](/docs/reference/ads-api/custom-audience-targeting/)
-    
-
-[](#)
+- [Targeting Search](audiences/reference/targeting-search.md)
+- [Reach Estimate](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-estimate)
+- [Targeting Descriptions](audiences/reference/targeting-description.md)
+- [Custom Audiences](reference/custom-audience.md)

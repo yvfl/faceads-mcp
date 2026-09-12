@@ -1,240 +1,275 @@
 ---
-title: "Anúncios de viagem - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/travel-ads"
-scraped_at: "2026-02-01T14:17:32.093Z"
+title: "Travel Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/travel-ads"
+scraped_at: "2026-09-12T17:42:28.405Z"
 ---
 
-# Anúncios de viagem
+# Travel Ads
 
-Promova seu inventário de viagens no Facebook de forma automática. Os anúncios de viagem do Facebook usam sinais de intenção em todos os dispositivos para promover automaticamente as opções de viagem relevantes do inventário com criativos únicos no Facebook.
 
-Os anúncios de viagem são compatíveis com **[anúncios de hotel](/docs/marketing-api/dynamic-ads-for-hotels)**, de **[voo](/docs/marketing-api/dynamic-ads-for-flights)** e de **[destino](/docs/marketing-api/dynamic-ads-for-destinations)**.
 
-Este guia pressupõe que você já tenha feito o seguinte:
+Automatically promote your travel inventory on Facebook. Facebook's travel ads leverage cross-device intent signals to automatically promote relevant travel options from your inventory with unique creatives on Facebook.
 
--   Criou um catálogo e um conjunto de produtos.
-    
--   Configurou os eventos de viagem necessários no seu site ou app para celular.
-    
--   Criou uma [Página do Facebook](https://www.facebook.com/pages/create/) e uma [conta de anúncios](https://www.facebook.com/ads/manager/accounts) (obrigatório).
-    
+Travel ads supports **[Hotel Ads](hotel-ads.md)**, **[Flight Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-flights)**, and **[Destination Ads](destination-ads.md)**.
 
-## Estratégias de direcionamento
+**Note:** This guide assumes:
 
-Os anúncios de viagem são compatíveis com diferentes estratégias de direcionamento. Impulsione diferentes objetivos de negócios ao combinar o público e o conjunto de produtos apropriado:
+* You have a catalog and product set ready.
+* You have set up the required travel events on your website or in your mobile app.
+* (Required) You have created a [Facebook Page](https://www.facebook.com/pages/create/) and an [ad account](https://www.facebook.com/ads/manager/accounts).
 
--   [Redirecionamento](#retargeting): mostre hotéis, destinos ou voos relevantes para pessoas que visitaram seu site ou app em busca de hotéis, destinos ou voos.
-    
--   [Venda cruzada e upsell](#crosssell): direcione hotéis relevantes a pessoas que tenham comprado um voo ou faça upsell de embarque prioritário ou seleção de assentos.
-    
--   [Prospecção](#prospecting): aumente o alcance do anúncio e encontre novos clientes com o direcionamento da [prospecção de públicos](#prospecting).
-    
+## Targeting Strategies {#targeting-strategies}
 
-## Configurar anúncios de viagem
+Travel ads support different targeting strategies. You can drive different business objectives by combining the right audience with the right product set:
 
-Para criar anúncios de viagem, siga o mesmo processo de configuração dos outros tipos de anúncio do Facebook com a API.
+* [Retargeting](#retargeting)—Show relevant hotels, destinations or flights to people who have been to your website or app looking for hotels, destinations or flights.
 
--   [**Etapa 1: criar uma campanha**](#campaign)
-    
--   [**Etapa 2: criar um conjunto de anúncios**](#adset)
-    
--   [**Etapa 3: fornecer um criativo do anúncio**](#creative)
-    
--   [**Etapa 4: criar um anúncio**](#ad)
-    
--   [**Próximas etapas**](#whatsnext)
-    
+* [Cross-sell and upsell](#crosssell)—Target people who have purchased a flight with relevant hotels, or upsell priority boarding or seat selection.
 
-## Etapa 1. criar uma campanha
+* [Prospecting](#prospecting)—Expand the reach of your ad and find new customers by targeting [prospecting audiences](#prospecting).
 
-Os anúncios de viagem usam o objetivo `PRODUCT_CATALOG_SALES`. Especifique um catálogo de viagens em `promoted_object` no nível da campanha:
+## Set Up Travel Ads {#create-da}
 
-```
-v24.0
-```
+When you create Travel ads, you follow the same process as you do when you set up any other type of Facebook ad with the API:
 
-[](#)
+* [__Step 1: Create Campaign__](#campaign)
+* [__Step 2: Create Ad Set__](#adset)
+* [__Step 3: Create Ad Creative__](#creative)
+* [__Step 4: Create Ad__](#ad)
+* [__Next Steps__](#whatsnext)
 
-## Etapa 2. criar um conjunto de anúncios
+## Step 1. Create Campaign {#campaign}
 
-Assim que tiver a campanha e `campaign_id`, crie o [conjunto de anúncios](/docs/marketing-api/reference/ad-campaign). O conjunto define as opções de lance e direcionamento dos anúncios.
+Travel ads use the `PRODUCT_CATALOG_SALES` objective. Specify a travel catalog in `promoted_object` at the campaign level:
 
-### Redirecionamento
-
-Para **fazer o redirecionamento** de visitantes do site ou do app, use um público dinâmico do mesmo tipo que o conjunto de produtos que você está promovendo. Por exemplo, promova um conjunto de hotéis a um público de hotel, um conjunto de voos a um público de voo e um conjunto de destinos a um público de destino.
-
-### Venda cruzada e upsell
-
-Se quiser fazer **venda cruzada ou upsell** com clientes que compraram no seu site e/ou app, use um público dinâmico que contenha essas pessoas e promova opções de viagem de outro catálogo. Por exemplo, faça o direcionamento de um [público de compra de voo](/docs/marketing-api/dynamic-ads-for-travel/audience-management) com um conjunto de hotéis ou com outro conjunto de voos que destaque a escolha de assentos.
-
-### Prospecção
-
--   Crie um público com direcionamento demográfico básico, por exemplo, mulheres nos EUA com mais de 18 anos.
-    
--   Inclua clientes que foram alvo de campanhas de redirecionamento existentes, mas considere excluir as pessoas que fizeram compras nos últimos 10 dias.
-    
--   Use um conjunto de produtos amplo com mais de 100 hotéis.
-    
--   Faça a otimização de `OFFSITE_CONVERSIONS` com sinais de intenção mais fortes, por exemplo, `Purchase` ou `InitiateCheckout`.
-    
-
-Consulte também [Introdução aos Anúncios de Catálogo Advantage+ – Direcionamento a um público amplo](/docs/marketing-api/dynamic-product-ads/ads-management#adset-broad-audiences).
-
-### Exemplo de criação de um conjunto de anúncios
-
-```
-v24.0
+```html
+curl \
+  -F 'name=Product Catalog Sales Campaign' \
+  -F 'objective=PRODUCT_CATALOG_SALES' \
+  -F 'promoted_object={"product_catalog_id":"<PRODUCT_CATALOG_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-Os anúncios de viagem **não são compatíveis com especificações de direcionamento de público dinâmico inline no conjunto de anúncios**. Primeiro, você precisa [criar um público](/docs/marketing-api/dynamic-ads-for-travel/audience-management#create-audience) separadamente.
+## Step 2. Create Ad Set {#adset}
 
-[](#)
+Once you have the campaign and the `campaign_id`, you can create the [ad set](reference/ad-campaign.md). The ad set defines the bidding and targeting options for your ads.
 
-## Etapa 3. fornecer um criativo do anúncio
+### Retargeting {#retargeting}
+To **retarget** the website or app visitors, use a dynamic audience of the same type as the product set you are promoting; for example, promote a hotel set to a hotel audience, a flight set to a flight audience and a destination set to a destination audience.
 
-Para anúncios de viagem, você pode usar **tags de modelo** nos [criativos do anúncio](/docs/marketing-api/reference/ad-creative). Quando o Facebook exibe seu anúncio, ele substitui as tags de modelo por escolhas reais de viagem da pessoa. É possível usar tags de modelo no próprio anúncio, bem como na URL visualizada pelas pessoas quando elas clicam no anúncio.
+### Cross-sell and Upsell {#crosssell}
+To **cross-sell and upsell** people that purchased on your website and/or app, use a dynamic audience that contains people that have made a purchase, and promote them travel options from another catalog; for example, target a [flight purchase audience](travel-ads/audience-management.md) with a hotel set or another flight set, highlighting seat selection.
 
--   [Tags de modelo de hotéis](/docs/marketing-api/dynamic-ads-for-hotels/template-tags)
-    
--   [Tags de modelo de destinos](/docs/marketing-api/dynamic-ads-for-destinations/template-tags)
-    
--   [Tags de modelo de voos](/docs/marketing-api/dynamic-ads-for-flights/template-tags)
-    
+### Prospecting {#prospecting}
 
-Use o campo `template_url_spec` para especificar a URL que aparecerá depois que alguém clicar no anúncio. Se a URL não for fornecida ou se não for possível obtê-la ao renderizar o anúncio, exibiremos a URL do catálogo. **Para anúncios de voo, este campo será obrigatório se você não fornecer uma URL no catálogo.**
+* Create an audience using basic demographic targeting, such as women in the U.S. over the age of 18.
+* Include customers targeted by existing retargeting campaigns, but consider excluding people who have purchased in the last 10 days.
+* Use a broad product set with over 100 hotels.
+* Optimize for `OFFSITE_CONVERSIONS` with stronger intent signals, such as `Purchase` or `InitiateCheckout`.
 
-Você pode exibir um item ou um carrossel com vários deles. Para anúncios de item único, você pode exibir várias imagens do mesmo item no carrossel caso o catálogo tenha diversas imagens por item. Também é possível mostrar cartões estáticos e cartões dinâmicos. Para mais informações sobre opções de criativo, consulte [Introdução aos Anúncios de Catálogo Advantage+ – Criar um modelo de criativo](/docs/marketing-api/dynamic-product-ads/ads-management/#adtemplate).
+See also [Advantage+ Catalog Ads, Broad Audience Targeting](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#adset-broad-audiences)
 
-O exemplo a seguir mostra como gerar um criativo de carrossel para [anúncios de hotéis](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-hotels/v3.1). Os [anúncios de destinos](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-destinations/v3.1) e de [voos](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-flights/v3.1) são configurados de forma semelhante.
+### Create Ad Set Example {#adset-example}
 
-```
-v24.0
-```
-
-### Upsell de voo (somente API v2.10 e versões posteriores)
-
-Quanto a opções de upsell, como escolha de assentos ou embarque prioritário para um público que comprou voos, você precisará fazer o seguinte:
-
-1.  Forneça um público ao incluir somente eventos de `PURCHASE`.
-2.  Nas `recommender_settings` do criativo do anúncio, especifique eventos de `PURCHASE` para recomendar anúncios (preferencial).
-
-```
-curl \ -F 'name=Advantage+ Catalog Ad Template Creative Up-sell Sample' \ -F 'object_story_spec={ "page_id": "<PAGE_ID>", "template_data": { "additional_image_index": 0, "call_to_action": {"type":"LEARN_MORE"}, "description": "{{flight.description}}", "link": "<LINK>", "message": "Book extra leg room on your flight from {{flight.origin_city}} to {{flight.destination_city}}", } }' \ -F 'template_url_spec={ "config": {"app_id":"<APP_ID>"}, "ios": { "url": "example:\/\/home\/flight?id={{flight.origin_airport}}&startDate={{trip.departing_departure_date date_format:Y-m-d | urlencode}}&endDate={{trip.returning_departure_date date_format:Y-m-d | urlencode}}" }, "web": { "url": "http:\/\/www.example.com\/flight?id={{flight.origin_airport}}&startDate={{trip.checkin_date date_format:Y-m-d | urlencode}}&endDate={{trip.returning_departure_date date_format:Y-m-d | urlencode}}" } }' \ -F 'product_set_id=<FLIGHT_SET_ID>' \ -F 'recommender_settings'={"preferred_events":["Purchase"]}\ -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/VERSION/act_<AD_ACCOUNT_ID>/adcreatives
-```
-
-### Design de sobreposição
-
-As sobreposições permitem que os anunciantes adicionem informações de preços (como preço direto ou porcentagem de desconto) sobre cada item dos anúncios de catálogo Advantage+.
-
-#### Opções de sobreposição por tipo de catálogo
-
-É possível usar os seguintes tipos de sobreposição, dependendo do tipo de catálogo do conjunto de anúncios:
-
--   Hotel: `price`, `strikethrough` e `% off`
-    
--   Destino: `price`
-    
--   Voo: `price`
-    
-
-**Observação**: todas as tags de modelo relacionadas a preços de cada tipo de catálogo são compatíveis com as opções de sobreposição acima. Para ver as tags de modelo de cada tipo de catálogo, consulte as documentações sobre [hotéis](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-hotels/template-tags/v2.11), [destinos](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-destinations/template-tags/v2.11) e [voos](https://developers.facebook.com/docs/marketing-api/dynamic-ads-for-flights/template-tags/v2.11).
-
-#### Opções de design de sobreposição
-
-As informações de preços são obtidas de forma dinâmica a partir das colunas de preço e de preço de venda do feed. Os anunciantes podem escolher as seguintes personalizações para os anúncios de catálogo Advantage+:
-
--   Formatos: cápsula, círculo e triângulo.
-    
--   Posições: 4 cantos fixos (`TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_LEFT` e `BOTTOM_RIGHT`). Para triângulo, apenas `TOP_LEFT` e `TOP_RIGHT` são compatíveis.
-    
--   Fontes: lista de fontes predefinidas, como Droid Serif, Open Sans, entre outras.
-    
--   Tipos compatíveis de sobreposição: `price`, `strikethrough` e `% off`. **Observação**: `strikethrough` e `% off` estão disponíveis somente para hotéis.
-    
-
-Saiba mais sobre [como adicionar sobreposições](https://www.facebook.com/business/help/1492206750869184).
-
-#### Exemplo: sobreposição de preço com tachado para anúncio de hotel
-
-```
-curl \ -F 'name=Test Templates in Overlay' \ -F 'object_story_spec={ "page_id": "<PAGE_ID>", "template_data": { "description": "Description", "link": "<LINK>", "name": "Name: {{hotel.name}}", "message" : "Come visit {{hotel.city}}!", "image_overlay_spec": { "overlay_template":"pill_with_text", "text_font":"droid_serif_regular", "text_type":"strikethrough_price", "position":"top_left", "theme_color":"background_e50900_text_ffffff", "float_with_margin":"true", "text_template_tags": ["{{hotel.price round}}", "{{hotel.sale_price round}}"], } } }' \ -F 'product_set_id=<PRODUCT_SET_ID>' \ -F 'template_url=http://www.example.com' \ -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/v2.10/act_897427477067185/adcreatives
+```html
+curl \
+  -F 'name=Product Catalog Sales Adset' \
+  -F 'bid_amount=3000' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'optimization_goal=OFFSITE_CONVERSIONS' \
+  -F 'daily_budget=15000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "dynamic_audience_ids": ["<DYNAMIC_AUDIENCE_ID>"]
+  }' \
+  -F 'promoted_object={"product_set_id":"<PRODUCT_SET_ID>"}' \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+Travel ads **does not support inline dynamic audience targeting specs in the Ad Set**. You must separately [create an audience](travel-ads/audience-management.md#create-audience) first.
 
-## Etapa 4. Criar anúncio
+## Step 3. Create Ad Creative {#creative}
 
-Para criar o [anúncio](/docs/marketing-api/reference/adgroup), use `ad_set_id` e `creative_id`.
+You can use **template tags** in your [ad creatives](reference/ad-creative.md) for Travel ads. When Facebook displays your ad, we replace template tags with someone's actual travel choices. You can use template tags in the ad itself and in the URL someone sees once they click the ad.
 
+* [Template Tags for Hotels](hotel-ads/template-tags.md)
+* [Template Tags for Destinations](destination-ads/template-tags.md)
+* [Template Tags for Flights](flight-ads/template-tags.md)
+
+Use the `template_url_spec` field to specify the URL that appears after someone clicks the ad. If you don't provide it, or we can't derive it when we render an ad, we display the URL from the catalog. **For Flight Ads, this field is required if you don't provide a URL in the catalog**.
+
+You can show a single item or a carousel with multiple items. For single-item ads, you can show multiple images of the same item in the carousel, assuming your catalog contains multiple images for each item. You can also display static cards in combination with dynamic cards. For more information about creative options, see [Advantage+ Catalog Ads, Building a Creative Template](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#adtemplate).
+
+The following example shows how to create a carousel creative for [Hotel Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-hotels/v3.1). [Destination Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-destinations/v3.1) and [Flight Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-flights/v3.1) have a similar setup.
+
+```html
+curl \
+  -F 'name=Dynamic Ad Template Creative Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "additional_image_index": 0,
+      "call_to_action": {"type":"BOOK_TRAVEL"},
+      "description": "{{hotel.description}}",
+      "link": "<LINK>",
+      "message": "Book your upcoming stay in {{hotel.city}}",
+      "name": "{{hotel.name | titleize}}"
+    }
+  }' \
+  -F 'template_url_spec={
+    "config": {"app_id":"123456789012345"},
+    "ios": {
+      "url": "example:\/\/home\/hotel?id={{hotel.hotel_id | urlencode}}&startDate={{trip.checkin_date date_format:Y-m-d | urlencode}}&endDate={{trip.checkout_date date_format:Y-m-d | urlencode}}"
+    },
+    "web": {
+      "url": "http:\/\/www.example.com\/hotel?id={{hotel.hotel_id | urlencode}}&startDate={{trip.checkin_date date_format:Y-m-d | urlencode}}&endDate={{trip.checkout_date date_format:Y-m-d | urlencode}}"
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
+
+### Flight Upsell (API v2.10+ only) {#flight-upsell}
+
+To upsell options, such as seat selection or priority boarding, to an audience that purchased flights:
+
+1. Provide an audience by including only `PURCHASE` events.
+2. (Preferred) In the ad creative's `recommender_settings`, specify `PURCHASE` events to recommend ads.
+
+```html
+curl \
+  -F 'name=Advantage+ Catalog Ad Template Creative Up-sell Sample' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "additional_image_index": 0,
+      "call_to_action": {"type":"LEARN_MORE"},
+      "description": "{{flight.description}}",
+      "link": "<LINK>",
+      "message": "Book extra leg room on your flight from {{flight.origin_city}} to {{flight.destination_city}}",
+    }
+  }' \
+  -F 'template_url_spec={
+    "config": {"app_id":"<APP_ID>"},
+    "ios": {
+      "url": "example:\/\/home\/flight?id={{flight.origin_airport}}&startDate={{trip.departing_departure_date date_format:Y-m-d | urlencode}}&endDate={{trip.returning_departure_date date_format:Y-m-d | urlencode}}"
+    },
+    "web": {
+      "url": "http:\/\/www.example.com\/flight?id={{flight.origin_airport}}&startDate={{trip.checkin_date date_format:Y-m-d | urlencode}}&endDate={{trip.returning_departure_date date_format:Y-m-d | urlencode}}"
+    }
+  }' \
+  -F 'product_set_id=<FLIGHT_SET_ID>' \
+  -F 'recommender_settings'={"preferred_events":["Purchase"]}\
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/VERSION/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-[](#)
+### Overlay Design {#overlay}
 
-## Próximas etapas
+Overlays allow advertisers to add pricing information (as a direct price or percentage off) for each item within Advantage+ catalog ads.
 
-### Ver uma prévia do anúncio
+#### Overlay Options by Catalog Type
+You can use the following overlay types, depending on the catalog type you use in the ad set:
 
-Você pode gerar uma prévia do Criativo Advantage+ para Catálogo com a [API de Prévias de Anúncio](/docs/reference/ads-api/generatepreview). Inclua o parâmetro `product_item_ids` para especificar quais itens do catálogo serão exibidos na prévia.
+* Hotel: `price`, `strikethrough` and `% off`
+* Destination: `price`
+* Flight: `price`
 
-Gere uma prévia do anúncio com a [API de Prévias de Anúncio](/docs/reference/ads-api/generatepreview). Include the `product_item_ids` to specify which catalog items appears in the preview, `start_date`, and `end_date` to specify specific dates.
+**Note**: All price-related template tags for each catalog type are supported for the overlay options above. To view template tags for each catalog type, see [hotels](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-hotels/template-tags/v2.11), [destinations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-destinations/template-tags/v2.11), and [flights](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-flights/template-tags/v2.11).
 
+#### Overlay Design Options
+The pricing information is dynamically pulled from the price and sale price columns of the feed. Advertisers can select from the following customizations for their Advantage+ catalog ads overlay:
+
+* Shapes: Pill, Circle and Triangle.
+* Positions: 4 fixed corners: `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_LEFT`, and `BOTTOM_RIGHT`. For triangle, only the `TOP_LEFT` and `TOP_RIGHT` are supported.
+* Fonts: A list of preset fonts, such as Droid Serif, Open Sans, and so on.
+* Overlay types supported: `price`, `strikethrough` and `% off`. **Note**:  `strikethrough` and `% off` are available for hotels only.
+
+Learn more about [how to add overlays](https://www.facebook.com/business/help/1492206750869184).
+
+#### Example—Price Overlay with Strikethrough for a Hotel Ad
+
+```html
+curl \
+  -F 'name=Test Templates in Overlay' \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "template_data": {
+      "description": "Description",
+      "link": "<LINK>",
+      "name": "Name: {{hotel.name}}",
+      "message" : "Come visit {{hotel.city}}!",
+      "image_overlay_spec": {
+        "overlay_template":"pill_with_text",
+        "text_font":"droid_serif_regular",
+        "text_type":"strikethrough_price",
+        "position":"top_left",
+        "theme_color":"background_e50900_text_ffffff",
+        "float_with_margin":"true",
+        "text_template_tags": ["{{hotel.price round}}", "{{hotel.sale_price round}}"],
+      }
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>' \
+  -F 'template_url=http://www.example.com' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v2.10/act_897427477067185/adcreatives
 ```
-v24.0
+
+## Step 4. Create Ad {#ad}
+
+To create the [ad](reference/adgroup.md), use  `ad_set_id` and `creative_id`.
+
+```html
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-#### Parâmetros
+## Next Steps {#whatsnext}
 
-Tipo e nome do campo
+### Preview the Ad
 
-Descrição
+You can generate a preview of your Advantage+ creative for catalog with the [Ad Previews API](generatepreview.md). Include the `product_item_ids` parameter to specify which catalog items display in the preview.
 
-`product_item_ids`
+Generate a preview of your ad with the [Ad Previews API](generatepreview.md). Include the `product_item_ids` to specify which catalog items appears in the preview, `start_date`, and `end_date` to specify specific dates.
 
-Tipo: `array[string]`
+```html
+curl -X GET \
+  -d 'ad_format="DESKTOP_FEED_STANDARD"' \
+  -d 'product_item_ids=[
+       "<PRODUCT_ITEM_ID>"
+     ]' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>/previews
+```
 
--   **Hotel**: lista de tokens de identificação codificados em Base64url ou de FBIDs de hotel. Os tokens estão no formato `hotel_catalog:{catalog_id}:{base64urlencode(hotel_id)}`.
-    
--   **Destino**: lista de tokens de identificação codificados em Base64url ou de FBIDs de destino. Os tokens estão no formato `destination_catalog:{catalog_id}:{base64urlencode(destination_id)}`.
-    
--   **Voo**: token de identificação codificado em Base64url ou FBID de voo. Os tokens estão no formato `flight_catalog:{catalog_id}:{base64urlencode(destination_id)}`.
-    
+#### Parameters
 
-`start_date`
+| Field Name & Type | Description |
+| --- | --- |
+| `product_item_ids`<br><br>type: `array[string]` | * __Hotel__: List of hotel FBID or Base64url-encoded hotel ID tokens. Each token is of the form `hotel_catalog:{catalog_id}:{base64urlencode(hotel_id)}`<br>* __Destination__: List of destination FBID or Base64url-encoded destination ID tokens. Each token is of the form `destination_catalog:{catalog_id}:{base64urlencode(destination_id)}`<br>* __Flight__: Flight FBID or Base64url-encoded flight ID token. Each token is of the form `flight_catalog:{catalog_id}:{base64urlencode(destination_id)}` |
+| `start_date`<br><br>type: `string` | Render the preview with user's intent signal; ex: 2016-12-24.<br><br>* For hotel, this would be the value of `trip.checkin_date`<br>* For destination, this would be the value of `trip.travel_start`<br>* For flight, this would be the value of `trip.departing_departure_date` |
+| `end_date`<br><br>type: `string` | Render the preview with user's intent signal; ex: 2017-01-01.<br><br>* For hotel, this would be the value of `trip.checkout_date`<br>* For destination, this would be the value of `trip.travel_end`<br>* For flight, this would be the value of `trip.returning_departure_date` |
 
-tipo: `string`
+### Fetch Travel Ad Insights & Statistics
 
-Renderiza a prévia com o sinal de intenção do usuário, por exemplo, 2016-12-24.
+To fetch ad Insights for a travel object, such as hotel, make a `GET` call to [`/insights`](insights.md). **Note**: Remember to add `product_id` to the `breakdown` parameter.
 
--   Para hotel, é o valor de `trip.checkin_date`.
-    
--   Para destino, é o valor de `trip.travel_start`.
-    
--   Para voo, é o valor de `trip.departing_departure_date`.
-    
+For hotel and destination, the `product id` breakdown is shown for each `hotel_id` or `destination_id`. For flight, the `product id` breakdown shows `origin_airport:destination_airport`.
 
-`end_date`
+### Fetch Comments and Likes
 
-tipo: `string`
-
-Renderiza a prévia com o sinal de intenção do usuário, por exemplo, 2017-01-01.
-
--   Para hotel, é o valor de `trip.checkout_date`.
-    
--   Para destino, é o valor de `trip.travel_end`.
-    
--   Para voo, é o valor de `trip.returning_departure_date`.
-    
-
-### Obter estatísticas e Insights sobre anúncios de viagem
-
-Para obter Insights sobre anúncios para um objeto de viagem (como um hotel), faça uma chamada `GET` a [`/insights`](/docs/marketing-api/insights-api/getting-started). **Observação:** lembre-se de adicionar `product_id` ao parâmetro `breakdown`.
-
-Para hotel e destino, o detalhamento `product id` será exibido para cada `hotel_id` ou `destination_id`. Para voo, o detalhamento `product id` exibirá `origin_airport:destination_airport`.
-
-### Obter comentários e curtidas
-
-Para recuperar comentários e curtidas de anúncios de catálogo Advantage+, use a [API de Publicação Dinâmica](/docs/graph-api/reference/rtb-dynamic-post/).
-
-[](#)
+To retrieve comments or "Likes" of Advantage+ catalog ads, use the [Dynamic Post API](https://developers.facebook.com/docs/graph-api/reference/rtb-dynamic-post).

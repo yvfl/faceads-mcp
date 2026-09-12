@@ -1,224 +1,174 @@
 ---
-title: "Limitação de volume - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/overview/rate-limiting"
-scraped_at: "2026-02-01T13:52:01.263Z"
+title: "Marketing API Rate Limiting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting"
+scraped_at: "2026-09-12T17:42:28.354Z"
 ---
 
-# Limitação de volume da API de Marketing
+# Marketing API Rate Limiting
 
-A API de Marketing tem a própria lógica de limitação de volume e está excluída de todos os limites de volume da Graph API. Assim, se você fizer uma chamada da API de Marketing, ela não será considerada na [limitação da Graph API](/docs/graph-api/advanced/rate-limiting).
 
-O recurso que afeta a cota de limitação de volume da API de Marketing é o [Acesso Padrão ao Gerenciamento de Anúncios](/docs/features-reference/ads-management-standard-access/). Ao adicionar o produto da API de Marketing ao [Painel de Apps](https://developers.facebook.com/apps), você já receberá o **Acesso Padrão** ao Gerenciamento de Anúncios. Com isso, você terá acesso de desenvolvimento à API de Marketing. Se você precisar de mais cota de limitação de volume, atualize para o **acesso avançado** o Acesso Padrão ao Gerenciamento de Anúncios na [análise do app](/docs/marketing-api/overview/authorization/).
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=379348614568391&version=1765810337)
+**No code changes are needed.**
 
-### Cotas
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
 
-Acesso à API de Marketing
+The Marketing API has its own rate limiting logic and is excluded from all the Graph API rate limitations. So if you make a Marketing API call, it won't be calculated into the [Graph API throttling](https://developers.facebook.com/docs/graph-api/advanced/rate-limiting).
 
-Acesso Padrão ao Gerenciamento de Anúncios
+The feature that impacts the Marketing API rate limit quota is [Marketing API Access Tier](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier). When you add the Marketing API product in your [App Dashboard](https://developers.facebook.com/apps), you will get the **Limited tier** of Marketing API Access Tier by default. This will give you development access to the Marketing API. If you need to upgrade to get more rate limiting quota, upgrade to **Full access** of Marketing API Access Tier in [App Review](get-started/authorization.md).
 
-Capacidade
+### Quotas
+| Marketing API Access | Marketing API Access Tier | Capacity |
+| --- | --- | --- |
+| Development access | Limited access | Basic rate limiting quota |
+| Standard access | Full access | More rate limiting quota |
 
-Acesso ao desenvolvimento
+Most Marketing API requests and Pages API requests are subject to Business Use Case (BUC) Rate Limits and depend on the endpoints you are querying. You should be able to figure this out by checking if your `HTTP` request contains an `X-Business-Use-Case` header. See more details in [Business Use Case Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#buc-rate-limits).
 
-Acesso padrão
+## Ad Account Level API-Level Limits
 
-Cota básica de limitação de volume
+* Rate limiting is at the ad account level.
+* Rate limits happen in real time on a given time range.
+* Each Marketing API call is assigned a score. Your score is the sum of your API calls.
+* We enforce a maximum score. Generally speaking, a read API call is equal to 1 point, and a write API call is equal to 3 points, and when you reach the maximum score, we throw a throttling error.
+    * If your app is in the Marketing API development tier:
+        * Your maximum score is 60.
+        * The decay rate is 300 seconds.
+        * You will be blocked for 300 seconds if you reach the maximum score.
+    * If your app has Full access to the Marketing API:
+        * Your maximum score is 9000.
+        * The decay rate is 300 seconds.
+        * You will be blocked for 60 seconds if you reach the maximum score.
 
-Acesso padrão
+**Related error code:** `17, Error subcode: 2446079, Message: User request limit reached. 613, Error subcode: 1487742, Message: There have been too many calls from this ad-account. Please wait a bit and try again.`
 
-Acesso avançado
+## Ad Account Level QPS Rate Limits  
 
-Mais cota de limitação de volume
+To prevent sudden traffic bursts from overwhelming our systems, we enforce real-time rate limiting on Marketing API mutation endpoints (create and edit operations for campaigns, ad sets, and ads).  
 
-A maior parte das solicitações da API de Marketing e da API de Páginas está sujeita aos limites de volume de casos de uso de empresas (BUC, pelas iniciais em inglês) e depende dos pontos de extremidade sendo consultados. Você poderá descobrir isso verificando se a sua solicitação `HTTP` contém um cabeçalho `X-Business-Use-Case`. Veja mais detalhes em [Limites de volume de casos de uso de empresas](/docs/graph-api/overview/rate-limiting#buc-rate-limits).
+* Rate limiting is at the ad account level, per application.  
+* Limit: 100 requests per second (QPS) per app and ad account combination.  
+* Applied to: Create and edit operations for campaigns, ad sets, and ads.  
+* This limit operates in real-time and is designed to catch short traffic spikes that the standard rate limiting window may not detect.
 
-## Limites no nível da API da conta de anúncios
+The following endpoints are affected:
 
--   A limitação de volume está no nível da conta de anúncios.
-    
--   A limitação de volume acontece em tempo real em um determinado intervalo de tempo.
-    
--   Cada chamada da API de Marketing recebe uma pontuação. A pontuação representa a soma das chamadas da API.
-    
--   Aplicamos uma pontuação máxima. Em geral, uma chamada da API de leitura é igual a 1 ponto, e uma chamada da API de gravação é igual a 3 pontos, e quando a pontuação máxima for atingida, lançaremos um erro de limitação.
-    
-    -   Se o app estiver no nível de desenvolvimento da API de Marketing:
-        
-        -   A pontuação máxima é 60.
-            
-        -   A taxa de decaimento é de 300 segundos.
-            
-        -   Se atingir a pontuação máxima, você passará por 300 segundos de bloqueio.
-            
-        
-    -   Se o app estiver no nível padrão da API de Marketing:
-        
-        -   A pontuação máxima é 9.000.
-            
-        -   A taxa de decaimento é de 300 segundos.
-            
-        -   Se atingir a pontuação máxima, você passará por 60 segundos de bloqueio.
-            
-        
-    
+* [`POST /{ad-account-id}/ads`](reference/ad-account/ads.md)  
+* [`POST /adgroup`](reference/adgroup.md)  
+* [`POST /{ad-account-id}/adsets`](reference/ad-account/adsets.md)  
+* [`POST /adcampaign`](reference/ad-campaign.md)  
+* [`POST /{ad-account-id}/campaigns`](reference/ad-account/campaigns.md)  
+* [`POST /campaigngroup`](reference/ad-campaign-group.md)
 
-**Código de erro relacionado:**`17, Error subcode: 2446079, Message: User request limit reached. 613, Error subcode: 1487742, Message: There have been too many calls from this ad-account. Please wait a bit and try again.`
+When you exceed this limit, spread your requests more evenly over time rather than sending them in bursts.  
 
-[](#)
+**Related error code:** `613, Error subcode: 5044001, Message: Your ad account {ad_account_id} has exceeded the maximum allowed rate of mutation requests. To
+resolve this, reduce the frequency of your create, update operations on campaigns, ad sets, and ads.`  
 
-## Limitação de volume da plataforma de insights sobre anúncios
+When this error is encountered, implement request throttling to stay under 100 QPS per ad account.  
 
--   A limitação de volume está no nível do app.
-    
--   A limitação de volume é determinada pela capacidade dos serviços a jusante e de infraestrutura de back-end.
-    
--   Quando seu app tiver limitação de volume, todas as chamadas da API de Insights de Anúncios para o app serão limitadas.
-    
--   A limitação de volume no nível do app é aplicada.
-    
+## Ads Insights Platform Rate Limiting
 
-**Código de erro relacionado:**`4, Error subcode: 1504022 or 1504039, Message: There have been too many calls from this app. Wait a bit and try again.`
+* Rate limiting is at the application level.
+* Rate limiting is determined by the capacity of backend infra and downstream services.
+* When your app is rate limited, all Ads Insights API calls for the app are limited.
+* App Level Rate Limiting is enforced.
 
-Quando esse erro for encontrado, reduza suas chamadas novamente.
+**Related error code:** `4, Error subcode: 1504022 or 1504039, Message: There have been too many calls from this app. Wait a bit and try again.`
 
-[](#)
+When this error is encountered, scale back your calls.
 
-## Limites em nível de app
+## App-Level Limits
 
--   A limitação de volume está no nível do app.
-    
--   A limitação de volume é determinada pelo total de usuários de um app.
-    
--   Quando seu app tiver limitação de volume, todas as chamadas para o app serão limitadas.
-    
--   A limitação de volume no nível do app é aplicada.
-    
+* Rate limiting is at the application level.
+* Rate limiting is determined by total users of an app.
+* When your app is rate limited, all calls for the app are limited.
+* App Level Rate Limiting is enforced.
 
-**Código de erro relacionado:**`4, Message: Application request limit reached`
+**Related error code:** `4, Message: Application request limit reached`
 
-Quando esse erro for encontrado, reduza suas chamadas novamente.
+When this error is encountered, scale back your calls.
 
-[](#)
+## Ad Account Level Business Use Case Rate Limits
 
-## Limitação de volume de casos de uso de negócios em nível de conta de anúncios
+We compute the rate limit quota based on your Marketing API access tier and your app.
 
-Calculamos a cota de limitação de volume com base no seu nível de acesso à API de Marketing e no seu app.
+* Rate limiting is at the ad account level and quota is computed based on your app ads api access tier.
+* `ads_management` - For each ad account in a one-hour time period: (100000 if your app is in the Marketing API Full access or 300 if your app is in the Dev tier) + 40 * Num of Active ads.
+* `custom_audience` - For each ad account in a one-hour time period: No more than 700000. No less than 190000 if your app is in the Marketing API Full access or 5000 if your app is in the Dev tier + 40 * Number of Active custom audiences.
+* ads_insights - For each ad account in a one-hour time period: (190000 if your app is in the Ads API Full access or 600 if your app is in the Dev tier) + 400 * Number of Active ads - 0.001 * User Errors.
+* Catalog Management - For each ad account in a one-hour time period: 20000 + 20000 * log2(unique users).
+* Catalog Batch - For each ad account in a one-hour time period: 200 + 200 * log2(unique users).
+* Your Marketing API rate limit may also be determined by Total CPU time and Total Wall time on your ad account. You will have more quota If your app has Marketing API Full Access, for more details, check the HTTP `[X-Business-Use-Case](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#headers-2)` header and [Business Use Case Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#buc-rate-limits).
 
--   A limitação de volume está no nível da conta de anúncios, e a cota é calculada com base no nível de acesso à API de Anúncios do app.
-    
--   `ads_management` – para cada conta de anúncios em um período de uma hora: (100.000 se o seu app estiver no nível Padrão da API de Marketing ou 300 se o seu app estiver no nível de Desenvolvimento) + 40 \* Número de anúncios ativos.
-    
--   `custom_audience` – para cada conta de anúncios em um período de uma hora: não deve ser superior a 700.000. Não deve ser inferior a 190.000 se o seu app estiver no nível Padrão da API de Marketing ou 5.000 se o seu app estiver no nível de Desenvolvimento + 40 \* Número de públicos personalizados ativos.
-    
--   ads\_insights – para cada conta de anúncios em um período de uma hora: (190.000 se o seu app estiver no nível Padrão da API de Anúncios ou 600 se o seu app estiver no nível de Desenvolvimento) + 400 \* Número de anúncios ativos - 0,001 \* Erros do usuário.
-    
--   Gerenciamento de catálogos – para cada conta de anúncios em um período de uma hora: 20.000 + 20.000 \* log2 (usuários únicos).
-    
--   Lote de catálogo – para cada conta de anúncios em um período de uma hora: 200 + 200 \* log2 (usuários únicos).
-    
--   A limitação de volume da API de Marketing também pode ser determinada pelo tempo total de CPU e pelo tempo total de mural na conta de anúncios. Você terá mais cota se o seu app tiver acesso padrão à API de Marketing; para saber mais, verifique o cabeçalho HTTP `[X-Business-Use-Case](/docs/graph-api/overview/rate-limiting/#headers-2)` e [Limites de volume de casos de uso de empresas](/docs/graph-api/overview/rate-limiting#buc-rate-limits).
-    
+**Related error code:** `80000, 80003, 80004, 80014, Message: There have been too many calls from this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting.`
 
-**Código de erro relacionado:**`80000, 80003, 80004, 80014, Message: There have been too many calls from this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.`
+Verify the API endpoint and HTTP `X-Business-Use-Case` header to confirm the throttling type. See more details in [Business Use Case Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#buc-rate-limits). When this error is encountered, scale back the changes to the ad account.
 
-Verifique o ponto de extremidade da API e o cabeçalho HTTP `X-Business-Use-Case` para confirmar o tipo de limitação. Veja mais detalhes em [Limites de volume de casos de uso de empresas](/docs/graph-api/overview/rate-limiting#buc-rate-limits). Quando esse erro for encontrado, reduza novamente as alterações à conta de anúncios.
+## Ad Account Level Ad Spend Rate Limits
 
-[](#)
+We limit you to changing your account spending limits 10 times per day to ensure the Ads delivery performance.
 
-## Limitação de volume de gastos com anúncios em nível de conta de anúncios
+* Number of changes to the ad account spend such as spend_cap, spend_cap_action fields are limited
 
-Estabelecemos uma limitação de 10 vezes por dia para fazer alterações nos limites de gastos da sua conta de modo a garantir o desempenho da veiculação de anúncios.
+**Related error code:** `17, Error subcode: 1885172, Message: You can only change your account spending limit 10 times per day. Please wait to make more changes.`
 
--   O número de alterações nos gastos da conta de anúncios, como os campos spend\_cap, spend\_cap\_action, é limitado
-    
+## Ad Set Level Limits
 
-**Código de erro relacionado:**`17, Error subcode: 1885172, Message: You can only change your account spending limit 10 times per day. Please wait to make more changes.`
+The number of changes to the ad set `daily_budget` and `lifetime_budget` fields are limited. For each ad set, the budget is only allowed to change 4 times per hour, if it exceeds the limit, the budget change for that ad set is blocked for an hour.
 
-[](#)
+**Related error code:** `613, Error subcode: 1487632, Message: You can only change your ad set budget 4 times per hour. Please wait to make more changes.`
 
-## Limites em nível do conjunto de anúncios
+When this error is encountered, scale back the changes to the ad set.
 
-O número de alterações nos campos `daily_budget` e `lifetime_budget` do conjunto de anúncios é limitado. Para cada conjunto de anúncios, o orçamento só pode ser alterado 4 vezes por hora; se exceder esse limite, a alteração no orçamento desse conjunto de anúncios será bloqueada por uma hora.
+## Ad Level Limits
 
-**Código de erro relacionado:**`613, Error subcode: 1487632, Message: You can only change your ad set budget 4 times per hour. Please wait to make more changes.`
+Ad creation is limited for a given ad account based on the daily spend limit.
 
-Quando esse erro for encontrado, reduza as alterações no conjunto de anúncios.
+**Related error code:** `613, Error subcode: 1487225, Message: User request limit reached`.
 
-[](#)
+Verify the error subcode (`1487225`) and API endpoint to confirm the throttling type. When this error is encountered, scale back the changes. To increase your limit, you can also increase the daily spend limit.
 
-## Limites em nível de anúncio
+## Abuse Prevention Rate Limits
 
-A criação de anúncios é limitada para uma determinada conta de anúncios com base no limite de gastos diário.
+When our system detects that certain ad accounts generate a large amount of abnormal traffic, in order to protect the stability of the system and ensure the experience of other users, we will temporarily reduce the API Rate Limit quota of the abnormal accounts. Please try contacting [Meta support](https://developers.facebook.com/support/) for help.
 
-**Código de erro relacionado:**`613, Error subcode: 1487225, Message: User request limit reached`.
+**Related error code:** `613, Error subcode: null, Message: (#613) Calls to this api have exceeded the rate limit.`
 
-Verifique o subcódigo de erro (`1487225`) e o ponto de extremidade da API para confirmar o tipo de limitação. Quando esse erro for encontrado, reduza as alterações. Para aumentar o limite, você também pode aumentar o limite de gastos diário.
+The difference between this and the Ad Account Level API-Level Limit is this error doesn't contain error subcodes. When this error is encountered, investigate if any action is triggering excessive API requests and contact [Meta support](https://developers.facebook.com/support/) for help.
 
-[](#)
+## Handle Throttling Errors
 
-## Limites de taxa de prevenção contra abusos
+### Initial Assessment
 
-Quando nosso sistema detectar que determinadas contas de anúncios geram uma grande quantidade de tráfego anormal, a fim de proteger a estabilidade do sistema e garantir a experiência de outros usuários, reduziremos temporariamente a cota de limitação de volume da API das contas anormais. Tente entrar em contato com o [Suporte da Meta](https://developers.facebook.com/support/) para receber ajuda.
+Check the Marketing API Access Tier:
 
-**Código de erro relacionado:**`613, Error subcode: null, Message: (#613) Calls to this api have exceeded the rate limit.`
+By default, apps have `development_access` to the Marketing API. To find out which tier you are in, you can go to the App Review dashboard. You are in the development tier of Marketing API access if you have Limited access of the Marketing API Access Tier feature. You are in the standard tier of Marketing API access if you have Full access of the Marketing API Access Tier feature. You can also check your `HTTP` header and look for `ads_api_access_tier` in your [`X-Ad-Account-Usage`](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#headers), [`X-Business-Use-Case`](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#headers-2) or [`X-FB-Ads-Insights-Throttle`](insights/best-practices.md#insightscallload) header.
 
-A diferença entre isso e o limite em nível da API de nível da conta de anúncios é que esse erro não contém subcódigos de erro. Quando encontrar esse erro, investigue se alguma ação está desencadeando solicitações excessivas da API e entre em contato com o [Suporte da Meta](https://developers.facebook.com/support/) para receber ajuda.
+If you keep getting rate limiting errors, consider upgrading to the `standard_access` tier of Marketing API Access Tier. To get to the standard tier and get a higher rate limit quota, you can click **Upgrade** for the Marketing API Access Tier feature in your App Review dashboard. Your app needs 500+ Marketing API calls in the past 15 days and an error rate below 15% for the last 500 calls.
 
-[](#)
+* **Check Error Codes:** Determine the specific error codes related to throttling in the API response.
+* **Check HTTP headers:**
+    * [`X-Ad-Account-Usage`](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#headers) contains `acc_id_util_pct`, `reset_time_duration` and `ads_api_access_tier`.
+    * [`X-Business-Use-Case`](https://developers.facebook.com/docs/graph-api/overview/rate-limiting#headers-2) contains `call_count`, `total_cputime`, `total_time` and `estimated_time_to_regain_access`, etc. info for the Business Use Case endpoint.
+    * [`X-FB-Ads-Insights-Throttle`](insights/best-practices.md#insightscallload) contains `app_id_util_pct`, `acc_id_util_pct` and `ads_api_access_tier` for the Ads Insights API endpoints.
+* **Check App Dashboard:** We provide consoles in the App Dashboard that provides developers with in-depth insight into the rate limiting system and helps them diagnose and prevent rate limiting issues.
 
-## Lidar com erros de limitação
+### Identify the Cause
 
-### Avaliação inicial
+* **Rate Limits:** Understand Meta Marketing API rate limits for the different endpoints being used and verify if the number of API requests is within the allowed limits for the application.
+* **Burst Limits:** Check if burst limits are causing issues during peak usage times. Usually burst traffic will cause Ad Account Level API-Level Limits (**Related error codes:** `17`, `613`).
+* **Misoperations:** Investigate if any misoperations are triggering excessive API requests.
 
-Verifique o nível de acesso à API de Marketing:
+### Mitigation Steps
 
-Por padrão, os apps têm `development_access` à API de Marketing. Para descobrir em que nível você está, acesse o painel Análise do app. Se tiver Acesso Padrão ao Gerenciamento de Anúncios, isso significará que você está no nível de desenvolvimento do acesso à API de Marketing. Se tiver acesso avançado ao recurso de Acesso Padrão ao Gerenciamento de Anúncios, isso significará que você está no nível padrão de acesso à API de Marketing. Você também pode verificar o cabeçalho `HTTP` e procurar `ads_api_access_tier` no cabeçalho [`X-Ad-Account-Usage`](/docs/graph-api/overview/rate-limiting/#headers), [`X-Business-Use-Case`](/docs/graph-api/overview/rate-limiting/#headers-2) ou [`X-FB-Ads-Insights-Throttle`](/docs/marketing-api/insights/best-practices/#insightscallload).
+* **Prevent Burst Traffic:** Distribute API requests evenly to avoid throttling caused by a large number of accesses in a short period of time.
+* **Optimize Requests:** Combine multiple smaller requests into batch requests, either IDs batch or async request to minimize the total number of API calls.
+* **Backoff Strategy:** Implement exponential backoff when receiving throttling errors, gradually increasing the time between retries. You can also examine HTTP headers for the reset time estimation.
 
-Se continuar recebendo erros de limitação de volume, considere atualizar para o `standard_access` do Acesso Padrão ao Gerenciamento de Anúncios. Para chegar ao nível padrão e receber uma cota de limitação de volume mais elevada, você pode se inscrever no **acesso avançado** ao recurso de Acesso Padrão ao Gerenciamento de Anúncios no painel Análise do app.
+#### Other Mitigation Tips
 
--   **Verifique os códigos de erro:** determine os códigos de erro específicos relacionados com a limitação na resposta da API.
-    
--   **Verifique os cabeçalhos HTTP:**
-    
-    -   [`X-Ad-Account-Usage`](/docs/graph-api/overview/rate-limiting/#headers) contém `acc_id_util_pct`, `reset_time_duration` e `ads_api_access_tier`.
-        
-    -   [`X-Business-Use-Case`](/docs/graph-api/overview/rate-limiting/#headers-2) contém as informações `call_count`, `total_cputime`, `total_time` e `estimated_time_to_regain_access`, etc. para o ponto de extremidade do caso de uso de negócios.
-        
-    -   [`X-FB-Ads-Insights-Throttle`](/docs/marketing-api/insights/best-practices/#insightscallload) contém `app_id_util_pct`, `acc_id_util_pct` e `ads_api_access_tier` para os pontos de extremidade da API de Insights de Anúncios.
-        
-    
--   **Verifique o Painel de Apps:** fornecemos consoles no Painel de Apps que fornecem aos desenvolvedores um insight aprofundado sobre o sistema de limitação de volume e ajuda-os a diagnosticar e prevenir problemas de limitação de volume.
-    
-
-### Identifique a causa
-
--   **Limitação de volume:** entenda as limitações de volume da API de Marketing da Meta para os diferentes pontos de extremidade usados e verifique se o número de solicitações de API está dentro dos limites permitidos para o app.
-    
--   **Limites de rajada:** verifique se os limites de rajada estão causando problemas durante os tempos de pico de uso. Normalmente, o tráfego de rajada causará limites no nível da API de nível da conta de anúncios (**Códigos de erro relacionados:**`17`, `613`).
-    
--   **Operações incorretas:** investigue se alguma operação incorreta está desencadeando solicitações excessivas de API.
-    
-
-### Etapas de mitigação
-
--   **Prevenir o tráfego de rajada:** distribua solicitações de API uniformemente para evitar limitações causadas por um grande número de acessos em curto período.
-    
--   **Otimize solicitações:** combine várias solicitações menores em solicitações em lote, solicitações assíncronas ou em lotes de ID para minimizar o número total de chamadas de API.
-    
--   **Estratégia de recuo:** implemente um recuo exponencial ao receber erros de limitação, aumentando gradualmente o tempo entre as tentativas. Você também pode examinar cabeçalhos HTTP para a estimativa de tempo de redefinição.
-    
-
-#### Outras dicas de mitigação
-
--   Verifique se há necessidade de fazer essas chamadas e reduza-as se for desnecessário.
-    
--   Para pontos de extremidade que aceitam solicitações assíncronas, como a API de Insights de Anúncios, use [solicitações assíncronas](/docs/marketing-api/asyncrequests) para consultar uma enorme quantidade de dados.
-    
--   Você também pode tentar passar uma lista de identificações se precisar consultar vários do mesmo tipo de objetos de anúncio.
-    
--   Para a API de Insights, use [Level Parameters](/docs/marketing-api/insights/parameters/v2.7) ou filtre para reduzir o número de chamadas.
-    
-
-[](#)
+* Understand if there is a need for these calls and reduce them if unnecessary.
+* For endpoints supporting async requests such as Ads Insights API, use [Asynchronous Requests](asyncrequests.md) to query a huge amount of data.
+* You can also try to pass a list of ids if you need to query multiple same types of ad objects.
+* For Insights API, use [Level Parameters](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/parameters/v2.7) or filtering to reduce the number of calls.

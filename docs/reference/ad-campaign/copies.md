@@ -1,35 +1,30 @@
 ---
-title: "Graph API Referência v24.0: Ad Set Copies"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/copies"
-scraped_at: "2026-02-01T15:43:18.654Z"
+title: "Ad Campaign Copies"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign/copies"
+scraped_at: "2026-09-12T17:42:28.373Z"
 ---
 
-Versão Graph API
+# Ad Campaign Copies
 
-[v24.0](#)
 
-# Ad Set Copies
-
-[](#)
 
 Create a duplicate ad set based on an existing one.
 
-The Marketing API has it is own rate limiting logic. If you are encountering errors mentioning a reached limit, see [Rate Limiting](/docs/marketing-apis/rate-limiting).
+**Note:** The Marketing API has it is own rate limiting logic. If you are encountering errors mentioning a reached limit, see [Rate Limiting](overview/rate-limiting.md).
 
-[](#)
-
-## Leitura
+## Reading
 
 Endpoint to read the copies of an Ad Set.
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bad-set-id%7D%2Fcopies&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{ad-set-id}/copies HTTP/1.1
+GET /v25.0/{ad-set-id}/copies HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -49,6 +44,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -60,6 +57,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -74,6 +73,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -87,107 +88,61 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bad-set-id%7D%2Fcopies&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `date_preset`<br><br>*enum{today, yesterday, this_month, last_month, this_quarter, maximum, data_maximum, last_3d, last_7d, last_14d, last_28d, last_30d, last_90d, last_week_mon_sun, last_week_sun_sat, last_quarter, last_year, this_week_mon_today, this_week_sun_today, this_year}* | Preset date range used to aggregate insights metrics<br> |
+| `effective_status`<br><br>*list<enum{ACTIVE, PAUSED, DELETED, PENDING_REVIEW, DISAPPROVED, PREAPPROVED, PENDING_BILLING_INFO, CAMPAIGN_PAUSED, ARCHIVED, ADSET_PAUSED, IN_PROCESS, WITH_ISSUES}>* | Filter adsets by effective status<br> |
+| `is_completed`<br><br>*boolean* | Filter adsets by completed status<br> |
+| `time_range`<br><br>*{'since':YYYY-MM-DD,'until':YYYY-MM-DD}* | Time range used to aggregate insights metrics<br><br><br>`since` *datetime*<br>A date in the format of "YYYY-MM-DD", which means from the beginning midnight of that day.<br><br><br>`until` *datetime*<br>A date in the format of "YYYY-MM-DD", which means to the beginning midnight of the following day.<br> |
 
-`date_preset`
+#### Fields
 
-enum{today, yesterday, this\_month, last\_month, this\_quarter, maximum, data\_maximum, last\_3d, last\_7d, last\_14d, last\_28d, last\_30d, last\_90d, last\_week\_mon\_sun, last\_week\_sun\_sat, last\_quarter, last\_year, this\_week\_mon\_today, this\_week\_sun\_today, this\_year}
-
-Preset date range used to aggregate insights metrics
-
-`effective_status`
-
-list<enum{ACTIVE, PAUSED, DELETED, PENDING\_REVIEW, DISAPPROVED, PREAPPROVED, PENDING\_BILLING\_INFO, CAMPAIGN\_PAUSED, ARCHIVED, ADSET\_PAUSED, IN\_PROCESS, WITH\_ISSUES}>
-
-Filter adsets by effective status
-
-`is_completed`
-
-boolean
-
-Filter adsets by completed status
-
-`time_range`
-
-{'since':YYYY-MM-DD,'until':YYYY-MM-DD}
-
-Time range used to aggregate insights metrics
-
-`since`
-
-datetime
-
-A date in the format of "YYYY-MM-DD", which means from the beginning midnight of that day.
-
-`until`
-
-datetime
-
-A date in the format of "YYYY-MM-DD", which means to the beginning midnight of the following day.
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {},
+"summary": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós [AdSet](/docs/marketing-api/reference/ad-campaign/).
+A list of [AdSet](reference/ad-campaign.md) nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-#### `summary`
+##### summary
 
-Informações agregadas sobre a borda, como contagens. Especifique os campos a serem buscados no parâmetro de resumo (como `summary=insights`).
+Aggregated information about the edge, such as counts. Specify the fields to fetch in the summary param (like summary=__type__).
 
-Campo
+| Field | Description |
+| --- | --- |
+| `insights`<br><br>*Edge<AdsInsights>* | Analytics summary for all objects<br> |
+| `total_count`<br><br>*unsigned int32* | Total number of objects<br><br><br>**[default]**<br> |
 
-Descrição
+#### Error Codes
 
-`insights`
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
 
-Edge<AdsInsights>
+## Creating
 
-Analytics summary for all objects
+**Warning:** If you are copying an adset that already finished, the copy will be scheduled to start at the creation's time with the same duration of the original adset.
 
-`total_count`
+### Asynchronous {#async}
 
-unsigned int32
-
-Total number of objects
-
-[Padrão](https://developers.facebook.com/docs/graph-api/using-graph-api/#fields)
-
-### Error Codes
-
-Erro
-
-Descrição
-
-100
-
-Invalid parameter
-
-[](#)
-
-## Criando
-
-If you are copying an adset that already finished, the copy will be scheduled to start at the creation's time with the same duration of the original adset.
-
-### Asynchronous
-
-This endpoint supports [asynchronous batch requests](/docs/graph-api/asynchronous-batch-requests), which enables you to send up to 50 requests in a single HTTP request. If you want to copy large amount of objects, you should use asynchronous batch request. To do so, set `deep_copy` to `true`, and you can copy the adset and all of its ads in one sub-request. For example if you have two adsets and each of them has 50 ads, you can copy 2 adsets and all their ads:
+This endpoint supports [asynchronous batch requests](https://developers.facebook.com/docs/graph-api/asynchronous-batch-requests), which enables you to send up to 50 requests in a single HTTP request. If you want to copy large amount of objects, you should use asynchronous batch request. To do so, set `deep_copy` to `true`, and you can copy the adset and all of its ads in one sub-request. For example if you have two adsets and each of them has 50 ads, you can copy 2 adsets and all their ads:
 
 ```
 curl -F 'access_token=...'\
@@ -197,8 +152,8 @@ https://graph.facebook.com/<VERSION>
 
 ### Targeting DSA Regulated Locations (European Union)
 
-To copy an ad set targeted in the European Union's Digital Services Act (DSA) regulated locations, please set the payor/beneficiary information first. Otherwise the copying request may respond with one of the following errors:  
-  
+To copy an ad set targeted in the European Union's Digital Services Act (DSA) regulated locations, please set the payor/beneficiary information first. Otherwise the copying request may respond with one of the following errors:
+
 **Payor missing error**
 
 ```
@@ -218,7 +173,9 @@ To copy an ad set targeted in the European Union's Digital Services Act (DSA) re
   "__www_request_id__": "request_id"
 }
 ```
+
 **Beneficiary missing error**
+
 ```
 {
   "error": {
@@ -237,138 +194,62 @@ To copy an ad set targeted in the European Union's Digital Services Act (DSA) re
 }
 ```
 
-You can make a POST request to `copies` edge from the following paths:
+### /{ad_set_id}/copies
+You can make a POST request to *copies* edge from the following paths:
 
--   [`/{ad_set_id}/copies`](/docs/marketing-api/reference/ad-campaign/copies/)
+- [/{ad_set_id}/copies](reference/ad-campaign/copies.md)
 
-When posting to this edge, an [AdSet](/docs/marketing-api/reference/ad-campaign/) will be created.
+When posting to this edge, an [AdSet](reference/ad-campaign.md) will be created.
 
-### Parâmetros
+#### Parameters
 
-Parâmetro
+| Parameter | Description |
+| --- | --- |
+| `campaign_id`<br><br>*numeric string or integer* | Single ID of a campaign to make parent of the copy. The copy inherits all campaign settings, such as budget from the parent.Ignore if you want to keep the copy under the original campaign parent.<br> |
+| `deep_copy`<br><br>*boolean* | **Default value: **`false`<br>Whether to copy all the child ads. Limits: the total number of children ads to copy should not exceed 3 for a synchronous call and 51 for an asynchronous call.<br> |
+| `end_time`<br><br>*datetime* | The end time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. When creating a set with a daily budget, specify `end_time=0` to set the set to be ongoing without end date. If not set, the copied adset will inherit the end time from the original set<br> |
+| `rename_options`<br><br>*JSON or object-like arrays* | Rename options<br><br><br>`rename_strategy` *enum {DEEP_RENAME, ONLY_TOP_LEVEL_RENAME, NO_RENAME}*<br><br>**Default value: **`ONLY_TOP_LEVEL_RENAME`<br>`DEEP_RENAME`: will change this object's name and children's names in the copied object. `ONLY_TOP_LEVEL_RENAME`: will change the this object's name but won't change the children's name in the copied object. `NO_RENAME`: will change no name in the copied object<br><br><br>`rename_prefix` *string*<br>A prefix to copy names. Defaults to null if not provided.<br><br><br>`rename_suffix` *string*<br>A suffix to copy names. Defaults to null if not provided and appends a localized string of `- Copy` based on the ad account locale.<br> |
+| `start_time`<br><br>*datetime* | The start time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. If not set, the copied adset will inherit the start time from the original set<br> |
+| `status_option`<br><br>*enum {ACTIVE, PAUSED, INHERITED_FROM_SOURCE}* | **Default value: **`PAUSED`<br>`ACTIVE`: the copied adset will have active status. `PAUSED`: the copied adset will have paused status. `INHERITED_FROM_SOURCE`: the copied adset will have the status from the original set.<br> |
 
-Descrição
+#### Return Type
 
-`campaign_id`
+This endpoint supports [read-after-write](https://developers.facebook.com/docs/graph-api/overview#read-after-write) and will read the node represented by *copied_adset_id* in the return type.
 
-numeric string or integer
-
-Single ID of a campaign to make parent of the copy. The copy inherits all campaign settings, such as budget from the parent.Ignore if you want to keep the copy under the original campaign parent.
-
-`deep_copy`
-
-boolean
-
-Valor padrão: `false`
-
-Whether to copy all the child ads. Limits: the total number of children ads to copy should not exceed 3 for a synchronous call and 51 for an asynchronous call.
-
-`end_time`
-
-datetime
-
-The end time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. When creating a set with a daily budget, specify `end_time=0` to set the set to be ongoing without end date. If not set, the copied adset will inherit the end time from the original set
-
-`rename_options`
-
-JSON or object-like arrays
-
-Rename options
-
-`rename_strategy`
-
-enum {DEEP\_RENAME, ONLY\_TOP\_LEVEL\_RENAME, NO\_RENAME}
-
-Valor padrão: `ONLY_TOP_LEVEL_RENAME`
-
-`DEEP_RENAME`: will change this object's name and children's names in the copied object. `ONLY_TOP_LEVEL_RENAME`: will change the this object's name but won't change the children's name in the copied object. `NO_RENAME`: will change no name in the copied object
-
-`rename_prefix`
-
-string
-
-A prefix to copy names. Defaults to null if not provided.
-
-`rename_suffix`
-
-string
-
-A suffix to copy names. Defaults to null if not provided and appends a localized string of `- Copy` based on the ad account locale.
-
-`start_time`
-
-datetime
-
-The start time of the set, e.g. `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. If not set, the copied adset will inherit the start time from the original set
-
-`status_option`
-
-enum {ACTIVE, PAUSED, INHERITED\_FROM\_SOURCE}
-
-Valor padrão: `PAUSED`
-
-`ACTIVE`: the copied adset will have active status. `PAUSED`: the copied adset will have paused status. `INHERITED_FROM_SOURCE`: the copied adset will have the status from the original set.
-
-### Return Type
-
-This endpoint supports [read-after-write](/docs/graph-api/overview/#read-after-write) and will read the node represented by `copied_adset_id` in the return type.
-
-Struct {
-
-`copied_adset_id`: numeric string,
-
-`ad_object_ids`: List \[
-
-Struct {
-
-`ad_object_type`: enum {unique\_adcreative, ad, ad\_set, campaign, opportunities, privacy\_info\_center, topline, ad\_account, product},
-
-`source_id`: numeric string,
-
-`copied_id`: numeric string,
-
+```
+Struct  {
+copied_adset_id: numeric string,
+ad_object_ids:  List  [ Struct  {
+ad_object_type: enum {
+unique_adcreative,
+ad,
+ad_set,
+campaign,
+opportunities,
+privacy_info_center,
+topline,
+ad_account,
+product},
+source_id: numeric string,
+copied_id: numeric string,
+}],
 }
+```
 
-\],
+#### Error Codes
 
-}
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 200 | Permissions error |
+| 190 | Invalid OAuth 2.0 Access Token |
+| 2695 | The ad set creation reached its campaign group(ios14) limit. |
+| 2635 | You are calling a deprecated version of the Ads API. Please update to the latest version. |
 
-### Error Codes
+## Updating
 
-Erro
+You can't perform this operation on this endpoint.
 
-Descrição
+## Deleting
 
-100
-
-Invalid parameter
-
-200
-
-Permissions error
-
-190
-
-Invalid OAuth 2.0 Access Token
-
-2695
-
-The ad set creation reached its campaign group(ios14) limit.
-
-2635
-
-You are calling a deprecated version of the Ads API. Please update to the latest version.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

@@ -1,112 +1,58 @@
 ---
-title: "Termos de Serviço para públicos personalizados - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/custom-audience-terms-of-service"
-scraped_at: "2026-02-01T14:26:41.395Z"
+title: "Custom Audience Terms Of Service"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/custom-audience-terms-of-service"
+scraped_at: "2026-09-12T17:42:28.311Z"
 ---
 
-# Termos de Serviço para públicos personalizados
+# Custom Audience Terms Of Service
 
-Os [públicos personalizados](/docs/marketing-api/audiences-api) estão disponíveis para empresas que anunciam no Facebook. Essas empresas podem ter uma ou mais contas de anúncios e um ou mais usuários. Para usar os públicos personalizados, os usuários da empresa devem primeiro assinar nossos contratos de Termos de Serviço. Isso inclui [usuários do sistema](/docs/marketing-api/businessmanager/systemuser).
 
-Os Termos de Serviço para públicos personalizados precisam ser aceitos pelo usuário e pela empresa. Para fazer isso, a empresa deve ter pelo menos uma conta de anúncios. O usuário será solicitado a assinar nossos contratos quando acessar uma das contas de anúncios da empresa. Para saber em nome de quem está assinando os contratos, o usuário precisa conhecer o status da conta de anúncios:
 
-Status da conta de anúncios
+[Custom Audiences](audiences/guides/custom-audiences.md) are available to Businesses that advertise on Facebook. Those businesses can contain one or more ad accounts, and one or more users. To use Custom Audiences, the Business' users must first sign our Terms Of Service contracts. This includes [system users](https://developers.facebook.com/documentation/ads-commerce/marketing-api/businessmanager/systemuser). You may validate whether your Terms Of Service has been accepted by [checking if you signed](#check-if-you-signed).
 
-Com que partes os Termos de Serviço estão relacionados
+Custom Audience Terms of Service have to be accepted per user per business. To do this, the Business must contain at least one ad account. The user signing our contracts is prompted while inside one of the Business' ad accounts. To know who they are signing the contracts for, the user needs to know the status of that ad account:
 
-Exemplo
+| Ad Account Status | Terms of Service are related to | Example |
+| --- | --- | --- |
+| Owned by a Business. | Business that owns the ad account. | **Scenario:** Business 1 owns Ad Account Alpha. A user is inside Ad Account Alpha and accepts the terms of service.<br><br>**Result:** That user has accepted the terms of service for Business 1. |
+| Owned by a Business. Acting on behalf of a different Business. | Business the account is acting on behalf of.<br><br>To sign the contracts for the original business, a user has to switch to an ad account not acting on behalf of. | **Scenario:** Business 1 owns Ad Account Alpha. Ad Account Alpha is set up to act on behalf of Business 2. A user is inside Ad Account Alpha and accepts the terms of service.<br><br>**Result:** That user has accepted the terms of service for Business 2. |
+| Owned by a Business. Shared with a different Business. | Business that owns the ad account.<br><br>If the other Business wants to use Custom Audience, a user needs to switch to an ad account owned by the other business. | **Scenario:**  Business 1 owns Ad Account Alpha. Business 1 shares Ad Account Alpha with Business 2. A user is inside Ad Account Alpha and accepts the terms of service.<br><br>**Result:** That user has accepted the terms of service for Business 1. |
 
-Pertencente a uma empresa.
+That user needs to have a role in the ad account to be able to sign our contracts. Once a user accepts the terms of service for a Business from one of their ad accounts, they can manage **Custom File Customer Audience** for all ad accounts belonging to that business.
 
-Empresa proprietária da conta de anúncios.
+The API does not allow you to create or change Custom Audiences if the terms have not been accepted. If the contract is not signed, the API returns an error when you try to create or edit a custom file Custom Audience, and when you try to modify targeting section or saved audience, if they include a custom audience.
 
-**Cenário**: a empresa 1 é proprietária da conta de anúncios Alfa. Um usuário acessa a conta de anúncios Alfa e aceita os Termos de Serviço.
+Find a link for your Business' Custom Audience terms of service at `https://business.facebook.com/ads/manage/customaudiences/tos/?act=<AD_ACCOUNT_ID>`. The business ID field is automatically generated.
 
-  
+## Eligible custom audience types
 
-**Resultado**: o usuário aceita os Termos de Serviço para a empresa 1.
+By signing our Custom Audience Terms of Service, your Business' ad accounts can use the following Custom Audience types:
 
-Pertencente a uma empresa. Atua em nome de uma empresa diferente.
+| Custom Audience | Subtype | `is_value_based` |
+| --- | --- | --- |
+| Custom File Custom Audience | `CUSTOM` | Not needed |
+| Value-Based Custom Audience | `CUSTOM` | `1` |
+| Measurement Custom Audience | `MEASUREMENT` | Not needed |
 
-Empresa em nome da qual a conta está atuando.
+If you do not want to use Custom Audiences with subtype `CUSTOM` or `MEASUREMENT`, you are prompted to sign ad account levels terms of service.
 
-  
+## System users {#system-users}
 
-Para assinar os contratos da empresa original, o usuário deve mudar para uma conta de anúncios que não atue "em nome de".
+For a system user to operate with a Custom File Custom Audience in a business, a non-system user needs to accept that Business' Custom Audience terms of service. The acceptance must be made from an ad account that belongs to that Business, see table above for exceptions.
 
-**Cenário**: a empresa 1 é proprietária da conta de anúncios Alfa. A conta de anúncios Alfa está configurada para atuar em nome da empresa 2. Um usuário acessa a conta de anúncios Alfa e aceita os Termos de Serviço.
+If a non-system user already accepted the Custom Audience Terms of Service from an ad account with a On-Behalf-Of relationship, system users can operate on behalf of that other Business. However, the system users are not able to operate within their original Business. The non-system user can go to different ad accounts in the owning business to accept ToS so the system users can operate.
 
-  
+To check if a system user is allowed to operate with Custom File Custom Audience, you can check the terms of service status of one of the Business' ad account. As long as the ad account isn't On-Behalf-Of or shared with another business. At the ad account level, you can see all the terms of service signed for the Business that owns that ad account.
 
-**Resultado**: o usuário aceita os Termos de Serviço para a empresa 2.
+## Check if you signed {#check-if-you-signed}
 
-Pertencente a uma empresa. Compartilhada com uma empresa diferente.
-
-Empresa proprietária da conta de anúncios.
-
-  
-
-Se a outra empresa quiser usar o público personalizado, o usuário precisará mudar para uma conta de anúncios que pertença a ela.
-
-**Cenário**: a empresa 1 é proprietária da conta de anúncios Alfa. A empresa 1 compartilha a conta de anúncios Alfa com a empresa 2. Um usuário acessa a conta de anúncios Alfa e aceita os Termos de Serviço.
-
-  
-
-**Resultado**: o usuário aceita os Termos de Serviço para a empresa 1.
-
-Esse usuário precisa ter uma função na conta de anúncios para poder assinar nossos contratos. Depois que um usuário aceitar os Termos de Serviço de uma empresa em uma das respectivas contas de anúncios, ele poderá gerenciar o **público personalizado a partir de um arquivo de cliente** em todas as contas de anúncios pertencentes a essa empresa.
-
-A API não permitirá a criação nem a alteração de públicos personalizados até que os Termos de Serviço sejam aceitos. Se o contrato não for assinado, dispararemos erros quando você tentar criar ou editar um público personalizado a partir de um arquivo de cliente e quando tentar modificar a seção de segmentação ou o público salvo, caso incluam um público personalizado.
-
-Encontre o link dos Termos de Serviço para públicos personalizados da sua empresa em `https://business.facebook.com/ads/manage/customaudiences/tos/?act=<AD_ACCOUNT_ID>`. O campo de identificação da empresa é gerado automaticamente.
-
-## Tipos de público personalizado qualificados
-
-Depois que você assinar nossos Termos de Serviço, as contas de anúncios da sua empresa poderão usar os seguintes tipos de público personalizado:
-
-Público Personalizado
-
-Subtipo
-
-Parâmetro is\_value\_based
-
-Público personalizado a partir de um arquivo de cliente
-
-`CUSTOM`
-
-Não é necessário
-
-Público personalizado baseado em valor
-
-`CUSTOM`
-
-`1`
-
-Público personalizado de mensuração
-
-`MEASUREMENT`
-
-Não é necessário
-
-Caso você não queira usar públicos personalizados com subtipo `CUSTOM` ou `MEASUREMENT`, será preciso assinar os Termos de Serviço dos níveis da conta de anúncios.
-
-## Usuários do sistema
-
-Para que um usuário do sistema opere com um público personalizado a partir de um arquivo de cliente em uma empresa, um usuário que não seja do sistema precisará aceitar os Termos de Serviço para públicos personalizados dessa empresa. A confirmação do aceite deverá ser feita em uma conta de anúncios de propriedade da empresa em questão. Para exceções, consulte a tabela acima.
-
-Caso um usuário que não seja do sistema já tenha aceitado os Termos de Serviço para públicos personalizados em uma conta de anúncios com um relacionamento do tipo "Em nome de", os usuários do sistema poderão operar em nome dessa outra empresa. No entanto, os usuários do sistema não poderão operar na empresa original. O usuário que não é do sistema poderá acessar diferentes contas de anúncios na empresa proprietária e aceitar os Termos de Serviço para que os usuários do sistema possam operar.
-
-Para confirmar se um usuário do sistema tem permissão para operar com um público personalizado a partir de um arquivo de cliente, você pode verificar o status dos Termos de Serviço de uma das contas de anúncios da empresa. Isso poderá ser feito desde que a conta de anúncios não seja do tipo "Em nome de" nem tenha sido compartilhada com outra empresa. No nível da conta de anúncios, é possível ver todos os Termos de Serviço assinados para a empresa proprietária da conta.
-
-## Verificar a assinatura
-
-Você pode verificar se uma empresa assinou os Termos de Serviço para públicos personalizados fazendo uma chamada `GET` para uma conta de anúncios que pertence a essa empresa. A conta de anúncios não pode ser do tipo "Em nome de" nem pode ter sido compartilhada com outra empresa. A chamada `GET` é:
+You can check if a Business has signed their Custom Audience terms of service, by making a `GET` call to an ad account owned by that Business. The ad account can't be acting on behalf of another business, or be shared. The `GET` call is:
 
 ```
 GET act_<AD_ACCOUNT_ID>?fields=tos_accepted
 ```
 
-Um exemplo de resposta é semelhante a:
+A sample response looks like this:
 
 ```
 {
@@ -117,15 +63,15 @@ Um exemplo de resposta é semelhante a:
 }
 ```
 
-**Observação**: você também receberá `custom_audience_tos: 1` para uma conta de anúncios com um relacionamento do tipo "Em nome de". Porém, esses termos são assinados para a empresa em nome da qual a conta de anúncios atua.
+**Note:** You also get returned `custom_audience_tos: 1` for an ad account with an on behalf of relationship. But those terms are signed for the Business that ad account is acting on behalf of.  
 
-Na conta de anúncios, você também verificar se um usuário específico assinou os Termos de Serviço. Para isso, faça uma chamada `GET` e inclua o token de acesso do usuário:
+From the ad account, you can also check if a specific user has signed the terms of service. To do that, make a `GET` call and include the user's access token:
 
 ```
 GET act_<AD_ACCOUNT_ID>?fields=user_tos_accepted
 ```
 
-Um exemplo de resposta com a confirmação de aceite dos `custom_audience_tos` é semelhante a:
+A sample response with `custom_audience_tos` accepted looks like this:
 
 ```
 {
@@ -137,4 +83,4 @@ Um exemplo de resposta com a confirmação de aceite dos `custom_audience_tos` �
 }
 ```
 
-Isso é válido apenas para usuários que não são do sistema.
+This is valid for non-system users only.

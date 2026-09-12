@@ -1,185 +1,152 @@
 ---
-title: "Experiências instantâneas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/instant-experiences"
-scraped_at: "2026-02-01T13:52:31.895Z"
+title: "Instant Experiences"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/instant-experiences"
+scraped_at: "2026-09-12T17:42:28.341Z"
 ---
 
-# Experiências instantâneas
+# Instant Experiences
 
-As experiências instantâneas são um destino de anúncios de tela cheia e pós-clique carregado quase instantaneamente em anúncios no Feed.
 
-Se você identificar alguma menção de `canvas` na API, será uma referência às experiências instantâneas. Canvas era o nome anterior desse formato.
 
-## Antes de começar
+Instant Experiences are a full-screen, post-click ad destination that loads nearly instantaneously from ads in Feed.
 
-Para criar e gerenciar experiências instantâneas, você precisa do seguinte:
+**Note:** If you see any mentions of `canvas` in the API, it is a reference to Instant Experiences. Canvas was the previous name of this format.
 
--   A [permissão `pages_manage_ads`](https://developers.facebook.com/docs/permissions/reference/pages_manage_ads)
-    
--   A [permissão `pages_read_engagement`](https://developers.facebook.com/docs/permissions/reference/pages_read_engagement)
-    
--   A [permissão `pages_show_list`](https://developers.facebook.com/docs/permissions/reference/pages_show_list)
-    
--   Capacidade de executar a [tarefa `ADVERTISE`](https://developers.facebook.com/docs/pages/overview/permissions-features#tasks) na Página
-    
+## Before you start
 
-### Limitações
+To create and manage Instant Experiences, you need:
 
--   Só é possível atualizar uma experiência instantânea não publicada.
-    
--   A API de Experiências Instantâneas está disponível para o Instagram de forma limitada.
-    
--   Os anúncios das experiências instantâneas não são compatíveis com o Facebook Stories.
-    
+* The [`pages_manage_ads` permission](https://developers.facebook.com/docs/permissions/reference/pages_manage_ads)
+* The [`pages_read_engagement` permission](https://developers.facebook.com/docs/permissions/reference/pages_read_engagement)
+* The [`pages_show_list` permission](https://developers.facebook.com/docs/permissions/reference/pages_show_list)
+* To be able to perform the [`ADVERTISE` task](https://developers.facebook.com/docs/pages/overview/permissions-features#tasks) on the Page
 
-## Criar
+### Limitations
 
-Para criar uma experiência instantânea, você precisa da identificação de uma Página do Facebook (`PAGE-ID`) e [elementos](#elements) que queira incluir na experiência, como fotos, botões e texto.
+* You can only update an unpublished Instant Experience.
+* The Instant Experiences API is available for Instagram on a limited basis.
+* Ads using Instant Experiences are not supported for Facebook Stories.
+
+## Create
+
+To create an Instant Experience, you will need the ID of a Facebook Page (`PAGE-ID`) and [any elements](#elements), such as photos, buttons, and text, you wish to include in your experience.
 
 ```
-v24.0
+curl \
+  -F 'background_color=FFFFFF' \
+  -F 'body_element_ids=["<CANVAS_PHOTO_ID>"]' \
+  -F 'is_hidden=' \
+  -F 'is_published=' \
+  -F 'name=Canvas Name' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<PAGE_ID>/canvases
 ```
 
-### Elementos
+### Elements
 
-Nome
+| Name | Description |
+| --- | --- |
+| [Button](https://developers.facebook.com/docs/graph-api/reference/canvas-button) | A button within an Instant Experience. The `button_style` field is required. |
+| [Carousel](https://developers.facebook.com/docs/graph-api/reference/canvas-carousel) | A carousel for the Instant Experience. |
+| [Footer](https://developers.facebook.com/docs/graph-api/reference/canvas-footer) | A footer for the Instant Experience. |
+| [Header](https://developers.facebook.com/docs/graph-api/reference/canvas-header) | A header for the Instant Experience. |
+| [Photo](https://developers.facebook.com/docs/graph-api/reference/canvas-photo) | A photo within an Instant Experience. You should provide a `PHOTO-ID` for a photo uploaded to a [Facebook Page](https://developers.facebook.com/docs/graph-api/reference/page/photos). |
+| [Product List](https://developers.facebook.com/docs/graph-api/reference/canvas-product-list) | A list of products for an Instant Experience. |
+| [Product Set](https://developers.facebook.com/docs/graph-api/reference/canvas-product-set) | A set of products from an Advantage+ catalog ads product catalog that are displayed in an Instant Experience. |
+| [Store Locator](https://developers.facebook.com/docs/graph-api/reference/canvas-store-locator) | A store locator within an Instant Experience. |
+| [Text](https://developers.facebook.com/docs/graph-api/reference/canvas-text) | The text and its styling displayed within an Instant Experience. |
+| [Video](https://developers.facebook.com/docs/graph-api/reference/canvas-video) | A video within an Instant Experience. You should provide a `VIDEO-ID` for a video uploaded to a [Facebook Page](https://developers.facebook.com/docs/graph-api/reference/page/videos). |
 
-Descrição
+#### Delete an element
 
-[Botão](https://developers.facebook.com/docs/graph-api/reference/canvas-button/)
-
-Um botão dentro da experiência instantânea. O campo `button_style` é obrigatório.
-
-[Carrossel](https://developers.facebook.com/docs/graph-api/reference/canvas-carousel/)
-
-Um carrossel para a experiência instantânea.
-
-[Rodapé](https://developers.facebook.com/docs/graph-api/reference/canvas-footer/)
-
-Um rodapé para a experiência instantânea.
-
-[Cabeçalho](https://developers.facebook.com/docs/graph-api/reference/canvas-header/)
-
-Um cabeçalho para a experiência instantânea.
-
-[Foto](https://developers.facebook.com/docs/graph-api/reference/canvas-photo/)
-
-Uma foto dentro da experiência instantânea. Forneça a `PHOTO-ID` de uma foto carregada em uma [Página do Facebook](/docs/graph-api/reference/page/photos).
-
-[Lista de produtos](https://developers.facebook.com/docs/graph-api/reference/canvas-product-list/)
-
-Uma lista de produtos para uma experiência instantânea.
-
-[Conjunto de produtos](https://developers.facebook.com/docs/graph-api/reference/canvas-product-set/)
-
-O conjunto de produtos de um catálogo de produtos de anúncios de catálogo Advantage+ exibidos em uma experiência instantânea.
-
-[Localizador de lojas](https://developers.facebook.com/docs/graph-api/reference/canvas-store-locator/)
-
-Um localizador de lojas dentro da experiência instantânea.
-
-[Texto](https://developers.facebook.com/docs/graph-api/reference/canvas-text/)
-
-O texto e o estilo exibidos dentro da experiência instantânea.
-
-[Vídeo](https://developers.facebook.com/docs/graph-api/reference/canvas-video/)
-
-Um vídeo dentro da experiência instantânea. Forneça a `VIDEO-ID` de um vídeo carregado em uma [Página do Facebook](/docs/graph-api/reference/page/videos).
-
-#### Excluir um elemento
-
-Para fazer a exclusão, envie uma solicitação `DELETE` com a identificação do elemento a ser removido.
+To delete an element, send a `DELETE` request with the ID of the element you wish to delete.
 
 ```
-v24.0
+curl -X DELETE \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CANVAS_ELEMENT_ID>
 ```
 
-[](#)
+## Get an existing Instant Experience
 
-## Obter experiências instantâneas existentes
-
-Para obter informações sobre uma experiência instantânea, você precisa da identificação dela (`CANVAS-ID`).
+To get information about an existing Instant Experience, you will need the ID of the Instant Experience (`CANVAS-ID`).
 
 ```
-v24.0
+curl -G \
+  --data-urlencode 'fields=[
+    "body_elements",
+    "canvas_link",
+    "id",
+    "is_hidden",
+    "is_published",
+    "name"
+  ]' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CANVAS_ID>
 ```
 
-### Obter todas as experiências instantâneas de uma Página
+### Get all Instant Experiences for a Page
 
-Para obter informações sobre todas as experiências instantâneas existentes de uma Página do Facebook, você precisa da identificação da Página (`PAGE-ID`).
-
-```
-v24.0
-```
-
-[](#)
-
-## Atualizar uma experiência instantânea
-
-Não é possível atualizar uma experiência instantânea já publicada. Além disso, você precisa da identificação correspondente (`CANVAS-ID`) e dos IDs dos elementos para atualização.
+To get information about all existing Instant Experiences for a Facebook Page, you will need the ID of the Page (`PAGE-ID`).
 
 ```
-v24.0
+curl -G \
+  --data-urlencode 'fields=[
+    "background_color",
+    "body_elements",
+    "canvas_link",
+    "id",
+    "is_hidden",
+    "is_published",
+    "last_editor",
+    "name",
+    "owner",
+    "update_time"
+  ]' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<PAGE_ID>/canvases
 ```
 
-[](#)
+## Update an Instant Experience
 
-## Usar um modelo
+To update an Instant Experience, the experience must be unpublished and you will need the ID of the Instant Experience (`CANVAS-ID`) and any element IDs you want to update.
 
-É possível usar um modelo como forma rápida de criar uma experiência instantânea para uma meta de negócios específica. O layout de cada modelo é fixo. No entanto, você pode substituir o conteúdo-padrão por imagens, vídeos, produtos, texto e links próprios.
+```
+curl \
+  -F 'background_color=FFFFFF' \
+  -F 'body_element_ids=["<CANVAS_PHOTO_ID>"]' \
+  -F 'is_hidden=' \
+  -F 'is_published=' \
+  -F 'name=Canvas Name' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CANVAS_ID>
+```
 
-Nome do modelo da API
+## Use a Template {#templates}
 
-ID do modelo
+You can use a template as a quick way to create an Instant Experience for a specific business goal. The layout for each template is fixed, however you can replace default content with your own images, videos, products, text, and links.
 
-Descrição
+| API Template Name | Template ID | Description |
+| --- | --- | --- |
+| Get New Customers | `133471657203838` | Drive conversions with a mobile landing page that encourages action. [Customer Acquisition template](https://www.facebook.com/business/help/1454940661230823) in the Ads Manager. |
+| Showcase Your Business | `1063217037112304` | Give people an engaging way of exploring your brand, product, or service. [Storytelling template](https://www.facebook.com/business/help/1454940661230823) in Ads Manager. |
+| Sell Products (Without Catalog) | `424787857903852` | Create a mobile shopping experience by uploading your product information instead of using a catalog. [Sell Products (Without Catalog) template](https://www.facebook.com/business/help/1454940661230823) in Ads Manager. |
+| Sell Products: Lifestyle Layout | `1369752616394017` | Let people explore your products in action by featuring them in photos. [Lookbook template](https://www.facebook.com/business/help/1454940661230823) in Ads Manager. |
+| Sell Products: Grid Layout | `1932289657009030` | Use your product catalog to create an experience that lets people shop straight from their mobile device.<br>[Storefront template](https://www.facebook.com/business/help/1454940661230823) in Ads Manager. |
+| AR Experience |  | The [AR  Experience template](https://www.facebook.com/business/help/1454940661230823) is only available via the Ads Manager. |
 
-Obter novos clientes
+### Get element types for a template
 
-`133471657203838`
+#### Step 1. Get the document information for the template
 
-Gere conversões com uma página de destino para celular que incentiva a ação. [Modelo de aquisição de cliente](https://www.facebook.com/business/help/1454940661230823) no Gerenciador de Anúncios.
-
-Apresentar sua empresa
-
-`1063217037112304`
-
-Ofereça às pessoas uma maneira envolvente de conhecer melhor sua marca, seu produto ou seu serviço. [Modelo de narrativa](https://www.facebook.com/business/help/1454940661230823) no Gerenciador de Anúncios.
-
-Vender produtos (sem catálogo)
-
-`424787857903852`
-
-Crie uma experiência de compras em dispositivos móveis ao carregar as informações de produto em vez de usar um catálogo. [Modelo de venda de produtos (sem catálogo)](https://www.facebook.com/business/help/1454940661230823) no Gerenciador de Anúncios.
-
-Vender produtos: layout de estilo de vida
-
-`1369752616394017`
-
-Destaque seus produtos em fotos para que as pessoas os explorem na prática. [Modelo de lookbook](https://www.facebook.com/business/help/1454940661230823) no Gerenciador de Anúncios.
-
-Vender produtos: layout de grade
-
-`1932289657009030`
-
-Use seu catálogo de produtos para criar uma experiência que permita às pessoas comprarem diretamente no dispositivo móvel. [Modelo de vitrine](https://www.facebook.com/business/help/1454940661230823) no Gerenciador de Anúncios.
-
-Experiência de AR
-
-O [modelo de experiência de AR](https://www.facebook.com/business/help/1454940661230823) está disponível apenas via Gerenciador de Anúncios.
-
-### Obter tipos de elemento de um modelo
-
-#### Etapa 1. obter as informações de documento do modelo
-
-Envie uma solicitação `GET` para identificar os elementos necessários a um modelo específico (no exemplo a seguir, **Obter novos clientes**).
+Send a `GET` request to determine which elements are needed for a particular template, **Get New Customers** in the following example.
 
 ```
 curl -i -X GET \
  "https://graph.facebook.com/VERSION/133471657203838?fields=document&access_token=ACCESS-TOKEN"
 ```
 
-#### Exemplo de resposta
+#### Example response
 
 ```
 {
@@ -191,19 +158,19 @@ curl -i -X GET \
 }
 ```
 
-#### Etapa 2. obter os tipos de elemento
+#### Step 2. Get the element types
 
-Use a identificação do campo `document` para obter os elementos disponíveis a um modelo específico.
+Use ID for the `document` field to get specific elements available for a particular template.
 
 ```
 curl -i -X GET \
  "https://graph.facebook.com/VERSION/397246414010297?fields=body_elements&access_token=ACCESS-TOKEN"
 ```
 
-A lista retornada exibe tipos de elementos disponíveis para uso no modelo **Obter novos clientes**.
+The list returned shows element types that are available for use in the **Get New Customers** template.
 
 ```
-{
+    {
   "body_elements": [
     {
       "name": "Cover Image or Video",
@@ -245,47 +212,56 @@ A lista retornada exibe tipos de elementos disponíveis para uso no modelo **Obt
 }
 ```
 
-[](#)
+## Publish {#publish}
 
-## Publicar
-
-Para publicar seu anúncio de experiência instantânea, envie uma solicitação `POST` à identificação da experiência (`CANVAS-ID`) e defina o campo `is_published` como `true`.
+To publish your Instant Experience ad send a `POST` request to your Instant Experience ID (`CANVAS-ID`) and set the `is_published` field to `true`.
 
 ```
-v24.0
+curl \
+  -F 'is_published=1' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CANVAS_ID>
 ```
 
-[](#)
+## Create an Ad Creative
 
-## Gerar um criativo do anúncio
-
-Use o link de uma experiência instantânea existente (`CANVAS-LINK`) para gerar um criativo do anúncio.
+Create an ad creative using the link for an existing Instant Experience (`CANVAS-LINK`).
 
 ```
-v24.0
+curl -X POST \
+  -F 'image_hash="<IMAGE_HASH>"' \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "link_data": {
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<CANVAS_LINK>",
+         "name": "Creative message",
+         "call_to_action": {
+           "type": "LEARN_MORE"
+         }
+       }
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Assim que o criativo do anúncio estiver pronto, você poderá criar o grupo, o conjunto e a campanha de anúncios.
+Once the ad creative is ready, you can then go on to create the ad group, ad set, and ad campaign.
 
-[](#)
+## Instant Experiences Ads Dialog {#canvas-ads-dialog}
 
-## Diálogo de anúncios das experiências instantâneas
+You can use the *Instant Experiences Ads Dialog* to provide the Facebook Instant Experiences ad-creation user interfaces in your website. For details about the UI component, see [Dialogs](https://developers.facebook.com/docs/javascript/reference/FB.ui).
 
-Use o _diálogo de anúncios de experiências instantâneas_ para fornecer as interfaces do usuário para a criação de anúncios de experiências instantâneas do Facebook no seu site. Para mais detalhes sobre o componente de interface do usuário, consulte [Diálogos](https://developers.facebook.com/docs/javascript/reference/FB.ui).
+Set up the Facebook SDK for JavaScript, see:
 
-Para configurar o SDK do Facebook para JavaScript, consulte:
+* [Quickstart guide](https://developers.facebook.com/docs/javascript/quickstart)
+* [Initialization reference](https://developers.facebook.com/docs/javascript/reference/FB.init)
 
--   [Guia de início rápido](https://developers.facebook.com/docs/javascript/quickstart)
-    
--   [Referência de inicialização](https://developers.facebook.com/docs/javascript/reference/FB.init/)
-    
+The JavaScript SDK relies on the logged in user's permissions to create an Instant Experience. If the user does not have the necessary permissions to create an Instant Experience for the supplied page and business, the dialog shows an error. To ensure no errors, the user must be in the business and have 'create ads' permissions for the page.
 
-O SDK para JavaScript depende das permissões do usuário conectado para criar uma experiência instantânea. Se o usuário não tiver as permissões necessárias para criar uma experiência instantânea para a página e a empresa fornecidas, o diálogo exibirá um erro. Para garantir que não ocorram erros, o usuário deve estar na empresa e ter permissões de "criar anúncios" para a página.
-
-Em seguida, acione o diálogo:
+Then trigger the dialog:
 
 ```
-FB.ui({         
+FB.ui({
   display: 'popup',
   method: 'instant_experiences_builder',
   business_id: '<BUSINESS_ID>',
@@ -295,47 +271,19 @@ FB.ui({
 });
 ```
 
-É possível fornecer as seguintes configurações para o plugin:
+You can provide these settings for the plugin:
 
-Nome
+| Name | Required | Description |
+| --- | --- | --- |
+| `display` | Yes | Necessary parameter with set value of `popup` |
+| `method` | Yes | Necessary parameter with set value of `instant_experiences_builder` |
+| `business_id` | Yes | Your business ID |
+| `page_id` | Yes | Page ID you want to associate the Instant Experience with |
+| `canvas_id` | No | ID of Instant Experience you want to edit |
 
-Obrigatório
+The parameter `canvas_id` is optional and is meant to allow a user to edit or preview an existing Instant Experience. If an Instant Experience is complete, you **cannot** edit it. To preview an Instant Experience, use the Instant Experiences Preview Dialog.
 
-Descrição
-
-`display`
-
-Sim
-
-Parâmetro necessário com valor definido de `popup`.
-
-`method`
-
-Sim
-
-Parâmetro necessário com valor definido de `instant_experiences_builder`.
-
-`business_id`
-
-Sim
-
-A identificação da empresa.
-
-`page_id`
-
-Sim
-
-A identificação da página a que você deseja associar a experiência instantânea.
-
-`canvas_id`
-
-Não
-
-ID da experiência instantânea que você deseja editar.
-
-O parâmetro `canvas_id` é opcional e permite que um usuário edite ou visualize uma experiência instantânea existente. **Não** será possível editar experiências instantâneas concluídas. Para visualizar uma experiência instantânea, recomendamos usar o diálogo de experiências instantâneas.
-
-O plugin retorna a seguinte resposta em caso de sucesso:
+The plugin provides this response on success:
 
 ```
 {
@@ -344,15 +292,13 @@ O plugin retorna a seguinte resposta em caso de sucesso:
 }
 ```
 
-A identificação retornada é uma experiência instantânea publicada. Você pode usá-la em campanhas de anúncios. Se nenhuma resposta ou uma resposta `undefined` for retornada, isso será uma indicação de que o usuário fechou o diálogo antes de concluir a experiência instantânea. O usuário pode ter salvado a experiência instantânea, mas não a concluiu. Você pode extrair todas as experiências instantâneas pertencentes a uma página por meio da Graph API. Dessa forma, é possível verificar se há experiências inacabadas.
+The ID returned is a published Instant Experience. You can now use it in ad campaigns. If no response or an `undefined` response is returned, the viewer closed the dialog before finishing the Instant Experience. The user may have saved the Instant Experiences, but not finished it. You can pull all Instant Experiences that belong to a page using the Graph API to see if there are any unfinished experiences.
 
-[](#)
+## Preview an Instant Experience
 
-## Ver prévia da experiência instantânea
+### Iframe preview API
 
-### API de Prévia do Iframe
-
-Você pode gerar a visualização de uma experiência instantânea fazendo uma chamada da API de prévia que retorna um iframe (assim como na API de prévia do anúncio):
+You can generate a preview an Instant Experience by calling the previews API which returns an iframe, similar to the ad previews API:
 
 ```
 curl -X GET \
@@ -360,7 +306,7 @@ curl -X GET \
   https://graph.facebook.com/v18.0/<CANVAS_ID>/preview
 ```
 
-A API retorna algo semelhante a isto, que pode ser visualizado incorporando o elemento iframe retornado em HTML:
+The API returns a response like the following, which you can view by embedding the returned iframe element in HTML:
 
 ```
 {
@@ -373,126 +319,83 @@ A API retorna algo semelhante a isto, que pode ser visualizado incorporando o el
 }
 ```
 
-### SDK do Facebook
+### Facebook SDK
 
-Você pode usar esse diálogo para fornecer a um usuário do Facebook a prévia de uma experiência instantânea no seu site. Para mais detalhes sobre o componente de interface do usuário, consulte [Diálogos](/docs/javascript/reference/FB.ui).
+You can use this dialog to provide a preview of an Instant Experience as someone on Facebook would see it from your website. For details about the UI component, see [Dialogs](https://developers.facebook.com/docs/javascript/reference/FB.ui).
 
-Para configurar o SDK do Facebook para JavaScript, consulte:
+Set up the Facebook SDK for JavaScript, see:
 
--   [Guia de início rápido](https://developers.facebook.com/docs/javascript/quickstart)
-    
--   [Referência de inicialização](https://developers.facebook.com/docs/javascript/reference/FB.init/)
-    
+* [Quickstart guide](https://developers.facebook.com/docs/javascript/quickstart)
+* [Initialization reference](https://developers.facebook.com/docs/javascript/reference/FB.init)
 
-O SDK para JavaScript depende das permissões do usuário conectado para criar uma Experiência Instantânea. Se o usuário não tiver as permissões necessárias para visualizar a experiência instantânea, o diálogo exibirá um erro.
+The JavaScript SDK relies on the logged in user's permissions to create an Instant Experience. If the user does not have the necessary permissions to view the Instant Experience, the dialog shows an error.
 
-Depois, acione o diálogo de prévia:
+Then trigger the preview dialog:
 
 ```
-FB.ui({         
+FB.ui({
   display: 'popup',
   method: 'instant_experiences_preview',
   canvas_id: 'CANVAS-ID'
 });
 ```
 
-É possível fornecer as seguintes configurações para o plugin:
+You can provide these settings for the plugin:
 
-Nome
+| Name | Required | Description |
+| --- | --- | --- |
+| `display` | Yes | Necessary parameter with set value of `popup` |
+| `method` | Yes | Necessary parameter with set value of `instant_experiences_preview` |
+| `canvas_id` | Yes | ID of Instant Experience you want to preview |
 
-Obrigatório
+## Create audiences for Instant Experiences
 
-Descrição
+To create an engagement audience, an audience of people who have engaged with an Instant Experience, set the `object_id` parameter of the `rule` field to the Instant Experience ID (`CANVAS-ID`) in your `POST /act_AD-ACCOUNT/customaudiences` call.
 
-`display`
-
-Sim
-
-Parâmetro necessário com valor definido de `popup`.
-
-`method`
-
-Sim
-
-Parâmetro necessário com valor definido de `instant_experiences_preview`.
-
-`canvas_id`
-
-Sim
-
-ID da experiência instantânea que você deseja visualizar.
-
-[](#)
-
-## Criar públicos para experiências instantâneas
-
-Para criar um público de engajamento, isto é, um público de pessoas que interagiram com uma experiência instantânea, defina o parâmetro `object_id` do campo `rule` como a identificação da experiência instantânea (`CANVAS-ID`) na sua chamada `POST /act_AD-ACCOUNT/customaudiences`.
-
-**Pessoas que abriram a experiência instantânea**
+**People who opened the Instant Experience**
 
 ```
 curl \
   -F 'name=Instant Experience Engagement Audience' \
   -F 'description=People who opened this Instant Experience' \
   -F 'rule=[{"object_id":"<CANVAS_ID>","event_name":"instant_shopping_document_open"}]' \
-  -F 'access_token=<ACCESS_TOKEN>' \  
+  -F 'access_token=<ACCESS_TOKEN>' \
 https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/customaudiences
-Open In Graph API Explorer
 ```
 
-**Pessoas que clicaram em qualquer link na experiência instantânea**
+**People who clicked any links in the Instant Experience**
 
 ```
 curl \
   -F 'name=Instant Experience Engagement Audience' \
   -F 'description=People who clicked any links in this Instant Experience' \
   -F 'rule=[{"object_id":"<CANVAS_ID>","event_name":"instant_shopping_element_click"}]' \
-  -F 'access_token=<ACCESS_TOKEN>' \  
+  -F 'access_token=<ACCESS_TOKEN>' \
 https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/customaudiences
-Open In Graph API Explorer
 ```
 
-Para obter mais informações sobre Públicos Personalizados, consulte a [referência Público Personalizado](/docs/marketing-api/reference/custom-audience).
+For more information about custom audiences, see [Custom Audience, Reference](reference/custom-audience.md).
 
-[](#)
+## Instant Experiences and Instagram Ads
 
-## Experiências instantâneas e anúncios do Instagram
+Implementing Instant Experiences with Instagram uses the same API calls you use for Instant Experience on Facebook. **Note there are limitations when you use Instagram and Instant Experiences:**
 
-A implementação de anúncios de experiências instantâneas com o Instagram usa as mesmas chamadas de API utilizadas para esse tipo de anúncio no Facebook. **Observe que há limitações quando você usa o Instagram e as experiências instantâneas**:
+- **Placements** - Available for Instagram Feed and Instagram Stories. If you select Instagram Stories, you should select this as your exclusive ads placement.
+- **Instant Experience Elements** - Fully supports headers and product sets.
 
--   **Posicionamento** – disponível para o Feed do Instagram e o Instagram Stories. Se selecionar o Instagram Stories, você deverá escolhê-lo como posicionamento de anúncios exclusivo.
-    
--   **Elementos da experiência instantânea** – totalmente compatíveis com cabeçalhos e conjuntos de produtos.
-    
+The following Instant Experience elements are **partially** supported on Instagram:
 
-Oferecemos suporte **parcial** a estes elementos da experiência instantânea no Instagram:
+* **Footer** - No `swipe to open` in clients this renders as `Tap to open`.
+* **Carousel** - No photos that link to another Instant Experience; in the client appears as a non-clickable link. For photos and videos, no fit to height, no fit to width or tilt to pan; this renders as fit to width.
+* **Button** - Cannot link to another Instant Experience or to the App Store.
+* **Text** - No RTL language support.
+* **Video** - No 360 videos.
+* **Store Locators** - Not supported.
 
--   **Rodapé** – sem `swipe to open` em clientes, será renderizado como `Tap to open`.
-    
--   **Carrossel** – sem foto que vincule a outra experiência instantânea; no cliente aparece como um link não clicável. Para fotos e vídeos, sem ajustar à altura e à largura nem inclinar para fazer uma panorâmica; será renderizado como ajustar à largura.
-    
--   **Botão** – não é possível vincular a outra experiência instantânea ou à App Store.
-    
--   **Texto** – sem suporte à linguagem RTL.
-    
--   **Vídeo** – sem vídeo 360.
-    
--   **Localizador de lojas** – não é compatível.
-    
+## Ad Insights {#insights}
+See [Ad Insights](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/insights) for an overview and descriptions for available metrics.
 
-[](#)
+## See also
 
-## Insights sobre Anúncios
-
-Confira os [Insights sobre Anúncios](/docs/marketing-api/reference/adgroup/insights/) para obter uma visão geral e descrições das métricas disponíveis.
-
-[](#)
-
-## Veja também
-
--   Guia de anúncios do Facebook: [Especificações de experiências instantâneas](https://www.facebook.com/business/ads-guide/instant-experience)
-    
--   Central de Ajuda para Empresas: [Saiba mais sobre as experiências instantâneas](https://www.facebook.com/business/help/183469315334462?id=1633489293397055)
-    
-
-[](#)
+- Facebook Ads Guide: [Instant Experience Specs](https://www.facebook.com/business/ads-guide/instant-experience)
+- Business Help Center: [Learn about Instant Experience](https://www.facebook.com/business/help/183469315334462?id=1633489293397055)

@@ -1,86 +1,76 @@
 ---
-title: "Gerenciar campanhas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/manage-campaigns"
-scraped_at: "2026-02-01T13:51:20.680Z"
+title: "Ad Campaign Management"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/manage-campaigns"
+scraped_at: "2026-09-12T17:42:28.340Z"
 ---
 
-# Gerenciamento de campanhas de anúncios
+# Ad Campaign Management
 
-Gerenciar campanhas de anúncios por meio da API de Marketing envolve várias operações importantes: modificar as configurações, bem como pausar, retomar e excluir campanhas.
 
-## Modificar uma campanha de anúncios
 
-Para atualizar uma campanha de anúncios existente, você pode enviar uma solicitação `POST` ao ponto de extremidade `/<CAMPAIGN_ID>`. É possível alterar várias configurações, incluindo o objetivo, o orçamento e os atributos de direcionamento da campanha.
+Managing ad campaigns through the Marketing API involves several key operations: modifying campaign settings; pausing, resuming, and deleting campaigns.
 
-**Exemplo de solicitação da API:**
+## Modify an ad campaign
 
-```
-v24.0
-```
+To update an existing ad campaign, you can send a `POST` request to the `/<CAMPAIGN_ID>` endpoint. You can change various settings, including the campaign's objective, budget, and targeting attributes.
 
-[](#)
+**Example API Request:**
 
-## Pausar uma campanha de anúncios
-
-Interromper temporariamente a veiculação pode ajudar você a reavaliar sua estratégia sem excluir a campanha. Para pausar uma campanha, atualize o status dela para `PAUSED`.
-
-**Exemplo de solicitação da API:**
-
-```
-v24.0
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID> \
+  -F 'objective=CONVERSIONS' \
+  -F 'daily_budget=2000' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-Para retomar a campanha, você pode definir o status de volta para `ACTIVE`.
+## Pause an ad campaign
 
-[](#)
+Temporarily stopping a campaign can help you reassess your strategy without deleting the campaign entirely. To pause a campaign, update its status to `PAUSED`.
 
-## Arquivar uma campanha de anúncios
+**Example API Request:**
 
-Se quiser interromper temporariamente uma campanha sem excluí-la, use o recurso de arquivamento. Para fazer isso, envie uma solicitação `POST` ao ponto de extremidade `/<CAMPAIGN_ID>` com o parâmetro de status definido como `ARCHIVED`.
-
-**Exemplo de solicitação da API**
-
-```
-v24.0
-```
-
-Observe que arquivar uma campanha interromperá a veiculação, que poderá ser facilmente restaurada mudando o status de volta para `ACTIVE`.
-
-[](#)
-
-## Excluir uma campanha de anúncios
-
-Quando precisar remover permanentemente uma campanha, envie uma solicitação `DELETE` ao o ponto de extremidade `/<CAMPAIGN_ID>`.
-
-Tenha cuidado ao excluir campanhas, já que essa ação não poderá ser desfeita. Verifique sempre a identificação da campanha antes da exclusão para evitar a perda acidental de dados.
-
-**Exemplo de solicitação da API**
-
-```
-v24.0
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID> \
+  -F 'status=PAUSED' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-[](#)
+To resume the campaign, you can set the status back to `ACTIVE`.
 
-## Saiba mais
+## Archive an ad campaign
 
--   [Referência sobre campanha](/docs/marketing-api/reference/ad-campaign-group)
-    
--   [Gerenciar o status do seu objeto de anúncio](/docs/marketing-apis/guides/manage-your-ad-object-status)
-    
--   [Solução de problemas](/docs/liz-test/marketing-api/troubleshooting)
-    
+If you want to temporarily stop a campaign without deleting it, you can archive it instead. To archive a campaign, send a `POST` request to the `/<CAMPAIGN_ID>` endpoint with the status parameter set to `ARCHIVED`.
 
-[](#)
+**Example API Request**
 
-[
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID> \
+  -F 'status=ARCHIVED' \
+  -F 'access_token=<ACCESS_TOKEN>'
+```
 
-←
+Note that archiving a campaign will stop it from running. You can restore it by setting the status back to `ACTIVE`.
 
-Voltar
+## Delete an ad campaign
 
-Create an Ad
+When you need to permanently remove a campaign, send a `DELETE` request to the `/<CAMPAIGN_ID>` endpoint.
 
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad)
+**Warning:** Be cautious when deleting campaigns, as this action cannot be undone. Always double-check the campaign ID before deletion to avoid accidental loss of data.
 
-[](#)
+**Example API Request**
+
+```curl
+curl -X DELETE \
+  https://graph.facebook.com/v25.0/<CAMPAIGN_ID> \
+  -F 'access_token=<ACCESS_TOKEN>'
+```
+
+## Learn more
+
+* [Campaign Reference](reference/ad-campaign-group.md)
+* [Manage Your Ad Object's Status](best-practices/manage-your-ad-object-status.md)
+* [Troubleshooting](troubleshooting.md)

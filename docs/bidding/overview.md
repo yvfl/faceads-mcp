@@ -1,189 +1,86 @@
 ---
-title: "Visão geral - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/overview"
-scraped_at: "2026-02-01T13:54:52.324Z"
+title: "Bidding overview"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview"
+scraped_at: "2026-09-12T17:42:28.321Z"
 ---
 
-# Visão geral dos lances
+# Bidding overview
 
-Um _lance_ expressa o quanto você valoriza que seu anúncio alcance um público-alvo e forneça resultados na `optimization_goal`. O `bid_amount` é o valor que você deseja gastar para adquirir um determinado evento com base na `optimization_goal`, e a `bid_strategy` define como você quer controlar seus gastos em determinado evento com base na `optimization goal`.
 
-No leilão de anúncios do Facebook, o Facebook avalia a `bid strategy`, o `bid_amount` e a probabilidade de cumprir a `optimization_goal` para calcular um **lance efetivo**. Dessa forma, você só ganhará leilões e exibirá anúncios quando for possível atingir sua `optimization_goal` com certas restrições de lances, como custo por resultado.
 
-Como parte dos nossos esforços para simplificar a oferta de produtos, otimizamos o alcance e as impressões para ajudar os anunciantes a alcançar objetivos com mais eficácia.
+A *bid* expresses how much you value your ad reaching a target audience and delivering results on your `optimization_goal`. `bid_amount` is the amount you want to spend to acquire a given event based on `optimization_goal`, and `bid_strategy` is how you want to control your spend on a given event based on `optimization_goal`.
 
-Quando a otimização de alcance for selecionada na API, o valor de "Impressões" será retornado em `optimization_goal` com a configuração de controle de frequência do anunciante.
+In Facebook's ad auction, Facebook evaluates your `bid_strategy`, `bid_amount`, and the probability of acquiring your `optimization_goal` to calculate an **effective bid** so that you only win auctions and have your ads delivered when you are likely to reach your `optimization_goal` within certain bidding constraints such as cost per result.
 
-Os conceitos principais dos lances e da otimização incluem o seguinte:
+**Warning:** As part of our effort to simplify our product offering, Meta consolidated Reach and Impressions optimizations to help advertisers achieve their reach goals more effectively.
 
--   [**Estratégias de lance**](/docs/marketing-api/bidding/overview/bid-strategy): como você quer que os lances sejam feitos.
-    
--   [**Metas de otimização**](#opt): as metas que você quer atingir quando o Facebook veicular seus anúncios.
-    
--   [**Orçamentos**](/docs/marketing-api/bidding/overview/budgets)
-    
--   [**Regularidade e programação**](/docs/marketing-api/pacing): como seu orçamento de anúncios é gasto ao longo do tempo.
-    
--   [**Otimização do orçamento da campanha**](/docs/marketing-api/bidding/guides/campaign-budget-optimization): uma forma de otimizar a distribuição de um orçamento nos conjuntos de anúncios da sua campanha.
-    
--   [**Eventos de cobrança**](/docs/marketing-api/bidding-and-optimization/billing-events): os eventos pelos quais você deseja pagar, como impressões, cliques ou ações diversas.
-    
+In the API, selecting the Reach optimization will return the value of "Impressions" in `optimization_goal` and with the advertiser's frequency control setting.
 
-## Configuração de lance
+Bidding and Optimization core concepts include:
 
-Ao escolher seu lance:
+- [**Bid Strategies**](bidding/overview/bid-strategy.md) - How you want to place your bids.
+- [**Optimization Goals**](#opt) - Advertising goals you want to achieve when Facebook delivers your ads.
+- [**Budgets**](bidding/overview/budgets.md)
+- [**Pacing and Scheduling**](bidding/overview/pacing-and-scheduling.md) - How your ads budget is spent over time.
+- [**Campaign Budget Optimization**](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/campaign-budget-optimization) - A way of optimizing the distribution of a campaign budget across your campaign's ad sets.
+- [**Billing Events**](bidding/overview/billing-events.md) - Events you want to pay for such as impressions, clicks, or various actions.
 
--   leve em consideração o valor real: analise seu objetivo de publicidade e faça o lance do valor máximo que você se dispõe a pagar pelo objetivo em questão;
-    
--   decida se quer maximizar o lucro ou o crescimento.
-    
+## Bid setup {#setup}
 
-Também é possível definir `objective` e `billing_event`, mas isso não afetará diretamente o `bid_amount` ou seu lance efetivo. Se um `bid_amount` for definido, seu custo real por resultado geralmente será próximo a ou menor que `bid_amount`, dependendo das [**estratégias de lance**](/docs/marketing-api/bidding/overview/bid-strategy).
+When you choose your bid:
 
-Por exemplo, use essas configurações para gastar cerca de US$ 10,00 por 1.000 visualizações diárias exclusivas:
+* Set `bid_amount` to the maximum amount you're willing to pay for your advertising objective.
+* Decide whether to optimize for return on ad spend or for the number of results.
 
--   `objective` da campanha – `APP_INSTALLS`
-    
--   `optimization_goal` do conjunto de anúncios – `REACH`
-    
--   `billing_event` do conjunto de anúncios – `IMPRESSIONS`
-    
+You can also set `objective` and `billing_event` but neither directly impacts `bid_amount` or your effective bid. If a `bid_amount` is set, your actual cost per result is usually around or less than `bid_amount`, depending on your [**Bid Strategies**](bidding/overview/bid-strategy.md).
 
-Por outro lado, para gastar US$ 10,00 **por instalação do app**, use as seguintes configurações:
+For example, use these settings to spend about $10.00 for 1,000 daily unique views:
 
--   `objective` da campanha – `APP_INSTALLS`
-    
--   `optimization_goal` do conjunto de anúncios – `APP_INSTALLS`
-    
--   `billing_event` do conjunto de anúncios – `IMPRESSIONS`
-    
+* Campaign `objective`: `APP_INSTALLS`
+* Ad set `optimization_goal`: `REACH`
+* Ad set `billing_event`: `IMPRESSIONS`
 
-[](#)
+However, to spend $10.00 **for each app install**, use these settings:
 
-## Metas de otimização
+* Campaign `objective`: `APP_INSTALLS`
+* Ad set `optimization_goal`: `APP_INSTALLS`
+* Ad set `billing_event`: `IMPRESSIONS`
 
-Defina as metas de anúncios que você deseja atingir quando o Facebook veicular seus anúncios. Usamos a `optimization_goal` do seu [conjunto de anúncios](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign) para decidir quais pessoas receberão o anúncio. Por exemplo, para `APP_INSTALLS`, o Facebook veicula o anúncio às pessoas com maior probabilidade de instalar o app.
+## Optimization goals {#opt}
 
-`optimization_goal` é uma meta associada ao seu `objective` por padrão. Por exemplo, se `objective` for `APP_INSTALLS`, `optimization_goal` será `APP_INSTALLS` por padrão.
+Define advertising goals you want to achieve when Facebook delivers your ads. Facebook uses your [ad set](reference/ad-campaign.md)'s `optimization_goal` to decide which people get your ad. For example with `APP_INSTALLS`, Facebook delivers your ad to people who are more likely to install your app.
 
-### Validação
+`optimization_goal` defaults to a goal associated with your `objective`. For example, if `objective` is `APP_INSTALLS`, `optimization_goal` defaults to `APP_INSTALLS`.
 
-Estes objetivos antigos ficaram obsoletos a partir do lançamento da [versão 17.0 da API de Marketing](/docs/graph-api/changelog/version17.0#marketing-api). Consulte a tabela [Objective Mapping](/docs/marketing-api/reference/ad-campaign-group#odax-mapping) para encontrar novos objetivos e os tipos de destino correspondentes, metas de otimização e objetos promovidos.
+### Validation {#opt-goal-validation}
 
-Alguns [`objectives` da campanha](/docs/reference/ads-api/adcampaign) aceitam apenas determinadas `optimization_goal`s dos conjuntos de anúncios:
+**Warning:** These older objectives are deprecated with the release of [Marketing API v17.0](https://developers.facebook.com/docs/graph-api/changelog/version17.0#marketing-api). Please refer to the [Outcome-Driven Ads Experiences mapping table](reference/ad-campaign-group.md#odax-mapping) to find the new objectives and their corresponding destination types, optimization goals and promoted objects.
 
-Objetivo da campanha
+Certain [campaign `objectives`](reference/ad-campaign-group.md) support only certain ad set `optimization_goal`s:
 
-optimization\_goal padrão
+| Campaign objective | Default `optimization_goal` | Other valid `optimization_goal` |
+| --- | --- | --- |
+| `APP_INSTALLS`, promoting an Instant Experiences app | `APP_INSTALLS` | `IMPRESSIONS`, `POST_ENGAGEMENT` |
+| `APP_INSTALLS`, promoting a mobile app | `APP_INSTALLS` | `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH` and `VALUE` |
+| `BRAND_AWARENESS` | `AD_RECALL_LIFT` | `REACH` |
+| `CONVERSIONS` | `OFFSITE_CONVERSIONS` | `IMPRESSIONS`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `REACH`, `VALUE`, `LANDING_PAGE_VIEWS`, and `CONVERSATIONS` |
+| `EVENT_RESPONSES`, promoting an event | `EVENT_RESPONSES` | `IMPRESSIONS`, `REACH` |
+| `EVENT_RESPONSES`, promoting a Page post | `EVENT_RESPONSES` | `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH` |
+| `LEAD_GENERATION` | `LEAD_GENERATION` | `QUALITY_LEAD`, `LINK_CLICKS`, and `QUALITY_CALL` |
+| `LINK_CLICKS` | `LINK_CLICKS` | `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH`, `LANDING_PAGE_VIEWS` |
+| `LINK_CLICKS`, promoting an Instant Experiences app | `ENGAGED_USERS` | `APP_INSTALLS`, `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH` |
+| `LINK_CLICKS`, promoting a mobile app | `LINK_CLICKS` | `IMPRESSIONS`, `REACH`, `OFFSITE_CONVERSIONS` |
+| `MESSAGES` | `CONVERSATIONS` | `IMPRESSIONS`, `POST_ENGAGEMENT`, `LEAD_GENERATION`, and `LINK_CLICKS` |
+| `PAGE_LIKES` | `PAGE_LIKES` | `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH` |
+| `POST_ENGAGEMENT` | `POST_ENGAGEMENT` | `IMPRESSIONS`, `REACH`, and `LINK_CLICKS` |
+| `PRODUCT_CATALOG_SALES` | `OFFSITE_CONVERSIONS` or `LINK_CLICKS` | `IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH`, `CONVERSATIONS`, and `VALUE` |
+| `REACH` | `REACH` | `IMPRESSIONS` |
+| `VIDEO_VIEWS` | `THRUPLAY` |  |
 
-Outra optimization\_goal válida
+## FAQ {#faq}
 
-`APP_INSTALLS`, promover um app de experiência instantânea
+The following answers address common questions about bidding and optimization goals.
 
-`APP_INSTALLS`
+**What events does 'POST_ENGAGEMENT' cover?**
 
-`IMPRESSIONS`, `POST_ENGAGEMENT`
-
-`APP_INSTALLS`, promover um app para celular
-
-`APP_INSTALLS`
-
-`OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `REACH` e `VALUE`
-
-`BRAND_AWARENESS`
-
-`AD_RECALL_LIFT`
-
-`REACH`
-
-`CONVERSIONS`
-
-`OFFSITE_CONVERSIONS`
-
-`IMPRESSIONS`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `REACH`, `VALUE`, `LANDING_PAGE_VIEWS` e `CONVERSATIONS`
-
-`EVENT_RESPONSES`, promover um evento
-
-`EVENT_RESPONSES`
-
-`IMPRESSIONS` e `REACH`
-
-`EVENT_RESPONSES`, promover um post da Página
-
-`EVENT_RESPONSES`
-
-`IMPRESSIONS`, `POST_ENGAGEMENT` e `REACH`
-
-`LEAD_GENERATION`
-
-`LEAD_GENERATION`
-
-`QUALITY_LEAD`, `LINK_CLICKS` e `QUALITY_CALL`
-
-`LINK_CLICKS`
-
-`LINK_CLICKS`
-
-`IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH` e `LANDING_PAGE_VIEWS`
-
-`LINK_CLICKS`, promover um app de experiências instantâneas
-
-`ENGAGED_USERS`
-
-`APP_INSTALLS`, `IMPRESSIONS`, `POST_ENGAGEMENT` e `REACH`
-
-`LINK_CLICKS`, promover um app para celular
-
-`LINK_CLICKS`
-
-`IMPRESSIONS`, `REACH` e `OFFSITE_CONVERSIONS`
-
-`MESSAGES`
-
-`CONVERSATIONS`
-
-`IMPRESSIONS`, `POST_ENGAGEMENT`, `LEAD_GENERATION` e `LINK_CLICKS`
-
-`PAGE_LIKES`
-
-`PAGE_LIKES`
-
-`IMPRESSIONS`, `POST_ENGAGEMENT` e `REACH`
-
-`POST_ENGAGEMENT`
-
-`POST_ENGAGEMENT`
-
-`IMPRESSIONS`, `REACH` e `LINK_CLICKS`
-
-`PRODUCT_CATALOG_SALES`
-
-`OFFSITE_CONVERSIONS` ou `LINK_CLICKS`
-
-`IMPRESSIONS`, `POST_ENGAGEMENT`, `REACH`, `CONVERSATIONS` e `VALUE`
-
-`REACH`
-
-`REACH`
-
-`IMPRESSIONS`
-
-`VIDEO_VIEWS`
-
-`THRUPLAY`
-
-* * *
-
-[](#)
-
-## Perguntas frequentes
-
-[](#)
-
-[Quais são os eventos cobertos por "POST\_ENGAGEMENT"?](#faq_2333218700033692)
-
-A maioria das ações em um anúncio, incluindo cliques no link, instalações do aplicativo, visualizações do vídeo durante um período determinado, marcações de foto, curtidas, comentários, compartilhamentos e muito mais.
-
-[Link permanente](#faq_2333218700033692)
-
-[](#)
+Most actions in an ad, including link clicks, app installs, video viewing over a certain period, tag photo, like, comment, share, and so on.

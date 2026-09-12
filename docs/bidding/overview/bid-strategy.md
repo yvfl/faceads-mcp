@@ -1,142 +1,41 @@
 ---
-title: "Estratégias de lance - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/overview/bid-strategy"
-scraped_at: "2026-02-01T13:55:07.512Z"
+title: "Bid Strategy"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/bid-strategy"
+scraped_at: "2026-09-12T17:42:28.322Z"
 ---
 
-# Estratégia de lance
+# Bid Strategy
 
-Devido ao lançamento do iOS 14.5, as seguintes mudanças foram feitas:
 
--   A estratégia de lance `target_cost` ficou obsoleta a partir da [versão 9.0 da API de Marketing](/docs/graph-api/changelog/version9.0). Não haverá mais compatibilidade com as campanhas que usarem essa estratégia de lance. Nesse caso, a veiculação será pausada. Em vez de `target_cost`, recomendamos usar [lances com limite de custo](#cap).
-    
--   As campanhas do iOS 14.5 que usarem `COST_CAP` ou `LOWEST_COST_WITH_MIN_ROAS` deverão ter uma duração mínima de 3 dias.
-    
 
-Consulte nosso [registro de alterações](https://developers.facebook.com/docs/graph-api/changelog/non-versioned-changes/jan-19-2021) para saber mais sobre as mudanças do iOS 14.5.
+**Success:** Due to the launch of iOS 14.5, the following changes have been made:
 
-Esta página explica como as estratégias de lance afetam seu lance e os controles de custo sobre os anúncios da Meta e descreve como configurá-las.
+* The `target_cost` bid strategy has been deprecated with [Marketing API v9](https://developers.facebook.com/docs/graph-api/changelog/version9.0). Campaigns using this bid strategy will no longer be supported and the delivery will be paused. Instead of `target_cost`, use [cost cap bidding](#cap).
+* For iOS 14.5 campaigns using `COST_CAP` or `LOWEST_COST_WITH_MIN_ROAS`, the duration must be set to at least 3 days.
 
-### Tipos de estratégia de lance
+See the [changelog](https://developers.facebook.com/docs/graph-api/changelog/non-versioned-changes/jan-19-2021) for more information about iOS 14.5 changes.
 
--   `LOWEST_COST_WITHOUT_CAP`: o Facebook dá um lance automático em seu nome e obtém os resultados de menor custo para você. É possível aumentar automaticamente seu lance efetivo conforme necessário para obter os resultados desejados com base na sua `optimization_goal`. Se você definir `Value` como uma `optimization_goal`, no [Gerenciador de Anúncios](https://www.facebook.com/ads/manager/accounts), exibiremos `Highest Value` como sua estratégia de lance.
-    
--   [`COST_CAP`](#cap): obtenha o melhor resultado possível enquanto nos esforçamos para manter o custo por ação definido por você. **Observação**: a adesão ao limite de custo não é garantida. Consulte [Limite de custo](#cap).
-    
--   [`LOWEST_COST_WITH_MIN_ROAS`](#min-roas-bidding): opção de lances específica para otimização de valor. Você precisa especificar um `roas_average_floor`, que representa o retorno mínimo desejado sobre o investimento em publicidade. Consulte [Lances de retorno mínimo sobre o investimento em anúncios](#min-roas-bidding).
-    
--   `LOWEST_COST_WITH_BID_CAP`: damos lances automáticos por você e obtemos os menores custos. Aumentamos automaticamente seu lance conforme necessário para obter os resultados desejados. Porém, não ultrapassamos o limite especificado por você.
-    
+This page explains how bid strategies affect your bid and your cost controls over Meta ads, and how to set them up.
 
-Consulte a tabela abaixo para saber mais sobre cada estratégia:
+### Bid Strategy Types
 
-Estratégia de lance
+* `LOWEST_COST_WITHOUT_CAP`: Meta automatically bids on your behalf and gets you the lowest cost results. Automatically increase your effective bid as needed to get the results you want based on your given `optimization_goal`. If you choose `Value` as an `optimization_goal`, in [Ads Manager](https://www.facebook.com/ads/manager/accounts), `Highest Value` appears as your bid strategy.
+* [`COST_CAP`](#cap): Get the most results possible while Meta strives to meet the cost per action you set. **Note:** Adherence to cost cap limits is not guaranteed. See [Cost Cap](#cap).
+* [`LOWEST_COST_WITH_MIN_ROAS`](#min-roas-bidding): Specific bidding option for value optimization. You must specify a `roas_average_floor`, which is the minimum return wanted from ad spend. See [Minimum Return on Advertiser Spend Bidding](#min-roas-bidding).
+* `LOWEST_COST_WITH_BID_CAP`: Meta automatically bids for you and gets the lowest costs. Meta automatically increases your bid as needed to get the results you want, but does not surpass your specified limit.
 
-Objetivos compatíveis
+See the table below for more details on each strategy:
 
-Quando usar
+| Bid Strategy | Compatible Objectives | When To Use | Considerations |
+| --- | --- | --- | --- |
+| `LOWEST_COST_WITHOUT_CAP` | `APP_INSTALLS`<br><br>`CONVERSIONS`<br><br>`EVENT_RESPONSES`<br><br>`LEAD_GENERATION`<br><br>`LINK_CLICKS`<br><br>`MESSAGES`<br><br>`PAGE_LIKES`<br><br>`POST_ENGAGEMENT`<br><br>`PRODUCT_CATALOG_SALES`<br><br>`REACH`<br><br>`STORE_VISITS`<br><br>`VIDEO_VIEWS` | You want to spend your full budget.<br><br>You need to understand what bid and cost to use for other bid options.<br><br>You need to spend your given budget as efficiently as possible. | No control over your cost.<br><br>Costs can rise as you exhaust least expensive opportunities or as you increase budget. |
+| [`COST_CAP`](#cap) | `APP_INSTALLS`<br>`CONVERSIONS`<br>`EVENT_RESPONSES`<br>`LEAD_GENERATION`<br>`LINK_CLICKS`<br>`MESSAGES`<br><br>`PAGE_LIKES`<br>`POST_ENGAGEMENT`<br>`PRODUCT_CATALOG_SALES`<br>`VIDEO_VIEWS` | You want to maximize results while controlling cost-efficiency of average cost per conversion.<br><br>For iOS 14.5 campaigns, duration must be set to at least 3 days. | Cost may rise as you run out of cheapest opportunities.<br><br>May not spend full budget once you hit the cap. |
+| [`LOWEST_COST_WITH_MIN_ROAS`](#min-roas-bidding) | `APP_INSTALLS`<br><br>`CONVERSIONS`<br>`PRODUCT_CATALOG_SALES` | If Return On Ad Spend is the primary measure of success, and you are able to pass back transaction values to our platform. | Specific to value optimization.<br><br>Setting the benchmark too high may lead to under-delivery.<br><br>For iOS 14.5 campaigns, duration must be set to at least 3 days. |
+| [`LOWEST_COST_WITH_BID_CAP`](#cap) | `APP_INSTALLS`<br>`CONVERSIONS`<br>`EVENT_RESPONSES`<br>`LEAD_GENERATION`<br>`LINK_CLICKS`<br>`MESSAGES`<br>`PAGE_LIKES`<br>`POST_ENGAGEMENT`<br>`PRODUCT_CATALOG_SALES`<br>`REACH`<br>`STORE_VISITS`<br>`VIDEO_VIEWS` | You want to set a max bid across auctions to control cost and reach as many users as possible at that bid. | Need to spend more time managing bids to control cost.<br><br>Costs can rise as you exhaust cheaper opportunities or increase your budget.<br><br>May not spend full budget.<br><br>Bid is not the cost you'll see in reporting. |
 
-Considerações
+`LOWEST_COST_WITH_MIN_ROAS`, `COST_CAP`, and `LOWEST_COST_WITH_BID_CAP` are also called *manual bidding*. Manual bidding enables you to add additional cost controls. For background, see [Ads Help Center, About bid strategies: Lowest cost](https://www.facebook.com/business/help/721453268045071).
 
-`LOWEST_COST_WITHOUT_CAP`
-
-`APP_INSTALLS`
-
-`CONVERSIONS`
-
-`EVENT_RESPONSES`
-
-`LEAD_GENERATION` Consulte a tabela abaixo para saber mais sobre cada estratégia: `LINK_CLICKS`
-
-`MESSAGES`
-
-`PAGE_LIKES`
-
-`POST_ENGAGEMENT`
-
-`PRODUCT_CATALOG_SALES`
-
-`REACH`
-
-`STORE_VISITS`
-
-`VIDEO_VIEWS`
-
-Você quer gastar todo o seu orçamento.
-
-  
-
-Você precisa saber que lance e custo usar para outras opções de lance.
-
-  
-
-Você precisa gastar seu orçamento com a maior eficiência possível.
-
-Não há controle sobre o custo.
-
-  
-
-Os custos podem aumentar à medida que você esgota as oportunidades mais baratas ou aumenta seu orçamento.
-
-[`COST_CAP`](#cap)
-
-`APP_INSTALLS``CONVERSIONS``EVENT_RESPONSES``LEAD_GENERATION``LINK_CLICKS``MESSAGES`
-
-`PAGE_LIKES``POST_ENGAGEMENT``PRODUCT_CATALOG_SALES``VIDEO_VIEWS`
-
-Você quer maximizar os resultados controlando a relação custo-benefício do custo médio por conversão.
-
-  
-
-As campanhas do iOS 14.5 precisam ter duração de 3 dias.
-
-Os custos podem aumentar conforme você esgota as oportunidades mais baratas.
-
-  
-
-O orçamento não pode ser gasto depois que o limite é atingido.
-
-[`LOWEST_COST_WITH_MIN_ROAS`](#min-roas-bidding)
-
-`APP_INSTALLS`
-
-`CONVERSIONS``PRODUCT_CATALOG_SALES`
-
-Se o retorno sobre o investimento em anúncios (ROAS) for a principal medida de sucesso e você puder repassar os valores de transação à nossa plataforma.
-
-Específico para otimização de valor.
-
-  
-
-Configurar a referência com um valor muito alto pode causar veiculação insuficiente.
-
-  
-
-As campanhas do iOS 14.5 precisam ter duração de 3 dias.
-
-[`LOWEST_COST_WITH_BID_CAP`](#lowest-cost-with-bid-cap)
-
-`APP_INSTALLS``CONVERSIONS``EVENT_RESPONSES``LEAD_GENERATION``LINK_CLICKS``MESSAGES``PAGE_LIKES``POST_ENGAGEMENT``PRODUCT_CATALOG_SALES``REACH``STORE_VISITS``VIDEO_VIEWS`
-
-Você quer definir um lance máximo para vários leilões a fim de controlar custos e alcançar o máximo possível de usuários com o lance.
-
-É necessário dedicar mais tempo com o gerenciamento de lances para controlar os custos.
-
-  
-
-Os custos podem aumentar à medida que você esgota as oportunidades mais baratas ou aumenta seu orçamento.
-
-  
-
-O orçamento não pode ser esgotado.
-
-  
-
-O lance não é o custo exibido nos relatórios.
-
-`LOWEST_COST_WITH_MIN_ROAS`, `COST_CAP` e `LOWEST_COST_WITH_BID_CAP` também são chamados de _lances manuais_ e permitem incluir controles de custo adicional. Para obter informações básicas, consulte [Sobre o volume mais alto](https://www.facebook.com/business/help/721453268045071).
-
-Para ler `bid_strategy` de um conjunto de anúncios:
+To read `bid_strategy` from an ad set:
 
 ```
 curl -G \
@@ -145,7 +44,7 @@ curl -G \
   https://graph.facebook.com/<VERSION>/<AD_SET_ID>
 ```
 
-Para atualizar a estratégia de lance de um conjunto de anúncios para `LOWEST_COST_WITH_BID_CAP` com um limite de lance de US$ 3:
+To update an ad set's bid strategy to `LOWEST_COST_WITH_BID_CAP` with a bid cap of $3 USD:
 
 ```
 curl
@@ -155,29 +54,26 @@ curl
   https://graph.facebook.com/<VERSION>/<AD_SET_ID>
 ```
 
-Nas versões anteriores da API, você definia `is_autobid`, `is_average_price_pacing` e `bid_amount` para escolher a estratégia de lance.
+In earlier versions of the API, you choose bidding strategy by setting `is_autobid`, `is_average_price_pacing` and `bid_amount`.
 
-Os sinalizadores boolianos `is_autobid` e `is_average_price_pacing` indicavam se você havia escolhido a opção de lance automático ou lances de custo médio. As duas estratégias ficaram obsoletas a partir do lançamento da [versão 3.0 da API de Marketing](/docs/graph-api/changelog/version3.0/#mapi-break).
+`is_autobid` and `is_average_price_pacing` were boolean flags which indicated if you choose automatic bidding or average price bids. [Marketing API version 3.0](https://developers.facebook.com/docs/graph-api/changelog/version3.0#mapi-break) deprecated both flags.
 
-## Limite de custo
+## Cost cap {#cap}
 
-O limite de custo é um recurso de lance baseado em custo que permite aos anunciantes expressar e otimizar em relação ao custo real (CPA/CPI) das conversões. Com essa ferramenta, os anunciantes podem obter os melhores resultados possíveis enquanto nos esforçamos para manter o custo desejado. Assim, é possível maximizar a eficiência dos custos, reduzir as complexidades do gerenciamento de lances e ajudar os anunciantes a expandir com confiança e de modo mais lucrativo. **Observação**: a adesão ao limite de custo não é garantida.
+Cost cap is a cost-based bid feature that enables advertisers to express and optimize against the actual cost (CPA/CPI) of conversions. This feature allows advertisers to get the most results possible while Meta strives to meet their desired cost, allowing them to maximize cost efficiency and reduce complexities of managing bids. **Note:** Adherence to cost cap limits is not guaranteed.
 
-Para usar o limite de custo:
+To use cost cap:
 
--   `billing_event` deve ser `IMPRESSIONS`
-    
--   `pacing_type` deve ser padrão
-    
--   `optimization_goal` deve ser compatível com o limite de custo
-    
+* `billing_event` must be `IMPRESSIONS`
+* `pacing_type` must be standard
+* `optimization_goal` must be compatible with cost cap
 
-Para usar uma estratégia de lances de limite de custo na otimização do orçamento da campanha, além dos requisitos listados acima, seu objetivo também precisa funcionar com limite de custo. Para mais informações sobre objetivos compatíveis, veja [Seu guia para estratégias de lance no Facebook, Limite de custo](https://www.facebook.com/business/m/one-sheeters/facebook-bid-strategy-guide).
+To use a cost cap bid strategy in campaign budget optimization, in addition to the requirements listed above, your objective should also work with cost cap. For more information about compatible objectives, see [Your Guide to Facebook Bid Strategies, Cost Cap](https://www.facebook.com/business/m/one-sheeters/facebook-bid-strategy-guide).
 
-Por exemplo, para usar um limite de custo no nível da campanha de anúncios:
+For example, to use a cost cap at the ad campaign level:
 
 ```
-curl 
+curl
  -F "name"="L3 With Lifetime Budget" \
  -F "objective"="LINK_CLICKS" \
  -F "lifetime_budget=100000" \
@@ -186,13 +82,15 @@ curl
 https://graph.facebook.com/VERSION/AD_ACCOUNT_ID/campaigns
 ```
 
-Para definir um limite de custo no nível do conjunto de anúncios:
+To set a cost cap at the ad set level:
 
 ```
 curl \
   -F 'name=My Ad Set' \
   -F 'optimization_goal=CONVERSIONS' \
-  -F 'billing_event=IMPRESSIONS'-F 'bid_strategy=COST_CAP'-F 'bid_amount=200' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_strategy=COST_CAP' \
+  -F 'bid_amount=200' \
   -F 'daily_budget=1000' \
   -F 'campaign_id=<CAMPAIGN_ID>' \
   -F 'targeting={"geo_locations":{"countries":["US"]}}' \
@@ -201,38 +99,26 @@ curl \
   https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+## Minimum return on advertiser spend (Min ROAS) bidding {#min-roas-bidding}
 
-## Lances de retorno mínimo sobre o investimento em anúncios (ROAS mínimo)
+This is a specific bidding option for value optimization. As such, you must already be eligible for value optimization, which has several prerequisites:
 
-Esta é uma opção específica de lances para otimização de valor. Assim, você já deve estar qualificado para otimização de valor, que tem vários pré-requisitos:
+* `optimization_goal` must be `VALUE`.
+* The account should have access to value optimization, which you can query from your ad account:
+    * `CAN_USE_ROAS_VALUE_OPTIMIZATION` - Account is eligible to value optimization when campaign objective = `"Website Conversion"`
+    * `ADS_NEKO_MAI_ROAS` - Account is eligible to value optimization when campaign objective = `"App Install"`
+    * `CAN_USE_DYNAMIC_ADS_VALUE_OPTIMIZATION` - Account is eligible to value optimization when campaign objective = `"Catalog Sales"`
 
--   `optimization_goal` precisar ser `VALUE`.
-    
--   A conta deve ter acesso à otimização de valor, que pode ser consultada na sua conta de anúncios:
-    
-    -   `CAN_USE_ROAS_VALUE_OPTIMIZATION` – a conta estará qualificada para otimização de valor quando o objetivo de campanha for = `“Website Conversion”`
-        
-    -   `ADS_NEKO_MAI_ROAS` – a conta estará qualificada para otimização de valor quando o objetivo de campanha for = `“App Install”`
-        
-    -   `CAN_USE_DYNAMIC_ADS_VALUE_OPTIMIZATION` – a conta estará qualificada para otimização de valor quando o objetivo de campanha for = `“Catalog Sales”`
-        
-    
--   Os lances de ROAS mínimo usam `bid_constraints` para passar o `“ROAS floor”`, mas ele não pode ser usado com `bid_constraints`. Em vez disso, use `roas_average_floor`.
-    
+* Min ROAS bidding uses `bid_constraints` to pass the `"ROAS floor"`, but you cannot use with `bid_constraints`. Instead use `roas_average_floor`.
 
-### Especificação da API em [Conjunto de anúncios](/docs/marketing-api/reference/ad-campaign)
+### API Specification on [Ad Set](reference/ad-campaign.md)
 
-Notas sobre `roas_average_floor`:
+Notes about `roas_average_floor`:
 
--   `roas_average_floor` representa `“the mininum roas” = “total conversion purchase value” / “total spend”`. Por exemplo, `“return on ads spend”`
-    
--   **IMPORTANTE**: na API, `roas_average_floor` é um número inteiro e aumentado 10.000 vezes. Então, `roas_average_floor = 100` significa “o roas mínimo” = 0,01 (ou 1%), e `roas_average_floor = 23300` significa “o roas mínimo” = 2,33 (ou 233%). Por exemplo, para definir o ROAS mínimo como `1.5`, a especificação correspondente da API deve ser `bid_constraints = {"roas_average_floor": 15000}`.
-    
--   O intervalo válido de `roas_average_floor` é `[100, 10000000]`, incluso. Isso significa que o intervalo válido de “ROAS mínimo” é `[0.01, 1000.0]` ou `[1%, 100000.0%]`, incluso.
-    
--   Não defina `bid_info` nem `bid_amount` com o conjunto de anúncios de lances de ROAS mínimo. Você pode definir somente o `'bid'` do ROAS mínimo por meio de `roas_average_floor` em `bid_constraints`.
-    
+* `roas_average_floor` represents `"the minimum roas" = "total conversion purchase value" / "total spend"`; for example, `"return on ad spend"`
+* **IMPORTANT**: In the API, `roas_average_floor` is an integer and scaled up 10000x. So `roas_average_floor = 100` means "the minimum roas" = 0.01 (or 1%), and `roas_average_floor = 23300` means "the minimum roas" = 2.33 (or 233%). For example, to set minimum ROAS to be `1.5`, the corresponding API spec should be `bid_constraints = {"roas_average_floor": 15000}`.
+* The valid range of `roas_average_floor` is `[100, 10000000]`, inclusive. This means that the valid range of "minimum ROAS" is `[0.01, 1000.0]` or `[1%, 100000.0%]`, inclusive.
+* Do not set `bid_info` or `bid_amount` with the minimum ROAS bidding ad set. You can only set the `'bid'` of minimum ROAS through `roas_average_floor` in `bid_constraints`.
 
 ```
 {
@@ -243,11 +129,10 @@ Notas sobre `roas_average_floor`:
 }
 ```
 
-### Exemplos
+### Examples
+#### Create new minimum bidding ad set
 
-#### Criar um novo conjunto de anúncios de lances mínimos
-
-A chamada de API abaixo cria um conjunto de anúncios de lances de ROAS mínimo, com objetivo da campanha = "conversão no site" e limite mínimo de ROAS = `1.0` (ou 100%).
+The API call below creates a min ROAS bidding ad set, with campaign objective = "website conversion" and ROAS floor = `1.0` (or 100%).
 
 ```
 curl \
@@ -259,14 +144,14 @@ curl \
   -F 'campaign_id=<CAMPAIGN_ID>' \
   -F 'status=PAUSED' \
   -F 'start_time=2018-12-10T12:45:26-0700' \
-  *-F 'bid_strategy=LOWEST_COST_WITH_MIN_ROAS' \
-  -F 'bid_constraints={"roas_average_floor": 10000}' \*
+  -F 'bid_strategy=LOWEST_COST_WITH_MIN_ROAS' \
+  -F 'bid_constraints={"roas_average_floor": 10000}' \
   -F 'billing_event=IMPRESSIONS' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-#### Remover `roas_average_floor` do conjunto de anúncios de lances de ROAS mínimo
+#### Remove `roas_average_floor` from minimum ROAS bidding ad set
 
 ```
 curl \
@@ -276,9 +161,9 @@ curl \
   https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/<ad set ID>
 ```
 
-#### Adicionar `roas_average_floor` ao conjunto de anúncios de otimização de valor
+#### Add `roas_average_floor` to value optimization ad set
 
-Este exemplo define o ROAS mínimo como `1.23` (123%):
+This example sets the minimum ROAS to `1.23` (123%):
 
 ```
 curl \
@@ -288,9 +173,9 @@ curl \
   https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/<ad set ID>
 ```
 
-#### Alterar `roas_average_floor` para o conjunto de anúncios de lances existente de ROAS mínimo
+#### Change `roas_average_floor` for existing minimum ROAS bidding ad set
 
-Esta chamada de API muda o `roas_average_floor` do conjunto de anúncios para `2.23` (223%).
+This API call changes the ad set's `roas_average_floor` to `2.23` (223%).
 
 ```
 curl \
@@ -299,15 +184,8 @@ curl \
   https://graph.facebook.com/<VERSION>/act_<AD_ACCOUNT_ID>/<ad set ID>
 ```
 
-[](#)
+## Ad set level validation {#bid-strategy-ad-sets}
 
-## Validação no nível do conjunto de anúncios
-
--   `LOWEST_COST_WITH_BID_CAP` também é chamado de lance manual e permite incluir controles de custo adicionais no campo `bid_amount`.
-    
--   Para `COST_CAP`, é necessário fornecer um número de limite no campo `bid_amount`.
-    
--   Não será possível definir `bid_amount` se você usar a estratégia `LOWEST_COST_WITH_MIN_ROAS`.
-    
-
-[](#)
+- `LOWEST_COST_WITH_BID_CAP` is also called manual bidding. Manual bidding enables you to add additional cost controls in the `bid_amount` field.
+- For `COST_CAP`, you must provide a cap number in the `bid_amount` field.
+- You cannot set `bid_amount` if you are using the `LOWEST_COST_WITH_MIN_ROAS` strategy.

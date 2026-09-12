@@ -1,29 +1,26 @@
 ---
-title: "Graph API Referência v24.0: System User"
-source: "https://developers.facebook.com/docs/marketing-api/reference/system-user"
-scraped_at: "2026-02-01T14:05:06.586Z"
+title: "System User"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/system-user"
+scraped_at: "2026-09-12T17:42:28.402Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # System User
 
-[](#)
 
-## Leitura
+
+## Reading
 
 Represents a system user
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bsystem-user-id%7D&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{system-user-id} HTTP/1.1
+GET /v25.0/{system-user-id} HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -43,6 +40,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -54,6 +53,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -68,6 +69,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -81,180 +84,81 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bsystem-user-id%7D&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Este ponto de extremidade não tem nenhum parâmetro.
+#### Parameters
 
-### Campos
+This endpoint doesn't have any parameters.
 
-Campo
+#### Fields
 
-Descrição
+| Field | Description |
+| --- | --- |
+| `id`<br><br>*numeric string* | System user ID.<br><br><br>**[default]**<br> |
+| `created_by`<br><br>*[User](https://developers.facebook.com/docs/graph-api/reference/user)* | The creator of this system user.<br> |
+| `created_time`<br><br>*datetime* | The creation time of this system user.<br> |
+| `finance_permission`<br><br>*string* | Financial permission role of the user in business manager, such as Editor, Analyst, and so on.<br> |
+| `ip_permission`<br><br>*string* | Ads right permission role of the user in business manager, such as Reviewer, and so on.<br> |
+| `name`<br><br>*string* | Name used to identify this system user.<br><br><br>**[default]**<br> |
 
-`id`
+#### Edges
 
-numeric string
+| Edge | Description |
+| --- | --- |
+| [`assigned_business_asset_groups`](reference/system-user/assigned_business_asset_groups.md)<br><br>*Edge<BusinessAssetGroup>* | Business asset groups that are assign to this business scoped user<br> |
+| [`assigned_pages`](reference/system-user/assigned_pages.md)<br><br>*Edge<Page>* | Pages that are assigned to this business scoped user<br> |
+| [`assigned_product_catalogs`](reference/system-user/assigned_product_catalogs.md)<br><br>*Edge<ProductCatalog>* | Product catalogs that are assigned to this business scoped user<br> |
+| [`assigned_whatsapp_business_accounts`](reference/system-user/assigned_whatsapp_business_accounts.md)<br><br>*Edge<WhatsAppBusinessAccount>* | WhatsApp business accounts that are assigned to the business user<br> |
 
-System user ID.
+#### Error Codes
 
-[Padrão](https://developers.facebook.com/docs/graph-api/using-graph-api/#fields)
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 110 | Invalid user id |
 
-`created_by`
+## Creating
 
-[User](https://developers.facebook.com/docs/graph-api/reference/user/)
+### /{business_id}/system_users
+You can make a POST request to *system_users* edge from the following paths:
 
-The creator of this system user.
+- [/{business_id}/system_users](reference/business/system_users.md)
 
-`created_time`
+When posting to this edge, a [SystemUser](reference/system-user.md) will be created.
 
-datetime
+#### Parameters
 
-The creation time of this system user.
+| Parameter | Description |
+| --- | --- |
+| `name`<br><br>*string* | Name of system user to be added to this business.<br><br>**[required]**<br> |
+| `role`<br><br>*enum {FINANCE_EDITOR, FINANCE_ANALYST, ADS_RIGHTS_REVIEWER, ADMIN, EMPLOYEE, DEVELOPER, PARTNER_CENTER_ADMIN, PARTNER_CENTER_ANALYST, PARTNER_CENTER_OPERATIONS, PARTNER_CENTER_MARKETING, PARTNER_CENTER_EDUCATION, MANAGE, DEFAULT, FINANCE_EDIT, FINANCE_VIEW}* | Role of system user to be added to this business.<br> |
+| `system_user_id`<br><br>*int* | ID of system user.<br> |
 
-`finance_permission`
+#### Return Type
 
-string
+This endpoint supports [read-after-write](https://developers.facebook.com/docs/graph-api/overview#read-after-write) and will read the node represented by *id* in the return type.
 
-Financial permission role of the user in business manager, such as Editor, Analyst, and so on.
-
-`ip_permission`
-
-string
-
-Ads right permission role of the user in business manager, such as Reviewer, and so on.
-
-`name`
-
-string
-
-Name used to identify this system user.
-
-[Padrão](https://developers.facebook.com/docs/graph-api/using-graph-api/#fields)
-
-### Bordas
-
-Borda
-
-Descrição
-
-[`assigned_business_asset_groups`](/docs/marketing-api/reference/system-user/assigned_business_asset_groups/)
-
-Edge<BusinessAssetGroup>
-
-Business asset groups that are assign to this business scoped user
-
-[`assigned_pages`](/docs/marketing-api/reference/system-user/assigned_pages/)
-
-Edge<Page>
-
-Pages that are assigned to this business scoped user
-
-[`assigned_product_catalogs`](/docs/marketing-api/reference/system-user/assigned_product_catalogs/)
-
-Edge<ProductCatalog>
-
-Product catalogs that are assigned to this business scoped user
-
-[`assigned_whatsapp_business_accounts`](/docs/marketing-api/reference/system-user/assigned_whatsapp_business_accounts/)
-
-Edge<WhatsAppBusinessAccount>
-
-WhatsApp business accounts that are assigned to the business user
-
-### Error Codes
-
-Erro
-
-Descrição
-
-100
-
-Invalid parameter
-
-110
-
-Invalid user id
-
-[](#)
-
-## Criando
-
-You can make a POST request to `system_users` edge from the following paths:
-
--   [`/{business_id}/system_users`](/docs/marketing-api/reference/business/system_users/)
-
-When posting to this edge, a [SystemUser](/docs/marketing-api/reference/system-user/) will be created.
-
-### Parâmetros
-
-Parâmetro
-
-Descrição
-
-`name`
-
-string
-
-Name of system user to be added to this business.
-
-Obrigatório
-
-`role`
-
-enum {FINANCE\_EDITOR, FINANCE\_ANALYST, ADS\_RIGHTS\_REVIEWER, ADMIN, EMPLOYEE, DEVELOPER, PARTNER\_CENTER\_ADMIN, PARTNER\_CENTER\_ANALYST, PARTNER\_CENTER\_OPERATIONS, PARTNER\_CENTER\_MARKETING, PARTNER\_CENTER\_EDUCATION, MANAGE, DEFAULT, FINANCE\_EDIT, FINANCE\_VIEW}
-
-Role of system user to be added to this business.
-
-`system_user_id`
-
-int
-
-ID of system user.
-
-### Return Type
-
-This endpoint supports [read-after-write](/docs/graph-api/overview/#read-after-write) and will read the node represented by `id` in the return type.
-
-Struct {
-
-`id`: numeric string,
-
+```
+Struct  {
+id: numeric string,
 }
+```
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 104001 | In order to create a system user, an app must be part of this business. Please add an app and then try again. |
+| 100 | Invalid parameter |
+| 3949 | This Business Manager has reached maximum number of system user limit. |
+| 3965 | This Business Manager has reached maximum number of admin system user limit. |
 
-Descrição
+## Updating
 
-104001
+You can't perform this operation on this endpoint.
 
-In order to create a system user, an app must be part of this business. Please add an app and then try again.
+## Deleting
 
-100
-
-Invalid parameter
-
-3949
-
-This Business Manager has reached maximum number of system user limit.
-
-3965
-
-This Business Manager has reached maximum number of admin system user limit.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

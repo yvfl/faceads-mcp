@@ -1,200 +1,170 @@
 ---
-title: "Orçamento de campanha Advantage - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/guides/advantage-campaign-budget"
-scraped_at: "2026-02-01T14:14:19.083Z"
+title: "Advantage Campaign Budget"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/advantage-campaign-budget"
+scraped_at: "2026-09-12T17:42:28.321Z"
 ---
 
-# Orçamento de campanha Advantage
+# Advantage Campaign Budget
 
-Um orçamento de campanha Advantage é uma forma de otimizar a distribuição de um orçamento de campanha nos conjuntos de anúncios da sua campanha. Isso significa que o Facebook encontra de modo automático e contínuo as melhores oportunidades de resultados disponíveis nos conjuntos de anúncios e distribui seu orçamento de campanha em tempo real para obter esses resultados.
 
-Você pode habilitar ou desabilitar um orçamento de campanha Advantage para uma campanha de anúncios. Se ele for desabilitado, você deverá fornecer orçamentos para todos os conjuntos de anúncios da campanha.
 
-## Campos em nível de campanha
+An Advantage campaign budget is a way of optimizing the distribution of a campaign budget across your campaign's ad sets. This means Facebook automatically and continuously finds the best available opportunities for results across your ad sets and distributes your campaign budget in real time to get those results.
 
-Nome
+You can either enable or disable an Advantage campaign budget for an ad campaign. If you disable the Advantage campaign budget, you should provide budgets for all ad sets under the campaign.
 
-Descrição
+## Campaign-level fields
 
-`daily_budget`
+| Name | Description |
+| --- | --- |
+| `daily_budget` | The daily budget of the campaign. |
+| `lifetime_budget` | The lifetime budget of the campaign. |
+| `pacing_type` | Pacing type shared across the ad sets in this campaign.<br>**Options:**<br><br>* `standard`<br>* `no_pacing` (also known as accelerated delivery)<br>* `day_parting` (also known as ad scheduling) |
+| `budget_rebalance_flag` | Do **not** use for Advantage campaign budgets. See [Ad Set Budget Rebalancing](bidding/overview.md#rebalance) below. |
+| `adset_budgets` | The ad set budget to use for each ad set in the campaign. Use this to *disable* an Advantage campaign budget and to *use* individual ad set budgets. |
+| `bid_strategy` | Bid strategy of the campaign.<br>**Options:**<br><br>* `LOWEST_COST_WITHOUT_CAP`<br>* `COST_CAP`<br>* `LOWEST_COST_WITH_BID_CAP`<br>* `LOWEST_COST_WITH_MIN_ROAS`<br><br>If you choose `Value` as an `optimization_goal` for `LOWEST_COST_WITHOUT_CAP` in [Ads Manager](https://www.facebook.com/ads/manager/accounts), `Highest Value` appears as your bid strategy. |
+| `adset_bid_amounts` | The bid amounts to use for ad sets in this campaign when the campaign bid strategy is set to `LOWEST_COST_WITH_BID_CAP` or `COST_CAP`. You should set this field along with `bid_strategy`. |
 
-O orçamento diário da campanha.
+See [examples](#examples) below to learn more about using these fields.
 
-`lifetime_budget`
+## Ad set-level controls
 
-O orçamento total da campanha.
+| Name | Description |
+| --- | --- |
+| `daily_min_spend_target` | Daily minimum spending target for the ad set, in your account's currency. You must specify a daily budget at the ad campaign level. This target does not guarantee you spend this amount, but Facebook makes a best effort to achieve it. To remove `daily_min_spend_target` from an ad set, set it to `0` or an empty value. For example, `daily_min_spend_target=0`, or `daily_min_spend_target=`. |
+| `daily_spend_cap` | Daily spend cap of the ad set defined in your account currency.<br><br>You must specify the daily budget at the ad campaign level. |
+| `lifetime_min_spend_target` | Lifetime minimum spend target for an ad set defined in your account currency. You must specify the lifetime budget at the ad campaign level. This target is not a guarantee you achieve the target, but Facebook makes a best effort to reach it. To remove `lifetime_min_spend_target` from an ad set, set it to `0` or an empty value. For example, `lifetime_min_spend_target=0`, or `lifetime_min_spend_target=`. |
+| `lifetime_spend_cap` | Lifetime spend cap of the ad set defined in your account currency.<br>You must specify the lifetime budget in the campaign. |
+| `bid_amount` | Bid amount for this ad set. Only available when the campaign level `is_autobid` is set to `false`. |
+| `bid_constraints` | Similar to an ad set budget, *minimum Return on Ads Spend bidding (also called Min ROAS)*, uses this to provide the *ROAS floor*, but you cannot use `bid_amount` with `bid_constraints`. See [Examples](#examples) to use Min ROAS with an Advantage campaign budget. |
 
-`pacing_type`
-
-Tipo de regularidade compartilhado entre os conjuntos de anúncios nesta campanha. **Opções:**
-
--   `standard`
-    
--   `no_pacing` (também conhecido como veiculação acelerada)
-    
--   `day_parting` (também conhecido como programação de anúncios)
-    
-
-`budget_rebalance_flag`
-
-**Não** use para orçamentos de campanha Advantage. Consulte [Reequilíbrio do orçamento do conjunto de anúncios](/docs/marketing-api/bidding-and-optimization#rebalance) abaixo.
-
-`adset_budgets`
-
-O orçamento do conjunto de anúncios que será usado para cada conjunto de anúncios na campanha. Use isso para _desabilitar_ um orçamento de campanha Advantage e _utilizar_ orçamentos individuais de conjuntos de anúncios.
-
-`bid_strategy`
-
-Estratégia de lances da campanha.  
-**Opções:**
-
--   `LOWEST_COST_WITHOUT_CAP`
-    
--   `COST_CAP`
-    
--   `LOWEST_COST_WITH_BID_CAP`
-    
--   `LOWEST_COST_WITH_MIN_ROAS`
-    
-
-Se você escolher `Value` como uma `optimization_goal` para `LOWEST_COST_WITHOUT_CAP` no [Gerenciador de Anúncios](https://www.facebook.com/ads/manager/accounts), exibiremos `Highest Value` como sua estratégia de lance.
-
-`adset_bid_amounts`
-
-Os valores de lances que serão usados para conjuntos de anúncios nesta campanha quando a estratégia de lance da campanha estiver definida para `LOWEST_COST_WITH_BID_CAP` ou `COST_CAP`. Você deve definir este campo juntamente com `bid_strategy`.
-
-Veja [exemplos](#examples) abaixo para saber mais sobre como usar esses campos.
-
-[](#)
-
-## Controles em nível de conjunto de anúncios
-
-Nome
-
-Descrição
-
-`daily_min_spend_target`
-
-Objetivo diário de gastos mínimos para o conjunto de anúncios, na moeda da sua conta. Você deve especificar um orçamento diário no nível da campanha de anúncios. Esse objetivo não garante que você gaste esse valor, mas o Facebook faz o melhor esforço para alcançá-lo. Para remover `daily_min_spend_target` de um conjunto de anúncios, defina-o para `0` ou um valor vazio. Por exemplo, `daily_min_spend_target=0` ou `daily_min_spend_target=`.
-
-`daily_spend_cap`
-
-Limite de gastos diário do conjunto de anúncios definido na moeda da sua conta.
-
-Você deve especificar o orçamento diário no nível da campanha de anúncios.
-
-`lifetime_min_spend_target`
-
-Objetivo de gasto mínimo total para um conjunto de anúncios definido na moeda da sua conta. Você deve especificar o orçamento total no nível da campanha de anúncios. Esse objetivo não garante que você o alcance, mas o Facebook faz o melhor esforço para atingi-lo. Para remover `lifetime_min_spend_target` de um conjunto de anúncios, defina-o para `0` ou um valor vazio. Por exemplo, `lifetime_min_spend_target=0` ou `lifetime_min_spend_target=`.
-
-`lifetime_spend_cap`
-
-Limite de gastos total do conjunto de anúncios definido na moeda da sua conta.  
-Você deve especificar o orçamento total na campanha.
-
-`bid_amount`
-
-Valor do lance para este conjunto de anúncios. Ele somente está disponível quando o nível da campanha `is_autobid` está definido para `false`.
-
-`bid_constraints`
-
-Semelhante a um orçamento de conjunto de anúncios, _lances de retorno mínimo sobre os gastos com anúncios (ou seja, ROAS mínimo, pelas iniciais em inglês)_, use-o para fornecer o _limite do ROAS_ , mas não é possível utilizar `bid_amount` com `bid_constraints`. Veja [Exemplos](#examples) para usar o ROAS mínimo com um orçamento de campanha Advantage.
-
-### Exemplos
+### Examples {#examples}
 
 #### `LOWEST_COST_WITHOUT_CAP`
 
-Crie uma campanha usando um orçamento de campanha Advantage com `bid_strategy` definido para `LOWEST_COST_WITHOUT_CAP`. A campanha tem um orçamento diário de US$ 1.000 com lances automáticos:
+Create a campaign using an Advantage campaign budget with `bid_strategy` set to `LOWEST_COST_WITHOUT_CAP`. The campaign has a 1000 USD daily budget with auto bid:
 
-```
-v24.0
+```bash
+curl
+  -F 'name=L3 With Daily Budget' \
+  -F 'objective=OUTCOME_TRAFFIC' \
+  -F 'daily_budget=100000' \
+  -F 'bid_strategy=LOWEST_COST_WITHOUT_CAP' \
+  -F 'special_ad_categories=NONE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/campaigns
 ```
 
 #### `LOWEST_COST_WITH_BID_CAP`
 
-Crie uma campanha usando um orçamento de campanha Advantage com `bid_strategy` definido para `LOWEST_COST_WITH_BID_CAP`. A campanha tem um orçamento total de US$ 1.000:
+Create a campaign using an Advantage campaign budget with `bid_strategy` set to `LOWEST_COST_WITH_BID_CAP`. The campaign has a 1000 USD lifetime budget:
 
-```
-v24.0
+```bash
+curl
+  -F 'name=L3 With Lifetime Budget' \
+  -F 'objective=OUTCOME_TRAFFIC' \
+  -F 'lifetime_budget=100000' \
+  -F 'bid_strategy=LOWEST_COST_WITH_BID_CAP' \
+  -F 'special_ad_categories=NONE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/campaigns
 ```
 
-Depois, crie um conjunto de anúncios com o lance máximo limitado:
+Then create an ad set with the maximum bid capped:
 
-```
-v24.0
+```bash
+curl \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'name=Test Adset No Budget' \
+  -F 'status=ACTIVE' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'targeting={"geo_locations":{"countries":["US"]},"publisher_platforms": ["facebook","audience_network"],"facebook_positions":["feed"],"device_platforms":["mobile","desktop"]}' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=100' \
+  -F 'time_stop=1712888798'
+  -F 'access_token=<ACCESS_TOKEN>' \
+ https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/adsets
 ```
 
 #### `LOWEST_COST_WITH_MIN_ROAS`
 
-Crie uma campanha usando um orçamento de campanha Advantage com `bid_strategy` definido para `LOWEST_COST_WITH_MIN_ROAS`. Por exemplo, a campanha tem um orçamento total de US$ 1.000 com _ROAS mínimo_ definido:
+Create a campaign using an Advantage campaign budget with `bid_strategy` set to `LOWEST_COST_WITH_MIN_ROAS`. For example, the campaign has 1000 USD lifetime budget with *Min ROAS* set:
 
-```
-v24.0
-```
-
-Depois, crie um conjunto de anúncios com valores mínimos de retorno sobre os gastos com anúncios definidos:
-
-```
-v24.0
-```
-
-[](#)
-
-## Atualize um orçamento de campanha Advantage ou opções de estratégia de lance
-
-Você pode desabilitar um orçamento de campanha Advantage de uma campanha de anúncios e adicionar orçamento aos conjuntos de anúncios. Por exemplo, use o seguinte exemplo de código:
-
--   Remove o orçamento da campanha
-    
--   Define o orçamento de `AD_SET_ID1` para `5000`
-    
--   Define o orçamento de `AD_SET_ID1` para `7000`
-    
-
-```
-v24.0
+```bash
+curl
+  -F 'name=L3 With Lifetime Budget' \
+  -F 'objective=OUTCOME_SALES' \
+  -F 'lifetime_budget=100000' \
+  -F 'bid_strategy=LOWEST_COST_WITH_MIN_ROAS' \
+  -F 'special_ad_categories=NONE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+ https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/campaigns
 ```
 
-Ou você pode mudar sua bid\_strategy entre `COST_CAP` e `LOWEST_COST_WITH_BID_CAP`. Por exemplo, os seguintes conjuntos de exemplos de código:
+Then create an ad set with Return on Ads Spend minimums set:
 
--   Estratégia de lance para `LOWEST_COST_WITH_BID_CAP`
-    
--   O lance de `AD_SET_ID1` para `1500`
-    
--   O lance de `AD_SET_ID1` para `2000`
-    
-
+```bash
+curl
+  -F 'name=minRoasBiddingDemo' \
+  -F 'optimization_goal=VALUE' \
+  -F 'promoted_object={"pixel_id": <PIXEL_ID>, "custom_event_type": PURCHASE}' \
+  -F 'targeting={"geo_locations":{"countries":["US"]}}' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'status=PAUSED' \
+  -F 'time_stop=1712888798' \
+  -F 'bid_constraints={"roas_average_floor": 10000}' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/adsets
 ```
-v24.0
+
+## Update an Advantage campaign budget or bid strategy choices
+
+You can disable an Advantage campaign budget from an ad campaign and add budget to ad sets. For example, the following code sample:
+
+* Removes the campaign budget
+* Sets the budget of `AD_SET_ID1` to `5000`
+* Sets the budget of `AD_SET_ID2` to `7000`
+
+```bash
+curl
+ -F 'adset_budgets=[{"adset_id": <AD_SET_ID1>, "daily_budget": 5000}, {"adset_id": <AD_SET_ID2>, "daily_budget": 7000}]'
+ -F 'access_token=<ACCESS_TOKEN>'
+https://graph.facebook.com/v25.0/CAMPAIGN_ID
 ```
 
-[](#)
+Or you can change your bid_strategy between `COST_CAP`, and `LOWEST_COST_WITH_BID_CAP`. For example, the following code sample sets:
 
-## Limitações e boas práticas
+* Bid strategy to `LOWEST_COST_WITH_BID_CAP`
+* The bid of `AD_SET_ID1` to `1500`
+* The bid of `AD_SET_ID2` to `2000`
 
-### Estratégia de lance
+```bash
+curl
+ -F 'adset_bid_amounts={"<AD_SET_ID1>": 1500, "<AD_SET_ID2>": 2000}'
+ -F 'bid_strategy="LOWEST_COST_WITH_BID_CAP"'
+ -F 'access_token=<ACCESS_TOKEN>'
+https://graph.facebook.com/v25.0/CAMPAIGN_ID
+```
 
-Defina uma estratégia de lance no nível da campanha. Todos os conjuntos de anúncios compartilham a mesma estratégia de lance definida no nível da campanha de anúncios. Você ainda pode definir diferentes valores de lance ou valores mínimos de retorno sobre os gastos com anúncios no nível do conjunto de anúncios para campanhas de lances não automáticas. Você pode utilizar essa mesma abordagem para o orçamento do conjunto de anúncios. No momento, para `LOWEST_COST_WITH_MIN_ROAS`, não é possível mudar para outras estratégias de lance depois de criar sua campanha. Consulte [Estratégias de lance](https://developers.facebook.com/docs/marketing-api/bidding-and-optimization#bid-strategy).
+## Limitations and best practices
 
-### Regularidade
+### Bid strategy
 
-Defina o `pacing_type` no nível da campanha, não no nível do conjunto de anúncios. Consulte [Regularidade e programação](https://developers.facebook.com/docs/marketing-api/pacing).
+Define a bid strategy at the campaign level. All ad sets share the same bid strategy defined at the ad campaign level. You can still define different bid amounts or Return on Ads Spending minimums at the ad set level for non-auto bid campaigns. This is the same approach you can use for ad set budget. For `LOWEST_COST_WITH_MIN_ROAS`, you cannot currently switch to other bid strategies after you create your campaign. See [Bid Strategies](bidding/overview.md#bid-strategy).
 
-### Metas de otimização
+### Pacing
 
-Todas as metas de otimização devem ser as mesmas nos conjuntos de anúncios que possuem lances automáticos. Depois de veicular anúncios em uma campanha, não é possível editar metas de otimização. Consulte [Metas de otimização](https://developers.facebook.com/docs/marketing-api/bidding-and-optimization#opt).
+Define the `pacing_type` in the campaign level, not in the ad set level. See [Pacing and Scheduling](bidding/overview/pacing-and-scheduling.md).
 
-### Campanhas com mais de 70 conjuntos de anúncios
+### Optimization goals
 
-Se a sua campanha tiver mais de 70 conjuntos de anúncios e utilizar um orçamento de campanha Advantage, você não poderá editar a estratégia de lance atual nem desativar o orçamento da campanha Advantage. [Saiba mais na Central de Ajuda para Empresas](https://www.facebook.com/business/help/519856662172206).
+All optimization goals must be the same across ad sets under auto bid. Once you run ads in a campaign, you cannot edit optimization goals. See [Optimization Goals](bidding/overview.md#opt).
 
-[](#)
+### Campaigns with more than 70 ad sets
 
-## Saiba mais
+If your campaign has more than 70 ad sets and uses an Advantage campaign budget, you are not able to edit your current bid strategy or turn off your Advantage campaign budget. [Learn more in the Business Help Center](https://www.facebook.com/business/help/519856662172206).
 
--   [Sobre a otimização do orçamento da campanha](https://www.facebook.com/business/help/153514848493595)
-    
--   [Entenda os relatórios de CBO ao usar a estratégia de lance de menor custo](https://www.facebook.com/business/help/258714594633281)
-    
+## Learn more
 
-[](#)
+* [About campaign budget optimization](https://www.facebook.com/business/help/153514848493595)
+* [Understand campaign budget optimization reporting](https://www.facebook.com/business/help/258714594633281)

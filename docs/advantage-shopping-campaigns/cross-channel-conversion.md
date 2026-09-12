@@ -1,116 +1,44 @@
 ---
-title: "Otimização para conversão entre canais - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-shopping-campaigns/cross-channel-conversion"
-scraped_at: "2026-02-01T14:15:09.330Z"
+title: "Cross-Channel Conversion Optimization for Advantage+ Shopping Campaigns"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns/cross-channel-conversion"
+scraped_at: "2026-09-12T17:42:28.302Z"
 ---
 
-# Otimização para conversão entre canais em campanhas de compras Advantage+
+# Cross-Channel Conversion Optimization for Advantage+ Shopping Campaigns
 
-A otimização para conversão entre canais permite otimizar conversões tanto para o site quanto para o app em uma única campanha. Selecionar um site e app como os locais onde você deseja que as conversões ocorram captura mais dados, o que pode ajudar a diminuir o custo por ação (CPA, pelas iniciais em inglês) e levar a um aumento nas conversões.
 
-Não há alterações no nível da campanha. Há alterações no nível do conjunto de anúncios e do anúncio.
 
-## Conjunto de anúncios
+Cross-channel conversion optimization enables you to optimize conversions for both website and app within a single campaign. Selecting a website and app as the places you want conversions to happen captures more data, which may help lower cost per action (CPA) and can lead to an increase in conversions.
 
-No nível do conjunto de anúncios, você precisa especificar as informações do app em `promoted_object`. Para fazer isso, use e coloque `omnichannel_object` sob `promoted_object`.
+There are no changes at the Campaign level. The changes are at the Ad Set level and Ad level.
 
-Para validação de objeto omnicanal:
+## Ad Set
 
--   Todos os campos `custom_event_type` no app e no pixel devem ter o mesmo evento.
-    
--   Tanto o SDK do app quanto o pixel são obrigatórios.
-    
--   As contas de anúncio atuais devem ter acesso a todos os objetos promovidos por apps e pixels.
-    
+At the Ad Set level, you need to specify the app information in `promoted_object`. To do that, please use `omnichannel_object`, and put it under `promoted_object`.
 
-Também é possível criar anúncios das Lojas com as campanhas de compras Advantage+ definindo o `destination_type` como `SHOP_AUTOMATIC` no nível do conjunto de anúncios e especificando a identificação da conta comercial (`commerce_merchant_settings_id`) no `omnichannel_object` sob `promoted_object`.
+For omnichannel object validation:
 
-Campo
+* All `custom_event_type` fields in the app and Pixel must be of the same event.
+* Both app SDK and Pixel are required.
+* Current ad accounts must have access to all app- and Pixel-promoted objects.
 
-Descrição
+You can now also create Shop Ads with Advantage+ Shopping Campaigns by setting the `destination_type` as `SHOP_AUTOMATIC` on the ad set level and specifying your commerce account ID (`commerce_merchant_settings_id`) in the `omnichannel_object` under `promoted_object`.
 
-`app`
+| Field | Description |
+| --- | --- |
+| `app`  <br><br>list<AppPromotedObject> | App-promoted objects associated with this omnichannel object.<br><br>`application_id`<br><br>string<br><br>Application ID being promoted.<br><br>`object_store_urls`<br><br>List<string><br><br>List of object store URLs associated with `application_id` (Play Store and/or iTunes).<br><br>`custom_event_type` — Advantage+ shopping ad set supports the following events: `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE`, `SEARCH`.<br><br>For app-promoted object validation:<br><br>All `object_store_urls` must be associated with that application with corresponding `application_id`. You can configure this on [developers.facebook.com](https://developers.facebook.com/) under your application settings.<br><br>`custom_event_type` — Advantage+ shopping ad set supports the following events: `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE`, `SEARCH`. |
+| `pixel`  <br><br>list<PixelPromotedObject> | Pixel-promoted objects associated with this omnichannel object.<br><br>`pixel_id`<br><br>string<br><br>Pixel ID being promoted.<br><br>`custom_event_type` — Advantage+ shopping ad set supports the following events: `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE`, `SEARCH`. |
+| `onsite`<br><br>list | **Required for Shops Ads.**  <br><br>`commerce_merchant_settings_id`<br><br>String<br><br>Commerce account ID |
 
-list<AppPromotedObject>
+#### Example
 
-Objetos promovidos por apps associados a este objeto omnicanal.
-
-  
-
-`application_id`
-
-string
-
-ID do app sendo promovido.
-
-  
-
-`object_store_urls`
-
-List<string>
-
-Lista de URLs da loja de objetos associadas a `application_id` (Loja do Google Play e/ou iTunes).
-
-  
-
-`custom_event_type`: o conjunto de anúncios de compras Advantage+ é compatível com os eventos `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE` e `SEARCH`.
-
-  
-  
-
-Para validação de objeto promovido por app:
-
-  
-
-Todos os `object_store_urls` devem ser associados ao `application_id` do app. É possível configurar isso em [developers.facebook.com](https://developers.facebook.com/) nas configurações do app.
-
-  
-
-`custom_event_type`: o conjunto de anúncios de compras Advantage+ é compatível com os eventos `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE` e `SEARCH`.
-
-`pixel`
-
-list<PixelPromotedObject>
-
-Objetos promovidos por pixels associados a este objeto omnicanal.
-
-  
-
-`pixel_id`
-
-string
-
-O ID de pixel sendo promovido.
-
-  
-
-`custom_event_type`: o conjunto de anúncios de compras Advantage+ é compatível com os eventos `PURCHASE`, `ADD_TO_CART`, `INITIATED_CHECKOUT`, `ADD_PAYMENT_INFO`, `ADD_TO_WISHLIST`, `CONTENT_VIEW`, `COMPLETE_REGISTRATION`, `START_TRIAL`, `SUBSCRIBE` e `SEARCH`.
-
-  
-
-`onsite`
-
-list
-
-**Obrigatório para anúncios das Lojas.**
-
-  
-
-`commerce_merchant_settings_id`
-
-String
-
-Identificação da conta comercial
-
-#### Exemplo
-
-```
-{ 
-     daily_budget: 20000, 
+```json
+{
+     daily_budget: 20000,
      promoted_object: {
-         omnichannel_object: { 
-             app: [ 
-                 { 
+         omnichannel_object: {
+             app: [
+                 {
                      application_id: <application_id>,
                      custom_event_type: PURCHASE,
                      object_store_urls: [
@@ -121,7 +49,7 @@ Identificação da conta comercial
              ],
              pixel:  [
                  {
-                     Pixel_id: <pixel_id>,
+                     pixel_id: <pixel_id>,
                      custom_event_type: PURCHASE
                  },
              ],
@@ -130,47 +58,34 @@ Identificação da conta comercial
 }
 ```
 
-[](#)
+## Ad
 
-## Anúncio
+At the Ad level, you can specify the primary destination and secondary destination that advertisers want users to land on when users click their ad. For example, you may want primary destination as apps, and if apps are not installed on users' phones, then secondary destination can be website or app store. This destination setting is specified using `applink_treatment`. [Advantage+ catalog ads](advantage-catalog-ads/get-started.md#specify-desired-behavior-of-ads-click-from-mobile) already use these fields.
 
-No nível do anúncio, os anunciantes podem especificar o destino primário e secundário para enviar os usuários que clicarem nos anúncios. Por exemplo, eles podem usar um app como destino primário. Porém, se o app não estiver instalado no dispositivo, o destino secundário pode ser um site ou a loja de apps. Para configurar o destino, use `applink_treatment`. Os [anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads/get-started#specify-desired-behavior-of-ads-click-from-mobile) já usam esses campos.
+`applink_treatment` has the following values with the description below:
 
-O `applink_treatment` tem os seguintes valores com a respectiva descrição:
+| Name | Description |
+| --- | --- |
+| `web_only` | Always send the user to the given web URL. |
+| `deeplink_with_web_fallback` | If the app is installed on the user's phone and Meta has corresponding deep link information, send the user to the app. If one of these conditions is not met, send them to the website. |
+| `deeplink_with_appstore_fallback` | Default when app links are present for the product. If the app is installed on the user's phone and Meta has corresponding deep link information, send the user to the app. If the app is not installed, send them to the app store for the app. |
 
-Nome
+Advantage+ shopping campaign does not support `automatic` mode.
 
-Descrição
+There are also opportunities to specify deep links in the apps or website destinations. Learn more about [product deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links).
 
-`web_only`
+The way to specify deep links is a little different for catalog ads and non-catalog ads format.
 
-Sempre envia o usuário à URL da web em questão.
+### Catalog Ads  
 
-`deeplink_with_web_fallback`
+For catalog ads, the same `applink_treatment` setting can be used. But to specify deep links,  `template_url_spec` is used instead of `omnichannel_link_spec`.
+In this field, you may use dynamic fields such as product URL or ID.
 
-Se o app estiver instalado no telefone do usuário e tivermos informações de deep link correspondentes, enviaremos o usuário para o app. Se alguma dessas condições não for atendida, enviará para o site.
+`template_url_spec` follows this specification.
 
-`deeplink_with_appstore_fallback`
+#### Example
 
-É o padrão quando App Links são apresentados para o produto. Se o app estiver instalado no telefone do usuário e tivermos informações de deep link correspondentes, enviaremos o usuário para o app. Caso o app não esteja instalado, encaminha à loja de apps correspondente.
-
-  
-
-A campanha de compras Advantage+ não é compatível com o modo `automatic`.
-
-Também há opções para especificar deep links nos apps ou nos destinos de sites. Saiba mais sobre [deep links de produtos](/docs/marketing-api/catalog/guides/product-deep-links).
-
-O modo para especificar deep links é diferente em anúncios de catálogos e outros anúncios.
-
-### Anúncios de catálogo
-
-Nos anúncios de catálogo, a mesma configuração `applink_treatment` pode ser usada. Entretanto, para especificar deep links, `template_url_spec` é usado em vez de `omnichannel_link_spec`. Nesse campo, é possível usar campos dinâmicos, como URL ou identificação do produto.
-
-`template_url_spec` segue essa especificação.
-
-#### Exemplo
-
-```
+```json
 {
    "creative":{
       "applink_treatment":"deeplink_with_web_fallback",
@@ -198,117 +113,29 @@ Nos anúncios de catálogo, a mesma configuração `applink_treatment` pode ser 
 }
 ```
 
-### Anúncios que não são de catálogo
+### Non-catalog ads
 
-Nos anúncios de carregamento manual, acrescentamos o novo campo `omnichannel_link_spec` no criativo. Ele inclui os campos a seguir.
+For manual upload ads, Meta introduced a new field, `omnichannel_link_spec`, in Creative. It includes the following fields.
 
-Campo
+| Field | Description |
+| --- | --- |
+| `web`<br><br>*Web configuration* | Pixel-promoted objects associated with this omnichannel object.<br><br>`url`<br><br>string<br><br>Website that the user lands on via the browser. For web validation, url must be the same as the link provided in link_data. |
+| `app`<br><br>*App destination configuration* | App-promoted objects associated with this omnichannel object. <br><br>`application_id`<br><br>string<br><br>App that the user lands on via the browser. For validation, `application_id` must be consistent as the `application_id` in `omnichannel_object` within `promoted_object` <br><br>`platform_specs`<br><br>JSON<br><br>Landing destination configuration per the platform. |
 
-Descrição
+### Platform Specifications  
 
-`web`
+| Field | Description |
+| --- | --- |
+| `android`<br><br>*JSON* | Landing configuration for Android app. For web validation, `ios`, `ipad`, `iphone` are mutually exclusive. There can only be one of those keys that exist in the `platform_specs`.<br><br>`url`<br><br>string<br><br>Deep link to open the app. Learn more about [product deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links). |
+| `ios`<br><br>*JSON* | Landing configuration for iOS app. For web validation, `ios`, `ipad`, `iphone` are mutually exclusive. There can only be one of those keys that exist in the `platform_specs`.<br><br>`url`<br><br>string<br><br>Deep link to open the app. Learn more about [product deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links). |
+| `ipad`<br><br>*JSON* | Landing configuration for iPad-only app. For web validation, `ios`, `ipad`, `iphone` are mutually exclusive. There can only be one of those keys that exist in the `platform_specs`.<br><br>`url`<br><br>string<br><br>Deep link to open the app. Learn more about [product deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links). |
+| `iphone`<br><br>*JSON* | Landing configuration for iPhone-only app. For web validation, `ios`, `ipad`, `iphone` are mutually exclusive. There can only be one of those keys that exist in the `platform_specs`.<br><br>`url`<br><br>string<br><br>Deep link to open the app. Learn more about [product deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links). |
 
-_Configuração da web_
+#### Example {#example-creative}
 
-Objetos promovidos por pixels associados a este objeto omnicanal.
-
-  
-
-`url`
-
-string
-
-O site que o usuário abre por meio do navegador. Para validação na web, o URL deve ser o mesmo que o link fornecido em link\_data.
-
-`app`
-
-_Configuração de destino do app_
-
-Objetos promovidos por apps associados a este objeto omnicanal.
-
-  
-
-`application_id`
-
-string
-
-O app que o usuário abre por meio do navegador. Para validação, `application_id` deve ser consistente com o `application_id` em `omnichannel_object` no `promoted_object`.
-
-  
-
-`platform_specs`
-
-JSON
-
-Configuração de destino de pouso pela plataforma.
-
-### Especificações da plataforma
-
-Campo
-
-Descrição
-
-`android`
-
-_JSON_
-
-Configuração de pouso para app Android. Para validação na web, `ios`, `ipad`, `iphone` são mutuamente exclusivos. Podem haver somente uma dessas chaves que existem nas `platform_specs`.
-
-  
-
-`url`
-
-string
-
-Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/marketing-api/catalog/guides/product-deep-links).
-
-`ios`
-
-_JSON_
-
-Configuração de pouso para o app iOS. Para validação na web, `ios`, `ipad`, `iphone` são mutuamente exclusivos. Podem haver somente uma dessas chaves que existem nas `platform_specs`.
-
-  
-
-`url`
-
-string
-
-Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/marketing-api/catalog/guides/product-deep-links).
-
-`ipad`
-
-_JSON_
-
-Configuração de pouso para app exclusivo para iPad. Para validação na web, `ios`, `ipad`, `iphone` são mutuamente exclusivos. Podem haver somente uma dessas chaves que existem nas `platform_specs`.
-
-  
-
-`url`
-
-string
-
-Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/marketing-api/catalog/guides/product-deep-links).
-
-`iphone`
-
-_JSON_
-
-Configuração de pouso para app exclusivo para iPhone. Para validação na web, `ios`, `ipad`, `iphone` são mutuamente exclusivos. Podem haver somente uma dessas chaves que existem nas `platform_specs`.
-
-  
-
-`url`
-
-string
-
-Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/marketing-api/catalog/guides/product-deep-links).
-
-#### Exemplo
-
-```
+```json
 {
-  “creative”:
+  "creative":
 {
   "applink_treatment": "deeplink_with_web_fallback",
   "omnichannel_link_spec": {
@@ -320,7 +147,7 @@ Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/mark
         "platform_specs": {
           "android": {
             "url": <android_deeplink>
-          }, 
+          },
           "ios": {
             "url": <ios_deeplink>
           }
@@ -343,74 +170,40 @@ Deep link para abrir o app. Saiba mais sobre [deep links de produtos](/docs/mark
 }
 }
 ```
-  
 
-Campo
+| Field | Description |
+| --- | --- |
+| `creative`<br><br>*Creative spec* | Required for creation. The ID or creative spec of the ad creative to be used by this ad. Learn more about ad creatives.<br><br>`{"creative_id": <creative_id>}` <br><br>or creative spec as in [the above example](#example-creative). |
+| `tracking_specs`<br><br>*List of tracking spec* | Required tracking spec for conversion tracking. For ad validation, see the required specs below and respective example. |
 
-Descrição
+For ad validation:
 
-`creative`
+The tracking spec's (`tracking_specs`) `pixel_id` and `application_id` must be consistent with those in promoted_object. `tracking_specs` must include these specs:
 
-_Especificação do criativo_
-
-Obrigatório para criação. O ID ou a especificação do criativo que será usado no anúncio. Saiba mais sobre criativos do anúncio.
-
-  
-
-`{"creative_id": <creative_id>}`
-
-  
-
-Ou a especificação de criativo como no [exemplo anterior](#example-creative).
-
-`tracking_specs`
-
-_Lista de especificação de rastreamento_
-
-Especificação de rastreamento necessária para o rastreamento de conversão. Para validação de anúncios, veja as especificações necessárias abaixo e os respectivos exemplos.
-
-  
-
-  
-
-Para validação de anúncio:
-
-O `pixel_id` e o `application_id` de `tracking_specs` devem ser consistentes com os que estão em promoted\_object. `tracking_specs` deve incluir estas especificações:
-
-Especificação de rastreamento
-
-Exemplo de código
-
-Pixel
-
-```
+| Tracking Spec | Code Sample |
+| --- | --- |
+| Pixel | ```json
 {
        "action.type": ["offsite_conversion"],
        "fb_pixel": [<pixel_id>]
 }
-```
-
-Instalação do app
-
-```
+``` |
+| App install | ```json
 {
        "action.type": ["mobile_app_install"],
        "application": [<application_id>]
 }
-```
-
-Evento do app
-
-```
+``` |
+| App event | ```json
 {
        "action.type": ["app_custom_event"],
        "application": [<application_id>]
 }
-```
+``` |
 
-#### Exemplo
+#### Example {#example-ad}
 
-```
+```json
 {
      "name": "sample ad"
      "adset_id": "6170648652866",
@@ -435,17 +228,9 @@ Evento do app
 }
 ```
 
-[](#)
+## Learn more
 
-## Saiba mais
-
--   [Campanhas](/docs/marketing-api/reference/ad-campaign-group/)
-    
--   [Conjuntos de anúncios](/docs/marketing-api/reference/ad-campaign/)
-    
--   [Anúncios](/docs/marketing-api/reference/adgroup/)
-    
--   [Criativo do anúncio](/docs/marketing-api/reference/ad-creative)
-    
-
-[](#)
+* [Campaigns](reference/ad-campaign-group.md)
+* [Ad Sets](reference/ad-campaign.md)
+* [Ads](reference/adgroup.md)
+* [Ad Creative](reference/ad-creative.md)

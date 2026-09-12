@@ -1,140 +1,117 @@
 ---
-title: "Clique para o WhatsApp - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp"
-scraped_at: "2026-02-01T14:13:19.529Z"
+title: "Ads that Click to WhatsApp"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp"
+scraped_at: "2026-09-12T17:42:28.276Z"
 ---
 
-# Anúncios de clique para o WhatsApp
+# Ads that Click to WhatsApp
 
-Este guia explica como criar e publicar anúncios de clique para o WhatsApp usando a API de Marketing.
 
-Os anúncios de clique para o WhatsApp direcionam as pessoas diretamente para conversas com sua empresa no WhatsApp. Esses anúncios podem ser usados para alcançar pessoas em grande escala e fornecer serviço individualizado e com destaque.
 
-Os anúncios de clique para o WhatsApp são compatíveis com anúncios de imagem, vídeo, carrossel ou apresentação multimídia. Também é possível incluir um comando interativo para ligação telefônica nesses anúncios.
+This guide explains how to create and publish ads that Click to WhatsApp using the Marketing API.
 
-Se tiver interesse em criar anúncios que direcionem pessoas para conversas no Messenger ou no Instagram, consulte [Anúncios de clique para o Messenger](/docs/marketing-api/ad-creative/messaging-ads/click-to-messenger) ou [Anúncios de clique para o Instagram](/docs/marketing-api/ad-creative/messaging-ads/click-to-instagram). Também é possível criar anúncios para o destino no qual o usuário tem mais probabilidade de responder. Para mais informações, acesse [Anúncios de clique com vários destinos](/docs/marketing-api/ad-creative/messaging-ads/click-to-multidestination).
+Ads that click to WhatsApp send people who click on your ads directly into conversations with your business in WhatsApp. You can use these ads to start conversations with a large audience and respond to each person individually.
 
-### Visão geral da criação de anúncio
+Ads that click to WhatsApp support ads with an image, a video, a carousel, or a slideshow. You can also include call prompts in your ad.
 
-Este documento descreve as etapas que você precisa seguir ao configurar sua integração de anúncios de clique para o WhatsApp.
+If you're interested in creating ads that send people to Messenger or Instagram chats, see [Ads that Click to Messenger](ad-creative/messaging-ads/click-to-messenger.md) or [Ads that Click to Instagram](ad-creative/messaging-ads/click-to-instagram.md) for guidance. You can also create ads that pick the destination the user is most likely to respond from, see [Ads that Click to Multidestination](ad-creative/messaging-ads/click-to-multidestination.md) for more information.
 
-Você precisará:
+### Ad creation overview
 
-1.  [Criar uma campanha de anúncios](#step-1)
-2.  [Criar um conjunto de anúncios que vincula os anúncios à campanha](#step-2)
-3.  [Fornecer um criativo para o tipo de anúncio do WhatsApp a ser exibido](#step-3)
-4.  [Criar um anúncio vinculando o criativo ao conjunto de anúncios](#step-4)
-5.  [Publicar o anúncio no Facebook, Instagram e Messenger](#step-5)
+This document outlines the steps you need to follow to set up your integration for click to WhatsApp ads.
 
-## Antes de começar
+You will need to:
 
-Este guia considera que você já tem o seguinte:
+1. [Create an ad campaign](#step-1)
+2. [Create an ad set that links your ads to your ad campaign](#step-2)
+3. [Create an ad creative for the WhatsApp ad type you want to serve](#step-3)
+4. [Create an ad by linking your ad creative to your ad set](#step-4)
+5. [Publish your ad to Facebook, Instagram, and Messenger](#step-5)
 
--   [Uma conta de anúncios com a Meta](https://adsmanager.facebook.com/adsmanager/)
-    
--   [Ativos carregados nos servidores da Meta (como imagens ou vídeos) para usar nos anúncios](/docs/messenger-platform/reference/attachment-upload-api)
-    
--   [Uma Página do Facebook com um número de telefone do WhatsApp vinculado](https://www.facebook.com/business/help/1583303048513172?id=2129163877102343) manualmente ou [via API](/docs/graph-api/reference/page/page_whatsapp_number_verification/)
-    
+## Before you start
 
-Para fazer chamadas aos pontos de extremidade deste guia, você precisará do seguinte:
+This guide assumes you have:
 
--   Um token de acesso à Página solicitado por uma pessoa que pode executar a tarefa ADVERTISE na Página.
-    
--   Estas permissões devem ser concedidas a uma pessoa que usa seu app:
-    
-    -   `ads_management`
-        
-    -   `pages_manage_ads`
-        
-    -   `pages_read_engagement`
-        
-    -   `pages_show_list`
-        
-    
+* [An ad account with Meta](https://adsmanager.facebook.com/adsmanager/)
+* [Uploaded any assets, such as images or videos, to be used in your ads to Meta servers](https://developers.facebook.com/documentation/business-messaging/messenger-platform/reference/attachment-upload-api)
+* [A Facebook page with WhatsApp number linked](https://www.facebook.com/business/help/1583303048513172?id=2129163877102343) manually or [via API](https://developers.facebook.com/docs/graph-api/reference/page/page_whatsapp_number_verification)
 
-[](#)
+To make successful calls to all endpoints in this guide, you will need:
 
-## Etapa 1: criar uma campanha de anúncios
+* A Page access token requested by a person who can perform the ADVERTISE task on the Page
+* The following permissions must be granted a person using your app:
+    * `ads_management`
+    * `pages_manage_ads`
+    * `pages_read_engagement`
+    * `pages_show_list`
 
-O primeiro passo é criar a campanha de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/campaigns`, em que `<AD_ACCOUNT_ID>` é a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+## Step 1: Create an ad campaign {#step-1}
 
-### Parâmetros
+Start by creating your ad campaign. To do this, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/campaigns` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Nome
+### Parameters
 
-Descrição
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>Name for the click to WhatsApp campaign. |
+| `objective`<br><br>enum | **Required.**  <br>Campaign's objective.  <br>Supported objectives are `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS`, `OUTCOME_SALES`, and `OUTCOME_TRAFFIC`.  <br>**Note:** For campaigns with call prompts, `objective` must be `OUTCOME_ENGAGEMENT`. |
+| `special_ad_categories`<br><br>list<Object> | **Required.**  <br>Special ad categories associated with the click to WhatsApp campaign. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details. |
+| `status`  <br><br>enum | **Optional.**  <br>Valid options are `PAUSED` and `ACTIVE`.  <br>If this status is `PAUSED`, Meta pauses all the campaign's active ad sets and ads and gives them an effective status of `CAMPAIGN_PAUSED`. |
 
-`name`
+#### Standard request
 
-string
-
-**Obrigatório.**  
-Nome da campanha de clique para o WhatsApp.
-
-`objective`
-
-enumeração
-
-**Obrigatório.**  
-Objetivo da campanha.  
-Os objetivos compatíveis são `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS`, `OUTCOME_SALES` e `OUTCOME_TRAFFIC`.  
-**Observação:** em campanhas com comando para ligação, `objective` deve ser `OUTCOME_ENGAGEMENT`.
-
-`special_ad_categories`
-
-lista<Object>
-
-**Obrigatório.**  
-Categorias de anúncios especiais associadas à campanha de clique para o WhatsApp. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.
-
-`status`
-
-enumeração
-
-**Opcional.**  
-Opções válidas: `PAUSED` e `ACTIVE`.  
-Se o status for `PAUSED`, todos os respectivos conjuntos de anúncios e anúncios ativos serão pausados e terão status efetivo de `CAMPAIGN_PAUSED`.
-
-#### Solicitação padrão
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'name=Click to WhatsApp Campaign' \
+  -F 'objective=OUTCOME_ENGAGEMENT' \
+  -F 'status=ACTIVE' \
+  -F 'special_ad_categories=[]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Solicitação de campanha de chamada
+#### Calling campaign request
 
+```bash
+curl -X POST \
+  -F 'name=Click to WhatsApp Calling Campaign' \
+  -F 'objective=OUTCOME_ENGAGEMENT' \
+  -F 'status=PAUSED' \
+  -F 'special_ad_categories=[]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação da campanha recém-criada.
+On success, your app receives a JSON response with the ID of your newly created campaign.
 
-```
+```json
 {
   "id": "<AD_CAMPAIGN_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar uma campanha fazendo uma solicitação `POST` para `/<AD_CAMPAIGN_ID>`.
+You can update a campaign by making a `POST` request to `/<AD_CAMPAIGN_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso uma campanha de clique para o WhatsApp, faça uma solicitação `GET` para `/<AD_CAMPAIGN_ID>`. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group/#Reading) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to WhatsApp campaign, you can make a `GET` request to `/<AD_CAMPAIGN_ID>`. See the [Ad Campaign reference](reference/ad-campaign-group.md#Reading) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,status,objective' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_CAMPAIGN_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "Click to WhatsApp Campaign",
   "status": "PAUSED",
@@ -143,190 +120,88 @@ v24.0
 }
 ```
 
-[](#)
+## Step 2: Create an ad set {#step-2}
 
-## Etapa 2: criar um conjunto de anúncios
+Once you have an ad campaign, create your ad set. To create an ad set, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adsets` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Quando você já tiver uma campanha, crie um conjunto de anúncios. Para isso, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adsets`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description | Sample value |
+| --- | --- | --- |
+| `bid_amount`<br><br>unsigned int32 | **Required** if `bid_strategy` is set to `LOWEST_COST_WITH_BID_CAP` or `COST_CAP`.  <br>The maximum amount you want to pay for a result based on your `optimization_goal`. | `1000` |
+| `bid_strategy`<br><br>enum | **Optional.**  <br>The bid strategy for this campaign to suit your specific business goals. See the [Ad Campaign reference](reference/ad-campaign-group.md) for more details.  <br>**Values:** `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP` | `LOWEST_COST_WITHOUT_CAP` |
+| `billing_event`<br><br>enum | **Required.**  <br>Set this to `IMPRESSIONS` for ads that click to WhatsApp. Meta bills you when your ad is shown to people. | `IMPRESSIONS` |
+| `campaign_id`<br><br>numeric string or integer | **Required.**  <br>A valid click to WhatsApp campaign you wish to add this ad set to. | `4523897324` |
+| `daily_budget`<br><br>int64 | **Required** if `lifetime_budget` is not set.  <br>The daily budget defined in your account currency. Allowed only for ad sets with a duration (difference between `end_time` and `start_time`) longer than 24 hours.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. | `1` |
+| `destination_type`<br><br>string | **Required.**  <br>Set to `WHATSAPP` for single-destination click to WhatsApp ads. | `WHATSAPP` |
+| `end_time`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>When creating an ad set with a `daily_budget`, specify `end_time=0` or leave this field empty to set the ad set as ongoing with no end date.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. | `2026-05-12 23:59:59-07:00` |
+| `lifetime_budget`<br><br>int64 | **Required** if `daily_budget` is not set.  <br>The lifetime budget of the ad set defined in your account currency. If specified, you must also specify an `end_time`.  <br>Either `daily_budget` or `lifetime_budget` must be greater than `0`. | `1` |
+| `name`<br><br>string | **Required.**  <br>The name of the click to WhatsApp ad set. | `Jasper's Market` |
+| `optimization_goal`<br><br>enum | **Required.**  <br>What the ad set is optimizing for. Depending on the campaign's objective, the ad set may be eligible for different optimization goals.<br><br>* `OUTCOME_ENGAGEMENT`: Engagement objective can optimize for `CONVERSATIONS`, and `LINK_CLICKS`.  <br>* `OUTCOME_SALES`: Sales objective can optimize for `CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS`, and `REACH`.  <br>* `OUTCOME_TRAFFIC`: Traffic objective can optimize for `CONVERSATIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH`, and `POST_ENGAGEMENT`.  <br>* `OUTCOME_LEADS`: Leads objective can optimize for `CONVERSATIONS`. | `OUTCOME_SALES` |
+| `promoted_object`<br><br>[AdPromotedObject](reference/ad-promoted-object.md) | **Required.**  <br>The object this ad set is promoting across all its ads. For ads that click to WhatsApp, `promoted_object` has the following conditions:<br><br>Required:<br><br>* `page_id`: **Required.** The ID of the Facebook Page.<br><br>Optional:<br><br>* `whatsapp_phone_number`: The WhatsApp phone number associated with the click to WhatsApp ad set.<br><br>See [Ad Set, Promoted Object](reference/ad-promoted-object.md) for more details. | `{<br>"page_id": "452645324"<br>}` |
+| `start_time`<br><br>datetime | **Optional.**  <br>The start time of the ad set. This field will default to the current time if no value is provided.  <br>**Example:** `2015-03-12 23:59:59-07:00` or `2015-03-12 23:59:59 PDT`. UTC UNIX timestamp. | `2026-03-12 23:59:59-07:00` |
+| `status`<br><br>enum | **Optional.**  <br>The status of the ad set. The ad set status can be different from the effective status due to its parent campaign. This field will default to `ACTIVE` if no value is provided.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` | `ACTIVE` |
+| `targeting`<br><br>Targeting object | **Required.**  <br>The targeting structure of an ad that clicks to WhatsApp. See [Targeting](audiences/reference/basic-targeting.md) for more details.<br><br>To enable the WhatsApp Status feature, see [Placement targeting](audiences/reference/placement-targeting.md) for more details. | `<br>{<br>"device_platforms": ["mobile"],<br>"geo_locations": {<br>"countries": ["US"]<br>}<br>}<br>` |
+| `time_start`<br><br>datetime | **Optional.**  <br>Interchangeable with `start_time`. | `2026-02-14 22:59:59-07:00` |
+| `time_stop`<br><br>datetime | **Required** when `lifetime_budget` is specified.  <br>Interchangeable with `end_time`. | `2026-05-12 23:59:59-07:00` |
 
-Nome
+Visit the [Ad Account Ad Set reference](reference/ad-account/adsets.md) for the complete list of available parameters.
 
-Descrição
+#### Request
 
-`bid_amount`
-
-unsigned int32
-
-**Obrigatório** se bid\_strategy for definido como `LOWEST_COST_WITH_BID_CAP` ou `COST_CAP`.  
-O valor máximo que você deseja pagar por um resultado com base na sua `optimization_goal`.
-
-`bid_strategy`
-
-enumeração
-
-**Opcional.**  
-A estratégia de lance da campanha para atender às suas metas de negócios. Consulte a [referência sobre campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group) para saber mais.  
-**Valores:**`LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`
-
-`billing_event`
-
-enumeração
-
-**Obrigatório.**  
-Precisa ser definido como `IMPRESSIONS` em anúncios de clique para o WhatsApp. A Meta cobra quando seu anúncio é exibido para as pessoas.
-
-`campaign_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-Uma campanha de clique para o WhatsApp válida à qual você quer adicionar o conjunto de anúncios.
-
-`daily_budget`
-
-int64
-
-**Obrigatório** se `lifetime_budget` não for definido.  
-O orçamento diário definido na moeda da sua conta. Permitido apenas em conjuntos de anúncios com duração (diferença entre `end_time` e `start_time`) superior a 24 horas.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`destination_type`
-
-string
-
-**Obrigatório.**  
-Defina como `WHATSAPP` em anúncios de clique para o WhatsApp com um único destino.
-
-`end_time`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Ao criar um conjunto de anúncios com um `daily_budget`, especifique `end_time=0` ou deixe esse campo vazio para definir que o conjunto está em andamento e não tem data de término.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`lifetime_budget`
-
-int64
-
-**Obrigatório** se `daily_budget` não for definido.  
-O orçamento total do conjunto de anúncios definido na moeda da sua conta. Se for especificado, será preciso definir também um `end_time`.  
-`daily_budget` ou `lifetime_budget` precisa ser maior que `0`.
-
-`name`
-
-string
-
-**Obrigatório.**  
-O nome do conjunto de anúncios de clique para o WhatsApp.
-
-`optimization_goal`
-
-enumeração
-
-**Obrigatório.**  
-A meta para qual o conjunto de anúncios está sendo otimizado. Dependendo do objetivo da campanha, o conjunto de anúncios pode servir a diferentes metas de otimização.
-
--   `OUTCOME_ENGAGEMENT`: o objetivo Engajamento pode otimizar `CONVERSATIONS` e `LINK_CLICKS`.
-    
--   `OUTCOME_SALES`: o objetivo Vendas pode otimizar `CONVERSATIONS`, `OFFSITE_CONVERSIONS`, `LINK_CLICKS`, `IMPRESSIONS` e `REACH`.
-    
--   `OUTCOME_TRAFFIC`: o objetivo Tráfego pode otimizar `CONVERSATIONS`, `LANDING_PAGE_VIEWS`, `LINK_CLICKS`, `IMPRESSIONS`, `REACH` e `POST_ENGAGEMENT`.
-    
--   `OUTCOME_LEADS`: o objetivo Leads pode otimizar `CONVERSATIONS`.
-    
-
-`promoted_object`
-
-[AdPromotedObject](/docs/marketing-api/reference/ad-promoted-object/)
-
-**Obrigatório.**  
-O objeto que o conjunto promove em todos os anúncios. Para anúncios de clique para o WhatsApp, promoted\_object inclui as seguintes condições:
-
-Obrigatório:
-
--   `page_id`: **Obrigatório.** A identificação da Página do Facebook.
-    
-
-Opcional:
-
--   `whatsapp_phone_number`: o número de telefone do WhatsApp associado ao conjunto de anúncios de clique para o WhatsApp.
-    
-
-Consulte [Ad Set, Promoted Object](/docs/marketing-api/reference/ad-promoted-object/) para saber mais.
-
-`start_time`
-
-datetime
-
-**Opcional.**  
-A hora de início do conjunto de anúncios. Se nenhum valor for fornecido, este campo será padronizado como a hora atual.  
-**Exemplo:**`2015-03-12 23:59:59-07:00` ou `2015-03-12 23:59:59 PDT`. Registro de data e hora UNIX (UTC).
-
-`status`
-
-enumeração
-
-**Opcional.**  
-O status do conjunto de anúncios. Pode ser diferente do status efetivo devido à campanha principal. Se nenhum valor for fornecido, este campo será definido como `ACTIVE` por padrão.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-`targeting`
-
-Objeto de direcionamento
-
-**Obrigatório.**  
-A estrutura de direcionamento de um anúncio de clique para o WhatsApp. Consulte [Direcionamento básico](/docs/marketing-api/audiences/reference/basic-targeting) para saber mais.
-
-`time_start`
-
-datetime
-
-**Opcional.**  
-Intercambiável com `start_time`.
-
-`time_stop`
-
-datetime
-
-**Obrigatório** quando `lifetime_budget` é especificado.  
-Intercambiável com `end_time`.
-
-Consulte o artigo [Ad Account Adsets](/docs/marketing-api/reference/ad-account/adsets/) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "access_token":"<ACCESS_TOKEN>",
+    "bid_amount":"<BID_AMOUNT>",
+    "billing_event":"IMPRESSIONS",
+    "campaign_id":"<CAMPAIGN_ID>",
+    "daily_budget":"<DAILY_BUDGET>",
+    "destination_type":"WHATSAPP",
+    "name": "<AD_SET_NAME>",
+    "optimization_goal": "IMPRESSIONS",
+    "promoted_object": {
+      "page_id": "<PAGE_ID>"
+    },
+    "status": "PAUSED",
+    "start_time": "<START_TIME>",
+    "targeting": {
+      "geo_locations": { "countries":["US","CA"] },
+      "device_platforms": ["mobile", "desktop"]
+    }
+  }' \
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets"
 ```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "id": "<AD_SET_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar um conjunto de anúncios fazendo uma solicitação `POST` para `/<AD_SET_ID>`.
+You can update an ad set by making a `POST` request to `/<AD_SET_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um conjunto de anúncios de clique para o WhatsApp, faça uma solicitação `GET` para `/<AD_SET_ID>`. Consulte a [referência sobre conjunto de anúncios](/docs/marketing-api/reference/ad-campaign/) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to WhatsApp ad set, you can make a `GET` request to `/<AD_SET_ID>`. See the [Ad Set reference](reference/ad-campaign.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=name,destination_type,optimization_goal,bid_strategy,status' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_SET_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "name": "Click to WhatsApp Campaign",
   "status": "PAUSED",
@@ -335,68 +210,31 @@ v24.0
 }
 ```
 
-[](#)
+## Step 3: Create an ad creative {#step-3}
 
-## Etapa 3: gerar um criativo do anúncio
+The ad creative allows you to add assets to your ads. To create an ad creative, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/adcreatives` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Com o criativo, é possível adicionar ativos aos seus anúncios. Para gerar um criativo do anúncio, faça uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/adcreatives`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name for your ad creative. |
+| `object_story_spec`<br><br>[AdCreativeObjectStorySpec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) | **Required.**  <br>An object containing information about a message. See [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec) for more details.<br><br>Required:<br><br>* `page_id`: The ID of the Facebook Page<br><br>Optional:<br><br>* `link_data`: The spec for a link page post or [carousel ad](guides/videoads.md)<br>* `photo_data`: The spec for a photo page post<br>* `text_data`: The spec for a text page post<br>* `video_data`: The spec for a video page post |
+| `degrees_of_freedom_spec` | **Optional.**  <br>See [Standard Enhancements for Advantage+ Creative](advantage-catalog-ads/standard-enhancements.md) for more details. |
 
-Nome
+Visit the [Ad Creative reference](reference/ad-creative.md) for the complete list of available parameters.
 
-Descrição
+### Filling out a Page welcome message
 
-`name`
+The default message that a customer sees is "Hello! Can I get more info on this?". You can create more tailored user experiences for your ads that click to WhatsApp by customizing your ads' greeting message in the `page_welcome_message` field under `object_story_spec`.
 
-string
+**Note:** If you are using the WhatsApp message to trigger any WhatsApp Flows, please make sure to work with your BSP and agencies when updating it to ensure your Flows aren't disrupted.
 
-**Obrigatório.**  
-O nome do criativo do anúncio.
+### Examples
 
-`object_story_spec`
+#### Adding autofill message with a greeting message
 
-[AdCreativeObjectStorySpec](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-
-**Obrigatório.**  
-Um objeto que contém informações sobre a mensagem. Consulte [Ad Creative Object Story Spec](/docs/marketing-api/reference/ad-creative-object-story-spec/) para saber mais.
-
-  
-
-Obrigatório:
-
--   `page_id`: a identificação da Página do Facebook.
-    
-
-Opcional:
-
--   `link_data`: a especificação para um post da Página com link ou um [anúncio em carrossel](/docs/marketing-api/guides/carousel-ads/).
-    
--   `photo_data`: a especificação para um post da Página com foto.
-    
--   `text_data`: a especificação para um post da Página com texto.
-    
--   `video_data`: a especificação para um post da Página com vídeo.
-    
-
-`degrees_of_freedom_spec`
-
-**Opcional.**  
-Consulte [Aprimoramentos padrão no criativo Advantage+](/docs/marketing-api/advantage-catalog-ads/standard-enhancements/) para saber mais.
-
-Acesse a [referência sobre criativo do anúncio](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-### Como preencher a mensagem de boas-vindas da Página
-
-A mensagem padrão exibida ao cliente é "Olá! Posso acessar mais informações sobre isso?". Você pode criar experiências do usuário mais personalizadas em anúncios de clique para o WhatsApp ajustando a mensagem de saudação no campo `page_welcome_message` em `object_story_spec`.
-
-**Observação:** se você estiver usando a mensagem do WhatsApp para disparar WhatsApp Flows, trabalhe com seu provedor de soluções empresariais e as agências ao atualizá-la para garantir que os fluxos não sejam interrompidos.
-
-### Exemplos
-
-#### Adição de uma mensagem de preenchimento automático com uma mensagem de saudação
-
-```
+```json
 "page_welcome_message": {
   "type": "VISUAL_EDITOR",
   "version": 2,
@@ -414,54 +252,54 @@ A mensagem padrão exibida ao cliente é "Olá! Posso acessar mais informações
 }
 ```
 
-#### Adição de uma mensagem de saudação automática com uma chamada para ação "Ligar agora"
+#### Adding an automated greeting message with Call Now call to action
 
-```
-"page_welcome_message": {
-     "type": "VISUAL_EDITOR",
-     "version": 2,
-     "landing_screen_type": "welcome_message",
-     "media_type": "text",
-     "text_format": {
-       "customer_action_type": "autofill_message",
-       "message": {
-         "text": "<AUTOMATED_GREETING_MESSAGE_TEXT>",
-         "automated_greeting_message_cta": {
-           "type": "call"
-         },
-         "autofill_message": {
-           "content": "<AUTOFILL_MESSAGE_CONTENT>"
-         }
-       }
-     }
- }
-```
-
-#### Adição de uma mensagem de saudação automática com uma chamada para ação "Ver site"
-
-```
-"page_welcome_message": {
-      "type": "VISUAL_EDITOR",
-      "version": 2,
-      "landing_screen_type": "welcome_message",
-      "media_type": "text",
-      "text_format": {
-        "customer_action_type": "autofill_message",
-        "message": {
-          "text": "<AUTOMATED_GREETING_MESSAGE_TEXT>",
-          "automated_greeting_message_cta": {
-            "type": "url",
-            "url": "<WEBSITE_URL>"
-          },
-          "autofill_message": {
-           "content": "<AUTOFILL_MESSAGE_CONTENT>"
-          }
+```json
+     "page_welcome_message": {
+    "type": "VISUAL_EDITOR",
+    "version": 2,
+    "landing_screen_type": "welcome_message",
+    "media_type": "text",
+    "text_format": {
+      "customer_action_type": "autofill_message",
+      "message": {
+        "text": "<AUTOMATED_GREETING_MESSAGE_TEXT>",
+        "automated_greeting_message_cta": {
+          "type": "call"
+        },
+        "autofill_message": {
+          "content": "<AUTOFILL_MESSAGE_CONTENT>"
         }
       }
     }
+}
 ```
 
-#### Adição de uma mensagem de saudação automática com uma chamada para ação "Ver catálogo"
+#### Adding an automated greeting message with View Website call to action
+
+```json
+"page_welcome_message": {
+    "type": "VISUAL_EDITOR",
+    "version": 2,
+    "landing_screen_type": "welcome_message",
+    "media_type": "text",
+    "text_format": {
+      "customer_action_type": "autofill_message",
+      "message": {
+        "text": "<AUTOMATED_GREETING_MESSAGE_TEXT>",
+        "automated_greeting_message_cta": {
+          "type": "url",
+          "url": "<WEBSITE_URL>"
+        },
+        "autofill_message": {
+         "content": "<AUTOFILL_MESSAGE_CONTENT>"
+        }
+      }
+    }
+  }
+```
+
+#### Adding an automated greeting message with View Catalog call to action
 
 ```
 "page_welcome_message": {
@@ -484,58 +322,34 @@ A mensagem padrão exibida ao cliente é "Olá! Posso acessar mais informações
 }
 ```
 
-#### Adição de uma mensagem de saudação automática com uma chamada para ação "Fluxos"
+#### Adding an automated greeting message with a Flows call to action
 
-Somente fluxos que se encaixem nos seguintes critérios podem ser usados para criar um criativo do anúncio:
+Only Flows that fit the following criteria can be used to create an ad creative:
 
--   WhatsApp Flows versão > 5.1
-    
--   Sem erros de validação
-    
--   Fluxo estático (ou seja, um fluxo sem troca de dados)
-    
--   Tela única
-    
--   Apenas componentes qualificados:
-    
-    -   Título do texto
-        
-    -   Subtítulo do texto
-        
-    -   Corpo do texto
-        
-    -   Legenda do texto
-        
-    -   Entrada de texto
-        
-    -   Área de texto
-        
-    -   Seletor de data
-        
-    -   Grupo de botões de opção
-        
-    -   Rodapé
-        
-    -   Grupo da caixa de seleção
-        
-    
--   Não mais de oito componentes na tela
-    
--   Pelo menos um componente de entrada, como:
-    
-    -   Entrada de texto
-        
-    -   Área de texto
-        
-    -   Seletor de data
-        
-    -   Grupo de botões de opção
-        
-    -   Grupo da caixa de seleção
-        
-    
+* WhatsApp Flows version > 5.1
+* No validation errors
+* Static Flow (i.e., a Flow without data exchange)
+* Single screen
+* Only eligible components:
+    * Text Heading
+    * Text Subheading
+    * Text Body
+    * Text Caption
+    * Text Input
+    * Text Area
+    * Date Picker
+    * Radio Buttons Group
+    * Footer
+    * Checkbox Group
+* No more than 8 components in the screen
+* At least 1 input component such as:
+    * Text Input
+    * Text Area
+    * Date Picker
+    * Radio Buttons Group
+    * Checkbox Group
 
-```
+```json
 "page_welcome_message": {
   "type": "VISUAL_EDITOR",
   "version": 2,
@@ -560,9 +374,9 @@ Somente fluxos que se encaixem nos seguintes critérios podem ser usados para cr
 }
 ```
 
-**Observação:** o `flow_id` passado acima deve pertencer à mesma conta do WhatsApp Business que a do número de telefone promovido no conjunto de anúncios. Ver mais sobre o [WhatsApp Flows](/docs/whatsapp/flows/gettingstarted/).
+**Note:** The `flow_id` passed above, should belong to the same WhatsApp Business account as that of the phone number that is promoted in the ad set. See more about [WhatsApp Flows](https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted).
 
-#### Adição de quebra-gelos com uma mensagem de saudação
+#### Adding icebreakers with a greeting message
 
 ```
 "page_welcome_message": {
@@ -591,74 +405,177 @@ Somente fluxos que se encaixem nos seguintes critérios podem ser usados para cr
 }
 ```
 
-#### Como adicionar mensagem com um comando interativo de ligação
+#### Adding message with a call prompt
 
 ```
-v24.0
+curl \
+  -F 'object_story_spec={
+      "page_id": "<PAGE_ID>"
+      "link_data": {
+     "image_hash":<IMAGE_HASH>
+            "call_to_action": {
+                "type": "WHATSAPP_MESSAGE",
+                "value": {
+                    "app_destination": "WHATSAPP"
+                }
+          },
+          "link": "https://api.whatsapp.com/send",
+          "name": <AD_HEADLINE>",
+          "page_welcome_message":
+       "type": "VISUAL_EDITOR",
+        "version": 2,
+        "landing_screen_type": "ctwa_call_prompt",
+        "media_type": "text",
+        "text_format": {
+          "message": {
+            "text": "<MESSAGE>",
+            "call_prompt_data": {
+              "call_prompt_message": "<CALL_PROMPT_MESSAGE>"
+            }
+          }
+        },
+        "user_edit": false
+      },
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "id": "<AD_CREATIVE_ID>"
 }
 ```
 
-### Exemplos de como gerar um criativo do anúncio
+### Ad creative create examples
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "Sample ad creative",
+        "object_story_spec": {
+          "page_id": "<PAGE_ID>",
+          "link_data": {
+            "name": "<AD_HEADLINE>",
+            "message": "<AD_PRIMARY_TEXT>",
+            "description": "<AD_DESCRIPTION>",
+            "image_hash": "<IMAGE_HASH>",
+            "link": "https://api.whatsapp.com/send",
+            "page_welcome_message": "<PAGE_WELCOME_MESSAGE>",
+            "call_to_action": {
+              "type": "WHATSAPP_MESSAGE",
+              "value": {
+                "app_destination": "WHATSAPP"
+              }
+            }
+          }
+        },
+        "degrees_of_freedom_spec": {
+          "creative_features_spec": {
+            "standard_enhancements": {
+              "enroll_status": "OPT_IN"
+            }
+          }
+        }
+      }' \
+"https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives"
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação do criativo do anúncio recém-gerado.
+On success, your app receives a JSON response with the ID of your newly created ad creative.
 
-```
+```json
 {
   "id": "<AD_CREATIVE_ID>"
 }
 ```
 
-### Anúncio que usa uma sequência de mensagens configurada em um app parceiro.
+### Ad that uses a messaging sequence configured on a partner app
 
-```
-v24.0
-```
-
-Para saber mais sobre sequências de mensagens, consulte [Sequências de mensagem de boas-vindas](/docs/whatsapp/business-management-api/ads/welcome-message-sequences) na documentação da plataforma do WhatsApp Business.
-
-### Como gerar criativos de anúncio usando conteúdo do Instagram
-
-Você também pode usar o conteúdo existente do Instagram para gerar criativos.
-
-```
-v24.0
-```
-
-### Atualização
-
-É possível atualizar um [criativo do anúncio](/docs/marketing-api/reference/ad-creative) fazendo uma solicitação `POST` para `/<AD_CREATIVE_ID>`.
-
-### Leitura
-
-Para verificar se você criou com sucesso um criativo do anúncio de clique para o WhatsApp, faça uma solicitação `GET` para `/<AD_CREATIVE_ID>`. Consulte [Criativo do anúncio](/docs/marketing-api/reference/ad-creative) para ver uma lista completa dos parâmetros disponíveis.
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives"
+     -H "Content-Type: application/json"
+     -d '{
+           "access_token": "<PAGE_ACCESS_TOKEN>",
+           "name": "<IMAGE_AD_NAME>",
+           "object_story_spec": {
+             "page_id": "<PAGE_ID>",
+             "link_data": {
+               "image_hash": "<IMAGE_HASH>",
+               "link": "<IMAGE_URL>",
+               "call_to_action": {
+                 "type": "WHATSAPP_MESSAGE",
+                 "value":{"app_destination":"WHATSAPP"}
+               }
+             }
+           },
+           "asset_feed_spec": {
+             "additional_data": {
+               "partner_app_welcome_message_flow_id": "SEQUENCE-ID"
+             }
+           }
+         }'
 ```
 
-#### Resposta
+For more information about message sequences, refer to [Welcome message sequences](https://developers.facebook.com/documentation/business-messaging/whatsapp/ctwa/welcome-message-sequences) in the WhatsApp Business Platform documentation.
 
+### Creating ad creatives using Instagram content
+
+You can also use your existing Instagram content for your ad creatives.
+
+```curl
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+        "source_instagram_media_id": "<INSTAGRAM_MEDIA_ID>",
+        "instagram_user_id": "<INSTAGRAM_USER_ID>",
+        "object_id": "<PAGE_ID>",
+        "call_to_action": {
+          "type": "WHATSAPP_MESSAGE",
+            "value": {
+              "link": "https://api.whatsapp.com/send",
+              "app_destination": "WHATSAPP"
+            }
+          }
+        },
+        "degrees_of_freedom_spec": {
+          "creative_features_spec": {
+            "standard_enhancements": {
+              "enroll_status": "OPT_IN"
+            }
+          }
+        }
+      }' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
+
+### Updating
+
+You can update an [ad creative](reference/ad-creative.md) by making a `POST` request to `/<AD_CREATIVE_ID>`.
+
+### Reading
+
+To verify that you have successfully created a click to WhatsApp ad creative, you can make a `GET` request to `/<AD_CREATIVE_ID>`. See [Ad Creative](reference/ad-creative.md) for the complete list of available parameters.
+
+#### Request
+
+```curl
+curl -X GET -G \
+  -d 'fields=name,object_story_spec{link_data{call_to_action,page_welcome_message}}' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_CREATIVE_ID>
+```
+
+#### Response
+
+```json
 {
   "name": "Sample ad creative",
-  "object_story_spec" {
+  "object_story_spec": {
     "page_welcome_message": {
       "type": "VISUAL_EDITOR",
       "version": 2,
@@ -679,78 +596,63 @@ v24.0
 }
 ```
 
-[](#)
+## Step 4: Create an ad {#step-4}
 
-## Etapa 4: criar um anúncio
+Ads allow you to associate ad creative information with your ad sets. To create an ad, make a `POST` request to the `/act_<AD_ACCOUNT_ID>/ads` endpoint where `<AD_ACCOUNT_ID>` is the ID for your Meta ad account. Your request must include:
 
-Os anúncios permitem que você associe informações do criativo aos seus conjuntos de anúncios. Para criar um anúncio, envie uma solicitação `POST` para o ponto de extremidade `/act_<AD_ACCOUNT_ID>/ads`, sendo `<AD_ACCOUNT_ID>` a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+### Parameters
 
-### Parâmetros
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name for your ad. |
+| `adset_id`<br><br>numeric string or integer | **Required.**  <br>The ID of the ad set. |
+| `creative`<br><br>[AdCreative](reference/ad-creative.md) | **Required.**  <br>The ad creative to be used by this ad. You may supply the `creative_id` of an existing ad creative or create a new ad creative by including all required fields. See [Ad Creative](reference/ad-creative.md) for more details. |
+| `status`<br><br>enum | **Required.**  <br>The configured status of the ad.  <br>**Values:** `ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED` |
 
-Nome
+#### Request
 
-Descrição
-
-`name`
-
-string
-
-**Obrigatório.**  
-O nome do anúncio.
-
-`adset_id`
-
-string numérica ou número inteiro
-
-**Obrigatório.**  
-A identificação do conjunto de anúncios.
-
-`creative`
-
-[AdCreative](/docs/marketing-api/reference/ad-creative/)
-
-**Obrigatório.**  
-O criativo que deve ser usado pelo anúncio. Você pode fornecer o `creative_id` de um criativo existente ou gerar um novo incluindo todos os campos obrigatórios. Consulte [Ad Creative](/docs/marketing-api/reference/ad-creative/) para saber mais.
-
-`status`
-
-enumeração
-
-**Obrigatório.**  
-O status do anúncio.  
-**Valores:**`ACTIVE`, `PAUSED`, `DELETED`, `ARCHIVED`
-
-#### Solicitação
-
-```
-v24.0
+```curl
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "Sample ad",
+        "adset_id": "<AD_SET_ID>",
+        "creative": {
+          "creative_id": "<AD_CREATIVE_ID>"
+        },
+        "status": "PAUSED"
+     }' \
+  "https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads"
 ```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "id": "<AD_ID>"
 }
 ```
 
-### Atualização
+### Updating
 
-É possível atualizar um [anúncio](/docs/marketing-api/reference/adgroup) fazendo uma solicitação `POST` para `/<AD_ID>`.
+You can update an [ad](reference/adgroup.md) by making a `POST` request to `/<AD_ID>`.
 
-### Leitura
+### Reading
 
-Para verificar se você criou com sucesso um anúncio de clique para o WhatsApp, faça uma solicitação `GET` para `/<AD_ID>`. Consulte a [referência sobre anúncio](/docs/marketing-api/reference/adgroup) para ver uma lista completa dos parâmetros disponíveis.
+To verify that you have successfully created a click to WhatsApp ad, you can make a `GET` request to `/<AD_ID>`. See the [ad reference](reference/adgroup.md) for the complete list of available parameters.
 
-#### Solicitação
+#### Request
 
+```curl
+curl -X GET -G \
+  -d 'fields=status,adset_id,campaign_id' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<AD_ID>
 ```
-v24.0
-```
 
-#### Resposta
+#### Response
 
-```
+```json
 {
   "status": "PAUSED",
   "adset_id": "<AD_SET_ID>",
@@ -759,14 +661,10 @@ v24.0
 }
 ```
 
-[](#)
+## Step 5: Publish your ad {#step-5}
 
-## Etapa 5: publicar o anúncio
+Verify your ad exists in Ads Manager. When you are ready to publish your changes, select your campaign, the ad set for the campaign, and the ad, and click the **Publish** button.
 
-Confira se o anúncio aparece no Gerenciador de Anúncios. Quando estiver tudo pronto para publicar suas alterações, selecione a campanha, o conjunto de anúncios da campanha e o anúncio. Depois, clique no botão **Publicar**.
+You can also publish your ad using the API. Send a `POST` request to `/<AD_ID>` with the `status` parameter set to `ACTIVE` where `<AD_ID>` is the ad you want to publish.
 
-Também é possível publicar o anúncio via API. Para isso, basta enviar uma solicitação `POST` para `/<AD_ID>` com o parâmetro `status` definido como `ACTIVE`, sendo `<AD_ID>` o anúncio que você quer publicar.
-
-O anúncio ficará com o status `PENDING_REVIEW` e será analisado pela Meta. Depois da aprovação, o status será automaticamente atualizado para `ACTIVE`, e o anúncio será veiculado.
-
-[](#)
+Meta reviews your ad, and the status will be `PENDING_REVIEW`. Once approved, the status will automatically update to `ACTIVE`, and your ad will be delivered.

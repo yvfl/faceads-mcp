@@ -1,67 +1,37 @@
 ---
-title: "Reserva - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/reservation"
-scraped_at: "2026-02-01T14:24:21.918Z"
+title: "Reservation"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reservation"
+scraped_at: "2026-09-12T17:42:28.404Z"
 ---
 
-# Reserva
+# Reservation
 
-Com a reserva, você pode planejar e comprar anúncios com um custo fixo, o que oferece uma frequência controlada de anúncios e alcance otimizado, ao mesmo tempo que ajuda a prever o desempenho da sua campanha. Essa opção é semelhante à maneira como as pessoas costumam comprar anúncios de TV. É uma alternativa especializada e avançada, usada pela maioria dos anunciantes apenas quando eles querem uma alta garantia de que os anúncios alcançarão determinado número de contas da Central de Contas.
 
-A reserva funciona em todos os tipos de anúncios e dispositivos. Como a Meta direciona com base em pessoas reais, não em cookies, podemos prever o alcance e controlar a frequência em todos os dispositivos com mais precisão.
 
-## Restrições
+Reservation enables you to plan and buy your campaigns with a fixed cost, offering optimized reach and controlled ad frequency while helping you forecast your campaign's performance. This is similar to how people traditionally buy TV ads. This is a specialized, advanced option that most advertisers will only use if they want high assurance their ads reach a certain number of Accounts Center accounts.
 
--   Disponível somente para algumas contas de anúncios. Verifique o parâmetro `CAN_USE_REACH_AND_FREQUENCY` da [conta de anúncio](/docs/reference/ads-api/adaccount#read).
-    
--   O intervalo entre `stop_time` do conjunto de anúncios e uma previsão não pode ser maior que 180 dias.
-    
--   As contas também têm limitações relacionadas ao país. Verifique isso com uma chamada de API `GET` para `https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>?fields=rf_spec`.
-    
--   Defina um país por vez em `target_spec`.
-    
--   Não há versões mínimas do iOS para `user_os`, como `iOS_ver_2.0_and_above`.
-    
--   Ao criar ou atualizar uma campanha de reserva, não é possível definir o orçamento diário ou total, o limite de impressões diário ou total, o limite de frequência ou o lance externo nem o campo `PacingType`.
-    
+Reservation works across ad types and devices. Since Meta targets based on real people, not cookies, Meta can more accurately predict reach and control frequency across devices.
 
-Pesquise `rf_spec` para ver os limites aplicáveis:
+## Restrictions
 
-Nome
+* Available for certain ad accounts. Check an [ad account's](reference/ad-account.md#read) `CAN_USE_REACH_AND_FREQUENCY` parameter.
+* The ad set's `stop_time` must be within 180 days of a prediction.
+* Accounts also have country-based limitations; check with a `GET` API call to `https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>?fields=rf_spec`.
+* Only set one country at a time in `target_spec`.
+* No minimal iOS versions for `user_os`, such as `iOS_ver_2.0_and_above`.
+* When creating or updating a reservation campaign, you cannot set the lifetime or daily budget, the lifetime or daily impression limit, the frequency cap or the external bid, or the `PacingType` field.
 
-Descrição
+Search `rf_spec` for applicable limits:
 
-`countries`
+| Name | Description |
+| --- | --- |
+| `countries`<br><br>array | Supported countries for reservation |
+| `min_campaign_duration`<br><br>object | Minimum campaign duration in days, per supported country |
+| `max_campaign_duration`<br><br>object | Maximum campaign duration in days, per supported country |
+| `max_days_to_finish`<br><br>object | Days in advance campaign can finish at time prediction made, per supported country |
+| `min_reach_limits`<br><br>object | Minimum reach in number of Accounts Center accounts, per supported country |
 
-matriz
-
-Países compatíveis com a reserva
-
-`min_campaign_duration`
-
-objeto
-
-Duração mínima da campanha em dias por país compatível
-
-`max_campaign_duration`
-
-objeto
-
-Duração máxima da campanha em dias por país compatível
-
-`max_days_to_finish`
-
-objeto
-
-Uma campanha com dias de antecedência pode terminar dentro da previsão feita por país compatível
-
-`min_reach_limits`
-
-objeto
-
-O alcance mínimo em número de contas da Central de Contas por país compatível
-
-Os resultados ficam assim:
+Results look like this:
 
 ```
 {
@@ -90,338 +60,94 @@ Os resultados ficam assim:
 }
 ```
 
-[](#)
-
-## Criar previsões
-
-As previsões contêm o número de contas da Central de Contas que podem ser alcançadas pelo seu anúncio em um intervalo de datas baseado em determinado alcance, frequência, público e orçamento. As estimativas de reserva podem ajudar você a simular os resultados do período de veiculação da campanha e serão ajustadas com base nas suas configurações, que incluem objetivo, orçamento, público, formatos e posicionamentos, segurança para marca, meta de desempenho e controle de frequência.
-
-Depois que a reserva for concluída, será possível fazer edições nesse tipo de campanha. Porém, uma campanha de reserva em andamento não poderá ser editada nem pausada, exceto quando for preciso trocar os criativos do anúncio. Se você editar apenas um criativo do anúncio, sua previsão não mudará. Você pode excluir a campanha para cancelá-la e interromper a veiculação. No entanto, será preciso fazer uma nova reserva, o que pode resultar em um novo CPM e uma previsão diferente sobre os resultados da campanha. Somente programe as campanhas que você pretende veicular. Para fins de teste, limite suas reservas ao menor tamanho e duração possível; certifique-se de cancelá-las, já que reservamos um inventário real de anúncios para você.
-
-### Limites
-
-Estes são os limites-padrão para previsões:
-
--   Público-alvo de pelo menos 300 mil contas da Central de Contas
-    
--   Alcance mínimo de 200 mil contas da Central de Contas
-    
--   Os conjuntos de anúncios devem ser veiculados por no mínimo 1 dia e no máximo 90 dias. _Esse cálculo leva em consideração o tempo de duração da campanha. Por exemplo, se a campanha começar às 12h do dia 1 e terminar às 10h do dia 2, consideraremos que a campanha foi veiculada por 2 dias, embora o tempo total seja inferior a 24 horas_.
-    
--   O intervalo entre a hora de parada do conjunto de anúncios e uma previsão não pode ser maior que 180 dias.
-    
--   A campanha deve terminar após as 6h do último dia no fuso horário da conta de anúncios.
-    
-
-[](#)
-
-## Ler previsões
-
-Para detalhes, especifique [campos](#fields). Para ver todas as `reachfrequencyprediction` de uma conta, faça uma `HTTP GET` a `https://graph.facebook.com/{API_VERSION}/act_{AD_ACCOUNT_ID}/reachfrequencypredictions?fields={COMMA_SEPERATED_FIELD_LIST}`.
-
-Para alcançar todas as `reachfrequencyprediction` baseadas em um ID de `reachfrequencyprediction`, faça uma chamada `HTTP GET` com os [campos](#fields) desejados: `https://graph.facebook.com/{API_VERSION}/{RF_PREDICTION_ID}?fields={COMMA_SEPERATED_FIELD_LIST}`.
-
-Por padrão, a Meta retorna o ID. Para ver os detalhes dos campos, consulte [Reach and Frequency Prediction: Leitura](/docs/marketing-api/reference/reach-frequency-prediction#Reading).
-
-### Códigos de status de resposta
-
-A tabela a seguir mostra os possíveis resultados de `status` em `reachfrequencyprediction`. Limitações iniciais aparecem quando aplicável; entretanto, elas podem variar de acordo com a conta de anúncios ou, no futuro, com o país:
-
-Código
-
-Status
-
-Descrição
-
-1
-
-SUCCESS
-
-Previsão bem-sucedida.
-
-2
-
-PENDING
-
-Previsão em fase de produção.
-
-3
-
-FAIL
-
-O público não pode ser alcançado. Orçamento ou alcance muito alto.
-
-4
-
-FAIL
-
-Configurações de previsão inválidas, por exemplo, duração.
-
-5
-
-FAIL
-
-`targeting_spec` inválida.
-
-6
-
-FAIL
-
-Orçamento ou lance para determinado alcance muito baixo.
-
-7
-
-FAIL
-
-A duração do conjunto de anúncios é curta demais.
-
-8
-
-FAIL
-
-A duração do conjunto de anúncios é longa demais.
-
-9
-
-FAIL
-
-A data de término do conjunto está distante demais.
-
-10
-
-FAIL
-
-Limite de frequência não especificado.
-
-11
-
-FAIL
-
-Posicionamento do anúncio não aceito, como feed e lado direito mistos.
-
-12
-
-FAIL
-
-Há problemas de datas no conjunto de anúncios (hora de início e/ou de término): hora de início no passado, não à meia-noite ou não um dia inteiro. Além disso, uma hora de término no passado, que ultrapasse 90 dias da hora de início ou que não termine após às 6h resultará em erro.
-
-13
-
-FAIL
-
-País direcionado ainda sem compatibilidade.
-
-14
-
-FAIL
-
-As datas do conjunto de anúncios incluem dias de bloqueio.
-
-15
-
-FAIL
-
-Inventário insuficiente, não foi possível reservar. Veja Como reservar uma previsão.
-
-16
-
-FAIL
-
-Alcance mínimo necessário para a conta não atingido. Consulte "Como obter restrições de conta".
-
-17
-
-FAIL
-
-O alcance real disponível para esta previsão é menor do que o alcance mínimo do país desejado, normalmente 200.000 para a maioria dos países.
-
-18
-
-FAIL
-
-Programação de divisão do dia fornecida inválida.
-
-19
-
-FAIL
-
-CPM de destino inatingível.
-
-20
-
-FAIL
-
-O limite de frequência é muito baixo para a veiculação combinada.
-
-21
-
-FAIL
-
-Alteração significativa do inventário de anúncios, gerando previsão imprecisa.
-
-23
-
-FAIL
-
-Intervalo do limite de frequência não aceito no país desejado.
-
-24
-
-FAIL
-
-O conjunto de anúncios do estudo de incrementalidade do grupo de controle da conta ou do grupo de campanhas não está de acordo com a previsão de reserva.
-
-25
-
-FAIL
-
-O limite de frequência não pode exceder o número de dias de veiculação da campanha.
-
-26
-
-FAILURE\_EMPTY\_AUDIENCE
-
-Público selecionado vazio ou inutilizável.
-
-27
-
-FAIL
-
-Não é permitido modificar sua campanha em veiculação.
-
-28
-
-FAIL
-
-Não é possível modificar uma campanha em veiculação criada com um pedido de inserção.
-
-29
-
-FAIL
-
-Não é possível modificar uma campanha em andamento devido a restrições de tempo.
-
-30
-
-FAIL
-
-Para editar um conjunto de anúncios de reserva em andamento, escolha um orçamento maior do que o gasto atual.
-
-31
-
-FAIL
-
-O estudo de incrementalidade do grupo de contas ou de campanhas começa após o início da campanha.
-
-32
-
-FAIL
-
-O estudo de incrementalidade do grupo de contas ou de campanhas termina antes do fim da campanha.
-
-35
-
-FAIL
-
-A hora de início da campanha de reserva não pode estar no passado.
-
-36
-
-FAIL
-
-A duração do conjunto de anúncios de reserva precisa ser maior que um dia, e a hora de início/término da campanha deve ser válida.
-
-37
-
-FAIL
-
-O objetivo não é compatível com o Audience Network usando o tipo de compra de reserva.
-
-39
-
-FAIL
-
-A combinação de posicionamentos selecionados não pode ser usada em compras com reserva.
-
-40
-
-FAIL
-
-Não é possível direcionar versões específicas de sistemas operacionais para dispositivos móveis com o tipo de compra de reserva.
-
-41
-
-FAIL
-
-Não é possível direcionar amigos de conexões com o tipo de compra de reserva.
-
-42
-
-FAIL
-
-Não é possível veicular campanhas de reserva quando o Audience Network é selecionado como o único posicionamento. Selecione o posicionamento Audience Network com Feed do Facebook ou Feed do Instagram como opções adicionais.
-
-44
-
-FAIL
-
-A reserva não é compatível com o Facebook Story.
-
-45
-
-FAIL
-
-Para usar Facebook Stories como posicionamento, selecione também Feeds do Facebook ou Instagram Stories.
-
-50
-
-FAIL
-
-A combinação de posicionamentos selecionados não pode ser usada em compras com reserva. Para compra Pedido de inserção de reserva, o objetivo precisa ser Visualizações do vídeo. Caso contrário, para usar In-stream do Facebook, selecione o posicionamento Feeds do Facebook.
-
-53
-
-FAIL
-
-O posicionamento de vídeo in-stream está disponível apenas para públicos nos seguintes países: Estados Unidos, Reino Unido, Austrália, Nova Zelândia, Irlanda, Tailândia, México, Peru, França, Alemanha, Argentina, Colômbia, Espanha, Chile, Equador, República Dominicana, Guatemala, Bolívia, Honduras, El Salvador, Noruega, Suécia, Holanda, Bélgica, Polônia, Portugal, Dinamarca, Índia, Malásia, Filipinas, Indonésia e Vietnã. Se quiser continuar, edite o público para incluir apenas pessoas dessas localidades.
-
-60
-
-FAIL
-
-Para usar Facebook Marketplace, selecione o posicionamento Feeds do Facebook.
-
-66
-
-FAIL
-
-O posicionamento Coluna direita do Facebook não pode ser combinado com Outros posicionamentos.
-
-69
-
-FAIL
-
-Se quiser que o anúncio seja exibido na seção Explorar do Instagram, você também precisará selecionar Feed do Instagram como posicionamento.
-
-100+
-
-FATAL
-
-Falha do sistema, sem culpa do usuário. Tentar novamente.
-
-[](#)
-
-## Usar previsões
-
-Forneça o ID da previsão e os dados correspondentes como entrada para criar uma identificação que servirá como ID da reserva. Depois, anexe o ID da reserva ao conjunto de anúncios. A criação de uma reserva torna o inventário indisponível a outras pessoas. Por isso, é necessário anexá-lo antes que ele expire.
-
-**Se o processo for bem-sucedido, reservaremos o inventário para você de maneira temporária. Após a reserva, você terá _aproximadamente_ uma hora para atribuir o _anúncio_ a um conjunto.**
-
-Se o limite por hora das solicitações de reserva for ultrapassado, você verá o código e esta mensagem de erro: **613: As chamadas dessa API ultrapassaram o limite de volume.**
-
-### Reservar
-
-Reserve previsões para seus conjuntos de anúncios de modo a fixar o preço e ter um alcance previsível. Faça a reserva de um público identificado por `reachfrequencyprediction` por determinado período com `reserve` para `action`. Você pode usar um único número de identificação de previsão para criar várias reservas. Por exemplo:
+## Create predictions {#create}
+
+Predictions contain the number of Accounts Center accounts your ad can reach in a date range based on a given reach, frequency, audience, and budget. Reservation estimates can help you simulate your campaign's lifetime results and will adjust based on your objective, budget, audience, formats, and placements, brand safety, performance goal and frequency control settings.
+
+Edits to a reservation campaign are possible after booking, but once the campaign is running, you cannot edit or pause it except to switch out your ad creatives. If you only edit an ad's creative, your prediction won't change. You may delete the campaign to cancel and stop it, but will need to re-book the campaign, where you may receive a new CPM and prediction on campaign outcomes. Only book campaigns you intend to run. For testing, limit your reservations to the smallest size and length; be certain you cancel them since this is real ads inventory that Meta reserves for you.
+
+### Limits
+
+These are default limits for predictions:
+
+* Target audiences of at least 300k Accounts Center accounts.
+* Minimum reach of 200k Accounts Center accounts.
+* Ad sets must run at minimum 1 day and maximum of 90 days *(The number of days is calculated as the number of days the campaign spans.  For example, if a campaign starts at 12:00pm on day 1 and ends at 10:00am on day 2, the campaign is considered to have run for 2 days although the difference in hours is less than 24 hours)*.
+* Ad set stop time must be within 180 days of a prediction.
+* The campaign must end after 6AM on the last day in the ad account timezone.
+
+## Read predictions
+
+To get details, specify the fields you want. To see all `reachfrequencyprediction`s for an account, make an `HTTP GET` to `https://graph.facebook.com/{API_VERSION}/act_{AD_ACCOUNT_ID}/reachfrequencypredictions?fields={COMMA_SEPARATED_FIELD_LIST}`.
+
+To reach all `reachfrequencyprediction`s based on a `reachfrequencyprediction` ID, make an `HTTP GET` request with the fields you want: `https://graph.facebook.com/{API_VERSION}/{RF_PREDICTION_ID}?fields={COMMA_SEPARATED_FIELD_LIST}`.
+
+By default, Meta returns the ID. For field details, see [Reservation Prediction, Reading](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-frequency-prediction#Reading).
+
+### Response status codes
+
+This shows possible `status` results in `reachfrequencyprediction`. Initial limitations appear when applicable; however, they may vary per ad account or by country in the future:  
+
+| Code | Status | Description |
+| --- | --- | --- |
+| 1 | SUCCESS | Prediction successful |
+| 2 | PENDING | Prediction still being produced |
+| 3 | FAIL | Unreachable audience. Too high reach or budget. |
+| 4 | FAIL | Prediction settings invalid, for example, duration |
+| 5 | FAIL | `targeting_spec` invalid |
+| 6 | FAIL | Budget or bid for given reach too low |
+| 7 | FAIL | Too short ad set length |
+| 8 | FAIL | Too long ad set length |
+| 9 | FAIL | Ad set end date too far in future |
+| 10 | FAIL | Frequency cap not specified |
+| 11 | FAIL | Ad placement not supported, such as mixed RHS and Feed |
+| 12 | FAIL | Ad set dates issues (start time and/or end time): Start time in past, not midnight, or not full day. End time in past, exceeds 90 days of start time or doesn't end after 6AM. |
+| 13 | FAIL | Targeted country not yet supported |
+| 14 | FAIL | Ad set dates include blackout days |
+| 15 | FAIL | Insufficient inventory, unable to reserve. See Reserving a Prediction. |
+| 16 | FAIL | Minimum reach required for account not achieved. See Getting Account Restrictions |
+| 17 | FAIL | Actual reach available for this prediction is less than the minimum reach of the targeted country, usually 200,000 for most countries. |
+| 18 | FAIL | Invalid day parting schedule provided. |
+| 19 | FAIL | Target CPM unachievable. |
+| 20 | FAIL | Frequency cap too low for blended delivery |
+| 21 | FAIL | Ads inventory changed significantly enough for inaccurate prediction. |
+| 23 | FAIL | Frequency cap interval not supported in target country. |
+| 24 | FAIL | Holdout Lift Study ad set under account or campaign group not consistent with reservation prediction. |
+| 25 | FAIL | Frequency cap can't exceed the number of days your campaign runs. |
+| 26 | FAILURE_EMPTY_AUDIENCE | Selected audience empty and unusable. |
+| 27 | FAIL | No modification allowed on your running campaign. |
+| 28 | FAIL | Cannot modify running campaign created with Insertion Order. |
+| 29 | FAIL | Cannot modify running campaign due to time constraints. |
+| 30 | FAIL | To edit a running reservation ad set, choose a budget higher than current spend. |
+| 31 | FAIL | Lift Study for account or campaign group starts after campaign starts. |
+| 32 | FAIL | Lift study for account or campaign group ends before campaign ends. |
+| 35 | FAIL | Cannot set Reservation campaign start time to be in the past. |
+| 36 | FAIL | Please make sure the duration of the Reservation ad set is longer than one day and the campaign start/end time is valid. |
+| 37 | FAIL | The objective isn't supported by Audience Network with the reservation buying type. |
+| 39 | FAIL | Selected placements combination can't be used when buying with reservation. |
+| 40 | FAIL | Specific mobile OS versions can't be targeted with the reservation buying type. |
+| 41 | FAIL | Friends of connections can't be targeted with the reservation buying type. |
+| 42 | FAIL | Reservation campaigns are not able to run when Audience Network is selected as the only placement. Please select the Audience Network placement with either Facebook Feed or Instagram Feed as additional placements. |
+| 44 | FAIL | Reservation doesn't support Facebook Story. |
+| 45 | FAIL | To use Facebook Stories as a placement, please also select either Facebook Feeds or Instagram Stories. |
+| 50 | FAIL | Selected placements combination can't be used when buying with Reservation. For Reservation IO buying, please ensure the objective is Video Views. Otherwise, to use Facebook In-Stream, please select the Facebook Feeds placement. |
+| 53 | FAIL | The in-stream video placement is available only for audiences in the US, the UK, Australia, New Zealand, Ireland, Thailand, Mexico, Peru, France, Germany, Argentina, Colombia, Spain, Chile, Ecuador, Dominican Republic, Guatemala, Bolivia, Honduras, El Salvador, Norway, Sweden, the Netherlands, Belgium, Poland, Portugal, Denmark, India, Malaysia, the Philippines, Indonesia, and Vietnam. To continue, edit your audience to include only people in those countries. |
+| 60 | FAIL | To use Facebook Marketplace, please select the Facebook Feeds placement. |
+| 66 | FAIL | Facebook Right Column Placement Cannot Be Combined with Other Placements. |
+| 69 | FAIL | If you would like your ad shown on the Explore section of Instagram, you will also need to select Instagram Feed as a placement. |
+| 100+ | FATAL | System failure, no user fault. Retry. |
+
+## Use predictions
+
+Provide your Prediction ID and its data as input to create a new ID which serves as a reservation ID. Then attach this reservation ID to your ad set. Creating a reservation makes inventory unavailable to others, so you should attach it before it expires.
+
+**If the reservation succeeds, Meta temporarily reserves the inventory for you. You have *approximately* one hour after the reservation to assign an *ad* to an ad set.**
+
+**Note:** If the hourly limit for reservation requests is exceeded, you'll see the following error code and message: **613: Calls to this API have exceeded the rate limit.**
+
+### Reserve {#reservation}
+
+Reserve predictions for your ad sets to fix your CPM and have predictable reach. Reserve an audience identified by `reachfrequencyprediction` for a set time with `reserve` for `action`. You can use a single prediction ID to create multiple reservations. For example:
 
 ```
 curl \
@@ -429,91 +155,32 @@ curl \
 -F 'rf_prediction_id=<RF_PREDICTION_ID>' \
 -F 'access_token=<ACCESS_TOKEN>' \
 'https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/reachfrequencypredictions'
- 
-// Response 
+
+// Response
 {"id":9876543210"}
 ```
 
-Para reservar um inventário com base em uma previsão, faça uma chamada de API `POST` a `https://graph.facebook.com/{API_VERSION}/act_{AD_ACCOUNT_ID}/reachfrequencypredictions`.
+To reserve inventory based on a prediction, make a `POST` API call to `https://graph.facebook.com/{API_VERSION}/act_{AD_ACCOUNT_ID}/reachfrequencypredictions`.
 
-Para `reach`, `budget` e `impression`, é possível reservar uma previsão em um ponto específico no `curve_budget_reach` em vez da tupla original de orçamento/alcance de previsão. Use estes campos:
+For `reach`, `budget`, and `impression`, you can reserve a prediction at a specific point on `curve_budget_reach` rather than the original tuple of prediction reach/budget. Use these fields:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `rf_prediction_id`<br><br>int | **Required.**<br><br>`reachfrequencyprediction` ID |
+| `action`<br><br>string | **Required for reservation and cancellation.**<br><br>Options are:<br><br>* `reserve` - reserve inventory with previous prediction<br>* `cancel` - cancel reserved prediction |
+| `rf_prediction_id_to_release`<br><br>int | **Optional.**<br><br>Reserved prediction or reservation ID. A new reservation releases a reserved audience and uses it for the new reservation. See [Reusing Reserved Audiences](#reusing) |
+| `rf_prediction_id_to_share`<br><br>int | **Optional.**<br><br>ID of previously created prediction. New predictions use the audience from a given prediction.<br><br>**Note:** `rf_prediction_id_to_share` must be set to a valid prediction ID to use either the `TRAFFIC` objective or the `POST_ENGAGEMENT` and `LINK_CLICKS` optimizations. See the [changelog](https://developers.facebook.com/docs/graph-api/changelog/version18.0#reach-and-frequency) for more information. |
+| `reach`<br><br>int | **Optional. If specified, provide `budget` and `impression`.**<br><br>Specify `reach`, `budget`, and `impression` for that point on `curve_budget_reach`. You can override this value. |
+| `budget`<br><br>int | **Optional. If specified, provide `reach` and `impression`.**<br><br>Specify `reach`, `budget`, and `impression` for that point on `curve_budget_reach`. You can override this value. |
+| `impression`<br><br>int | **Optional. If specified, provide `reach` and `budget`.**<br><br>You can override this value. To do so, specify the `reach`, `budget`, and `impression` for that point on `curve_budget_reach`. |
 
-Descrição
+Meta reserves predictions asynchronously; you should poll and check the status of the prediction. Initially the prediction status is `2` (PENDING). On completion, status is `1`, `SUCCESS`, or `15`, `FAIL` which means Meta lacks inventory to complete this reservation.
 
-`rf_prediction_id`
+Since the reservation system is dynamic, you may see small changes in inventory availability between your prediction time and reservation time. However, Meta respects values you get at the prediction time, so long as changes fall into a reasonable threshold.
 
-int
+### Assign to ad sets
 
-**Obrigatório.**
-
-O ID de `reachfrequencyprediction`.
-
-`action`
-
-string
-
-**Obrigatório para reserva e cancelamento.**
-
-As opções são as seguintes:
-
--   `reserve` – reservar inventário com a previsão anterior
-    
--   `cancel` – cancelar previsão reservada
-    
-
-`rf_prediction_id_to_release`
-
-int
-
-**Opcional.**
-
-O ID de previsão reservada ou de reserva. Uma nova reserva lança um público reservado e usa-o para a nova reserva. Consulte [Como reutilizar públicos reservados](#reusing).
-
-`rf_prediction_id_to_share`
-
-int
-
-**Opcional.**
-
-O ID de uma previsão criada anteriormente. As novas previsões usam o público de determinada previsão.
-
-  
-
-**Observação**: `rf_prediction_id_to_share` precisa ser definido como um ID de previsão válido para usar o objetivo `TRAFFIC` ou `POST_ENGAGEMENT` e as otimizações `LINK_CLICKS`. Consulte o [registro de alterações](/docs/graph-api/changelog/version18.0#reach-and-frequency) para saber mais.
-
-`reach`
-
-int
-
-**Opcional. Se for especificado, forneça `budget` e `impression`.**
-
-Especifique `reach`, `budget` e `impression` para esse ponto em `curve_budget_reach`. Esse valor pode ser substituído.
-
-`budget`
-
-int
-
-**Opcional. Se for especificado, forneça `reach` e `impression`.**
-
-Especifique `reach`, `budget` e `impression` para esse ponto em `curve_budget_reach`. Esse valor pode ser substituído.
-
-`impression`
-
-int
-
-**Opcional. Se for especificado, forneça `reach` e `budget`.**
-
-Esse valor pode ser substituído. Para isso, especifique `reach`, `budget` e `impression` para esse ponto em `curve_budget_reach`.
-
-A Meta reserva previsões de modo assíncrono. Por isso, consulte e verifique o status da previsão. Inicialmente, o status é `2` (PENDENTE). Após a conclusão, o status será `1` (`SUCCESS`) ou `15` (`FAIL`), o que significa que não há inventário suficiente para terminar a reserva.
-
-Como o sistema de reserva é dinâmico, talvez você observe pequenas alterações na disponibilidade do inventário entre o horário da previsão e o da reserva. No entanto, a Meta respeita os valores obtidos no horário da reserva, desde que as alterações estejam dentro de um limite razoável.
-
-### Atribuir a conjuntos de anúncios
-
-Após reservar uma previsão com sucesso, crie um conjunto de anúncios com ela:
+After you successfully reserve a prediction, create an ad set with it:
 
 ```
 curl \
@@ -522,71 +189,54 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>"
 ```
 
-Para atribuir uma previsão com sucesso, seu conjunto de anúncios deve cumprir os critérios a seguir.
+To successfully assign a prediction, your ad set must meet these criteria:
 
--   Não especificar:
-    
--   `start_time` – deriva da previsão
-    
--   `end_time` – deriva da previsão
-    
--   `targeting` – deriva da previsão
-    
--   `bid_amount`
-    
--   `optimization_goal`
-    
--   `lifetime_budget` ou `daily_budget`
-    
--   É possível atribuir reservas a conjuntos sem anúncios ativos. No entanto, é necessário ter pelo menos um anúncio ativo antes do início do conjunto de anúncios.
-    
--   Você precisa incluir `rf_prediction_id`, que anexa a previsão ao novo conjunto de anúncios.
-    
--   O atributo da campanha de anúncios de `buying_type` é `RESERVED`.
-    
+* Do not specify:
+* `start_time` - derived from prediction
+* `end_time` - derived from prediction
+* `targeting` - derived from prediction
+* `bid_amount`
+* `optimization_goal`
+* Either `lifetime_budget` or `daily_budget`
+* You can assign reservations to ad sets without active ads. However, you must have at least one active ad before the ad set starts.
+* You must include `rf_prediction_id` which attaches the prediction to the new ad set.
+* The ad campaign attribute of `buying_type` is `RESERVED`
 
-Também é possível anexar `reachfrequencyprediction` a conjuntos de anúncios para modificar a previsão. Para isso, faça uma solicitação `POST` a `https://graph.facebook.com/{ad_set_id}` com o `rf_prediction_id` da `reachfrequencyprediction` que você quer usar.
+You can also attach `reachfrequencyprediction` to ad sets to modify its prediction. Making a `POST` request to `https://graph.facebook.com/{ad_set_id}` with `rf_prediction_id` for the `reachfrequencyprediction` you want to use.
 
-Veja os limites do conjunto de anúncios:
+The following are limits on the ad set:
 
--   Opções de plataforma para publishers: `facebook` e `instagram`.
-    
--   Opções de posicionamento do Facebook: `feed` e `rightcolumn`.
-    
--   Opções de posicionamento do Instagram: `stream`, `story`, `explore`, `explore_home` e `reels`. Se o posicionamento incluir `instagram`, será necessário usar `destination_ids`, e não `destination_id`. O campo `destination_ids` deve conter a identificação da Página do Facebook usado como `destination_id`, além da identificação da conta do Instagram.
-    
--   Público personalizado ou categorias de parceiro, mas não ambos.
-    
--   Não são permitidos Públicos Personalizados de site e direcionamento de exclusão de engajamento de fãs ou de vídeo.
-    
--   O `promoted_object` do conjunto de anúncios deve corresponder a `destination_id` da previsão. Para publicações da Página, deve corresponder à identificação da Página. Para anúncios de app, deve corresponder ao ID do app especificado.
-    
--   Temos compatibilidade com a [regularidade de anúncios-padrão e programados](/docs/marketing-api/adset/pacing), mas não com a veiculação acelerada.
-    
+* Publisher platform options: `facebook`, `instagram`.
+* Facebook placement options: `feed`, and `rightcolumn`.
+* Instagram placement options: `stream`, `story`, `explore`, `explore_home` and `reels`. If placement includes `instagram`, you must use `destination_ids`, not `destination_id`. The `destination_ids` field should contain the Facebook Page ID used as `destination_id`, plus the Instagram account ID.
+* Either Custom Audience or Partner Categories but not both
+* Website Custom Audiences, fan, or video engagement-exclusion targeting are not permitted.
+* Ad set's `promoted_object` must match the prediction's `destination_id`. For page posts, it must be the page ID specified and for app ads, it must match the app ID specified.
+* [Standard and Scheduled Ads Pacing](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adset/pacing) supported, while accelerated delivery not.
 
-Cobramos as campanhas de reserva com base nas impressões reais veiculadas. Se a hora de início da campanha passar e o conjunto não tiver anúncios ativos, a campanha não será veiculada e nenhuma cobrança será feita. A Meta lança o inventário remanescente. No entanto, podemos penalizar a conta de anúncios em caso de reincidência.
+Meta charges reservation campaigns on actual impressions delivered. If the campaign start time passes and the ad set lacks active ads, the campaign fails to deliver and no charges apply. Meta releases remaining inventory, however Meta may penalize the ad account for repeat occurrences.
 
-Ao criar uma campanha usando o tipo de compra de reserva da Meta, você concorda em pagar os custos propostos pelo inventário de anúncios que reservar. Se você quiser alterar o tamanho do público ou a frequência do anúncio, os custos também mudarão. É possível fazer essas alterações a qualquer momento antes do início da sua campanha. Você pode editar o criativo do anúncio até o início da sua campanha.
+When you create a campaign using Meta's reservation buying type you are agreeing to pay the proposed costs for the advertising inventory you reserve. If you want to change your audience size or ad frequency, then your costs will also change. You can make these changes any time before your campaign starts. You can edit your ad creative until your campaign starts.
 
-### Gerenciar anúncios
+### Manage ads
 
-Os conjuntos de anúncios de reserva podem conter vários anúncios; você pode adicionar mais anúncios a qualquer momento. Se o conjunto de anúncios for ativado e não houver anúncios ativos nele, você deverá criar seu primeiro anúncio dentro de 24 horas para conjuntos de anúncios com duração entre 3 e 30 dias, ou dentro de 6 horas para conjuntos de anúncios com duração entre 1 e 2 dias. Caso você não faça isso, excluiremos a reserva.
+Reservation ad sets may contain multiple ads; you can add more ads at any point. If the ad set activates and there are no active ads in it, you must create your first ad within 24 hours for ad sets lasting 3 to 30 days, or 6 hours for ad sets lasting 1 to 2 days. If you do not, Meta deletes the reservation.
 
-### Separar previsões e modificar conjuntos de anúncios
+### Detach predictions, modify ad sets
 
-Você pode fazer edições ou pausar sua campanha de reserva antes que ela comece a ser veiculada. Depois que a campanha for iniciada, só será possível editar o criativo do anúncio, alterar o orçamento ou adiar a data de término. Se você editar apenas um criativo do anúncio, sua previsão não mudará.
+You can make edits or pause your reservation campaign before it starts. Once the campaign has started, you can only edit your ad creative, your budget or extend the end date. If you only edit an ad's creative, your prediction won't change.
 
-Caso você altere o orçamento ou a data de término, uma nova previsão será gerada para a campanha, que aparecerá nas estimativas de reserva.
+If you change your budget or end date, this may generate a new prediction for your campaign which you will see in reservation estimates.
 
-Não é possível pausar a campanha depois que ela é iniciada, mas você pode excluí-la para cancelar a veiculação a qualquer momento.
+You cannot pause your reservation campaign after it starts, but you can delete the campaign to cancel your campaign at any time.
 
-Consulte [Como pausar ou reiniciar conjuntos de anúncios em veiculação](#pausing_running_adset) e [Como editar conjuntos de anúncios em veiculação](#editing_running_adset) para saber como realizar esses processos. Para excluir um conjunto ativo, consulte a [referência de conjunto de anúncios](/docs/marketing-api/reference/ad-campaign). Você receberá cobranças pelas impressões veiculadas.
+To pause or edit a set after it starts, see [Pausing or Restarting Running Ad Sets](#pausing_running_adset) and [Editing Running Ad Sets](#editing_running_adset). To delete an active set, see [Ad Set, Reference](reference/ad-campaign.md). You'll be charged for any impressions delivered.
 
-Para evitar possíveis falhas, evite excluir todos os anúncios quando um conjunto de anúncios de reserva estiver ativo.
+Note, to avoid potential failures, Meta strongly discourages deleting all ads when a reservation ad set is live.
 
-Se uma reserva for atribuída a um conjunto de anúncios antes que ele se torne ativo, não será possível alterar a maioria dos atributos, a não ser que você separe a reserva. Faça uma solicitação `HTTP POST` ao conjunto e defina `rf_prediction_id` como 0. Somente o atributo `name` poderá ser modificado no objeto do conjunto de anúncios.
+If you assign a reservation to an ad set before the ad set becomes active, you cannot change most attributes unless you detach the reservation. Make an `HTTP POST` request to the set and set `rf_prediction_id` to 0. You can only modify the `name` attribute on the ad set object.
 
-Para separar uma reserva:
+To detach a reservation:
 
 ```
 curl \
@@ -595,154 +245,89 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>"
 ```
 
-Depois que um conjunto de anúncios for ativado, a reserva não poderá ser separada e não será possível alterar os atributos do conjunto, exceto alguns de **anúncio** que estão listados abaixo e constam na lista de permissão:
+Once an ad set is active, the reservation cannot be detached and attributes of the set cannot be modified, except a few **ad** attributes listed below that are on the allow list:
 
--   `name`
-    
--   `creative_id`
-    
--   `creative_spec`
-    
--   `conversion_specs`
-    
--   `tracking_specs`
-    
--   `view_tags`
-    
+* `name`
+* `creative_id`
+* `creative_spec`
+* `conversion_specs`
+* `tracking_specs`
+* `view_tags`
 
-### Pausar e reiniciar conjuntos de anúncios
+### Pause and restart ad sets {#pausing_running_adset}
+You can pause an active set, see [Ad Set, Reference](reference/ad-campaign.md). If you pause an ad set for more than 30 minutes, Meta no longer guarantees the prediction for this set.
 
-É possível pausar um conjunto ativo. Consulte a [referência de conjunto de anúncios](/docs/marketing-api/reference/ad-campaign). Se você pausar um conjunto de anúncios por mais de 30 minutos, não poderemos garantir a previsão para este conjunto.
+To reactivate a set paused for more than 30 minutes, you need a new prediction. Make a `POST` to `reachfrequencypredictions`. See [Create a Prediction](#create) and [Reserve the Prediction](#reservation). You should pass an existing_campaign_id for the active set to be reactivated in the request. After you create and reserve a new prediction, attach `reachfrequencyprediction` to the ad set with `HTTP POST` to: `https://graph.facebook.com/{ad_set_id}` specifying `rf_prediction_id` for the prediction you want to use.
 
-Para reativar um conjunto pausado por mais de 30 minutos, você precisará de uma nova previsão. Faça uma `POST` a `reachfrequencypredictions`. Consulte [Criar previsões](#create) e [Reservar](#reservation). Inclua um existing\_campaign\_id na solicitação para que o conjunto seja reativado. Depois de criar e reservar uma previsão nova, anexe `reachfrequencyprediction` ao conjunto de anúncios com uma `HTTP POST` a `https://graph.facebook.com/{ad_set_id}` que especifique `rf_prediction_id` da previsão que você deseja usar.
+### Edit running ad sets {#editing_running_adset}
+You can make these updates after a set starts.
 
-### Editar conjuntos de anúncios em veiculação
+* Increase or decrease ad set budget and reach. Budget or reach should be greater than the current spend or delivered reach.
+* Extend ad set schedule to 90 days.
 
-Você pode fazer estas atualizações depois do início de um conjunto.
+**You cannot edit or pause an active set if it meets one of the following criteria:**
 
--   Aumentar ou reduzir o orçamento o alcance de um conjunto de anúncios. O orçamento ou alcance devem ser maiores do que o gasto atual ou alcance obtido.
-    
--   Ampliar a programação do conjunto de anúncios para 90 dias.
-    
+* Heavily under-delivered. Delivered less than 10% of prediction. Over-spent sets with spend over budget
+* Ad sets running only for one day
+* Ad sets ending within next 24 hours
 
-**Não será possível editar nem pausar um conjunto ativo se um dos seguintes critérios for atendido:**
+To edit running ad sets, get a new prediction. See [Create a Prediction](#create) and [Reserve the Prediction](#reservation). You should pass an existing_campaign_id for the active set to be reactivated in the request.
 
--   Veiculação muito abaixo do esperado. Veiculação inferior a 10% da previsão. Conjuntos com gastos superiores ao orçamento.
-    
--   Conjuntos de anúncios em veiculação por apenas um dia.
-    
--   Conjuntos de anúncios com término dentro das próximas 24 horas.
-    
+After a new prediction is created and reserved, you can attach `reachfrequencyprediction` to the ad set by making a HTTP POST request to: https://graph.facebook.com/{ad_set_id} specifying `rf_prediction_id` as the id of the reachfrequencyprediction you want to use.
 
-Para editar conjuntos de anúncios em andamento, obtenha uma nova previsão. Consulte [Criar previsões](#create) e [Reservar](#reservation). Inclua um existing\_campaign\_id na solicitação para que o conjunto seja reativado.
+## Reuse reserved audiences {#reusing}
 
-Depois que uma nova previsão for criada e reservada, você poderá anexar `reachfrequencyprediction` ao conjunto de anúncios. Para isso, faça uma solicitação HTTP POST a https://graph.facebook.com/{ad\_set\_id} e especifique `rf_prediction_id` como a identificação da reachfrequencyprediction que você quer usar.
+If you cancel a reservation it frees reserved inventory for other advertisers. However, you can reuse an audience from a previously reserved prediction if you aren't already using it. This enables us to take into account additional inventory to create a prediction, without you having to cancel an existing reservation.
 
-[](#)
+Include `rf_prediction_id_to_share` when you create a reservation. This is the ID of a previous prediction. This invalidates the previous reservation, so you can use this inventory for your newly created reservation.
 
-## Reutilizar públicos reservados
+To reserve the new prediction, you must also pass the additional parameter `rf_prediction_id_to_release` which is the ID of the previous reservation.
 
-Se você cancelar uma reserva, o inventário reservado será liberado para outros anunciantes. No entanto, você pode reutilizar um público de uma previsão reservada anteriormente, caso já não o esteja usando. Isto permite que consideremos inventários adicionais para criar uma previsão, sem que você tenha que cancelar uma reserva existente.
+### Ad rotation and sequencing
+You can rotate ads in the ad set you are using. You do not need to detach the reservation from the ad set to do this. Add one or more ads to the ad set and wait until it becomes active. At this point, you can change the status of the initial ad to paused. You must have at least one active ad within the ad set.
 
-Inclua `rf_prediction_id_to_share` ao criar uma reserva. Este é o número de identificação de uma previsão anterior. Isso invalida a reserva anterior, portanto, você poderá usar esse inventário para sua reserva criada recentemente.
+You can design a sequence of ads that deliver in order. First create the ad set and ads. Then specify the sequence at the ad set level in `creative_sequence`. Each individual ad in this ad set may not appear, appear once, or appear multiple times in the sequence.
 
-Para reservar a nova previsão, também será necessário transmitir o parâmetro adicional `rf_prediction_id_to_release`, que é o ID da reserva anterior.
+If `creative_sequence` array length is zero, then you're using no sequencing. If the length is not zero, you should make it equal to `frequency_cap` in `rf_prediction_id`. If the length is larger than `frequency_cap`, Meta truncates the last several ads from the array. If the length is less than `frequency_cap`, Meta recursively auto-fills the array by repeating the sequence from the beginning. To make results clear, set the length of `creative_sequence` to the same amount as `frequency_cap`.
 
-### Rotação e sequenciamento de anúncios
+Each ad in the sequence has `ACTIVE`, `PENDING_REVIEW`, or `CREDIT_CARD_NEEDED` status. A particular ad in the sequence will only be delivered to a user if all the preceding ads in the sequence have been delivered. Ads not included in the `creative_sequence` will not be delivered.
 
-É possível fazer a rotação dos anúncios no conjunto de anúncios que você estiver usando. Não é necessário separar a reserva do conjunto de anúncios para fazer isso. Adicione um ou mais anúncios ao conjunto e aguarde até que ele se torne ativo. Neste ponto, você poderá alterar o status do anúncio inicial para pausado. É necessário ter pelo menos um anúncio ativo no conjunto.
+All ads in an ad set using ad sequencing, no matter in the sequence or not, cannot be paused, archived, or deleted.
 
-Você pode criar uma sequência de anúncios veiculados em ordem. Primeiro, crie o conjunto de anúncios e os anúncios. Depois, especifique a sequência no nível do conjunto de anúncios em `creative_sequence`. Individualmente, cada anúncio neste conjunto poderá não aparecer, aparecer uma vez ou aparecer diversas vezes na sequência.
+This feature is only available for reservation ad sets, that is, the `buying_type` of its parent ad campaign is `RESERVED`, and this ad set has `rf_prediction_id` set.
 
-Se o comprimento da matriz `creative_sequence` for zero, isso significa que você não está usando sequenciamento. Caso o comprimento não seja zero, recomendamos que ele seja igual a `frequency_cap` em `rf_prediction_id`. Se o comprimento for maior que `frequency_cap`, os últimos anúncios da matriz serão truncados. Caso o comprimento seja menor que `frequency_cap`, preencheremos a matriz de forma automática e recursiva ao repetir a sequência do início. Para que os resultados fiquem claros, defina o comprimento de `creative_sequence` como o mesmo valor de `frequency_cap`.
+More details can be found at [ad set](reference/ad-campaign.md) document.
 
-Cada anúncio na sequência tem o status `ACTIVE`, `PENDING_REVIEW` ou `CREDIT_CARD_NEEDED`. Um determinado anúncio da sequência será veiculado para um usuário somente se todos os anúncios precedentes da sequência tiverem sido veiculados. Os anúncios que não estiverem em `creative_sequence` não serão veiculados.
+## Instagram reservation
 
-Nenhum anúncio de um conjunto usando sequenciamento poderá ser pausado, arquivado ou excluído, mesmo que o anúncio em questão não esteja na sequência.
+For predictable reach on Instagram, you can create a Reservation campaign with `buying_type` set to `RESERVED`.
 
-Esse recurso está disponível somente para conjuntos de anúncios de reserva. Em outras palavras, `buying_type` da campanha de anúncios principal é `RESERVED`, e o conjunto de anúncios tem `rf_prediction_id` definido.
+Reservation helps you plan and book awareness and engagement campaigns, optimizing for reach, ad recall lift and ThruPlay.
 
-É possível encontrar mais detalhes no documento sobre [conjunto de anúncios](/docs/reference/ads-api/adset).
+[Reach estimates](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/reach-estimate) in [Ads Manager](https://business.facebook.com/adsmanager/manage) and the API can give partners guidance on what they can reasonably expect. The Instagram community comes first, Meta tries to achieve reach objectives conservatively, and expects to evolve over time. All policies that apply to using reservation estimates for Facebook also apply to Instagram.
 
-[](#)
+## Error codes {#errors}
 
-## Reserva do Instagram
+| Code | Description |
+| --- | --- |
+| 1487583 | An ad set with no ads cannot be assigned a reservation prediction |
+| 1487055 | Ad set status invalid |
+| 1487600 | Ad set is already assigned to a reservation. If you want to use another prediction, please first disconnect current from the set using null value and then assign a new prediction. |
+| 1487578 | The specified `reachandfrequencyprediction` ID does not exist, or does not belong to the account given. |
+| 1487581 | Reservation prediction cannot be modified on an active ad set |
+| 1487594 | No ads in reservation ad set |
+| 1487595 | Invalid Target Spec in reservation ad set |
+| 1487614 | Ad set start time does not match with original prediction |
+| 1487615 | Ad set stop time does not match with original prediction |
+| 1487616 | Cannot associate ad set with invalid prediction |
+| 1487671 | Direct transition from one prediction to another for an ad set is not allowed. |
+| 1487244 | Ad set Update Failed - reason should be given in response |
+| 1487672 | Failed to assign prediction to ad set. |
+| 1487680 | You don't have permission to use reservation ad sets. |
 
-Para ter alcance previsível no Instagram, você pode criar uma campanha de reserva com `buying_type` definido como `RESERVED`.
+## Examples {#examples}
 
-Isso ajuda você a planejar e reservar campanhas de reconhecimento e engajamento, otimizando o alcance, a incrementalidade na lembrança do anúncio e o ThruPlay.
-
-As [estimativas de alcance](/docs/marketing-api/reference/reach-estimate/) no [Gerenciador de Anúncios](https://business.facebook.com/adsmanager/manage) e na API podem oferecer orientações confiáveis sobre o que os parceiros podem esperar no futuro. A comunidade do Instagram vem em primeiro lugar. Tentamos atingir os objetivos de alcance com moderação e esperamos evoluir com o passar do tempo. Todas as políticas que se aplicam ao uso das estimativas de reserva no Facebook também valem para o Instagram.
-
-[](#)
-
-## Códigos de erro
-
-Código
-
-Descrição
-
-1487583
-
-Não é possível atribuir uma previsão de reserva a um conjunto sem anúncios.
-
-1487055
-
-O status do conjunto de anúncios é inválido.
-
-1487600
-
-O conjunto de anúncios já foi atribuído a uma reserva. Se quiser usar outra previsão, desconecte primeiro do conjunto atual usando o valor null e, depois, atribua uma nova previsão.
-
-1487578
-
-O ID de `reachandfrequencyprediction` especificado não existe ou não pertence à conta fornecida.
-
-1487581
-
-Não é possível modificar a previsão de reserva de um conjunto de anúncios ativo.
-
-1487594
-
-Não há anúncios no conjunto de anúncios de reserva.
-
-1487595
-
-Há uma especificação de direcionamento inválida no conjunto de anúncios de reserva.
-
-1487614
-
-A hora de início do conjunto de anúncios não corresponde à previsão original.
-
-1487615
-
-A hora de interrupção do conjunto de anúncios não corresponde à previsão original.
-
-1487616
-
-O conjunto de anúncios não pode ser associado a uma previsão inválida.
-
-1487671
-
-Transição direta de uma previsão para outra de um conjunto de anúncios não permitida.
-
-1487244
-
-Falha na atualização do conjunto de anúncios – o motivo deve ser fornecido na resposta.
-
-1487672
-
-Falha ao atribuir a previsão ao conjunto de anúncios.
-
-1487680
-
-Você não tem permissão para usar conjuntos de anúncios de reserva.
-
-[](#)
-
-## Exemplos
-
-Criar `reachfrequencyprediction` para `destination_id` de um app:
+Creating a `reachfrequencyprediction` for an app `destination_id`:
 
 ```
 curl \
@@ -761,7 +346,7 @@ curl \
 {"id":"67890123456"}
 ```
 
-Criar `reachfrequencyprediction` para `destination_id` de uma Página:
+Creating a `reachfrequencyprediction` for a page `destination_id`:
 
 ```
 curl \
@@ -780,7 +365,7 @@ curl \
 {"id":"67890123456"}
 ```
 
-Criar `reachfrequencyprediction` para `destination_id` de um app com posicionamento do Instagram:
+Creating a `reachfrequencyprediction` for an app `destination_id` with Instagram placement:
 
 ```
 curl \
@@ -799,15 +384,15 @@ curl \
 {"id":"67890123456"}
 ```
 
-Consulte o ponto de extremidade abaixo por meio de solicitações HTTP GET para recuperar o status até obter um resultado diferente de `2`:
+Poll the following endpoint via HTTP GET requests to retrieve the status until it is something other than `2`:
 
 ```
 https://graph.facebook.com/67890123456?fields=status
 ```
 
-Se o status for `1` (bem-sucedido), isso poderá ser anexado a um conjunto de anúncios ou reservado.
+If the status is `1` (successful), then this can be attached to an ad set or reserved.
 
-Reservar uma previsão:
+Reserving a prediction:
 
 ```
 curl \
@@ -815,19 +400,19 @@ curl \
 -F 'rf_prediction_id=<RF_PREDICTION_ID>' \
 -F 'access_token=<ACCESS_TOKEN>' \
 'https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/reachfrequencypredictions'
- 
+
 {"id":"9876543210"}
 ```
 
-Consulte o ponto de extremidade abaixo por meio de solicitações HTTP GET para recuperar o status até obter um resultado diferente de `2`:
+Poll the following endpoint via HTTP GET requests to retrieve the status until it is something other than `2`:
 
 ```
 https://graph.facebook.com/<API_VERSION>/<PREDICTION_ID>?fields=status
 ```
 
-Se o status for `1` (bem-sucedido), isso poderá ser anexado a um conjunto de anúncios. Agora, configuraremos a estrutura da campanha. Para isso, é necessário criar uma campanha, um conjunto de anúncios, um criativo e um anúncio. Além disso, precisamos atribuir a reserva ao conjunto de anúncios.
+If the status is `1` (successful), then this can be attached to an ad set. Let's set up your campaign structure by creating a campaign, an ad set, a creative, an ad, and assigning the reservation to the ad set.
 
-Criar uma campanha de anúncios:
+Create an ad campaign:
 
 ```
 curl \
@@ -841,7 +426,7 @@ https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/campaigns
 {"id":"1122334455"}
 ```
 
-Criar um conjunto de anúncios:
+Create an ad set:
 
 ```
 curl  \
@@ -855,7 +440,7 @@ curl  \
 {"id":"09876543"}
 ```
 
-Gerar um criativo do anúncio:
+Generate an ad creative:
 
 ```
 curl \
@@ -871,7 +456,7 @@ curl \
 {"id":"1323123123123"}
 ```
 
-Criar um anúncio:
+Create an ad:
 
 ```
 // Create an ad
@@ -885,7 +470,7 @@ curl \
 {"id":"3213213123"}
 ```
 
-Atribuir uma nova previsão ao conjunto de anúncios:
+Assigning a new prediction to the ad set:
 
 ```
 curl \
@@ -893,5 +478,3 @@ curl \
 -F "access_token=<ACCESS_TOKEN>" \
 "https://graph.facebook.com/<API_VERSION>/<AD_SET_ID>"
 ```
-
-[](#)

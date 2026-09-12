@@ -1,86 +1,60 @@
 ---
-title: "Direcionamento de posicionamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/placement-targeting"
-scraped_at: "2026-02-01T14:14:24.315Z"
+title: "Placement Targeting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/placement-targeting"
+scraped_at: "2026-09-12T17:42:28.313Z"
 ---
 
-# Direcionamento de posicionamento
+# Placement Targeting
 
-Veicule anúncios em posicionamentos específicos, como apenas no feed do desktop ou do celular e nos vídeos com incentivo do Audience Network. **Dependendo do [objetivo da campanha](/docs/marketing-api/reference/ad-campaign-group), você só poderá usar algumas opções de posicionamento. Consulte [Campanha, objetivos e posicionamento](/docs/marketing-api/reference/ad-campaign-group#placement) para saber mais.**
 
-As plataformas e as posições disponíveis são `device_platforms`, `publisher_platforms`, `facebook_positions`, `audience_network_positions`, `instagram_positions`, `threads_positions` e `messenger_positions`. Para mais informações, consulte a seção [Dispositivo, publisher e posições](#newplacement).
+
+Deliver ads on specific placements, such as desktop Feed only or mobile Feed plus Audience Network Rewarded Video. **You can only use certain placement options depending on your [campaign objective](reference/ad-campaign-group.md). See [Campaign, Objective, and Placements](reference/ad-campaign-group.md#placement) for more information.**
+
+The platforms and positions available are `device_platforms`, `publisher_platforms`, `facebook_positions`, `audience_network_positions`, `instagram_positions`, `threads_positions`, and `messenger_positions`. See the [Device, Publisher, and Positions](#newplacement) section for more information.
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My AdSet"' \
+  -F 'optimization_goal="REACH"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "publisher_platforms": [
+         "facebook"
+       ],
+       "facebook_positions": [
+         "feed"
+       ]
+     }' \
+  -F 'promoted_object={
+       "page_id": "<PAGE_ID>"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
-  
-  
 
-Se você não especificar um determinado campo de posicionamento, o Facebook considerará **todas as posições-padrão possíveis** para esse campo. Por exemplo, se você selecionar `publisher_platforms` para `facebook`, mas não selecionar nada para `facebook_positions`, o Facebook considerará **todas as posições-padrão possíveis** do Facebook, como `feed`, `right_hand_column`, entre outras. Se você não selecionar uma opção de `publisher_platforms`, o Facebook considerará **todas as**`publisher_platforms`\-padrão. O Facebook também pode considerar automaticamente novas posições ou plataformas disponíveis.
+If you do not specify anything for a particular placement field, Facebook considers **all possible default positions** for that field. For example, if you set `publisher_platforms` to `facebook`, but select nothing for `facebook_positions`, Facebook considers **all default** Facebook positions such as `feed`, `right_hand_column`, and so on. Or, if you do not select any `publisher_platforms`, Facebook considers **all default** `publisher_platforms`. Facebook may also automatically consider new positions or platforms as they become available.
 
-No Audience Network, é possível limitar quais publishers exibem os anúncios. Exclua publishers por categoria ou crie uma lista customizada dos URLs da app store ou dos URLs de domínio que deseja remover.
+On Audience Network, you can limit which publishers display your ads. Exclude publishers by category, or create a custom list of app store URLs or domain URLs to exclude.
 
-Não é possível usar apenas `right_hand_column` como posicionamento para vídeo, coleção ou anúncios de canvas.
+You cannot use only `right_hand_column` alone as a placement for video, collection, or canvas ads.
 
-O filtro de inventário ajuda você a controlar se a publicidade será exibida ao lado de diferentes tipos anúncios no conteúdo (vídeos in-stream do Facebook, anúncios no Facebook Reels e anúncios no Instagram Reels), do Audience Network e de feed (Facebook, Instagram, Facebook Reels e Instagram Reels). Para saber mais sobre as categorias de conteúdo, consulte [Como usar o filtro de inventário no Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/252190302162738?helpref=faq_content). Você pode escolher valores específicos para anúncios no conteúdo, do Audience Network e de feed. As opções incluem `Expanded`, `Moderate` e `Limited`. Para mais detalhes, veja `brand_safety_content_filter_levels` abaixo:
+Inventory Filter helps you control whether your ads display next to different types of content for in-content ads (Facebook in-stream videos, ads on Facebook Reels and ads on Instagram Reels), Audience Network ads and feed ads (Facebook Feed, Instagram Feed, Facebook Reels Feed and Instagram Reels Feed). To learn more about these content categories, see [Ads Help Center, Inventory Filter](https://www.facebook.com/business/help/252190302162738?helpref=faq_content). You can choose separate values for in-content, Audience Network, and feed ads. Options include: `Expanded`, `Moderate`, and `Limited`. For details, see `brand_safety_content_filter_levels` below:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `brand_safety_content_filter_levels`  <br><br>array<string> | For in-content ads (Facebook in-stream and ads on Facebook Reels), Meta allows these values:<br><br>* `EXPANDED`: `FACEBOOK_RELAXED`<br>* `MODERATE`: `FACEBOOK_STANDARD`<br>* `LIMITED`: `FACEBOOK_STRICT`<br><br>For Audience Network, Meta allows these values:<br><br>* `EXPANDED`: `AN_RELAXED`<br>* `MODERATE`: `AN_STANDARD`<br>* `LIMITED`: `AN_STRICT`<br><br>For Feed ads (Facebook Feed, Instagram Feed, Facebook Reels Feed and Instagram Reels Feed), Meta allows these values:<br><br>* `EXPANDED`: `FEED_RELAXED`<br>* `MODERATE`: `FEED_STANDARD`<br>* `LIMITED`: `FEED_STRICT`<br><br>Example: `"brand_safety_content_filter_levels":["FACEBOOK_STRICT", "AN_RELAXED"]`<br><br>**Note:** When a filter is applied at the ad account level, only more restrictive options will be available at the campaign level. For example, if the account is set to `MODERATE`, the user will only be able to select `MODERATE` or `LIMITED` for a campaign. Less restrictive options (in this example, `EXPANDED`) will not be available. |
+| `excluded_publisher_categories`  <br><br>array<string> | Includes: `dating` and `gambling` |
+| `excluded_publisher_list_ids`  <br><br>array<numeric strings> | Each string is a list ID for exclusions. Create custom lists in [Ads Manager](https://www.facebook.com/brand_safety/block_lists) or [Marketing API, Publisher Block List](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/publisher-block-list).<br><br>**Example:**  <br>`"excluded_publisher_list_ids":["{block_list_id_1}","{block_list_id_2}"]` |
 
-Descrição
-
-`brand_safety_content_filter_levels`
-
-matriz<string>
-
-Para anúncios no conteúdo (in-stream do Facebook e anúncios no Facebook Reels), permitimos estes valores:
-
--   `EXPANDED`: `FACEBOOK_RELAXED`
-    
--   `MODERATE`: `FACEBOOK_STANDARD`
-    
--   `LIMITED`: `FACEBOOK_STRICT`
-    
-
-Permitimos os seguintes valores para o Audience Network:
-
--   `EXPANDED`: `AN_RELAXED`
-    
--   `MODERATE`: `AN_STANDARD`
-    
--   `LIMITED`: `AN_STRICT`
-    
-
-Para anúncios de feed (Facebook, Instagram, Facebook Reels e Instagram Reels), permitimos estes valores:
-
--   `EXPANDED`: `FEED_RELAXED`
-    
--   `MODERATE`: `FEED_STANDARD`
-    
--   `LIMITED`: `FEED_STRICT`
-    
-
-Exemplo: `"brand_safety_content_filter_levels":["FACEBOOK_STRICT", "AN_RELAXED"]`
-
-**Observação:** quando um filtro é aplicado no nível da conta de anúncios, apenas opções mais restritivas ficam disponíveis no nível da campanha. Por exemplo, se a conta estiver definida como `MODERATE`, o usuário só poderá selecionar `MODERATE` ou `LIMITED` para uma campanha. Opções menos restritivas (neste exemplo, `EXPANDED`) não estarão disponíveis.
-
-`excluded_publisher_categories`
-
-matriz<string>
-
-Inclui: `dating` e `gambling`
-
-`excluded_publisher_list_ids`
-
-matriz<strings numéricas>
-
-Cada string é a identificação de uma lista de exclusões. Crie listas personalizadas no [Gerenciador de Anúncios](https://www.facebook.com/brand_safety/block_lists) ou na [API de Marketing, lista de bloqueio de publishers](/docs/marketing-api/reference/publisher-block-list).
-
-  
-
-**Exemplo:**  
-`"excluded_publisher_list_ids":["{block_list_id_1}","{block_list_id_2}"]`
-
-Por exemplo, usar `brand_safety_content_filter_levels`:
+For example, to use `brand_safety_content_filter_levels`:
 
 ```
 curl \
@@ -96,186 +70,103 @@ curl \
   https://graph.facebook.com/VERSION/AD_ACCOUNT_ID/adsets
 ```
 
-Para o Audience Network e o vídeo in-stream, também é possível excluir publishers por categoria:
+For Audience Network and In-Stream video you can also exclude publishers by category:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `excluded_publisher_categories`  <br><br>array<string> | Includes:  <br><br>- `debated_social_issues`  <br>- `mature_audiences`  <br>- `tragedy_and_conflict`  <br><br>**Example:**  <br>`"excluded_publisher_categories": ["debated_social_issues", "mature_audiences"]` |
 
-Descrição
+## Device, publisher, and positions {#newplacement}
 
-`excluded_publisher_categories`
+| Name: Options | Description |
+| --- | --- |
+| `device_platforms`: `mobile`, `desktop` | **Optional.**  <br>**Default**: All  <br>The device types someone has who sees your ad. |
+| `publisher_platforms`: `facebook`, `instagram`, `threads`, `messenger`, `audience_network` | **Optional.**  <br>**Default**: All  <br>The publishing channel for your ad. You can set the publishing channel position by setting them within `facebook_positions`, `instagram_positions`, `threads_positions`, `audience_network_positions`, or `messenger_positions`.  <br><br>**Notes:**<br><br>* If provided, `publisher_platforms` must include `facebook`, or do not provide it to default to all positions.<br>* To deliver ads to Threads, include both `instagram` and `threads` under `publisher_platforms` in your ad set. |
+| `facebook_positions`: `feed`, `right_hand_column`, `marketplace`, `video_feeds`, `story`, `search`, `instream_video`, `facebook_reels`, `facebook_reels_overlay`, `profile_feed`, `notification` | **Optional.**  <br>**Default**: All  <br><br>**Notes:**<br><br>- If provided, `publisher_platforms` must include `facebook` or do not provide to default to all.<br>- `feed` includes Feed for Desktop, Mobile, and the Friends Tab on Mobile.<br>- For campaigns targeting the United States (US), United Kingdom (GB), France (FR), Spain (ES), Germany (DE), Mexico (MX), India (IN) and Thailand (TH), you can use `instream_video` without `feed` for the `VIDEO_VIEWS` and `POST_ENGAGEMENT` objectives. `instream_video` is not supported for the `CONVERSIONS` objective.<br>- If you select `story`, you must use Facebook `feed` or Instagram `story` and `device_platforms: mobile` because Facebook Stories is mobile-only.<br>- If you select `marketplace`, `search`, `profile_feed`, or `notification`, you must use `feed`.<br>- As of v3.0, `right_hand_column` is only available for single image, single video, and carousel formats for the `TRAFFIC`, `CONVERSIONS`, and `PRODUCT_CATALOG_SALES` objectives. |
+| `instagram_positions`: `stream`, `story`, `explore`, `explore_home`, `reels`, `profile_feed`, `ig_search`, `profile_reels` | **Optional.**  <br>**Default**: All  <br>You can target Instagram carousel ads for Instagram `stream`, `story` or `ig_search`. If you are using unprompted carousel creative in stories, you cannot select both options for the same ad set.  <br>Ads using `story` will be displayed in both the Instagram Desktop and Mobile web feeds. |
+| `threads_positions`: `threads_stream` | **Optional.**  <br>To use the Threads `threads_stream` placement, you must select the Instagram `stream` placement as well. |
+| `audience_network_positions`: `classic`, `rewarded_video` | **Optional.**  <br>**Default**: All  <br>By default, the API does not return `effective_audience_network_positions` when you read the targeting spec for an ad set. This may differ from your configured `audience_network_positions`. If you specify a position that is not supported for a given objective, it appears in the list of configured positions, but not in the list of effective positions. |
+| `messenger_positions`: `sponsored_messages`, `story` | **Optional.**  <br>**Default**: `story`  <br><br>**Notes:**<br><br>- If you select `story`, you must use Facebook `feed` or Instagram `story` and `device_platforms: mobile` because Messenger Stories is mobile-only. You can use `story` for single image and video formats in ad campaigns with the `CONVERSIONS`, `TRAFFIC`, `REACH`, `BRAND_AWARENESS`, and `APP_INSTALLS` objectives for ads driving traffic to websites and apps.<br>- You cannot use `sponsored_messages` with the other placements, including Facebook placements. |
+| `whatsapp_positions`: `status` | **Optional.**  <br><br>**Notes:**<br><br>- To use the WhatsApp Status placement, you must select the Instagram story placement as well.<br>- To use the WhatsApp Status placement, you must configure your settings for [Ads that Click to WhatsApp](ad-creative/messaging-ads/click-to-whatsapp.md). |
 
-matriz<string>
+### Logic
 
-Inclui:
+* The logic for options in the same parameter is `OR`.  
+For example, `publisher_platforms=['facebook','instagram']` means deliver ads on Facebook and Instagram.
+* The logic between parameters is `AND`.  
+For example, `publisher_platforms=['facebook']&device_platforms=['mobile']` means deliver these ads to Facebook Mobile only.
+* If the logic results in targeting no one, such as `publisher_platforms=['instagram']& device_platforms=['desktop']`, you will see an error.
 
--   `debated_social_issues`
-    
--   `mature_audiences`
-    
--   `tragedy_and_conflict`
-    
+### Limitations
 
-**Exemplo:**  
-`"excluded_publisher_categories": ["debated_social_issues", "mature_audiences"]`
+* You cannot use Audience Network alone, so `publisher_platforms: audience_network` cannot be selected by itself.
+* The `audience_network` placement with the `VIDEO_VIEWS` objective must be used with the `THRUPLAYS` optimization goal.
+* You cannot select `story` for `facebook_positions` by itself. If you select `story` for `facebook_positions`, you must also select Facebook `feed` or Instagram `story`.
+* You cannot select `story` for `messenger_positions` by itself. If you select `story` for `messenger_positions`, you must also select either Facebook `feed` or Instagram `story`.
+* You cannot select `notification` for `facebook_positions` by itself. If you select `notification` for `facebook_positions`, you must also select Facebook `feed`.
+* Instagram Web Feeds ads use the `stream` placement and are checked for web eligibility to be delivered to both desktop and mobile web feeds. The compatible objectives are `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `VIDEO_VIEWS`, and `CONVERSIONS`.
+* You cannot select `threads_stream` for `threads_positions` by itself. If you select `threads_stream` for `threads_positions`, you must also select Instagram `stream`.
+* You cannot select `status` for `whatsapp_positions` by itself. If you select `status` for `whatsapp_positions`, you must also select Instagram `story`.
 
-## Dispositivo, publisher e posições
+### Limited spend on excluded placements
 
-Nome: opções
+If you use placement controls to exclude certain placements for your ad sets, you can allow up to 5% of your spend to be allocated to each excluded placement when it's likely to improve performance.
 
-Descrição
+#### Opt-out with limited spend
 
-`device_platforms`: `mobile` e `desktop`
+To opt out of a placement with limited spend, pass the desired placement positions with the `placement_soft_opt_out` field when creating or updating an ad set.  
 
-**Opcional.**  
-**Padrão**: todos  
-Os tipos de dispositivos usados pela pessoa que vê o anúncio.
+The available positions are `facebook_positions`, `audience_network_positions`, `instagram_positions`, `threads_positions`, and `messenger_positions`.
 
-`publisher_platforms`: `facebook`, `instagram`, `threads`, `messenger` e `audience_network`
+##### Example request
 
-**Opcional.**  
-**Padrão:** todos  
-São os canais para publicação do anúncio. Configure a posição do canal de publicação em `facebook_positions`, `instagram_positions`, `threads_positions`, `audience_network_positions` ou `messenger_positions`.
-
-**Observações:**
-
--   Se informado, o parâmetro `publisher_platforms` deve incluir `facebook` ou não fornecer o padrão para todas as posições.
-    
--   Para veicular anúncios no Threads, inclua `instagram` e `threads` em `publisher_platforms` no seu conjunto de anúncios.
-    
-
-`facebook_positions`: `feed`, `right_hand_column`, `marketplace`, `video_feeds`, `story`, `search`, `instream_video`, `facebook_reels`, `facebook_reels_overlay`, `profile_feed` e `notification`
-
-**Opcional.**  
-**Padrão**: todos
-
-  
-
-**Observações:**
-
--   Se informado, o parâmetro `publisher_platforms` deve incluir `facebook` ou não fornecer o padrão para todos.
-    
--   `feed` inclui o Feed do desktop e do celular.
-    
--   Para campanhas direcionadas aos Estados Unidos (US), ao Reino Unido (GB), à França (FR), à Espanha (ES), à Alemanha (DE), ao México (MX), à Índia (IN) e à Tailândia (TH), use `instream_video` sem `feed` para os objetivos `VIDEO_VIEWS` e `POST_ENGAGEMENT`. O `instream_video` não é compatível com o objetivo `CONVERSIONS`.
-    
--   Se você selecionar `story`, será necessário usar o `feed` do Facebook ou o `story` do Instagram e `device_platforms: mobile`, já que o Facebook Stories é exclusivo para dispositivos móveis.
-    
--   Se você selecionar `marketplace`, `search`, `profile_feed` ou `notification`, será preciso usar `feed`.
-    
--   A partir da versão 3.0, o parâmetro `right_hand_column` está disponível apenas para imagens ou vídeos únicos e formatos de carrossel com os objetivos `TRAFFIC`, `CONVERSIONS` e `PRODUCT_CATALOG_SALES`.
-    
-
-`instagram_positions`: `stream`, `story`, `explore`, `explore_home`, `reels`, `profile_feed`, `ig_search` e `profile_reels`
-
-**Opcional.**  
-**Padrão**: todos  
-Você pode direcionar anúncios em carrossel do Instagram para `stream`, `story` ou `ig_search`. Se estiver usando um criativo em carrossel automático no Stories, não será possível selecionar ambas as opções para o mesmo conjunto de anúncios.  
-Os anúncios que usam `story` serão exibidos nos feeds do Instagram na web para desktop e dispositivos móveis.
-
-`threads_positions`: `threads_stream`
-
-**Opcional.**  
-Para usar o posicionamento `threads_stream` no Threads, selecione também o posicionamento `stream` no Instagram.
-
-`audience_network_positions`: `classic` e `rewarded_video`
-
-**Opcional.**  
-**Padrão**: todos  
-Por padrão, não retornamos `effective_audience_network_positions` ao ler as especificações de direcionamento de um conjunto de anúncios. Isso pode ser diferente do que foi configurado em `audience_network_positions`. Caso você especifique uma posição que não é compatível para um determinado objetivo, ela aparecerá na lista de posições configuradas, mas não na lista de posições eficazes.
-
-`messenger_positions`: `sponsored_messages`, `story`
-
-**Opcional.**  
-**Padrão:**`story`
-
-  
-
-**Observações:**
-
--   Se você selecionar `story`, será necessário usar o `feed` do Facebook ou o `story` do Instagram e `device_platforms: mobile`, pois o Messenger Stories é exclusivo para dispositivos móveis. Use `story` para formatos de imagem e vídeo únicos em campanhas de anúncios com os objetivos `CONVERSIONS`, `TRAFFIC`, `REACH`, `BRAND_AWARENESS` e `APP_INSTALLS` de anúncios que direcionam o tráfego para sites e apps.
-    
--   Você não pode usar `sponsored_messages` com outros posicionamentos, incluindo posicionamentos do Facebook.
-    
-
-### Lógica
-
--   A lógica para opções no mesmo parâmetro é `OR`.  
-    Por exemplo, `publisher_platforms=['facebook','instagram']` significa veicular anúncio no Facebook e no Instagram.
-    
--   A lógica entre parâmetros é `AND`.  
-    Por exemplo, `publisher_platforms=['facebook']&device_platforms=['mobile']` significa veicular os anúncios apenas no Facebook para dispositivos móveis.
-    
--   Se a lógica não apresentar resultados de direcionamento, como `publisher_platforms=['instagram']& device_platforms=['desktop']`, você verá um erro.
-    
-
-### Limitações
-
--   Você não pode usar o Audience Network sozinho, por isso, `publisher_platforms: audience_network` não pode ser selecionado sozinho.
-    
--   O posicionamento `audience_network` com o objetivo `VIDEO_VIEWS` precisa ser usado com a meta de otimização `THRUPLAYS`.
-    
--   Você não pode selecionar `story` para `facebook_positions` sozinho. Se você selecionar `story` para `facebook_positions`, será necessário selecionar também o `feed` do Facebook ou o `story` do Instagram.
-    
--   Você não pode selecionar `story` para `messenger_positions` sozinho. Caso selecione `story` para `messenger_positions`, você também precisará selecionar o `feed` do Facebook ou o `story` do Instagram.
-    
--   Você não pode selecionar somente `notification` para `facebook_positions`. Se você selecionar `notification` para `facebook_positions`, será necessário selecionar também `feed` do Facebook.
-    
--   Os anúncios nos feeds do Instagram na web usam o posicionamento `stream`, e a elegibilidade deles é verificada para exibição em feeds da web para desktop e dispositivos móveis. Os objetivos compatíveis são `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `VIDEO_VIEWS` e `CONVERSIONS`.
-    
--   Não é possível selecionar `threads_stream` para `threads_positions` isoladamente. Se você selecionar `threads_stream` para `threads_positions`, será preciso selecionar também `stream` do Instagram.
-    
-
-### Gastos limitados em posicionamentos excluídos
-
-Se você usar controles de posicionamento para excluir posicionamentos específicos dos conjuntos de anúncios, poderá permitir que até 5% do seu gasto seja alocado a cada posicionamento excluído quando houver probabilidade de melhorar o desempenho.
-
-#### Desativar com gastos limitados
-
-Para desativar um posicionamento com gastos limitados, passe as posições de posicionamento desejadas com o campo `placement_soft_opt_out` ao criar ou atualizar um conjunto de anúncios.
-
-As posições disponíveis são `facebook_positions`, `audience_network_positions`, `instagram_positions`, `threads_positions` e `messenger_positions`.
-
-##### Exemplo de solicitação
-
-```
-"placement_soft_opt_out": { "facebook_positions": [ "marketplace", "profile_feed" ], "audience_network_positions": [ "classic", "rewarded_video" ] }
+```html
+"placement_soft_opt_out": {
+  "facebook_positions": [
+    "marketplace",
+    "profile_feed"
+  ],
+  "audience_network_positions": [
+    "classic",
+    "rewarded_video"
+  ]
+}
 ```
 
-#### Recuperar as configurações de gastos limitados
+#### Retrieve limited spend settings
 
-Para ver quais posicionamentos têm um limite definido, consulte o campo `placement_soft_opt_out` de um conjunto de anúncios.
+To see which placements have limited spend set, query an ad set's `placement_soft_opt_out` field.
 
-##### Exemplo de solicitação
+##### Example request
 
+```html
+curl -G \
+  -d "access_token=<ACCESS_TOKEN>" \
+"https://graph.facebook.com/v25.0/<AD_SET_ID>?fields=placement_soft_opt_out"
 ```
-v24.0
-```
 
-[](#)
+## Examples {#examples}
 
-## Exemplos
+### Stories {#stories}
 
-### Stories
-
-Para usar o Facebook Stories como posicionamento:
+To use Facebook Stories as your placement:
 
 ```
 curl \
-  -F 'name=My Ad Set' 
-  -F 'optimization_goal=CONVERSIONS' 
-  -F 'billing_event=IMPRESSIONS' 
-  -F 'bid_amount=2' 
-  -F 'daily_budget=1000' 
-  -F 'campaign_id=<AD_CAMPAIGN_ID>' 
-  -F 'targeting={"geo_locations":{"countries":["US"]}, "publisher_platforms":["messenger", "facebook"], "facebook_positions":["story"], "messenger_positions":["story"]}' 
+  -F 'name=My Ad Set'
+  -F 'optimization_goal=CONVERSIONS'
+  -F 'billing_event=IMPRESSIONS'
+  -F 'bid_amount=2'
+  -F 'daily_budget=1000'
+  -F 'campaign_id=<AD_CAMPAIGN_ID>'
+  -F 'targeting={"geo_locations":{"countries":["US"]}, "publisher_platforms":["messenger", "facebook"], "facebook_positions":["story"], "messenger_positions":["story"]}'
   -F 'status=ACTIVE'
-  -F 'access_token=<ACCESS_TOKEN>' 
+  -F 'access_token=<ACCESS_TOKEN>'
   https://graph.facebook.com/API_VERSION/act_AD_ACCOUNT_ID/adsets
 ```
 
-### Vídeo in-stream
-
-Para criar um conjunto de anúncios com apenas o posicionamento `instream_video` direcionado a um dos países da lista acima:
+### In-stream Video {#instream}
+To create an ad set with only `instream_video` placement that targets a supported country listed above:
 
 ```
 curl \
@@ -291,9 +182,8 @@ curl \
   https://graph.facebook.com/API_VERSION/act_AD_ACCOUNT_ID/adsets
 ```
 
-### Audience Network
-
-Para fazer o direcionamento do posicionamento dos vídeos de incentivo do Audience Network:
+### Audience Network {#an}
+To target the Audience Network Rewarded Video placement:
 
 ```
 curl \
@@ -310,7 +200,7 @@ curl \
   https://graph.facebook.com/<APIVERSION>/<AD_ACCOUNT_ID>/adsets
 ```
 
-Retorna:
+This returns:
 
 ```
 {
@@ -328,9 +218,8 @@ Retorna:
 }
 ```
 
-### Reels
-
-Para usar o Facebook Reels como posicionamento:
+### Reels {#reels}
+To use Facebook Reels as your placement:
 
 ```
 curl \
@@ -346,35 +235,119 @@ curl \
   https://graph.facebook.com/API_VERSION/act_AD_ACCOUNT_ID/adsets
 ```
 
-### Página inicial do Explorar do Instagram
+### Instagram Explore home
 
-Para criar um conjunto de anúncios com o posicionamento `explore_home` direcionado a um dos países compatíveis (por exemplo, "US"):
-
-```
-v24.0
-```
-
-### Resultados da pesquisa do Instagram
-
-Para criar um conjunto de anúncios com o posicionamento `ig_search` direcionado a um dos países compatíveis (por exemplo, "US"):
+To create an ad set with the `explore_home` placement that targets a supported country (e.g., "US"):
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My AdSet"' \
+  -F 'optimization_goal="LINK_CLICKS"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "publisher_platforms": [
+         "instagram"
+       ],
+       "instagram_positions": [
+         "stream",
+         "explore",
+         "explore_home"
+       ],
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-### Posicionamento de stream no Threads
+### Instagram search results
+
+To create an ad set with the `ig_search` placement that targets a supported country (e.g., "US"):
 
 ```
-v24.0
+curl -X POST \
+  -F 'name="My AdSet"' \
+  -F 'optimization_goal="LINK_CLICKS"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id="<AD_CAMPAIGN_ID>"' \
+  -F 'targeting={
+       "geo_locations": {
+         "countries": [
+           "US"
+         ]
+       },
+       "publisher_platforms": [
+         "instagram"
+       ],
+       "instagram_positions": [
+         "stream",
+         "ig_search"
+       ],
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+### Threads stream placement
 
-## Posicionamento efetivo com direcionamento
+```
+curl \
+  -F 'name=Threads Adset' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["instagram", "threads"],
+    "instagram_positions": ["stream"],
+    "threads_positions": ["threads_stream"],
+    "user_os": ["iOS"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
 
-Você cria conjuntos de anúncios com posicionamentos nas especificações de direcionamento. Entretanto, nem sempre você sabe se o Facebook veiculou o anúncio aos posicionamentos especificados. Isso ocorre porque a seleção de posicionamento talvez não se aplique ao objetivo de publicidade escolhido. Com a API de posicionamentos efetivos para direcionamento, você pode determinar em quais posicionamentos o anúncio será veiculado (considerando as opções de direcionamento) e receber mensagens de validação sobre por que alguns direcionamentos não estão sendo exibidos. Se você não fizer o direcionamento, ainda será possível determinar o posicionamento efetivo com base nas configurações dos conjuntos e das campanhas de anúncio.
+### WhatsApp status placement
 
-Para ler um posicionamento efetivo com base no direcionamento, insira `effective_` antes do nome do campo de posicionamento. Por exemplo:
+```
+curl \
+  -F 'name=Threads Adset' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F  'promoted_object =
+       {
+        "page_id":<PAGE_ID>,
+        "whatsapp_phone_number": <PHONE_NUMBER>
+       }' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["instagram", "whatsapp"],
+    "instagram_positions": ["story"],
+    "whatsapp_positions": ["status"],
+    "user_age_unknown": false
+    }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+## Effective placement with targeting {#effective_placement}
+
+You create ad sets with placements in the targeting spec, however you do not always know if Facebook delivered your ad to the placements specified. This is because your selected placement may not apply to your chosen advertising objective. With the effective placements API for targeting, you can determine which placements your ad will deliver to, given your targeting options, and receive validation messages to understand why some placements are filtered out. If you do not provide targeting, you can still determine the effective placement based on ad set and ad campaign settings.
+
+To read an effective placement based on your targeting, put `effective_` in front of the placement field name. For example:
 
 ```
 curl -G \
@@ -383,7 +356,7 @@ curl -G \
   https://graph.facebook.com/<VERSION>/<AD_SET_ID>
 ```
 
-Para ver por que alguns posicionamentos não são exibidos, use o campo `recommendation`:
+To see why some placements got filtered out use the `recommendation` field:
 
 ```
 curl -G \
@@ -392,22 +365,16 @@ curl -G \
   https://graph.facebook.com/<VERSION>/23842573364570019
 ```
 
-Com os posicionamentos efetivos, você pode determinar quais deles o anúncio veiculará com base em `billing_event`, `optimization_goal` e `promoted_object` do seu conjunto de anúncios, bem como `buying_type` e `objective` da sua campanha de anúncios. Todos os parâmetros para `/ad_campaign_placement` incluem o seguinte:
+With the effective placements, you can determine which placements your ad will deliver to based on your ad set's `billing_event`, `optimization_goal` and `promoted_object` as well as your ad campaign's `buying_type` and `objective`. All parameters for `/ad_campaign_placement` include:
 
--   `account_id` e token de acesso do anúncio
-    
--   `billing_event`, como `IMPRESSIONS`
-    
--   Tipo de compra, como `AUCTION`
-    
--   Objetivo, como `POST_ENGAGEMENT`
-    
--   Meta de otimização (opcional), como `POST_ENGAGEMENT`
-    
--   Objeto promovido, como `PIXEL_ID`
-    
+- Ad `account_id` and access token
+- `billing_event`, such as `IMPRESSIONS`
+- Buying Type, such as `AUCTION`
+- Objective, such as `POST_ENGAGEMENT`
+- Optimization Goal, which is optional, such as `POST_ENGAGEMENT`
+- Promoted Object, such as `PIXEL_ID`
 
-Todos os parâmetros são obrigatórios, exceto `promoted_object` e `optimization_goal`. Se você fornecer o direcionamento, poderá usar a API de Marketing para determinar o posicionamento efetivo com base nos que são permitidos para suas configurações. Consulte [Posicionamento efetivo com direcionamento](/docs/marketing-api/targeting-specs#effective_placement). Por exemplo:
+All parameters except for `promoted_object` and `optimization_goal` are required. If you do provide targeting, you can use Marketing API to determine the effective placement based on the ones permitted for your settings, see [Effective Placement with Targeting](audiences/reference/advanced-targeting.md#effective_placement). For example:
 
 ```
 curl -G \
@@ -419,7 +386,7 @@ curl -G \
 https://graph.facebook.com/<VERSION>/ad_campaign_placement?access_token=<TOKEN>
 ```
 
-A chamada retorna:
+The call returns:
 
 ```
 {
@@ -451,17 +418,15 @@ A chamada retorna:
          "confidence": "HIGH",
          "blame_field": "targeting"
       }
-   ],     
+   ],
    }
 }
 ```
 
-É possível usar o campo `code` desse resultado em uma chamada a `/ad-recommendation` para ver um motivo detalhado. Por exemplo, você pode consultar estas informações:
+You can use the `code` field from this result in a call to `/ad-recommendation` to see a detailed reason. For example, you can get this information:
 
 ```
-[{“code”: 1815610, “summary”: “Device Platform Not Supported By Objective”},]
+[{"code": 1815610, "summary": "Device Platform Not Supported By Objective"},]
 ```
 
-Para mais informações, consulte as referências [Ad Recommendation](/docs/marketing-api/reference/ad-recommendation) e [Direcionamento avançado](/docs/marketing-api/targeting-specs#effective_placement).
-
-[](#)
+For more information, see [Ad Recommendation Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-recommendation) and [Effective Placement with Targeting](audiences/reference/advanced-targeting.md#effective_placement).

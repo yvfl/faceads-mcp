@@ -1,296 +1,359 @@
 ---
-title: "Anúncios no Audience Network - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audience-network"
-scraped_at: "2026-02-01T13:58:22.378Z"
+title: "Audience Network Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audience-network"
+scraped_at: "2026-09-12T17:42:28.303Z"
 ---
 
-# Anúncios no Audience Network
+# Audience Network Ads
 
-O [Audience Network](/products/app-monetization/audience-network/) do Facebook exibe anúncios em sites para celular e apps iOS e Android de outros publishers. Você pode usar as opções de direcionamento do Facebook para encontrar o seu público nesses apps e sites para celular.
 
-Nesta página, veja as [Regras do Audience Network para posicionamento e criativo do anúncio](#creative-placement). Depois, veja como criar anúncios:
 
--   [Anúncio básico do Audience Network](#create-audience-network-ad)
-    
--   [Anúncios para dispositivos móveis](#mobile-ads)
-    
--   [Anúncios em carrossel](#example_carousel)
-    
--   [Anúncios de vídeo](#example_video)
-    
--   [Anúncios de Catálogo Advantage+](#example_dpa)
-    
+Facebook's [Audience Network](https://developers.facebook.com/products/app-monetization/audience-network/) serves ads on other publishers' iOS and Android apps and mobile websites. Then, you can use Facebook's targeting options to find your audience within those mobile apps and mobile websites.
 
-Saiba também como [ver uma prévia](#preview) e [mensurar](#measurement) o anúncio.
+On this page, see [Audience Network rules for ad creative and placement](#creative-placement). Then, learn to create ads:
 
-## Criativo do anúncio e posicionamento
+- [Basic Audience Network Ad](#create-audience-network-ad)
+- [Mobile Ads](#mobile-ads)
+- [Carousel Ads](#example_carousel)
+- [Video Ads](#example_video)
+- [Advantage+ Catalog Ads](#example_dpa)
 
-O Audience Network do Facebook entrega a imagem do anúncio ao app de destino:
+Also learn how to [preview](#preview) and [measure](#measurement) your ad.
 
-#### Criativo do anúncio compatível
+## Ad creative and placement {#creative-placement}
 
--   [Anúncios de imagem no app para celular](/docs/reference/ads-api/mobile-app-ads)
-    
--   [Anúncios de vídeo no app para celular](/docs/marketing-api/mobile-app-ads/#create_video)
-    
--   [Anúncios com link](#example_link)
-    
--   Anúncios de vídeo com link
-    
--   [Link em carrossel e anúncios de app](/docs/marketing-api/guides/carousel-ads)
-    
--   [Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads)
-    
+Facebook's Audience Network delivers the ad's image on the destination app:
 
-#### [Objetivos](/docs/marketing-api/reference/ad-campaign-group) compatíveis
+#### Supported ad creative
+* [mobile app image ads](mobile-app-ads.md)
+* [mobile app video ads](mobile-app-ads.md#create_video)
+* [link ads](#example_link)
+* video link ads
+* [carousel link and app ads](guides/videoads.md)
+* [Advantage+ Catalog Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads)
 
--   `MOBILE_APP_INSTALLS`
-    
--   `MOBILE_APP_ENGAGEMENT`
-    
--   `LINK_CLICKS`, consulte [Blog, Expansões de vídeo para cliques para o site](/ads/blog/post/2015/06/09/video-website-clicks/)
-    
--   `CONVERSIONS`, consulte [Blog, Opções extras para vídeos](/ads/blog/post/2015/04/09/expansion-video-objectives/#web_conv)
-    
--   `PRODUCT_CATALOG_SALES`
-    
+#### Supported [objectives](reference/ad-campaign-group.md)
+* `MOBILE_APP_INSTALLS`
+* `MOBILE_APP_ENGAGEMENT`
+* `LINK_CLICKS`, see [Blog, Video Expands to Website Clicks](https://developers.facebook.com/ads/blog/post/2015/06/09/video-website-clicks/)
+* `CONVERSIONS`, see [Blog, Additional Options for Video](https://developers.facebook.com/ads/blog/post/2015/04/09/expansion-video-objectives/#web_conv)
+* `PRODUCT_CATALOG_SALES`
 
-#### Lances
+#### Bidding
+Use combinations of bid type, `billing event`, and `optimization goal`.
 
-Use a combinação de tipos de lance, `billing event` e `optimization goal`. Consulte [Simplificação da otimização](/docs/marketing-api/optimization_simplification).
+#### Publisher platform
+You must use `audience_network` with another platform, such as `facebook`. **You cannot serve ads only on Audience Network.**
 
-#### Plataforma de publicação
+| publisher_platform | Description |
+| --- | --- |
+| `audience_network` | Setting `publisher_platform` to `audience_network` allows the ad to serve on the Audience Network. |
 
-É preciso usar `audience_network` com outra plataforma, como o `facebook`. **Não é possível exibir anúncios somente no Audience Network.**
+#### Restrictions
+Audience Network does not support IAB sizes.
 
-publisher\_platform
+## Create Audience Network Ad {#create-audience-network-ad}
 
-Descrição
+For example, to create a link ad to deliver:
+#### Step 1
+Create ad campaign. Set `objective` to one of `LINK_CLICKS` or `CONVERSIONS`:
 
-`audience_network`
-
-Isso permite a exibição do anúncio no Audience Network.
-
-#### Restrições
-
-Os tamanhos IAB não são compatíveis.
-
-[](#)
-
-## Criar anúncio no Audience Network
-
-Por exemplo, para criar um anúncio com link a ser veiculado:
-
-#### Etapa 1
-
-Crie uma campanha de anúncios. Defina `objective` como `LINK_CLICKS` ou `CONVERSIONS`:
-
-```
-v24.0
+```bash
+curl -X POST \
+  -F 'name="My campaign"' \
+  -F 'objective="OUTCOME_TRAFFIC"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'is_adset_budget_sharing_enabled=0' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Etapa 2
+#### Step 2
+Create the ad set with audience network placement:
 
-Crie um conjunto de anúncios com posicionamento do Audience Network:
-
-```
-v24.0
-```
-
-Para o [conjunto de anúncios](/docs/reference/ads-api/adset), especifique um [posicionamento](/docs/reference/ads-api/targeting-specs/#placement) e defina `publisher_platforms` no `targeting` do anúncio como `audience_network`.
-
-#### Etapa 3
-
-Forneça o criativo do anúncio com link:
-
-```
-v24.0
-```
-
-#### Etapa 4
-
-Crie um anúncio:
-
-```
-v24.0
+```bash
+curl \
+  -F 'name=My Ad Set' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=LINK_CLICKS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "device_platforms": ["mobile"],
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook","audience_network"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+For your [ad set](reference/ad-campaign.md), specify a [placement](audiences/reference/advanced-targeting.md#placement) and set `publisher_platforms` under ad `targeting` to `audience_network`.
 
-## Anúncios para dispositivos móveis
+#### Step 3 {#example_link}
 
-### Anúncio de imagem para o Audience Network
+Provide link ad creative:
 
-Para criar um anúncio de imagem para app para celular com o posicionamento do Audience Network:
-
-#### Etapa 1
-
-Crie uma campanha de anúncios. Defina `objective` como `APP_INSTALLS` ou [`MOBILE_APP_ENGAGEMENT`](/docs/app-ads/formats/engagement-ads):
-
-```
-v24.0
-```
-
-#### Etapa 2
-
-Crie o conjunto de anúncios. Especifique o posicionamento do Audience Network e defina `promoted_object` como ID do app:
-
-```
-v24.0
+```bash
+curl \
+  -F 'name=Sample Creative' \
+  -F 'object_story_spec={
+    "link_data": {
+      "image_hash": "<IMAGE_HASH>",
+      "link": "<URL>",
+      "message": "try it out"
+    },
+    "page_id": "<PAGE_ID>"
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-#### Etapa 3
+#### Step 4
+Create ad:
 
-Elabore o criativo de imagem do anúncio de app para celular:
-
-```
-v24.0
-```
-
-#### Etapa 4
-
-Crie um anúncio:
-
-```
-v24.0
-```
-  
-
-Consulte [Anúncios de app para celular](/docs/reference/ads-api/mobile-app-ads).
-
-### Anúncio de vídeo para o Audience Network
-
-Para criar um anúncio de vídeo de app para celular com o posicionamento do Audience Network, siga as etapas 1 e 2 em **Anúncio de imagem para o Audience Network**. Em seguida, forneça o criativo do vídeo:
-
-```
-v24.0
+```bash
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-Por fim, crie o anúncio. Veja a etapa 4 em **Anúncio de imagem para o Audience Network**.
+## Mobile ads {#mobile-ads}
 
-### Anúncio de vídeo com link para o Audience Network
+### Image ad for Audience Network
 
-Para criar um anúncio de vídeo com link com o posicionamento do Audience Network:
+To create a mobile app image ad with audience network placement:
 
-#### Etapa 1
+#### Step 1
+Create an ad campaign. Set `objective` to `APP_INSTALLS` or [`MOBILE_APP_ENGAGEMENT`](https://developers.facebook.com/docs/app-ads/formats/engagement-ads):
 
-Crie uma campanha de anúncios com o `objective` definido como `LINK_CLICKS` ou `CONVERSIONS`:
-
-```
-v24.0
-```
-
-#### Etapa 2
-
-Crie um conjunto de anúncios com posicionamento do Audience Network:
-
-```
-v24.0
+```bash
+curl -X POST \
+  -F 'name="Mobile App Installs Campaign"' \
+  -F 'objective="OUTCOME_APP_PROMOTION"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'is_adset_budget_sharing_enabled=0' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-#### Etapa 3
+#### Step 2
+Create the ad set. Specify Audience Network placement and set `promoted_object` to the app ID:
 
-Carregue um vídeo com o link. Carregue um [vídeo na sua página](/docs/graph-api/reference/page/videos), que ainda não tenha sido publicado, com um link de chamada para ação. Também é possível carregar vídeos na [biblioteca de vídeos](/docs/marketing-api/advideo) da conta de anúncios:
-
-```
-v24.0
-```
-  
-
-#### Etapa 4
-
-Forneça o [criativo do anúncio](/docs/reference/ads-api/adcreative). Use a identificação do post da Página para fornecer:
-
-```
-v24.0
-```
-
-#### Etapa 5
-
-Crie um anúncio:
-
-```
-v24.0
+```bash
+curl \
+  -F 'name=Mobile App Installs Ad Set' \
+  -F 'promoted_object={"application_id":"<APP_ID>","object_store_url":"<APP_STORE_URL>"}' \
+  -F 'optimization_goal=APP_INSTALLS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "device_platforms": ["mobile"],
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook","audience_network"],
+    "user_os": ["IOS"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+#### Step 3
 
-## Anúncios em carrossel
+Create mobile app ad image creative:
 
-No Audience Network, o Facebook exibe somente os dois primeiros `child_attachments` no seu carrossel, na ordem fornecida. Para anúncios em carrossel no Audience Network, observe que:
+```bash
+curl \
+  -F 'object_story_spec={
+    "link_data": {
+      "call_to_action": {"type":"INSTALL_MOBILE_APP","value":{"link":"<APP_STORE_URL>"}},
+      "image_hash": "<IMAGE_HASH>",
+      "link": "<APP_STORE_URL>",
+      "message": "Message",
+      "name": "Link title"
+    },
+    "page_id": "<PAGE_ID>"
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
 
--   O `objective` da campanha precisa ser `MOBILE_APP_INSTALLS`, `MOBILE_APP_ENGAGEMENT`, `LINK_CLICKS` ou `CONVERSIONS`
-    
--   A `targeting/publisher_platforms` do conjunto de anúncios precisa incluir `audience_network`
-    
+#### Step 4
 
-Consulte [Guia de anúncios de produtos](https://www.facebook.com/business/ads-guide/), [API de Prévia](/docs/marketing-api/generatepreview) e [Anúncios em carrossel](/docs/marketing-api/guides/carousel-ads#create).
+Create ad:
 
-[](#)
+```bash
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
 
-## Anúncios em vídeo
+See [Mobile App Ads](mobile-app-ads.md).
 
-Especifique o posicionamento do Audience Network no direcionamento no nível do conjunto de anúncios:
+### Video ad for Audience Network
+
+To create a mobile app video ad with Audience Network placement, follow Steps 1 and 2 from **Image Ad For Audience Network**. Then, provide video creative:
+
+```bash
+curl \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "video_data": {
+      "call_to_action": {"type":"INSTALL_MOBILE_APP","value":{"link":"<APP_STORE_URL>"}},
+      "image_url": "<THUMBNAIL_URL>",
+      "video_id": "<VIDEO_ID>"
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+To finish, create your ad. See Step 4 from **Image Ad For Audience Network**.
+
+### Video link ad for Audience Network
+
+To create a video link ad with audience network placement:
+
+#### Step 1
+Create ad campaign with `objective` set to `LINK_CLICKS` or `CONVERSIONS`:
+
+```bash
+curl -X POST \
+  -F 'name="My campaign"' \
+  -F 'objective="OUTCOME_TRAFFIC"' \
+  -F 'status="PAUSED"' \
+  -F 'special_ad_categories=[]' \
+  -F 'is_adset_budget_sharing_enabled=0' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/campaigns
+```
+
+#### Step 2
+Create the ad set with audience network placement:
+
+```bash
+curl \
+  -F 'name=My Ad Set' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=LINK_CLICKS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "device_platforms": ["mobile"],
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["facebook","audience_network"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
+```
+
+#### Step 3
+
+Upload a video with a link. Upload an unpublished [video to your page](https://developers.facebook.com/docs/graph-api/reference/page/videos) with a call to action as a link. You can also upload videos to your ad account [video library](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo):
+
+```bash
+curl \
+  -F "title=Book your trip to Alaska" \
+  -F "picture=http://thumbnailurl.com/pic1" \
+  -F "source=<VIDEO_FORM_DATA>" \
+  -F "published=0" \
+  -F "call_to_action={'type':'BOOK_TRAVEL','value':{'link':'http://example.com'}}" \
+  -F "access_token=<PAGE_TOKEN>" \
+https://graph-video.facebook.com/v25.0/<PAGE_ID>/videos
+```
+
+#### Step 4
+
+Provide [ad creative](https://developers.facebook.com/docs/reference/ads-api/adcreative). Use the page post ID to provide this:
+
+```bash
+curl -X POST \
+  -F 'name="Sample Promoted Post"' \
+  -F 'object_story_id="<PAGE_ID>_<POST_ID>"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+#### Step 5
+Create ad:
+
+```bash
+curl -X POST \
+  -F 'name="My Ad"' \
+  -F 'adset_id="<AD_SET_ID>"' \
+  -F 'creative={
+       "creative_id": "<CREATIVE_ID>"
+     }' \
+  -F 'status="PAUSED"' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+## Carousel ads {#example_carousel}
+
+On Audience Network, Facebook displays only the first two `child_attachments` in your carousel, in the order provided. For carousel ads on Audience Network, note the following:
+
+* Campaign `objective` must be `MOBILE_APP_INSTALLS`, `MOBILE_APP_ENGAGEMENT`, `LINK_CLICKS`, or `CONVERSIONS`
+* Ad set `targeting/publisher_platforms` must include `audience_network`
+
+See [Ads Product Guide](https://www.facebook.com/business/ads-guide/), [Preview API](generatepreview.md), and [Carousel Ads](guides/videoads.md#create).
+
+## Video ads {#example_video}
+You can specify the Audience Network position in targeting at the ad set level:
 
 ```
 "audience_network_positions": [ "classic", "instream_video"]
 ```
 
-Consulte [Anúncios de vídeo](/docs/marketing-api/guides/videoads).
+See [Video Ads](guides/videoads.md).
 
-[](#)
+## Advantage+ Catalog Ads {#example_dpa}
+To use Audience Network as a placement for Advantage+ catalog ads:
 
-## Anúncios de catálogo Advantage+
+* Campaign must have `objective=PRODUCT_CATALOG_SALES`
+* Ad set `targeting/publisher_platforms` must include `audience_network`
 
-Para usar o Audience Network como posicionamento de Anúncios de Catálogo Advantage+:
+See [Advantage+ Catalog Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management).
 
--   A campanha precisa conter `objective=PRODUCT_CATALOG_SALES`
-    
--   A `targeting/publisher_platforms` do conjunto de anúncios precisa incluir `audience_network`
-    
+## Ad preview {#preview}
+To preview for your Audience Network ad:
 
-Consulte [Advantage+ Catalog Ads](/docs/marketing-api/dynamic-product-ads/ads-management).
+#### Step 1
+Call `/previews` for your [ad](reference/adgroup.md)
 
-[](#)
+#### Step 2
+Specify `ad_format=`:
 
-## Prévia do anúncio
+* `MOBILE_BANNER` for mobile app or web banner,  
+* `MOBILE_INTERSTITIAL` for mobile app interstitial, or
+* `MOBILE_NATIVE` for mobile app or web native format previews
+* `MOBILE_MEDIUM_RECTANGLE`
+* `MOBILE_FULLWIDTH`
+* `AUDIENCE_NETWORK_INSTREAM_VIDEO`
+* `AUDIENCE_NETWORK_OUTSTREAM_VIDEO`
+* `AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE`
+* `AUDIENCE_NETWORK_REWARDED_VIDEO`
+* `AUDIENCE_NETWORK_NATIVE_BANNER`
+* `MESSENGER_MOBILE_INBOX_MEDIA`  
 
-Para ver uma prévia do anúncio no Audience Network:
-
-#### Etapa 1
-
-Faça uma chamada do tipo `/previews` para o [anúncio](/docs/reference/ads-api/adgroup)
-
-#### Etapa 2
-
-Especifique `ad_format=`:
-
--   `MOBILE_BANNER` no caso de app para celular ou banner da web,
-    
--   `MOBILE_INTERSTITIAL` no caso de app intersticial para celular ou
-    
--   `MOBILE_NATIVE` no caso de app para celular ou prévias de formato nativo da web
-    
--   `MOBILE_MEDIUM_RECTANGLE`
-    
--   `MOBILE_FULLWIDTH`
-    
--   `AUDIENCE_NETWORK_INSTREAM_VIDEO`
-    
--   `AUDIENCE_NETWORK_OUTSTREAM_VIDEO`
-    
--   `AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE`
-    
--   `AUDIENCE_NETWORK_REWARDED_VIDEO`
-    
--   `AUDIENCE_NETWORK_NATIVE_BANNER`
-    
--   `MESSENGER_MOBILE_INBOX_MEDIA`
-    
-
-#### Etapa 3
-
-As prévias de web móvel são exibidas da mesma maneira que em apps para celular.
+#### Step 3
+Mobile web previews appear the same as mobile app.
 
 ```
 https://graph.facebook.com/<API_VERSION>/<AD_ID>/previews?ad_format=MOBILE_BANNER
@@ -298,13 +361,10 @@ https://graph.facebook.com/<API_VERSION>/<AD_ID>/previews?ad_format=MOBILE_INTER
 https://graph.facebook.com/<API_VERSION>/<AD_ID>/previews?ad_format=MOBILE_NATIVE
 ```
 
-A API retorna um iFrame que faz referência ao próprio CSS e gera a imagem da prévia. O iFrame é válido por apenas 24 horas. Consulte [referência sobre prévias do anúncio](/docs/reference/ads-api/generatepreview).
+The API returns an iFrame referencing its own CSS, and generates the preview image. This iFrame is only valid for 24 hours, see [Ad Preview, Reference](generatepreview.md).
 
-[](#)
-
-## Mensuração
-
-Para saber mais sobre o desempenho do anúncio em feeds de vídeos sugeridos, consulte `/insights` com `breakdowns=['publisher_platform']`. Veja a [Guia de Insights sobre anúncios](/docs/marketing-api/insights-api/getting-started). Os resultados têm esta aparência:
+## Measurement {#measurement}
+To see your ad's performance in suggested videos feeds, query `/insights` with `breakdowns=['publisher_platform']`, see [Ads Insights Guide](insights.md). Results look like this:
 
 ```
 {
@@ -316,7 +376,7 @@ Para saber mais sobre o desempenho do anúncio em feeds de vídeos sugeridos, co
   "total_unique_actions": 1,
   "link_clicks": 0,
   "placement": "mobile_feed"
-}, 
+},
 {
   ......
   "spend": 7.73,
@@ -339,6 +399,4 @@ Para saber mais sobre o desempenho do anúncio em feeds de vídeos sugeridos, co
 },
 ```
 
-`mobile_feed` refere-se ao Feed no Facebook para Celular, `mobile_video_channel` são feeds de vídeos sugeridos para celular e `desktop_video_channel` são feeds de vídeos sugeridos para desktop.
-
-[](#)
+`mobile_feed` refers to Feed on Facebook Mobile, `mobile_video_channel` is suggested videos feeds on mobile, and `desktop_video_channel` is suggested videos feeds on desktop.

@@ -1,72 +1,46 @@
 ---
-title: "Públicos dinâmicos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/guides/dynamic-product-audiences"
-scraped_at: "2026-02-01T13:58:18.336Z"
+title: "Dynamic Product Audiences"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/dynamic-product-audiences"
+scraped_at: "2026-09-12T17:42:28.306Z"
 ---
 
-# Públicos de produtos dinâmicos
+# Dynamic Product Audiences
 
-Com os anúncios de catálogo Advantage+, você mostra anúncios com base na intenção de compra em todos os dispositivos. É possível coletar sinais da intenção do usuário nos apps para celular e em sites a fim de usar esses dados para criar um público de clientes em potencial para direcionamento.
 
-Este documento abrange as seguintes etapas:
 
--   [Configurar sinais de usuários para eventos](#step-1--set-up-user-signals-for-events)
-    
--   [Associar sinais de usuários ao catálogo](#step-2--associate-user-signals-to-product-catalog)
-    
--   [Criar públicos de produto](#step-3--create-product-audiences)
-    
--   [Recuperar públicos de produto](#retrieve-product-audiences)
-    
+Advantage+ catalog ads enables you to show people ads based on their cross-device purchasing intent. You can collect signals of user intent from mobile apps and websites then use this data to build an audience to target prospective customers.
 
-## Etapa 1: configurar sinais de usuários para eventos
+This document covers how to:
 
-Para coletar sinais de usuário, use os [Eventos](/docs/app-events) para seu app para celular ou o [Pixel da Meta](/docs/meta-pixel) para seu site.
+* [Set up User Signals for Events](#step-1-set-up-user-signals-for-events)
+* [Associate User Signals to Catalog](#step-2-associate-user-signals-to-product-catalog)
+* [Create Product Audiences](#step-3-create-product-audiences)
+* [Retrieve Product Audiences](#retrieve-product-audiences)
 
-Mesmo que você esteja veiculando anúncios apenas no desktop, é necessário instalar o SDK do Facebook se você tiver um app. Isso ajuda a capturar sinais e ampliar o público-alvo.
+## Step 1: Set up user signals for events {#step-1-set-up-user-signals-for-events}
 
-### Eventos do App para dispositivos móveis
+To collect user signals, use [App Events](https://developers.facebook.com/docs/app-events) for your mobile app or [Meta Pixel](https://developers.facebook.com/docs/meta-pixel) for your website.
 
-Adicione os seguintes eventos ao app usando o SDK do Facebook para [iOS](/docs/ios) e [Android](/docs/android):
+**Note:** If you have an app and are only running ads on desktop, you should still install the Facebook SDK. This helps to capture signals and expand your target audience.
 
-Evento
+### App events for mobile
 
-Evento para iOS
+You must add the following events to your app through the Facebook SDK for [iOS](https://developers.facebook.com/docs/ios) and [Android](https://developers.facebook.com/docs/android):
 
-Evento para Android
+| Event | iOS Event | Android Event |
+| --- | --- | --- |
+| Search | `FBSDKAppEventNameSearched` | `EVENT_NAME_SEARCHED` |
+| View Content | `FBSDKAppEventNameViewedContent` | `EVENT_NAME_VIEWED_CONTENT` |
+| Add To Cart | `FBSDKAppEventNameAddedToCart` | `EVENT_NAME_ADDED_TO_CART` |
+| Purchase | // Send through logPurchase  <br>`[[FBSDKAppEvents shared] logPurchase:(double) currency:(NSString *) parameters:(NSDictionary *)];` | `EVENT_NAME_PURCHASED` |
 
-Pesquisa
+All of these events should include a `content_id` (or a JSON array of `content_id`s).
 
-`FBSDKAppEventNameSearched`
+Unlike the Meta Pixel, App Events has no `product_catalog_id` parameter. Therefore you *must make an association* between your catalog and app with the `external_event_sources` endpoint described below.
 
-`EVENT_NAME_SEARCHED`
+#### Examples
 
-View Content
-
-`FBSDKAppEventNameViewedContent`
-
-`EVENT_NAME_VIEWED_CONTENT`
-
-Adição ao carrinho
-
-`FBSDKAppEventNameAddedToCart`
-
-`EVENT_NAME_ADDED_TO_CART`
-
-Compra
-
-// Enviar pelo logPurchase  
-`[[FBSDKAppEvents shared] logPurchase:(double) currency:(NSString *) parameters:(NSDictionary *)];`
-
-`EVENT_NAME_PURCHASED`
-
-Todos os eventos precisam incluir um `content_id` (ou uma matriz JSON de `content_id`s).
-
-Diferentemente do Pixel da Meta, os eventos do app não têm o parâmetro `product_catalog_id`. Por isso, você _deve associar_ seu catálogo e o app com o ponto de extremidade `external_event_sources` descrito abaixo.
-
-#### Exemplos
-
-Evento adicionar ao carrinho, no iOS:
+Add To Cart event on iOS:
 
 ```
 [[FBSDKAppEvents shared] logEvent:FBSDKAppEventNameAddedToCart
@@ -79,7 +53,7 @@ Evento adicionar ao carrinho, no iOS:
 ];
 ```
 
-Evento comprar, no iOS, com dois itens diferentes comprados com quantidade:
+Purchase event on iOS with two different items purchased with quantity:
 
 ```
 [[FBSDKAppEvents shared] logPurchase:21.97
@@ -91,7 +65,7 @@ Evento comprar, no iOS, com dois itens diferentes comprados com quantidade:
 ];
 ```
 
-Evento comprar, no Android, com dois itens comprados com quantidade:
+Purchase event on Android with two items purchased with quantity:
 
 ```
 Bundle parameters = new Bundle();
@@ -106,7 +80,7 @@ logger.logEvent(
 );
 ```
 
-Evento comprar, no Android, com dois itens comprados:
+Purchase event on Android with two items purchased:
 
 ```
 Bundle parameters = new Bundle();
@@ -121,155 +95,53 @@ logger.logEvent(
 );
 ```
 
-Observe que `CONTENT_ID` e `CONTENT` podem ser usados com os anúncios de catálogo Advantage+ para relatar IDs de produtos. O parâmetro `CONTENT` permitirá que você forneça mais informações sobre os produtos.
+Note that either `CONTENT_ID` or `CONTENT` can be used with Advantage+ catalog ads to report product IDs. The `CONTENT` param will allow you to provide additional information about the products.
 
-#### Como usar um Parceiro de Métricas para Aplicativos
+#### Using a mobile measurement partner
 
-Para usar os anúncios de catálogo Advantage+ com um Parceiro de Métricas para Aplicativos (MMP, pelas iniciais em inglês), é preciso acionar eventos obrigatórios separados quando alguém usa seu app. Os principais pontos de interação que você deve rastrear são quando uma pessoa pesquisa produtos, visualiza um produto, adiciona um item ao carrinho e compra itens. Selecione os eventos no seu MMP que correspondem aos seguintes eventos-padrão de anúncios de catálogo Advantage+:
+To use Advantage+ catalog ads with a mobile measurement partner (MMP), you should trigger separate required events as someone uses your app. The key interaction points you should track are when someone searches for products, views a product, adds something to a cart and purchases items. You should select the events at your MMP that correspond to the following standard Advantage+ catalog ads events:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `fb_mobile_search` | Someone searches for products |
+| `fb_mobile_content_view` | When an Accounts Center account views a product |
+| `fb_mobile_add_to_cart` | Someone adds an item to the cart |
+| `fb_mobile_purchase` | An Accounts Center account purchases one or more items |
 
-Descrição
+Also, you need *two additional parameters* for each of the events to register successfully as a valid Advantage+ catalog ads event. These two parameters represent the ID of the item being viewed, added to cart or purchased and whether the ID is a product or a product group ID. The additional parameters available are:
 
-`fb_mobile_search`
+| Name | Description |
+| --- | --- |
+| `fb_content_id`  <br><br>string | **Either `fb_content_id` or `fb_content` is required.**  <br>The retailer's product or product group ID(s). This should be a string containing a JSON-encoded array of IDs. Use product IDs if possible for more accurate targeting. |
+| `fb_content`  <br><br>string | **Either `fb_content_id` or `fb_content` is required.**  <br>A list of JSON objects that contains the International Article Number (EAN) when applicable, or other product or content identifier(s) as well as quantities and prices of the products.  <br><br>The `id` and `quantity` fields are the **required**.  <br>**Example:**  <br>`"[{\"id\": \"1234\", \"quantity\": 2}, {\"id\": \"5678\", \"quantity\": 1}]"` |
+| `fb_content_type`<br><br>string | **Optional.**  <br>Either `product` or `product_group`, which needs to sync with the type of IDs used as `fb_content_id`.  <br><br>If no `fb_content_type` is provided, Meta will match the event to every item that has the same ID, independent of its type.<br><br>See ["Choosing the right `content_type`"](#choosing-the-right-content-type) to learn more. |
+| `_valueToSum`<br><br>string | **Optional.**  <br>The total value of the products. |
+| `fb_currency`<br><br>string | **Optional.**  <br>The currency of the product or purchase amount. |
 
-Alguém pesquisa produtos
+**Note:** Send the `_valueToSum` and `fb_currency` parameters when a purchase is made.
 
-`fb_mobile_content_view`
+### Use Meta Pixel for websites
 
-Quando uma conta da Central de Contas visualiza um produto
+The following events must be added to your website, if applicable:
 
-`fb_mobile_add_to_cart`
+* `Search`
+* `ViewCategory`
+* `ViewContent`
+* `AddToCart`
+* `Purchase`
 
-Alguém adiciona um item ao carrinho
+These events should be sent with the following data parameters:
 
-`fb_mobile_purchase`
+| Name | Description |
+| --- | --- |
+| `content_ids`<br><br>string or string[] | **Either `content_ids` or `contents` is required.**  <br>The retailer's product or product group id(s). Use product IDs if possible for more accurate targeting. |
+| `contents`<br><br>object[] | **Either `content_ids` or `contents` is required.**  <br>A list of JSON objects that contains the retailer's product or product group ID(s) as well as additional information about the products.<br><br>The `id` and `quantity` fields are **required**  <br>**Example:**  <br>`[{"id": "1234", "quantity": 2}, {"id": "5678", "quantity": 1}]` |
+| `content_type`<br><br>string | **Optional.**  <br>Either `product` or `product_group`, which needs to sync with the type of IDs used as `content_ids`.  <br><br>If no `content_type` is provided, Meta will match the event to every item that has the same ID, independent of its type.<br><br>See ["Choosing the right `content_type`"](#choosing-the-right-content-type) to learn more. |
+| `product_catalog_id`<br><br>string | **Optional.**  <br>The product catalog to be used. If `product_catalog_id` is supplied, that catalog will be the only one Pixel fires are associated with. If this is not supplied, the catalog(s) associated with your Pixel will be used.  <br>See [Associate User Signals to Product Catalog](#step-2-associate-user-signals-to-product-catalog) to learn more. |
 
-Uma conta da Central de Contas compra um ou mais itens
+#### Examples
 
-Além disso, você precisa de _dois parâmetros adicionais_ para que cada um dos eventos seja registrado como um evento de anúncios de catálogo Advantage+ válido. Esses dois parâmetros representam o ID do item visualizado, adicionado ao carrinho ou comprado e informa se o ID é de um produto ou de um grupo de produtos. Estes são os parâmetros adicionais disponíveis:
-
-Nome
-
-Descrição
-
-`fb_content_id`
-
-string
-
-**É obrigatório usar `fb_content_id` ou `fb_content`.**  
-O(s) ID(s) do produto ou do grupo de produtos do varejista. Deve ser uma string que contém uma matriz JSON codificada de IDs. Se possível, use os IDs de produtos para um direcionamento mais preciso.
-
-`fb_content`
-
-string
-
-**É obrigatório usar `fb_content_id` ou `fb_content`.**  
-Uma lista de objetos JSON que contém o EAN (International Article Number), quando aplicável, ou outro identificador de produto ou conteúdo, assim como as quantidades e os preços dos produtos.
-
-  
-
-Os campos `id` e `quantity` são **obrigatórios**.  
-**Exemplo:**  
-`"[{\"id\": \"1234\", \"quantity\": 2}, {\"id\": \"5678\", \"quantity\": 1}]"`
-
-`fb_content_type`
-
-string
-
-**Opcional.**  
-`product` ou `product_group`, que precisa sincronizar com o tipo de ID usado como `fb_content_id`.
-
-  
-
-Caso nenhum `fb_content_type` seja fornecido, a Meta fará a correspondência do evento e cada item com o mesmo ID, independentemente do tipo.
-
-  
-
-Saiba mais em [Como escolher o `content_type` certo](#choosing-the-right-content-type).
-
-`_valueToSum`
-
-string
-
-**Opcional.**  
-O valor total dos produtos.
-
-`fb_currency`
-
-string
-
-**Opcional.**  
-A moeda usada no valor do produto ou da compra.
-
-**Observação:** é recomendado enviar os parâmetros `_valueToSum` e `fb_currency` quando uma compra é efetuada.
-
-### Use o Pixel da Meta para sites
-
-Estes eventos precisam ser adicionados ao seu site, se aplicável:
-
--   `Search`
-    
--   `ViewCategory`
-    
--   `ViewContent`
-    
--   `AddToCart`
-    
--   `Purchase`
-    
-
-Os eventos devem ser enviados com os parâmetros de dados a seguir:
-
-Nome
-
-Descrição
-
-`content_ids`
-
-string ou string\[\]
-
-**É obrigatório usar `content_ids` ou `contents`.**  
-O(s) ID(s) do produto ou do grupo de produtos do varejista. Se possível, use os IDs de produtos para um direcionamento mais preciso.
-
-`contents`
-
-objeto\[\]
-
-**É obrigatório usar `content_ids` ou `contents`.**  
-Uma lista de objetos JSON que contém as identificações do produto ou do grupo de produtos do varejista, bem como informações adicionais sobre os produtos.
-
-  
-
-Os campos `id` e `quantity` são **obrigatórios.**  
-**Exemplo:**`[{"id": "1234", "quantity": 2}, {"id": "5678", "quantity": 1}]`
-
-`content_type`
-
-string
-
-**Opcional.**  
-`product` ou `product_group`, que precisa sincronizar com o tipo de ID usado como `content_ids`.
-
-  
-
-Caso nenhum `content_type` seja fornecido, a Meta fará a correspondência do evento a cada item com o mesmo ID, independentemente do tipo.
-
-  
-
-Saiba mais em [Como escolher o `content_type` certo](#choosing-the-right-content-type).
-
-`product_catalog_id`
-
-string
-
-**Opcional.**  
-O catálogo de produtos que será usado. Se for fornecido, esse será o único catálogo que estará associado à inicialização do pixel. Caso não seja, os catálogos associados ao pixel serão usados.  
-Consulte [Associar sinais de usuários ao catálogo de produtos](#step-2--associate-user-signals-to-product-catalog) para saber mais.
-
-#### Exemplos
-
-Abaixo, é apresentado um evento-padrão `Search`. Recomendamos que você forneça de 5 a 10 itens em `content_ids` dos seus principais resultados de pesquisa.
+A `Search` standard event is shown below. Provide 5 to 10 items in `content_ids` from your top search results.
 
 ```
 <!-- Facebook Pixel Code -->
@@ -279,11 +151,11 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
-fbq('track', 'Search', { 
+fbq('track', 'Search', {
   search_string: 'leather sandals',
   content_ids: ['1234', '2424', '1318', '6832'], // top 5-10 search results
   content_type: 'product'
@@ -292,7 +164,7 @@ fbq('track', 'Search', {
 <!-- End Facebook Pixel Code -->
 ```
 
-Abaixo, é apresentado um evento `ViewCategory`. Recomendamos que você forneça de 5 a 10 itens em `content_ids` dos seus principais resultados. Vale lembrar que `ViewCategory` não é um evento-padrão. Por isso, a função `trackCustom` é usada.
+A`ViewCategory` event is shown below. Provide 5 to 10 items in `content_ids` from your top results. Note that `ViewCategory` is not a standard event, thus the `trackCustom` function is used.
 
 ```
 <!-- Facebook Pixel Code -->
@@ -302,13 +174,13 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
 fbq('trackCustom', 'ViewCategory', {
   content_name: 'Really Fast Running Shoes',
-  content_category: 'Apparel &amp; Accessories > Shoes',
+  content_category: 'Apparel & Accessories > Shoes',
   content_ids: ['1234', '2424', '1318', '6832'], // top 5-10 results
   content_type: 'product'
 });
@@ -316,7 +188,7 @@ fbq('trackCustom', 'ViewCategory', {
 <!-- End Facebook Pixel Code -->
 ```
 
-Abaixo, é apresentado um evento-padrão `ViewContent`. Para mais informações sobre a configuração do pixel, acesse [Pixel da Meta](/docs/meta-pixel).
+A `ViewContent` standard event is shown below. For more details on Pixel setup, see [Meta Pixel](https://developers.facebook.com/docs/meta-pixel).
 
 ```
 <!-- Facebook Pixel Code -->
@@ -326,7 +198,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
@@ -340,7 +212,7 @@ fbq('track', 'ViewContent', {
 <!-- End Facebook Pixel Code -->
 ```
 
-O evento-padrão `AddToCart` depende de como sua plataforma de comércio eletrônico controla a adição de itens ao carrinho. Se ela for realizada de forma dinâmica, o evento deve ser colocado em um controlador `onclick` para ser acionado com o clique de um botão. Caso uma página separada seja carregada, o evento do pixel poderá ser acionado normalmente.
+An `AddToCart` standard event depends on how your eCommerce platform handles adding an item to a cart. If it is done dynamically this should be placed in an `onclick` event handler so it is triggered on the button click. If a separate page is loaded then the Pixel event can be fired like normal.
 
 ```
 <!-- Facebook Pixel Code -->
@@ -350,7 +222,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
@@ -365,7 +237,7 @@ fbq('track', 'AddToCart', {
 <!-- End Facebook Pixel Code -->
 ```
 
-Se o evento precisar ser acionado com o clique de um botão e nenhuma página separada for carregada:
+If the event needs to be fired on button click and there is no separate page that loads:
 
 ```
 <!-- The below method uses jQuery, but that is not required -->
@@ -379,13 +251,13 @@ Se o evento precisar ser acionado com o clique de um botão e nenhuma página se
       content_ids: ['1234'],
       content_type: 'product',
       value: 2.99,
-      currency: 'USD' 
-    });  
+      currency: 'USD'
+    });
   });
 </script>
 ```
 
-Um evento-padrão `Purchase` com dois itens com quantidade:
+A `Purchase` standard event with two items with quantity:
 
 ```
 <!-- Facebook Pixel Code -->
@@ -395,7 +267,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
@@ -413,7 +285,7 @@ fbq('track', 'Purchase', {
 <!-- End Facebook Pixel Code -->
 ```
 
-Um evento-padrão `Purchase` com dois itens:
+A `Purchase` standard event with two items:
 
 ```
 <!-- Facebook Pixel Code -->
@@ -423,7 +295,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-// Insert Your Facebook Pixel ID below. 
+// Insert Your Facebook Pixel ID below.
 fbq('init', '<FB_PIXEL_ID>');
 fbq('track', 'PageView');
 
@@ -438,190 +310,185 @@ fbq('track', 'Purchase', {
 <!-- End Facebook Pixel Code -->
 ```
 
-### Como escolher o `content_type` certo
+### Choosing the right `content_type` {#choosing-the-right-content-type}
 
-**Observação:** `fb_content_type` é o tipo de conteúdo para dispositivos móveis.
+**Warning:** **Note:** `fb_content_type` is the content type for mobile.
 
-Se a página for sobre um SKU específico (tamanho, cor etc.), use `product` para `content_type` e passe os IDs de produtos (ou seja, a [coluna `id` no feed de produtos](/docs/marketing-api/dynamic-product-ads/product-catalog#required-fields)) em `content_ids`. Todos os eventos `AddToCart` e `Purchase` devem usar `content_type=product`, porque as pessoas compram produtos específicos. As pessoas não compram uma camisa sem forma, tamanho e cor. Elas compram uma camisa específica, com tamanho e cor específicos.
+If the page is about a specific SKU (specific size, color, and so on), then use `product` for `content_type` and pass the product IDs (that is, [`id` column in the Product Feed](https://developers.facebook.com/documentation/ads-commerce/catalog#required-fields)) in `content_ids`. All `AddToCart` and `Purchase` events should use `content_type=product` because people buy specific products. People don't buy an amorphous shirt of indeterminate size and color; they buy a specific shirt with a specific size and color.
 
-Se a página for sobre um grupo de produtos relacionados que pertencem ao mesmo grupo e variam de acordo com tamanho, cor etc., use `product_group` e passe os IDs do grupo de produtos (ou seja, a [coluna `item_group_id` no feed de produtos](/docs/marketing-api/dynamic-product-ads/product-catalog#optional-fields)) em `content_ids`. Um caso de uso comum é uma página `ViewContent` na qual o usuário ainda não escolheu um tamanho. **Não use** `product_group` com `AddToCart` nem `Purchase`.
+If the page is about a group of related products that vary by size, color, and so on but belong to the same product group, use `product_group` and pass the product group IDs (that is, [`item_group_id` column in the Product Feed](https://developers.facebook.com/documentation/ads-commerce/catalog#optional-fields)) in `content_ids`. A common use case is a `ViewContent` page where the user has not chosen a size yet. **Do not use** `product_group` with `AddToCart` or `Purchase`.
 
-É importante que o `content_type` corresponda ao tipo de ID incluído no parâmetro `content_ids` ou `contents`.
+It's important that the `content_type` matches the type of ID(s) included in the `content_ids` or `contents` parameter.
 
-Passar os IDs de produtos específicos (`content_type=product`) permite que a Meta recomende produtos mais relevantes, pois saberá por qual variante específica (tamanho, cor e assim por diante) o usuário se interessou. Sempre mostraremos produtos (e não grupos de produtos), mesmo se `content_type=product_group`.
+Passing the specific product IDs (`content_type=product`) allows Meta to recommend more relevant products because it knows which specific variant (size, color, and so on) the user expressed interest in. Meta always shows products (not product groups), even if `content_type=product_group`.
 
-Caso nenhum `content_type` seja fornecido, a Meta fará a correspondência do evento a cada item com o mesmo ID, independentemente do tipo. O envio de `content_type` é recomendado, pois dará mais controle sobre o ID específico que você quer corresponder ao evento.
+If no `content_type` is provided, Meta will match the event to every item that has the same ID, independent of its type. Sending `content_type` is recommended, as it will give you more control over which specific ID you want to match the event.
 
-[](#)
+## Step 2: Associate user signals to product catalog {#step-2-associate-user-signals-to-product-catalog}
 
-## Etapa 2: associar sinais do usuário ao catálogo de produtos
+You need to associate your event sources with each of your product catalogs so that Facebook can get this data and display the correct product in an ad. You can do this by visiting your [Meta Business Suite Catalog Page](https://business.facebook.com/settings/product-catalogs) and clicking the **Associate Event Source** button. Make sure to select the app and Pixel that will be receiving the Advantage+ catalog ad events.
 
-É necessário associar as origens do evento com cada um dos catálogos de produtos para que o Facebook obtenha esses dados e mostre o produto correto no anúncio. Para isso, acesse sua [Página do catálogo do Gerenciador de Negócios](https://business.facebook.com/settings/product-catalogs) e clique no botão **Associate Event Source**. Selecione o app e o pixel que vão receber os eventos de anúncios de catálogo Advantage+.
+Alternatively, you can make a `POST` API call with a list of external event sources as a UTF-8 encoded query string parameters:
 
-Você também pode fazer uma chamada de API `POST` com uma lista de origens de eventos externas como parâmetros de strings de consulta com codificação UTF-8:
-
-```
-v24.0
-```
-
-**Observação:** é necessário ter permissões no catálogo, no pixel, no app e na empresa.
-
-#### Parâmetros
-
-Nome
-
-Descrição
-
-`external_event_sources`
-
-**Obrigatório.**  
-Uma matriz de IDs do app e do pixel para associar, como parâmetros de strings de consulta com codificação UTF-8
-
-[](#)
-
-## Etapa 3: criar públicos de produto
-
-A próxima etapa consiste em criar públicos de produto com base na atividade no seu app para celular e site. Escolha quais eventos usar e direcione anúncios usando os públicos de produto.
-
-Para eventos do app padrão, o público será agregado nos nomes de anúncios de eventos do Pixel:
-
--   `Search`
-    
--   `ViewContent`
-    
--   `AddToCart`
-    
--   `Purchase`
-    
-
-Use esses nomes nas regras do público, mesmo se incluir usuários do Android e iOS.
-
-Crie um público de produto por meio de uma chamada de API `POST` para o ponto de extremidade `/act_{ad-account-id}/product_audiences`.
-
-```
-v24.0
+```html
+curl \
+  -F 'external_event_sources=["<PIXEL_ID>","<APP_ID>"]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/external_event_sources
 ```
 
-#### Parâmetros
+**Note:** You need to have permissions on the catalog, Pixel, and app as well as the business.
 
-Nome
+#### Parameters
 
-Descrição
+| Name | Description |
+| --- | --- |
+| `external_event_sources` | **Required.**  <br>An array of app and Pixel IDs to associate, as UTF-8 encoded query string parameters |
 
-`name`
+## Step 3: Create product audiences {#step-3-create-product-audiences}
 
-string
+The next step is to build product audiences based on the activity on your mobile apps and website. You can choose which events to use and target ads using your product audiences.
 
-**Obrigatório.**  
-O nome do público.
+For standard app events, the audience will be aggregated under the ads Pixel event names:  
 
-`description`
+* `Search`
+* `ViewContent`
+* `AddToCart`
+* `Purchase`
 
-string
+Use these event names in your audience rules, even if it includes users on Android and iOS.
 
-**Opcional.**  
-A descrição do público.
-
-`product_set_id`
-
-string numérica
-
-**Obrigatório.** O conjunto de produtos direcionado a esse público.
-
-`inclusions`
-
-objeto JSON
-
-**Obrigatório.**  
-Um conjunto de eventos a ser direcionado. No mínimo uma inclusão é necessária. Cada inclusão deve ter exatamente um evento.
-
-`inclusions.retention_seconds`
-
-int
-
-**Obrigatório.**  
-O número de segundos para manter a conta da Central de Contas no público.
-
-`inclusions.rule`
-
-objeto\[\]
-
-**Obrigatório.**  
-[A regra de público personalizado do site](/docs/reference/ads-api/custom-audience-website#audiencerules) que faz referência a um `event`.
-
-`exclusions`
-
-objeto JSON
-
-**Opcional.**  
-Eventos dos quais uma conta da Central de Contas deve ser excluída do direcionamento.  
-No caso de exclusões, a conta com esses eventos será excluída do direcionamento se o evento ocorrer em qualquer produto do mesmo grupo (ou seja, que tem o mesmo `item_group_id in` no feed de produtos).  
-Por exemplo, um público de produto definido para incluir `ViewContent` e excluir eventos de compra. Uma conta da Central de Contas visualiza os produtos A e B e compra o produto B. Se A e B pertencerem ao mesmo grupo, a conta será excluída do público de direcionamento, já que A e B são apenas variantes. Se os produtos A e B não estiverem no mesmo grupo, a conta continuará no público, já que ainda possuirá um evento `ViewContent` para o produto A.
-
-`exclusions.retention_seconds`
-
-int
-
-**Obrigatório, se a exclusão estiver especificada.**  
-O número de segundos para reter a exclusão.
-
-`exclusions.rule`
-
-objeto\[\]
-
-**Obrigatório, se a exclusão estiver especificada.**  
-[A regra de Público Personalizado do site](/docs/reference/ads-api/custom-audience-website#audiencerules) que faz referência a um `event`.
-
-Cada regra precisa incluir o `event` com o operador `eq` como regra de nível superior ou como parte de uma regra `and` de nível superior.
-
-Se o mesmo `event` for usado nas inclusões e exclusões, as verificações de parâmetros adicionais precisarão ser as mesmas.
-
-#### Exemplos
-
-Para criar um público e direcionar para as pessoas que visualizaram ou adicionaram produtos a um carrinho, mas não concluíram a compra:
+Create a product audience by making an `POST` API call to the `/act_{ad-account-id}/product_audiences` endpoint.
 
 ```
-v24.0
-```
-  
-
-Se você quer direcionar anúncios para pessoas que visualizaram um produto na web com um iPhone, mas não compraram em nenhum dispositivo, crie este público.
-
-Isso pressupõe a inclusão do parâmetro `userAgent` no Pixel da Meta.
-
-```
-v24.0
+https://graph.facebook.com/v25.0/act_AD_ACCOUNT_ID/product_audiences
 ```
 
-[](#)
+#### Parameters
 
-## Recuperar públicos de produto
+| Name | Description |
+| --- | --- |
+| `name`<br><br>string | **Required.**  <br>The name of the audience. |
+| `description`<br><br>string | **Optional.**  <br>A description of the audience. |
+| `product_set_id`<br><br>numeric string | **Required.**<br>The product set to target with this audience. |
+| `inclusions`<br><br>JSON object | **Required.**  <br>A set of events to target. At least one inclusion is required. Each inclusion should have exactly one event. |
+| `inclusions.retention_seconds`<br><br>int | **Required.**  <br>The number of seconds to keep the Accounts Center account in the audience. |
+| `inclusions.rule`<br><br>object[] | **Required.**  <br>[Website Custom Audience Rule](audiences/guides/website-custom-audiences.md#audiencerules) referencing one `event`. |
+| `exclusions`<br><br>JSON object | **Optional.**  <br>Events for which an Accounts Center account should be excluded from targeting.  <br>For exclusions, an Accounts Center account with these events will be excluded from targeting if the event has happened on any product in the same product group (i.e., products that have the same `item_group_id in` the product feed).  <br>For example, a product audience is set to include `ViewContent` and exclude Purchase events. An Accounts Center account views product A and B and purchases product B. If product A and product B belong to the same product group then that Accounts Center account will be excluded from the product audience because A and B are just variants. If product A and B are not in the same product group, the Accounts Center account will continue to remain in the audience because they still have a `ViewContent` event for product A. |
+| `exclusions.retention_seconds`<br><br>int | **Required, if exclusion is specified.**  <br>The number seconds to retain the exclusion. |
+| `exclusions.rule`<br><br>object[] | **Required, if exclusion is specified.**  <br>[Website Custom Audience Rule](audiences/guides/website-custom-audiences.md#audiencerules) referencing one `event`. |
 
-Depois de criado, você pode recuperar o público do produto usando a [API de Públicos Personalizados](/docs/marketing-api/reference/custom-audience). É possível obter os parâmetros originais usados para a criação do público com o parâmetro `data_source`.
+**Warning:** Each rule must include `event` with the `eq` operator either as a top-level rule or as part of a top-level `and` rule.
 
-O público de produto é um tipo específico de público personalizado gerado dinamicamente a partir dos eventos do produto. O `act_{ad-account-id}/product_audiences` é um ponto de extremidade `POST` para criar esses públicos.
+**Warning:** If the same `event` is used in both inclusions and exclusions, any additional parameter checks must be exactly the same.
 
-#### Exemplos
+#### Examples
 
-Para recuperar o público personalizado:
+To create an audience targeting people that viewed or added products to a cart, but didn't finish the purchase:
 
+```html
+curl -X POST \
+  -F 'name="Test Product Audience"' \
+  -F 'product_set_id="<PRODUCT_SET_ID>"' \
+  -F 'inclusions=[
+       {
+         "retention_seconds": 86400,
+         "rule": {
+           "event": {
+             "eq": "AddToCart"
+           }
+         }
+       },
+       {
+         "retention_seconds": 72000,
+         "rule": {
+           "event": {
+             "eq": "ViewContent"
+           }
+         }
+       }
+     ]' \
+  -F 'exclusions=[
+       {
+         "retention_seconds": 172800,
+         "rule": {
+           "event": {
+             "eq": "Purchase"
+           }
+         }
+       }
+     ]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/product_audiences
 ```
-v24.0
+
+If you want target people that viewed a product on the web with iPhone, but haven't purchased on any device, create the following audience.
+
+This assumes that you include a `userAgent` parameter in your Meta Pixel.
+
+```html
+curl -X POST \
+  -F 'name="Test Iphone Product Audience"' \
+  -F 'product_set_id="<PRODUCT_SET_ID>"' \
+  -F 'inclusions=[
+       {
+         "retention_seconds": 86400,
+         "rule": {
+           "and": [
+             {
+               "event": {
+                 "eq": "AddToCart"
+               }
+             },
+             {
+               "userAgent": {
+                 "i_contains": "iPhone"
+               }
+             }
+           ]
+         }
+       }
+     ]' \
+  -F 'exclusions=[
+       {
+         "retention_seconds": 172800,
+         "rule": {
+           "event": {
+             "eq": "Purchase"
+           }
+         }
+       }
+     ]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/product_audiences
 ```
 
-Para recuperar um público de produto específico:
+## Step 4: Retrieve product audiences {#retrieve-product-audiences}
 
+Once you create a product audience, you can retrieve it with the [Custom Audiences API](reference/custom-audience.md). You can get the original parameters used for audience creation with the `data_source` parameter.
+
+A product audience is a specific type of custom audience that is dynamically generated from product events. The `act_{ad-account-id}/product_audiences` endpoint is a special `POST` endpoint to construct these audiences.
+
+#### Examples
+
+To retrieve Custom Audience:
+
+```html
+curl -X GET \
+  -d 'fields="data_source,subtype"' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences
 ```
-v24.0
+
+To retrieve a specific product audience:
+
+```html
+curl -G \
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_AUDIENCE_ID>
 ```
 
-[](#)
+## Learn more
 
-## Saiba mais
-
--   [Referência sobre o catálogo de produtos](/docs/marketing-api/reference/product-catalog)
-    
--   [Referência sobre público personalizado](/docs/marketing-api/reference/custom-audience)
-    
-
-[](#)
+* [Product Catalog Reference](reference/product-catalog.md)
+* [Custom Audience Reference](reference/custom-audience.md)

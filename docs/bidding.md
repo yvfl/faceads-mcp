@@ -1,53 +1,40 @@
 ---
-title: "Bidding - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding"
-scraped_at: "2026-02-01T13:47:43.018Z"
+title: "Bidding"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding"
+scraped_at: "2026-09-12T17:42:28.318Z"
 ---
 
-# Lances
+# Bidding
 
-Saiba como seus lances e seu orçamento funcionam com o leilão e a veiculação de anúncios do Facebook. Isso abrange opções de lance, execução de lances para a ação desejada, definição de limites de orçamento e rastreamento da veiculação de anúncios. O leilão do Facebook funciona da mesma forma para anúncios criados pela API e para anúncios de ferramentas do Facebook. Consulte [Orçamento, lances, programação e cobranças](https://www.facebook.com/business/help/delivery).
 
-## Principais conceitos
 
--   [**Estratégias de lance**](/docs/marketing-api/bidding/overview/bid-strategy): informe suas preferências de lance.
-    
--   [**Metas de otimização**](/docs/marketing-api/bidding-and-optimization#opt): defina as metas de publicidade que você deseja alcançar quando o Facebook veicular seus anúncios.
-    
--   [**Orçamentos**](/docs/marketing-api/bidding/overview/budgets)
-    
--   [**Regularidade e programação**](/docs/marketing-api/pacing): determine como seu orçamento de anúncios é gasto ao longo do tempo.
-    
--   [**Eventos de cobrança**](/docs/marketing-api/bidding-and-optimization/billing-events): defina os eventos pelos quais você quer pagar, incluindo impressões, cliques ou ações diversas.
-    
+Learn how your bids and budget work with Facebook's ad auction and delivery. This covers bidding options, placing bids for desired action, setting budget limits and tracking ads delivery. Facebook's auction functions the same way for API-created ads as they do for ads from Facebook tools. See [Ads Help Center, Auction](https://www.facebook.com/business/help/delivery).
 
-## Casos de uso comuns
+## Main Concepts
 
--   [**Otimização do orçamento da campanha**](/docs/marketing-api/bidding-and-optimization/campaign-budget-optimization): otimize a distribuição do orçamento entre os conjuntos de anúncios da campanha.
-    
--   [**Anúncios de custo por mil otimizado**](/docs/marketing-api/bidding/optimized-cost-per-mille): priorize suas metas de marketing. Depois, exiba automaticamente anúncios para atingir esses resultados da maneira mais eficaz possível.
-    
--   [**Anúncios de custo por ação**](/docs/marketing-api/cost-per-action-ads): especifique eventos de conversão e pague pelo número de conversões.
-    
--   [**Alcance e frequência**](/docs/marketing-api/reachandfrequency): dê um lance em um alcance de público único e previsto para seus anúncios no Facebook e no Instagram e controle a frequência de exibição.
-    
--   [**Multiplicadores de lances**](/docs/marketing-api/bidding-and-optimization/bid-multiplier): mantenha uma estratégia de lance diferenciada em um único conjunto de anúncios com um público direcionado. **A disponibilidade é limitada.**
-    
+* [**Bid Strategies**](bidding/overview/bid-strategy.md) — Provide your bid preferences.
+* [**Optimization Goals**](bidding/overview.md#opt) — Define advertising goals you want to achieve when Facebook delivers your ads.
+* [**Budgets**](bidding/overview/budgets.md)
+* [**Pacing and Scheduling**](bidding/overview/pacing-and-scheduling.md) — Determine how your ads budget is spent over time.
+* [**Billing Events**](bidding/overview/billing-events.md) - Defines events you want to pay for, including impressions, clicks, or various actions.
 
-[](#)
+## Common Use Cases
+* [**Campaign Budget Optimization**](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding-and-optimization/campaign-budget-optimization) — Optimize the distribution of a campaign budget across your campaign's ad sets.
+* [**Optimized Cost Per Mille Ads**](bidding/guides/optimized-cost-per-mille.md) — Prioritize your marketing goals. Then, automatically deliver ads towards these goals in the most effective way possible.
+* [**Cost Per Action Ads**](bidding/guides/cost-per-action-ads.md) — Specify conversion events and get charged by the amount of conversions.
+* [**Reach and Frequency**](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency) — Bid on a predicted unique audience reach for your ads on Facebook and Instagram and control display frequency.
+* [**Bid Multipliers**](bidding-and-optimization/bid-multiplier.md) — Allows you to maintain a nuanced bidding strategy within a single ad set with one targeted audience. **Available on a limited basis.**
 
-## Conteúdo da documentação
+## Documentation Contents
 
-### [Visão geral](/docs/marketing-api/bidding-and-optimization)
+### [Overview](bidding/overview.md)
 
-Principais conceitos e requisitos de uso. Aprenda sobre [**orçamentos**](/docs/marketing-api/bidding/overview/budgetsg), [**metas de otimização**](/docs/marketing-api/bidding-and-optimization#opt) e [**estratégias de lance**](/docs/marketing-api/bidding/overview/bid-strategy).
+Core concepts and usage requirements. Learn about [**Budgets**](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/overview/budgetsg), [**Optimization Goals**](bidding/overview.md#opt), and [**Bid Strategies**](bidding/overview/bid-strategy.md).
 
-### [Guias](/docs/marketing-api/bidding/guides)
+### [Guides](bidding/guides.md)
 
-Caso de uso baseado em guias para ajudar você a realizar ações específicas.
+Use case based guides to help you perform specific actions.
 
-### [Suporte](/docs/marketing-api/support)
+### [Support](bidding.md)
 
-Receba suporte: perguntas frequentes, atualizações da API, links úteis, páginas de referência e Central de Ajuda de Anúncios.
-
-[](#)
+Get support: FAQs, API updates, helpful links, Reference pages, and Ads Help Center.

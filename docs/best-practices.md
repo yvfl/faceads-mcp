@@ -1,138 +1,102 @@
 ---
-title: "Boas práticas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/best-practices"
-scraped_at: "2026-02-01T13:50:48.757Z"
+title: "Best Practices"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices"
+scraped_at: "2026-09-12T17:42:28.317Z"
 ---
 
-# Boas práticas
+# Best Practices
 
-## Alterações de anúncio acionando análises de anúncio
 
-Caso faça alguma alteração nos seguintes cenários, o anúncio será acionado para análise:
 
--   Quaisquer alterações no criativo (imagem, texto, link, vídeo, entre outros)
-    
--   Quaisquer alterações de direcionamento
-    
--   Quaisquer alterações de metas de otimização e eventos de cobrança também podem acionar a análise
-    
+## Ad changes triggering ad reviews
 
-**Observação**: as alterações realizadas em valor do lance, orçamento e conjunto de anúncios não afetarão o status da análise.
+If you make any changes to the following scenarios, your ad will be triggered for review:
 
-Além disso, se um anúncio entrar na Análise de anúncios com o status de veiculação “Pausado”, ele permanecerá nesse status ao sair da Análise de anúncios. Caso contrário, o anúncio será considerado ativo e pronto para veiculação.
+* Any changes to your creative (image, text, link, video, and so on)
+* Any changes to targeting
+* Any changes of optimization goals and billing events may also trigger review
 
-[](#)
+**Note**: Changes to bid amount, budget, and ad set schedule will not have any effect on the review status.
 
-## Paginação
+Additionally, if an ad enters Ad Review with the run status of "Paused", then it will remain Paused upon exiting Ad Review. Otherwise, the ad will be considered Active and ready to deliver.
 
-Para obter dados de resposta da paginação, consulte a [Paginação da Graph API](/docs/graph-api/results).
+## Pagination {#paging}
 
-[](#)
+For paging response data, see the [Graph API Pagination](https://developers.facebook.com/docs/graph-api/results).
 
-## Informações do usuário
+##  User information
 
-Armazene IDs dos usuários, chaves de sessão e identificação da conta de anúncios para facilitar o acesso programático a esses dados e mantê-los juntos. Isso é importante porque as chamadas feitas com o número de identificação da conta de um usuário e a chave de sessão de outro usuário falharão se houver erro de permissão. O armazenamento de dados do usuário precisa ser realizado em conformidade com os [Termos da Plataforma do Facebook](/terms) e com as [Políticas do Desenvolvedor](/devpolicy).
+You should store user IDs, session keys, and the ads account ID so it is easy to programmatically access them and keep them together. This is important because any calls made with an account ID belonging to one user and the session key for another user will fail with a permissions error. Any storages of user data must be done in compliance with [Facebook Platform Terms](https://developers.facebook.com/terms) and [Developer Policies](https://developers.facebook.com/devpolicy).
 
-[](#)
+##  Suggested Bids
 
-## Lances sugeridos
+Run frequent reports on your campaigns, as suggested bids change dynamically in response to bidding by competitors using similar targeting. Bid suggestions get updated within a few hours, depending upon the bidding of competitors.
 
-Execute relatórios frequentes das campanhas, uma vez que os lances sugeridos mudam de forma dinâmica em resposta aos concorrentes que usam direcionamentos semelhantes. As sugestões de lance serão atualizadas em algumas horas, dependendo dos lances dos concorrentes.
+##  Batch requests
 
-[](#)
+Make multiple requests to the API with a single call, see:
 
-## Solicitações em lote
+* [Multiple Requests](https://developers.facebook.com/docs/graph-api/making-multiple-requests)
+* [Batch Requests](asyncrequests.md)
 
-Para fazer solicitações múltiplas à API com uma única chamada, consulte:
-
--   [Solicitações múltiplas](/docs/graph-api/making-multiple-requests)
-    
--   [Solicitações em lote](/docs/reference/ads-api/batch-requests)
-    
-
-Também é possível consultar diversos objetos pelo ID da seguinte forma:
+You can also query for multiple objects by ID as follows:
 
 ```
 https://graph.facebook.com/<API_VERSION>?ids=[id1,id2]
 ```
 
-Para fazer uma consulta por campo específico:
+To query for a specific field:
 
 ```
-https://graph.facebook.com/<API_VERSION>?ids=[id1,id2]&amp;fields=field1,field2
+https://graph.facebook.com/<API_VERSION>?ids=[id1,id2]&fields=field1,field2
 ```
 
-[](#)
+## Check data changes using ETags
 
-## Verificar alterações de dados com ETags
+Quickly check if the response to a request has changed since you last made it, see:
 
-Para verificar rapidamente se a resposta a uma solicitação foi alterada desde a última vez, consulte:
+* [ETags blog](https://developers.facebook.com/blog/post/627/)
+* [ETags Reference](asyncrequests.md)
 
--   [Blog de ETags](/blog/post/627/)
-    
--   [Referência sobre ETags](/docs/reference/ads-api/etags-reference/)
-    
+## Object archive and delete status
 
-[](#)
+Ad objects have two types of delete states: archived and deleted. You can query both archived and deleted objects with the object id. However, deleted objects are not returned if you request them from another object's edge.
 
-## Status de arquivado e excluído do objeto
+You can have up to 5000 archived objects at any time. You should move ad objects from archived states to deleted states if you no longer need to retrieve them via edges. To learn how states work and for sample calls see [Storing Ad Objects](best-practices/manage-your-ad-object-status.md).
 
-Os objetos de anúncio têm dois tipos de estado de exclusão: arquivado e excluído. É possível consultar objetos arquivados e excluídos com a identificação do objeto. Entretanto, não retornaremos os objetos excluídos se você os solicitar a partir da borda de outro objeto.
+## Viewing errors
 
-É possível arquivar até 5 mil objetos a cada vez. Deve-se passar os objetos de anúncio do estado arquivado para o excluído se não precisar mais carregá-los por meio de bordas. Para saber como os estados funcionam e ver exemplos de chamadas, consulte [Armazenamento de objetos de anúncio](/docs/ads-api/best-practices/storing_adobjects).
+People make mistakes and try to create ads that are not accepted, [Error Codes](error-reference.md) provide reasons an API call failed. You should share some form of the error to users so they can fix their ads.
 
-[](#)
+## Facebook Marketing Developer Community group
 
-## Visualizar erros
+Join [Facebook Marketing Developer Community](https://www.facebook.com/groups/pmdcommunity/) group on Facebook for news and update on for Marketing API. Posts from the [Marketing API blog](https://developers.facebook.com/ads/blog/) are shared to the group.
 
-De forma incorreta, as pessoas tentam criar anúncios que não são aceitos. O documento [Códigos de erro](/docs/reference/ads-api/error-reference) apresenta causas de falhas em chamadas de API. É recomendável exibir o erro aos usuários de alguma maneira para que possam corrigir os anúncios.
+## Testing {#testing}
 
-[](#)
+Sandbox mode is a testing environment to read and write Marketing API calls without delivering actual ads. See [Sandbox Mode for Developers](https://developers.facebook.com/ads/blog/post/2016/10/19/sandbox-ad-accounts/)
 
-## Grupo da comunidade de desenvolvedores de marketing do Facebook
+Try API calls with [Graph API Explorer](https://developers.facebook.com/tools/explorer). You can try any API call you would like to make to the Marketing API, see [blog post](https://developers.facebook.com/blog/post/517/). Select your app in `App`, and grant your app  `ads_management` or `ads_read` permission in `extended permissions` when you create an access token. Use `ads_read` if you only need Ads Insights API access for reporting. Use `ads_management` to read and update ads in an account.
 
-Participe do grupo da [Comunidade de Desenvolvedores de Marketing do Facebook](https://www.facebook.com/groups/pmdcommunity/) para receber notícias e atualizações sobre a API de Marketing. Postamos itens do [blog da API de Marketing](/ads/blog/) no grupo.
+For [development and basic access](get-started/authorization.md), configure a list of ad accounts your app is able to make API calls for, see [account list](get-started/authorization.md#standard_accounts).
 
-[](#)
+You can use sandbox mode to demonstrate your app for app review. However in sandbox mode you cannot create ads or ad creative. Therefore you should use hard coded ad IDs and ad creative IDs to demonstrate your use of our API for app review.
 
-## Teste
+### Basic criteria {#criteria}
+- Demonstrate value beyond Facebook's core solutions, such as [Facebook Ads Manager](https://www.facebook.com/ads/manager/).
 
-O modo sandbox é um ambiente de testes para leitura e gravação de chamadas da API de Marketing sem veiculação dos anúncios. Consulte [Modo sandbox para desenvolvedores](/ads/blog/post/2016/10/19/sandbox-ad-accounts/)
+- Focus on business objectives, such as increase in sales. Facebook business objectives can be found [here](https://developers.facebook.com/docs/reference/ads-api/guides/chapter-2-objective-connections).
 
-Experimente fazer chamadas de API com o [Explorador da Graph API](/tools/explorer). Experimente fazer qualquer chamada à API de Marketing. Veja a [post de blog](/blog/post/517/). Selecione seu app em `App` e conceda a ele a permissão `ads_management` ou `ads_read` em `extended permissions` quando criar um token de acesso. Use `ads_read` se você precisar de acesso à API de Insights sobre Anúncios apenas para gerar relatórios. Use `ads_management` para ler e atualizar anúncios em uma conta.
+## Policies {#policies}
+Understand the API policies; Facebook has the right to audit your activity anytime:
 
-Para [desenvolvedores e acesso básico](/docs/reference/ads-api/access), configure uma lista de contas de anúncios para as quais o app pode fazer chamadas de API. Consulte a [lista de contas](/docs/reference/ads-api/access#standard_accounts).
+* **[Platform Terms](https://developers.facebook.com/terms)**
+* **[Developer Policies](https://developers.facebook.com/devpolicy)**
+* **[Promotion Policies](https://www.facebook.com/page_guidelines.php#promotionsguidelines)**  
+* **[Data Use Policy](https://www.facebook.com/full_data_use_policy)**  
+* **[Statement of Rights and Responsibilities](https://www.facebook.com/legal/terms)**  
+* **[Advertising Guidelines](https://www.facebook.com/ad_guidelines.php)**
 
-Você pode usar o modo sandbox para demonstrar seu app na análise. No entanto, não é possível criar anúncios nem criativos do anúncio no modo sandbox. Por isso, será preciso usar identificações de anúncios e de criativos do anúncio embutidos em código para demonstrar seu uso da API para análise de apps.
+Be ready to adapt quickly to changes. Most changes are [versioned](overview/versioning.md) and change windows are 90 days, ongoing.
 
-### Critérios básicos
-
--   Demonstrar valor além das soluções principais do Facebook, como o [Gerenciador de anúncios do Facebook](https://www.facebook.com/ads/manager/).
-    
--   Voltado para os objetivos do negócio, como aumentar as vendas. Os objetivos comerciais do Facebook podem ser encontrados [aqui](/docs/reference/ads-api/guides/chapter-2-objective-connections).
-    
-
-[](#)
-
-## Políticas
-
-Entenda as políticas de API. O Facebook tem o direito de auditar sua atividade a qualquer momento:
-
--   **[Termos da Plataforma](https://developers.facebook.com/terms)**
-    
--   **[Políticas do Desenvolvedor](https://developers.facebook.com/devpolicy)**
-    
--   **[Políticas de Promoção](https://www.facebook.com/page_guidelines.php#promotionsguidelines)**
-    
--   **[Política de Uso de Dados](https://www.facebook.com/full_data_use_policy)**
-    
--   **[Declaração de Direitos e Responsabilidades](https://www.facebook.com/legal/terms)**
-    
--   **[Diretrizes de Publicidade](https://www.facebook.com/ad_guidelines.php)**
-    
-
-Prepare-se para responder rapidamente às mudanças. A maioria das alterações tem [controle de versões](/docs/reference/ads-api/versions), e as janelas de alteração são de 90 dias contínuos.
-
-Na [Declaração de Direitos e Responsabilidades](https://www.facebook.com/legal/terms), você se responsabiliza financeiramente e operacionalmente pelo app, o conteúdo dele e seu uso da plataforma da Meta e da API de Anúncios. Você deverá gerenciar a estabilidade e os possíveis erros do app.
-
-[](#)
+In [Statement of Rights and Responsibilities](https://www.facebook.com/legal/terms), you are financially and operationally responsible for your application, its contents, and your use of the Meta Platform and the Ads API. You should manage your app's stability and potential bugs.

@@ -1,68 +1,39 @@
 ---
-title: "Criar um conjunto de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-set"
-scraped_at: "2026-02-01T14:06:09.701Z"
+title: "Create an ad set"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad-set"
+scraped_at: "2026-09-12T17:42:28.340Z"
 ---
 
-# Criar um conjunto de anúncios
+# Create an ad set
 
-Depois de criar sua campanha, o próximo passo é criar um conjunto de anúncios para fazer parte dela. O conjunto de anúncios contém as informações de lances, direcionamento e orçamento da sua campanha.
 
-Para criar um conjunto de anúncios dentro da sua campanha, envie uma solicitação `POST` ao ponto de extremidade `/act_<AD_ACCOUNT_ID>/adsets`. Os parâmetros importantes incluem o `name` do conjunto de anúncios, a `campaign_id` associada, as especificações de `targeting` e os detalhes do `daily_budget`.
 
-**Exemplo de solicitação da API:**
+After creating your ad campaign, the next step is to create an ad set to add to your campaign. The ad set contains the bidding, targeting, and budget information for your campaign.
 
+To create an ad set within your campaign, send a `POST` request to the `/act_<AD_ACCOUNT_ID>/adsets` endpoint. Specify the `name` of the ad set, the associated `campaign_id`, `targeting` specifications, and `daily_budget` details.
+
+**Example API request:**
+
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets \
+  -F 'name=My Ad Set' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'daily_budget=1000' \
+  -F 'targeting={"geo_locations":{"countries":["US"]}}' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
-v24.0
-```
 
-### Parâmetros necessários
+## Required parameters
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name` | The name of the ad set. |
+| `campaign_id` | The ID of the campaign to which the ad set belongs. |
+| `daily_budget` | The daily budget specified in cents. |
+| `targeting` | The target audience based on geographic locations. |
 
-Descrição
+## Learn more
 
-`campaign_id`
-
-A identificação da campanha à qual o conjunto de anúncios pertence.
-
-`daily_budget`
-
-O orçamento diário especificado em centavos.
-
-`targeting`
-
-O público-alvo baseado em localizações geográficas.
-
-[](#)
-
-## Saiba mais
-
--   [Referência sobre conjuntos de anúncios da conta de anúncios](/docs/marketing-api/reference/ad-account/adsets)
-    
--   [Referência sobre conjunto de anúncios](/docs/marketing-api/reference/ad-campaign)
-    
-
-[](#)
-
-[
-
-←
-
-Voltar
-
-Create an Ad Campaign
-
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign)
-
-[
-
-→
-
-Avançar
-
-Create an Ad Creative
-
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-creative)
-
-[](#)
+* [Ad Account Ad Sets Reference](reference/ad-account/adsets.md)
+* [Ad Set Reference](reference/ad-campaign.md)

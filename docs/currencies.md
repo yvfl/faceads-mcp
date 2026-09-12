@@ -1,423 +1,92 @@
 ---
-title: "Moedas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/currencies"
-scraped_at: "2026-02-01T14:04:37.603Z"
+title: "Currency codes"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/currencies"
+scraped_at: "2026-09-12T17:42:28.333Z"
 ---
 
-# Códigos de moeda
-
-A API de Marketing é compatível com as mesmas moedas aceitas nas [contas de anúncios](/docs/reference/ads-api/adaccount/):
-
-Nome
-
-Código
-
-Compensação
-
-Dinar argelino
-
-DZD
-
-100
-
-Peso argentino
-
-ARS
-
-100
-
-Dólar australiano
-
-AUD
-
-100
-
-Dinar bareinita
-
-BHD
-
-100
-
-Taka de Bangladesh
-
-BDT
-
-100
-
-Boliviano da Bolívia
-
-BOB
-
-100
-
-Lev búlgaro
-
-BGN
-
-100
-
-Real brasileiro
-
-BRL
-
-100
-
-Libra esterlina
-
-GBP
-
-100
-
-Dólar canadense
-
-CAD
-
-100
-
-Peso chileno
-
-CLP
-
-1
-
-Yuan chinês
-
-CNY
-
-100
-
-Peso colombiano
-
-COP
-
-1
-
-Colón costa-riquenho
-
-CRC
-
-1
-
-Kuna croata
-
-HRK
-
-100
-
-Coroa tcheca
-
-CZK
-
-100
-
-Coroa dinamarquesa
-
-DKK
-
-100
-
-Libra egípcia
-
-EGP
-
-100
-
-Euro
-
-EUR
-
-100
-
-Quetzal da Guatemala
-
-GTQ
-
-100
-
-Lempira de Honduras
-
-HNL
-
-100
-
-Dólar de Hong Kong
-
-HKD
-
-100
-
-Florim húngaro
-
-HUF
-
-1
-
-Coroa islandesa
-
-ISK
-
-1
-
-Rupia indiana
-
-INR
-
-100
-
-Rupia indonésia
-
-IDR
-
-1
-
-Novo shekel de Israel
-
-ILS
-
-100
-
-Iene japonês
-
-JPY
-
-1
-
-Dinar jordaniano
-
-JOD
-
-100
-
-Xelim queniano
-
-KES
-
-100
-
-Won sul-coreano
-
-KRW
-
-1
-
-Lats letão
-
-LVL
-
-100
-
-Litas lituano
-
-LTL
-
-100
-
-Patacas de Macau
-
-MOP
-
-100
-
-Ringgit malaio
-
-MYR
-
-100
-
-Peso mexicano
-
-MXN
-
-100
-
-Dólar neozelandês
-
-NZD
-
-100
-
-Córdoba da Nicarágua
-
-NIO
-
-100
-
-Naira da Nigéria
-
-NGN
-
-100
-
-Coroa norueguesa
-
-NOK
-
-100
-
-Rupia paquistanesa
-
-PKR
-
-100
-
-Guarani paraguaio
-
-PYG
-
-1
-
-Nuevo Sol peruano
-
-PEN
-
-100
-
-Peso filipino
-
-PHP
-
-100
-
-Zloty polonês
-
-PLN
-
-100
-
-Rial do Qatar
-
-QAR
-
-100
-
-Leu romeno
-
-RON
-
-100
-
-Rublo russo
-
-RUB
-
-100
-
-Rial da Arábia Saudita
-
-SAR
-
-100
-
-Dinar sérvio
-
-RSD
-
-100
-
-Dólar de Singapura
-
-SGD
-
-100
-
-Coroa eslovaca
-
-SKK
-
-100
-
-Rand da África do Sul
-
-ZAR
-
-100
-
-Coroa sueca
-
-SEK
-
-100
-
-Franco suíço
-
-CHF
-
-100
-
-Dólar taiwanês
-
-TWD
-
-1
-
-Baht tailandês
-
-THB
-
-100
-
-Lira turca
-
-TRY
-
-100
-
-Dirham dos Emirados Árabes Unidos
-
-AED
-
-100
-
-Hryvnia ucraniano
-
-UAH
-
-100
-
-Dólares americanos
-
-USD
-
-100
-
-Peso uruguaio
-
-UYU
-
-100
-
-Bolívar venezuelano
-
-VEF
-
-100
-
-Dong vietnamita
-
-VND
-
-1
-
-Créditos
-
-FBZ
-
-100
-
-Bolívar soberano
-
-VES
-
-100
-
-## Compensação
-
-Cada moeda tem um valor de compensação que orienta as subdivisões do Facebook. O objetivo é garantir que o lance mínimo (por exemplo, "1") corresponda a um valor válido na moeda.
-
-### Exemplo de compensação de 100
-
-Com a compensação de 100, o lance mínimo permitido corresponderá a 1/100 da unidade-base da moeda. Por exemplo, se você fizer um lance de "1" com uma conta de anúncios em dólar americano, o valor do lance será de USD 0,01.
-
-### Exemplo de compensação de 1
-
-Com a compensação de 1, o lance mínimo permitido corresponderá à unidade-base da moeda. Por exemplo, se você fizer um lance de "1" com uma conta de anúncios em iene japonês, o valor do lance será de JPY 1,00.
+# Currency codes
+
+
+
+## Supported currencies
+
+Marketing API supports all of the currencies supported by [ad accounts](reference/ad-account.md):
+
+| Name | Code | Offset |
+| --- | --- | --- |
+| Algerian Dinar | DZD | 100 |
+| Argentine Peso | ARS | 100 |
+| Australian Dollar | AUD | 100 |
+| Bahraini Dinar | BHD | 100 |
+| Bangladeshi Taka | BDT | 100 |
+| Bolivian Boliviano | BOB | 100 |
+| Bulgarian Lev | BGN | 100 |
+| Brazilian Real | BRL | 100 |
+| British Pound | GBP | 100 |
+| Canadian Dollar | CAD | 100 |
+| Chilean Peso | CLP | 1 |
+| Chinese Yuan | CNY | 100 |
+| Colombian Peso | COP | 1 |
+| Costa Rican Colón | CRC | 1 |
+| Croatian Kuna | HRK | 100 |
+| Czech Koruna | CZK | 100 |
+| Danish Krone | DKK | 100 |
+| Egyptian Pound | EGP | 100 |
+| Euro | EUR | 100 |
+| Guatemalan Quetzal | GTQ | 100 |
+| Honduran Lempira | HNL | 100 |
+| Hong Kong Dollar | HKD | 100 |
+| Hungarian Forint | HUF | 1 |
+| Iceland Krona | ISK | 1 |
+| Indian Rupee | INR | 100 |
+| Indonesian Rupiah | IDR | 1 |
+| Israeli New Shekel | ILS | 100 |
+| Japanese Yen | JPY | 1 |
+| Jordanian Dinar | JOD | 100 |
+| Kenyan Shilling | KES | 100 |
+| Korean Won | KRW | 1 |
+| Latvian Lats | LVL | 100 |
+| Lithuanian Litas | LTL | 100 |
+| Macau Patacas | MOP | 100 |
+| Malaysian Ringgit | MYR | 100 |
+| Mexican Peso | MXN | 100 |
+| New Zealand Dollar | NZD | 100 |
+| Nicaraguan Cordoba | NIO | 100 |
+| Nigerian Naira | NGN | 100 |
+| Norwegian Krone | NOK | 100 |
+| Pakistani Rupee | PKR | 100 |
+| Paraguayan Guarani | PYG | 1 |
+| Peruvian Nuevo Sol | PEN | 100 |
+| Philippine Peso | PHP | 100 |
+| Polish Zloty | PLN | 100 |
+| Qatari Rials | QAR | 100 |
+| Romanian Leu | RON | 100 |
+| Russian Ruble | RUB | 100 |
+| Saudi Arabian Riyal | SAR | 100 |
+| Serbian Dinar | RSD | 100 |
+| Singapore Dollar | SGD | 100 |
+| Slovak Koruna | SKK | 100 |
+| South African Rand | ZAR | 100 |
+| Swedish Krona | SEK | 100 |
+| Swiss Franc | CHF | 100 |
+| Taiwan Dollar | TWD | 1 |
+| Thai Baht | THB | 100 |
+| Turkish Lira | TRY | 100 |
+| UAE Dirham | AED | 100 |
+| Ukrainian Hryvnia | UAH | 100 |
+| US Dollars | USD | 100 |
+| Uruguay Peso | UYU | 100 |
+| Venezuelan Bolivar | VEF | 100 |
+| Vietnamese Dong | VND | 1 |
+| credits | FBZ | 100 |
+| Bolivar Soberano | VES | 100 |
+
+## Offset
+
+Each currency has an offset which specifies how the platform handles its subdivisions. The offset ensures the minimum bid, such as "1", is a usable value for the currency.
+
+### Example offset 100
+If a currency has an offset of 100 then the minimum bid equals 1/100 of the base currency unit. For example, if you place a bid of "1" on an ad account based on USD the bid will be 0.01 USD.
+
+### Example offset 1
+If a currency has an offset of 1 then the minimum bid equals one base currency unit. For example, if you place a bid of "1" on an ad account based on JPY the bid will be 1 JPY.

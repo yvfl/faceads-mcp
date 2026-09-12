@@ -1,12 +1,14 @@
 ---
-title: "Regras baseadas em cronograma - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/guides/scheduled-based-rules"
-scraped_at: "2026-02-01T13:56:20.268Z"
+title: "Schedule Based Rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/scheduled-based-rules"
+scraped_at: "2026-09-12T17:42:28.290Z"
 ---
 
-# Regras baseadas em cronograma
+# Schedule Based Rules
 
-Monitore o status dos seus anúncios com uma periodicidade definida para determinar se cumprem os critérios descritos na [`evaluation_spec`](/docs/marketing-api/ad-rules/evaluation-spec). Para usar regras baseadas em cronograma, é necessário adicionar outra `schedule_spec`.
+
+
+Monitor the state of your ads by checking them at a set interval to see if they meet the [`evaluation_spec`](ad-rules/overview/evaluation-spec.md) criteria. For Schedule Based Rules, an additional `schedule_spec` is required.
 
 ```
 curl \
@@ -25,53 +27,30 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-## Especificação de cronograma
+## Schedule Spec
 
-A `schedule_spec` de uma regra determina a frequência em que ela deve ser executada. Essa periodicidade é indicada no campo `schedule_type`.
+The `schedule_spec` of a rule determines how frequently you want it to run. We denote this interval in the `schedule_type` field.
 
-Tipo de cronograma
+| Schedule Type | Description |
+| --- | --- |
+| `DAILY` | Run the rule at midnight in the ad account's timezone. |
+| `HOURLY` | Run the rule at the start of every hour. |
+| `SEMI_HOURLY` | Run the rule at the start of every half-hour. |
+| `CUSTOM` ([Example](ad-rules/guides/advanced-scheduling.md)) | Run the rule at customized schedules. |
 
-Descrição
+If `schedule_type` is `CUSTOM`, you must also specify the list of custom schedules, or times when the rule should run.
 
-`DAILY`
+In the `schedule` list, each individual specification can be composed of a combination of the following fields. The only requirement is that at least one of `start_minute` or `days` must exist in each entry.
 
-Executar a regra à meia-noite no fuso horário da conta de anúncios.
+| Field | Description |
+| --- | --- |
+| `start_minute` | Time in minutes after 12:00AM. Must be a multiple of 30 minutes. If this is set and there is no `end_minute`, this determines the exact time to run the rule. Otherwise, it uses `end_minute` to determine the range of time to run the rule. If this is not set, the rule runs `SEMI_HOURLY` for each day in `days`. |
+| `end_minute` | Time in minutes after 12:00AM. Must be a multiple of 30 minutes and after `start_minute`. If set, this uses `start_minute` to determine the range of time to run the rule. If `end_minute` is the same as `start_minute`, it also determines the exact time to run the rule. |
+| `days` | List of days to run the rule. Each day must be a value from `0-6`. `0` is Sunday, `1` is Monday, and so on, ending with `6` as Saturday. If this is not set, the rule runs on all 7 days based on `start_minute` and, if exists, `end_minute`. |
 
-`HOURLY`
+For more information on how to use `CUSTOM` schedule types, see [Advanced Scheduling](ad-rules/guides/advanced-scheduling.md).
 
-Executar a regra no início de cada hora.
-
-`SEMI_HOURLY`
-
-Executar a regra a cada meia-hora a partir do início de uma hora.
-
-`CUSTOM` ([Exemplo](https://developers.facebook.com/docs/marketing-api/ad-rules-examples/advanced-scheduling))
-
-Executar a regra em períodos personalizados.
-
-Se `schedule_type` for definido como `CUSTOM`, também será necessário especificar a lista de períodos personalizados ou horários em que a regra deve ser executada.
-
-Na lista `schedule`, cada especificação pode conter uma combinação dos seguintes campos. A única exigência é que ao menos um dos parâmetros `start_minute` e `days` esteja presente em cada especificação.
-
-Campo
-
-Descrição
-
-`start_minute`
-
-Horário, em minutos, após às 12 h. Deve ser um múltiplo de 30 minutos. Quando isso é definido e não há `end_minute`, essa opção determina o horário exato de execução da regra. Caso contrário, `end_minute` será usado para determinar uma faixa de tempo para executar a regra. Se essa opção não estiver definida, a regra executará `SEMI_HOURLY` para cada dia especificado em `days`.
-
-`end_minute`
-
-Horário, em minutos, após às 12 h. Deve ser múltiplo de 30 minutos e ser posterior a `start_minute`. Se definida, essa opção usa `start_minute` para determinar a faixa de tempo para executar a regra. Se `end_minute` for igual a `start_minute`, essa opção determinará o horário exato de execução da regra.
-
-`days`
-
-Lista de dias para executar a regra. Cada dia deve conter um valor de `0-6`, em que `0` representa domingo, `1`, representa segunda-feira, e assim por diante, com `6`, por fim, representando sábado. Se essa opção não estiver definida, a regra será executada em todos os 7 dias da semana de acordo com `start_minute` e `end_minute`, se houver.
-
-Para obter mais informações sobre como usar os tipos de cronograma `CUSTOM`, acesse [Cronograma avançado](https://developers.facebook.com/docs/marketing-api/ad-rules-examples/advanced-scheduling).
-
-Veja um exemplo de `evaluation_spec`. Esta regra se aplica a todos os objetos da lista inicial de IDs que, nos últimos 7 dias, tiveram mais de `10000` impressões. Nesse caso, não é necessário usar o filtro `entity_type`, já que definimos uma lista estática de objetos iniciais usando um filtro de `id` sem prefixo.
+Here's an example of an `evaluation_spec`. This rule applies to all objects in the initial list of ids that, in the last 7 days, have had more than `10000` impressions. In this case, we do not need the `entity_type` filter, since we defined a static list of initial objects using an `id` filter with no prefix.
 
 ```
 curl \
@@ -111,7 +90,7 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Veja outro exemplo aqui. Esta regra se aplica a todos os conjuntos de anúncio contidos nas campanhas de anúncio com IDs `101, 102, 103` que usam apenas orçamentos totais e foram criadas para durar menos de 48 horas. Nesse caso, não é preciso usar o filtro `time_preset`, já que não há filtros de insights.
+Here is another example. This rule applies to all ad sets under the ad campaigns with ID `101, 102, 103` that use only lifetime budgets, and have been created for less than 48 hours. In this case, we do not need a `time_preset` filter, since there are no Insights filters.
 
 ```
 curl \
@@ -151,7 +130,7 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Veja um exemplo de `execution_spec` aqui. Esta regra aumenta em 10% o orçamento de todos os objetos correspondentes, com um limite máximo de 5 execuções. Ou seja, para cada objeto correspondente, um aumento de 10% no orçamento só poderia acontecer no máximo cinco vezes.
+Here is an example of an `execution_spec`. This rule increases the budget of all matching objects by 10%, with a maximum execution limit of 5 times. This means that for every object that could potentially be matched, it could individually only have a 10% increase in budget at most five times.
 
 ```
 curl \
@@ -184,7 +163,7 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Veja outro exemplo aqui. Esta regra pausa todos os objetos correspondentes e envia um e-mail a uma lista de usuários.
+Here is another example. This rule pauses all matching objects and sends an email to a list of users.
 
 ```
 curl \
@@ -208,5 +187,3 @@ curl \
 -F "access_token=<ACCESS_TOKEN>" \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
-
-[](#)

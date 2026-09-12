@@ -1,62 +1,25 @@
 ---
-title: "Alterar especificações - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/overview/change-spec"
-scraped_at: "2026-02-01T14:25:26.807Z"
+title: "Ad Rules Change Spec"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/overview/change-spec"
+scraped_at: "2026-09-12T17:42:28.292Z"
 ---
 
-# Alterar especificações de regras de anúncios
+# Ad Rules Change Spec
 
-Esta página aborda em detalhes o `change_spec`, especificamente como criar a opção de execução e como usar os recursos mais avançados.
 
-O `change_spec` é usado para tipos de execução como `CHANGE_BUDGET` e `CHANGE_BID` e contém estes parâmetros: `amount`, `limit`, `unit` e `target_field`.
+This page discusses the `change_spec` in more detail, specifically on how to construct the execution option and how to use the more advanced features.
 
-Campo
+Use the `change_spec` for execution types such as `CHANGE_BUDGET` and `CHANGE_BID`. It contains the following parameters: `amount`, `limit`, `unit`, `target_field`.
 
-Descrição
+| Field | Description |
+| --- | --- |
+| `amount` | **Required.**<br><br>Determines the amount to change the budget or bid. The values of other parameters in the `change_spec` determine exactly how this amount is used.<br><br>**Supported Values:** A numeric value, such as `3000` or `-50` |
+| `limit` | **Optional.**<br><br>Specifies the maximum or minimum budget or bid amount. For example, if you increase the budget or bid, this number acts as an upper limit. If `target_field` is present, this specifies a range from the lower bound to the upper bound of values.<br><br>**Supported Values:** Currency, such as `5000` to represent $50 USD, or for `target_field`, a range of currencies such as `[4000, 6000]` to represent $40 to $60 USD. |
+| `unit` | **Required, unless `target_field` is present.**<br><br>Specifies the unit of the `amount` value. For example, if the unit is `PERCENTAGE`, an `amount` of `-50` means `-50%`.<br><br>**Supported Values:** `ACCOUNT_CURRENCY` or `PERCENTAGE` |
+| `target_field` | **Optional.**<br><br>Specifies whether or not to scale budgets or bids by a target value. If `target_field` is present, `amount` is the target value of the `target_field`. The system increases or decreases the budget or bid proportionally, based on whether the ad set's current value for the `target_field` is lower or higher than the `amount`.<br><br>**Supported Values:** An Insights field, such as `cost_per_mobile_app_install` or `mobile_app_purchase_roas` |
 
-`amount`
-
-**Obrigatório.**
-
-Determina a quantia para alterar o orçamento ou lance. Os valores de outros parâmetros em `change_spec` determinam como essa quantia é usada.
-
-  
-
-**Valores compatíveis:** um valor numérico, como `3000` ou `-50`.
-
-`limit`
-
-**Opcional.**
-
-Especifica a quantia máxima ou mínima do orçamento ou lance. Por exemplo, se o orçamento ou lance estiver sendo aumentado, esse número define um limite superior. Se `target_field` estiver presente, o valor especifica um intervalo entre o limite inferior e o superior de valores.
-
-  
-
-**Valores compatíveis:** moeda, como `5000` para representar US$ 50 ou, para `target_field`, um intervalo de moedas, como `[4000, 6000]` para representar de US$ 40 a US$ 60.
-
-`unit`
-
-**Obrigatório, a menos que `target_field` esteja presente.**
-
-Especifica a unidade do valor `amount`. Por exemplo, se a unidade for `PERCENTAGE`, um `amount` de `-50` significa `-50%`.
-
-  
-
-**Valores compatíveis:**`ACCOUNT_CURRENCY` ou `PERCENTAGE`.
-
-`target_field`
-
-**Opcional.**
-
-Especifica se os orçamentos ou lances devem ou não ser escalonados conforme um valor de destino. Se estiver presente, `amount` representa o valor de destino do campo de destino. O orçamento ou lance aumenta ou diminui proporcionalmente, dependendo se o valor atual do conjunto de anúncios para o campo de destino for mais baixo ou mais alto do que `amount`.
-
-  
-
-**Valores compatíveis:** um campo de insights, `cost_per_mobile_app_install` ou `mobile_app_purchase_roas`.
-
-## Exemplos
-
-Aqui está um exemplo de uma regra `CHANGE_BUDGET` que diminui os orçamentos em 30% para todos os conjuntos de anúncios com baixo desempenho (com `frequency` vitalícia alta de maneira estável). Essa regra só funciona à meia-noite nas terças e sextas-feiras.
+## Examples
+This is an example of a `CHANGE_BUDGET` rule that decreases budgets by 30% for all underperforming ad sets, where underperforming means stably having a high lifetime `frequency`. This rule only runs at midnight on Tuesdays and Fridays.
 
 ```
 curl \
@@ -112,9 +75,9 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Aqui está outro exemplo, onde o lance é escalonado diariamente com base em um valor de destino `cost_per_mobile_app_install` para o conjunto de anúncios `123`.
+This is another example, where the bid is scaled daily based on a target `cost_per_mobile_app_install` value for ad set `123`.
 
-**Também adicionamos um filtro de intervalo para `cost_per_mobile_app_install` para lançar uma janela de tolerância de 10%.** Com isso, mudanças proporcionais pequenas não são realizadas se o valor atual estiver próximo o suficiente do valor de destino.
+**This example also adds a range filter for `cost_per_mobile_app_install` to introduce a +/-10% range around the target value.** By adding this range filter, minor proportional changes are not done, if current value is close enough to the target value.
 
 ```
 curl \
@@ -165,8 +128,6 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-Por exemplo, se o valor atual for `4.0`, o lance aumentará em `25%`, pois essa é a diferença proporcional entre o valor de destino de `5.0` e o valor atual.
+For example, if current value is `4.0`, the system increases the bid by `25%`, since that is the proportional difference between the target value of `5.0` and the current value.
 
-O limite impede que o lance aumente para mais de `10.0` e diminua para menos de `2.0`.
-
-[](#)
+The limit keeps the bid from increasing above `10.0` and decreasing below `2.0`.

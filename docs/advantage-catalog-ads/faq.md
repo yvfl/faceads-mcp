@@ -1,140 +1,92 @@
 ---
-title: "Perguntas frequentes - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/faq"
-scraped_at: "2026-02-01T14:17:47.260Z"
+title: "Advantage+ Catalog Ads FAQ"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq"
+scraped_at: "2026-09-12T17:42:28.296Z"
 ---
 
-# Perguntas frequentes sobre Anúncios de Catálogo Advantage+
+# Advantage+ Catalog Ads FAQ
 
-A solução [Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/) permite que você promova automaticamente produtos relevantes de um catálogo inteiro em todos os dispositivos usando eventos de app e de pixel para criar públicos de pessoas a serem alcançados. Este documento apresenta as perguntas frequentes sobre Anúncios de Catálogo Advantage+.
 
-## Catálogo de produtos e feed de produtos
+
+The [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads) solution allows you to automatically promote relevant products from an entire catalog across any device using pixel and app events to build up audiences of people to target. This document lists the frequently asked questions about Advantage+ catalog ads.
+
+## Product Catalog and Product Feed
 
 #### Q: What are the current product limits on catalog size?
+__A:__ We recommend breaking larger feeds into smaller ones for faster, parallel upload:
 
-**A:** We recommend breaking larger feeds into smaller ones for faster, parallel upload:
-
--   We currently recommend under 5 million products per feed through the file upload method.
--   Limit of 100 MB per feed file via Business Manager.
+* We currently recommend under 5 million products per feed through the file upload method.
+* Limit of 100 MB per feed file via Business Manager.
 
 #### Q: What file formats do you accept?
-
--   File formats accepted are XML and tab delimited CSV, TXT or TSV. [Learn more](https://developers.facebook.com/docs/marketing-api/catalog-setup/catalog-feed-setup#feed-format)
--   We also accept files that are compressed: zip, gzip and bz2.
+* File formats accepted are XML and tab delimited CSV, TXT or TSV. [Learn more](https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-setup/catalog-feed-setup#feed-format)
+* We also accept files that are compressed: zip, gzip and bz2.
 
 #### Q: My feed is taking too long to upload
 
--   Ensure that there are no network connectivity issues.
--   Ensure that your product feed follows the restrictions specified above. [Learn more](https://developers.facebook.com/docs/marketing-api/catalog-setup/catalog-feed-setup#da-commerce)
--   To speed up feed upload process, use a compressed feed file. We support zip, gzip and bz2 compression formats.
+* Ensure that there are no network connectivity issues.
+* Ensure that your product feed follows the restrictions specified above. [Learn more](https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-setup/catalog-feed-setup#da-commerce)
+* To speed up feed upload process, use a compressed feed file. We support zip, gzip and bz2 compression formats.
 
 #### Q: How do I get Google Merchant Center feed to dynamic ads?
 
--   Google Merchant Center feeds can be uploaded directly for dynamic ads.
--   Go to the "link" column to make sure it doesn't have Google tracking parameters on it. The parameters may look like this: `URL?utm_campaign=GoogleDynRMKT&utm_medium=display`.
+* Google Merchant Center feeds can be uploaded directly for dynamic ads.
+* Go to the "link" column to make sure it doesn't have Google tracking parameters on it. The parameters may look like this: `URL?utm_campaign=GoogleDynRMKT&utm_medium=display`.
 
-**Note**: To reuse a data feed file from another inventory platform, such as Google or Amazon, Facebook's requirements may be different. Check that your data feed is a CSV, TSV, or XML (RSS/ATOM) file, and has the required columns in our specifications. [Learn more](https://developers.facebook.com/docs/marketing-api/catalog-setup/catalog-feed-setup)
+**Note**: To reuse a data feed file from another inventory platform, such as Google or Amazon, Facebook's requirements may be different. Check that your data feed is a CSV, TSV, or XML (RSS/ATOM) file, and has the required columns in our specifications.
+[Learn more](https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-setup/catalog-feed-setup)
 
 #### Q: How do I troubleshoot my feed upload errors?
 
--   Verify the [upload errors](/docs/marketing-api/reference/product-feed-upload/errors/). Products with fatal errors are not uploaded; the rest are uploaded.
--   Verify the `product_count` in the product catalog after the feed upload has finished. Instructions [here](/docs/marketing-api/reference/product-catalog#Reading)
--   The first line in the field is expected to contain the name of the fields.
--   Use the correct delimiter in your feed file. Supported delimiters are TAB (default), PIPE, or TILDE. Ensure the delimiter you use during the upload is the same delimiter as in the feed file.
--   Check the **Use quoted fields** option if your feed contains quoted fields.
+* Verify the [upload errors](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-feed-upload/errors). Products with fatal errors are not uploaded; the rest are uploaded.
+* Verify the `product_count` in the product catalog after the feed upload has finished. Instructions [here](reference/product-catalog.md#Reading)
+* The first line in the field is expected to contain the name of the fields.
+* Use the correct delimiter in your feed file. Supported delimiters are TAB (default), PIPE, or TILDE. Ensure the delimiter you use during the upload is the same delimiter as in the feed file.
+* Check the **Use quoted fields** option if your feed contains quoted fields.
 
 #### Q: How do I stop a product from running when it is out of stock?
-
-**A:** When products go out of stock, you need to mark it as "out of stock" in your product catalog. Products marked "out of stock" automatically stop serving. Scheduling and fetching the product catalog frequently helps you maintain your stock information easily. See the `availability` field in [Supported Fields](https://developers.facebook.com/docs/marketing-api/catalog-setup/catalog-feed-setup#da-commerce).
+__A:__ When products go out of stock, you need to mark it as "out of stock" in your product catalog. Products marked "out of stock" automatically stop serving. Scheduling and fetching the product catalog frequently helps you maintain your stock information easily. See the `availability` field in [Supported Fields](https://developers.facebook.com/documentation/ads-commerce/marketing-api/catalog-setup/catalog-feed-setup#da-commerce).
 
 #### Q: I'm unable to choose or see a product catalog that my team uploaded.
+__A:__ Go to **Business Manager** and make sure the user/account has **Product Catalog Admin** permissions.
 
-**A:** Go to **Business Manager** and make sure the user/account has **Product Catalog Admin** permissions.
+## Meta Pixel Setup and Audiences
 
-[](#)
+#### Q: My pixel is not setup correctly.
+__A:__ Using Meta Pixel to track external events on your product pages and build [product audience](audiences/guides/dynamic-product-audiences.md):
 
-[](#)
+* Place one of the [standard events](https://developers.facebook.com/documentation/ads-commerce/marketing-api/facebook-pixel#standardevents) on select pages of your website with standard parameters.
+* Ensure the pixel is associated correctly with your product catalog. More details [here](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/product-audiences/v2.5#associate).
 
-## Conjunto de produtos e grupo de produtos
+#### Q: How do I map Meta Pixel to my Product Catalog?
+__A:__ Advantage+ catalog ads require Meta Pixel or App Events to report which products are being viewed, added to cart, and then purchased on your website or app. The product ID reported by Meta Pixel(or app events) must EXACTLY match the ID column of the corresponding product in your product feed.
 
-#### Q: What's the difference between _product set_ and _product group_?
+#### Q: What are allowed values for `content_type` when setting up the pixel?
+__A:__ The valid values for `content_type` are `product` or `product_group`. It's important that the `content_type` matches the type of ID(s) included in the `content_ids` parameter. For example, if `content_type` is `product_group`, the product group ID(s) need to be provided in `content_ids`.
 
-**A:** A _product set_ is a collection of product items and product groups within a product catalog defined by a name and a filter or rule that's evaluated dynamically. For example, someone can create a product set with "all things where the brand is Nike and the price is greater than USD 50".
+#### Q: Why is my audience size zero?
+__A:__ There could be couple of reason why the audience size is zero (0). To ensure the audience is setup correctly, follow [these instructions](audiences/guides/dynamic-product-audiences.md) and these guidelines:
 
-A _product group_ describes a collection of variants of a product item. For example, a black iPhone 6 16 GB has the same product group as a white iPhone 6 16 GB, but they have different product items. A product item can have zero (0) or one (1) product group (product groups are optional).
+* Ensure the inclusion and exclusion rules do not conflict one another.
+* Ensure that the product set ID belongs to the product catalog for which the Meta Pixel is created.
+* For websites with poor traffic, they should try and keep the retention higher to collect an audience; ads don't deliver if the audience size is less than 20.
 
-#### Q: Can a product appear in multiple product sets?
+## Ads Management
 
-**A:** Yes, a product can appear in multiple product sets.
+#### Q: What is the objective I need to set up for Advantage+ catalog ads campaigns?
+__A:__ We recommend to use the `PRODUCT_CATALOG_SALES` objective for Advantage+ catalog ads campaigns.
 
-#### Q: Is the exclusion for `Purchase` events done at the product group level or product set level?
+#### Q: How do I promote products in a particular ad set?
+__A:__ While creating an ad set use the `promoted_object` field to add a product set ID, which  indicates all ads under this ad set will promote products in the specified product set.
 
-**A:** The exclusion for `Purchase` events is done at the product group level if it is available; otherwise, at the product level.
+#### Q: Any tools that can help debugging?
 
-[](#)
+* Install the [Meta Pixel Helper](https://developers.facebook.com/docs/facebook-pixel/pixel-helper). This tool can help you quickly identify issues with the pixel isn't firing.
+* [Advantage+ catalog ads Debugging Tools](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/debugging-tools) describes the available tools to use to debug issues with Advantage+ catalog ads.
 
-[](#)
+## Learn More
 
-## Configuração e públicos do Pixel da Meta
-
-#### P: Meu pixel não está configurado corretamente.
-
-**R:** Para usar o Pixel da Meta para rastrear eventos externos nas suas páginas de produto e criar um [público para o produto](/docs/marketing-api/dynamic-product-ads/product-audiences/):
-
--   Coloque um dos [eventos padrão](/docs/marketing-api/facebook-pixel#standardevents) em páginas selecionadas do seu site com parâmetros padrão.
-    
--   Verifique se o pixel está associado corretamente ao seu catálogo de produtos. Veja mais informações [aqui](/docs/marketing-api/dynamic-product-ads/product-audiences/v2.5#associate).
-    
-
-#### P: Como posso associar o Pixel da Meta ao meu catálogo de produtos?
-
-**R:** Os Anúncios de Catálogo Advantage+ exigem que o Pixel da Meta ou os Eventos do App informem quais produtos estão sendo visualizados, adicionados ao carrinho e comprados no seu site ou app. O ID do produto informado pelo Pixel da Meta (ou pelos eventos do app) deve coincidir EXATAMENTE com a coluna de ID correspondente no seu feed de produtos.
-
-#### P: Quais são os valores permitidos para `content_type` ao configurar o pixel?
-
-**R:** Os valores válidos para `content_type` são `product` ou `product_group`. É importante que o `content_type` corresponda ao tipo de ID incluído no parâmetro `content_ids`. Por exemplo, se `content_type` for `product_group`, os IDs de grupo de produtos devem ser fornecidos em `content_ids`.
-
-#### P: Por que o tamanho do meu público é zero?
-
-**R:** Pode haver alguns motivos pelos quais o tamanho do seu público é zero (0). Para garantir que o público esteja configurado corretamente, siga [estas instruções](/docs/marketing-api/dynamic-product-ads/product-audiences/) e estas diretrizes:
-
--   Certifique-se de que as regras de inclusão e exclusão não entrem em conflito.
-    
--   Certifique-se de que o ID do conjunto de produtos pertença ao catálogo de produtos para o qual o Pixel da Meta foi criado.
-    
--   Sites com pouco tráfego devem tentar manter a retenção alta para captar público. Os anúncios não serão exibidos se o tamanho do público for inferior a 20.
-    
-
-[](#)
-
-## Gerenciamento de anúncios
-
-#### P: Qual objetivo preciso configurar para campanhas de Anúncios de Catálogo Advantage+?
-
-**R:** Recomendamos usar o objetivo `PRODUCT_CATALOG_SALES` para campanhas de Anúncios de Catálogo Advantage+.
-
-#### P: Como faço para promover produtos em um determinado conjunto de anúncios?
-
-**R:** Ao criar um conjunto de anúncios, use o campo `promoted_object` para adicionar um ID de conjunto de produtos, que indica que todos os anúncios no conjunto de anúncios promoverão produtos no conjunto de produtos especificado.
-
-#### P: Existe alguma ferramenta que possa ajudar na depuração?
-
--   Instale a [Ferramenta para Pixel da Meta](/docs/facebook-pixel/pixel-helper). Essa ferramenta pode ajudar você a identificar rapidamente problemas com um pixel que não funciona.
-    
--   [Ferramentas de depuração dos Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/debugging-tools/) descreve as ferramentas para depurar problemas com Anúncios de Catálogo Advantage+.
-    
-
-[](#)
-
-## Saiba mais
-
--   [Sobre os catálogos – Central de Ajuda da Meta para Empresas](https://www.facebook.com/business/help/890714097648074)
-    
--   [Sobre os Anúncios de Catálogo Advantage+ da Meta – Central de Ajuda da Meta para Empresas](https://www.facebook.com/business/help/397103717129942)
-    
--   [Criar um anúncio de catálogo Advantage+ – Central de Ajuda da Meta para Empresas](https://www.facebook.com/business/help/1132465490107046)
-    
--   [Catálogo – Marketing API](https://developers.facebook.com/docs/marketing-api/catalog-setup)
-    
-
-[](#)
+* [Catalogs, Ads Help Center](https://www.facebook.com/business/help/890714097648074)
+* [Advantage+ catalog ads, Ads Help Center](https://www.facebook.com/business/help/397103717129942)
+* [Create a Dynamic Ad, Ads Help Center](https://www.facebook.com/business/help/1132465490107046)
+* [Catalog Setup, Marketing API](https://developers.facebook.com/documentation/ads-commerce/catalog)

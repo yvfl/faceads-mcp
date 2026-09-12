@@ -1,70 +1,73 @@
 ---
-title: "API de Listas de Bloqueio - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/brand-safety-and-suitability/block-list"
-scraped_at: "2026-02-01T14:02:04.727Z"
+title: "Publisher Block Lists API"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/block-list"
+scraped_at: "2026-09-12T17:42:28.323Z"
 ---
 
-# API de Listas de Bloqueio
+# Publisher Block Lists API
 
-As listas de bloqueio impedem que os anúncios apareçam em locais que os anunciantes não consideram adequados para a própria marca ou campanha. Isso pode incluir apps no Audience Network da Meta, vídeos in-stream do Facebook, anúncios no Facebook Reels e feed do perfil do Instagram.
 
-Confira outras documentações que você pode analisar e/ou compartilhar com anunciantes:
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
--   [Sobre Listas de Bloqueio | Central de Ajuda para Empresas da Meta](https://www.facebook.com/business/help/255483958155378?id=1769156093197771)
-    
+**No code changes are needed.**
 
-## Permissões
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
 
--   O app exige a concessão de recurso `block_list_management_v2_api_access`.
-    
+Block lists stop advertiser's ads from appearing in places they don't consider suitable for their brand or campaign. This can include apps in Meta Audience Network, Facebook in-stream videos, ads on Facebook Reels and Instagram profile feed.
 
-[](#)
+Additional documentation you can review and/or share with advertisers:
 
-## Criar uma nova lista de bloqueio
+* [About Block Lists \| Meta Business Help Center](https://www.facebook.com/business/help/255483958155378?id=1769156093197771)
 
-### 1\. Crie o rascunho de uma nova lista de bloqueio a partir de um arquivo contendo URLs.
+## Permissions
 
-Inicie o processo de criação fazendo uma solicitação POST para a borda `block_list_drafts` de um nó comercial, especificando o arquivo de lista de bloqueio no parâmetro `publisher_urls_file`:
+* The app requires the `block_list_management_v2_api_access` capability grant.
 
-```
+## Create a New Block List
+
+### 1. Create a new draft block list from a file containing URLs.
+
+Initiate the creation process by making a POST request to the `block_list_drafts` edge of a business node and specifying the block list file in the `publisher_urls_file` parameter:
+
+```curl
 CURL POST \
 -F "publisher_urls_file=@path/to/local/file.txt" \
 -F "access_token=<ACCESS_TOKEN>" \
 https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/block_list_drafts
 ```
 
-A resposta teria o seguinte formato:
+The response will be of the form:
 
-```
+```json
 {"id":<BLOCK_LIST_DRAFT_ID>}
 ```
 
-Dependendo do tamanho do arquivo de URLs do publisher, talvez a criação do arquivo demore um pouco mais para ser concluída.
+Depending on the size of the publisher URLs file, it might take a longer time to finish draft creation.
 
-Para fazer essa verificação de status, seu app (não o token de acesso) precisa ter as [permissões “ads\_read”, “ads\_management” e os recursos de “Acesso Padrão ao Gerenciamento de Anúncios”](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types).
+In order to make this status check, your app (not access token) needs to have ["ads_read", "ads_management" permissions and "Marketing API Access Tier"](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types) features.
 
-Para consultar o status e o progresso do processo de criação do rascunho de lista de bloqueio, consulte o nó `block_list_draft` com os campos `async_job_status` e `async_percent_completion`:
+To get the status and progress of the block list draft creation process, query the `block_list_draft` node with `async_job_status` and `async_percent_completion` fields:
 
-```
+```curl
 CURL -X GET \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_DRAFT_ID>?fields=async_job_status,async_percent_completion&access_token=<ACCESS_TOKEN>"
 ```
 
-A resposta será a seguinte:
+The response will be:
 
-```
+```json
 {"id":<BLOCK_LIST_DRAFT_ID>,
  "async_job_status":"running",
  "async_percent_completion":80}
 ```
 
-Os status possíveis são: programado, com falha, em veiculação, sucesso. Você só poderá executar a próxima etapa se o status for "sucesso".
+Possible statuses are: scheduled, failed, running, success. As long as the status is 'success' it is possible to perform the next step.
 
-### 2\. Crie uma nova lista de bloqueio a partir do rascunho da lista de bloqueio.
+### 2. Create a new block list from the draft block list.
 
-Faça uma solicitação POST para a borda publisher\_block\_lists de um nó comercial:
+Make a POST request to the publisher_block_lists edge of a business node:
 
-```
+```curl
 curl \
 -F "draft_id=<BLOCK_LIST_DRAFT_ID>" \
 -F "name=<BLOCK_LIST_NAME>" \
@@ -72,47 +75,25 @@ curl \
 https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/publisher_block_lists
 ```
 
-A resposta será uma identificação de lista de bloqueio de publishers recém-criada ou atualizada:
+The response will be a newly created or updated publisher block list id:
 
-```
+```json
 {"id":<BLOCK_LIST_ID>}
 ```
 
-Parâmetros:
+Parameters:
+| Parameter | Type | Required (Y/N) | Description |
+| --- | --- | --- | --- |
+| name | string | Y | Name for the block list. |
+| draft_id | fbid | Y | ID of the draft block list. |
 
-Parâmetro
+## Update an Existing Block List
 
-Tipo
+First, create a new draft block list.
 
-Obrigatório
+Next, make a POST request to the `publisher_block_lists` edge of a business node using the draft ID from the previous step:
 
-Descrição
-
-name
-
-string
-
-S
-
-Nome da lista de bloqueio.
-
-draft\_id
-
-fbid
-
-S
-
-ID do rascunho de lista de bloqueio.
-
-[](#)
-
-## Atualizar uma lista de bloqueio existente
-
-Primeiro, crie um novo rascunho de lista de bloqueio.
-
-Em seguida, faça uma solicitação POST para a borda `publisher_block_lists` de um nó comercial usando o ID do rascunho da etapa anterior:
-
-```
+```curl
 curl \ POST
 -F "block_list_id=<EXISTING_BLOCK_LIST_ID>" \
 -F "draft_id=<BLOCK_LIST_DRAFT_ID>" \
@@ -121,60 +102,31 @@ curl \ POST
 https://graph.facebook.com/<API_VERSION>/<BUSINESS_ID>/publisher_block_lists
 ```
 
-A resposta será uma identificação de lista de bloqueio de publishers recém-criada ou atualizada:
+The response will be a newly created or updated publisher block list id:
 
-```
+```json
 {"id":<BLOCK_LIST_ID>}
 ```
 
-Parâmetros:
+Parameters:
+| Parameter | Type | Required (Y/N) | Description |
+| --- | --- | --- | --- |
+| name | string | Y | Name for the block list. |
+| draft_id | fbid | Y | ID of the draft block list. |
+| block_list_id | fbid | N | ID of the block list to update. |
 
-Parâmetro
+## Get a Block List
 
-Tipo
+Make a GET request to the `publisher_block_lists` edge:
 
-Obrigatório
-
-Descrição
-
-name
-
-string
-
-S
-
-Nome da lista de bloqueio.
-
-draft\_id
-
-fbid
-
-S
-
-ID do rascunho de lista de bloqueio.
-
-block\_list\_id
-
-fbid
-
-N
-
-ID da lista de bloqueio a ser atualizada.
-
-[](#)
-
-## Consultar lista de bloqueio
-
-Faça uma solicitação GET para a borda `publisher_block_lists`:
-
-```
+```curl
 curl -X GET \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>?fields=id,name,last_update_user,last_update_time,business_owner_id,owner_ad_account_id,items_count,web_publishers,app_publishers&access_token=<ACCESS_TOKEN>"
 ```
 
-A resposta será composta pelas informações solicitadas da lista de bloqueio:
+The response will be the requested info for the block list:
 
-```
+```json
 {
   "id": "<BLOCK_LIST_ID>",
   "name": "new-bl",
@@ -197,108 +149,35 @@ A resposta será composta pelas informações solicitadas da lista de bloqueio:
 }
 ```
 
-Parâmetros:
+Parameters:
+| Parameter | Type | Required (Y/N) | Description |
+| --- | --- | --- | --- |
+| id | fbid | Y | ID of the block list. |
+| name | string | Y | Name for the block list. |
+| last_update_user | fbid | Y | ID of the user who last updated the block. list. |
+| last_update_time | timestamp | Y | Time the block list was last updated. |
+| business_owner_id | fbid | Y | ID of the business owner if the blocklist is shared to a business. |
+| owner_ad_account_id | fbid | Y | ID of the ad account who owners this blocklist. |
+| items_count | integer | N | Number of items in block list. |
+| web_publishers | list | N | List of blocked web domains or Facebook page URLs. |
+| app_publishers | list | N | List of blocked app store URLs. |
 
-Parâmetro
+## Delete a Block List
 
-Tipo
+A block list must first be unshared from all Business Managers before it can be deleted.
 
-Obrigatório
-
-Descrição
-
-id
-
-fbid
-
-S
-
-ID da lista de bloqueio.
-
-name
-
-string
-
-S
-
-Nome da lista de bloqueio.
-
-last\_update\_user
-
-fbid
-
-S
-
-ID do usuário que atualizou a lista de bloqueio pela última vez.
-
-last\_update\_time
-
-registro de data e hora
-
-S
-
-Horário da última atualização da lista de bloqueio.
-
-business\_owner\_id
-
-fbid
-
-S
-
-ID do proprietário comercial se a lista de bloqueio for compartilhada com uma empresa.
-
-owner\_ad\_account\_id
-
-fbid
-
-S
-
-ID da conta de anúncio proprietária dessa lista de bloqueio.
-
-items\_count
-
-número inteiro
-
-N
-
-Número de itens na lista de bloqueio.
-
-web\_publishers
-
-lista
-
-N
-
-Lista de domínios da web ou URLs de Página do Facebook bloqueados.
-
-app\_publishers
-
-lista
-
-N
-
-Lista de URLs de App Store bloqueadas.
-
-[](#)
-
-## Excluir uma lista de bloqueio
-
-Antes de poder excluir uma lista de bloqueio, é necessário cancelar o compartilhamento dela com todos os Gerenciadores de Negócios.
-
-Faça uma solicitação DELETE para a borda `publisher_block_lists`:
+Make a DELETE request to the `publisher_block_lists` edge:
 
 ```
 curl -X DELETE \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/?access_token=<ACCESS_TOKEN>"
 ```
 
-[](#)
+## Share Block Lists with Other Businesses
 
-## Compartilhar listas de bloqueio com outras empresas
+### Share a Block List
 
-### Compartilhar uma lista de bloqueio
-
-Faça uma solicitação POST para a borda `agencies`:
+Make a POST request to the `agencies` edge:
 
 ```
 curl \
@@ -307,17 +186,16 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/agencies/?access_token=<ACCESS_TOKEN>"
 ```
 
-Opções de função: _APPLY\_BLOCK\_LIST_, _MANAGE\_BLOCK\_LIST_
+Role options: *APPLY_BLOCK_LIST*, *MANAGE_BLOCK_LIST*
 
-Com a função _APPLY\_BLOCK\_LIST_, as empresas podem aplicar a lista de bloqueio a tudo a que a empresa tem acesso no momento (campanhas, contas de anúncio e/ou a própria empresa).
+The *APPLY_BLOCK_LIST* role allows the business to apply the block list to whatever that business currently has access to (campaigns, ad accounts, and/or the business itself).
 
-A função _MANAGE\_BLOCK\_LIST_ confere a mesma habilidade que a função _APPLY\_BLOCK\_LIST_, além da habilidade de atualizar o conteúdo da lista de bloqueio com um novo rascunho de lista de bloqueio. **\[Isso afetará a lista de bloqueio compartilhada original e quaisquer outras empresas que usam o mesmo ID de lista de bloqueio.\]**
+The  *MANAGE_BLOCK_LIST* role grants the same ability as the *APPLY_BLOCK_LIST* role, in addition to the ability to update the block list contents with a new block list draft. **[This will impact the original shared block list and any other businesses using the same block list ID.]**
 
-Para alterar a função para _APPLY\_BLOCK\_LIST_ se a lista de bloqueio já tiver sido compartilhada com _MANAGE\_BLOCK\_LIST_, primeiro cancele o compartilhamento da lista de bloqueio e compartilhe novamente com _APPLY\_BLOCK\_LIST_.
+In order to change the role to *APPLY_BLOCK_LIST* if the block list has already been shared with the *MANAGE_BLOCK_LIST*,  unshare the block list first and then re-share with the *APPLY_BLOCK_LIST*.
 
-### Cancelar o compartilhamento de uma lista de bloqueio
-
-Faça uma solicitação DELETE para a borda `agencies`:
+### Unshare a block list
+Make a DELETE request to the  `agencies` edge:  
 
 ```
 curl \
@@ -326,9 +204,8 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/agencies/?access_token=<ACCESS_TOKEN>"
 ```
 
-### Consultar IDs de empresas com as quais uma lista de bloqueio é compartilhada
-
-Faça uma solicitação GET para a borda `agencies`:
+### Get business IDs a block list is shared to
+Make a GET request to the  `agencies` edge:
 
 ```
 curl \
@@ -336,17 +213,14 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/agencies/?access_token=<ACCESS_TOKEN>"
 ```
 
-[](#)
+## Roles Management within Business
 
-## Gerenciamento de funções nas empresas
+After sharing a block list with another business, admins of that business need to assign people access to the block list in order to apply and/or manage the block list (whichever is applicable based on the above block-list-to-business sharing specification). If the other business grants admin access to manage their Business Manager settings, the below API calls can be used to assist in this user-level roles management process.
 
-Depois de compartilhar uma lista de bloqueio com outra empresa, os administradores dessa empresa precisam atribuir às pessoas acesso à lista de bloqueio para aplicá-la e/ou gerenciá-la (o que for aplicável com base na especificação de compartilhamento de lista de bloqueio para empresas acima). Se a outra empresa conferir acesso de administrador para gerenciamento das configurações do Gerenciador de Negócios, as chamadas à API abaixo poderão ser usadas para ajudar nesse processo de gerenciamento de funções no nível do usuário.
+See more on what kind of API calls are offered via the [Business Manager API](https://developers.facebook.com/documentation/ads-commerce/marketing-api/business-manager-api) Documentation
 
-Saiba mais sobre o tipo de chamadas à API oferecido por meio da Documentação da [API do Gerenciador de Negócios](https://developers.facebook.com/docs/marketing-api/business-manager-api)
-
-### Atribuir função a um usuário
-
-Faça uma solicitação POST para a borda `assigned_users`:
+### Assign role to a user
+Make a POST request to the  `assigned_users` edge:
 
 ```
 curl \ POST
@@ -355,17 +229,16 @@ curl \ POST
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/assigned_users/?access_token=<ACCESS_TOKEN>"
 ```
 
-Opções de função (igual ao compartilhamento de lista de bloqueio com empresas): _APPLY\_BLOCK\_LIST_, _MANAGE\_BLOCK\_LIST_
+Role options (same as block-list-to-business sharing): *APPLY_BLOCK_LIST*, *MANAGE_BLOCK_LIST*
 
-A resposta será a seguinte:
+The response will be:
 
 ```
 {"access_status":"CONFIRMED"}
 ```
 
-### Remover função atribuída a um usuário
-
-Faça uma solicitação DELETE para a borda `assigned_users`:
+### Remove assigned role for a user
+Make a DELETE request to the  `assigned_users` edge:
 
 ```
 curl \
@@ -374,9 +247,8 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/assigned_users/?access_token=<ACCESS_TOKEN>"
 ```
 
-### Consultar a função atribuída a um usuário
-
-Faça uma solicitação GET para a borda `assigned_users`:
+### Get the assigned role of a user
+Make a GET request to the  `assigned_users` edge:
 
 ```
 curl \
@@ -384,24 +256,18 @@ curl \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/assigned_users/?business_id=<BUSINESS_ID>&access_token=<ACCESS_TOKEN>"
 ```
 
-[](#)
+## Applying and Unapplying a Block List Directly to an Ad Account
+If the other business grants *View Performance* access to one of their ad accounts, the below API calls can be used to directly apply and unapply a block list to that ad account (without the need for sharing).
 
-## Aplicar e remover uma lista de bloqueio diretamente em uma conta de anúncios
+There are 3 parameters for the apply and unapply call:
 
-Se a outra empresa conceder acesso para _Visualizar desempenho_ a uma das suas contas de anúncio, as chamadas à API abaixo poderão ser usadas para aplicar e remover diretamente uma lista de bloqueio dessa conta de anúncio (sem a necessidade de compartilhamento).
+* *account_id*: ad account ID to apply/unapply the block list against.
+* *business_id (optional)*: the business ID that owns the block list and has access to the ad account above.
+* *is_auto_blocking_on*: boolean, true/false.
 
-A chamada para aplicar e remover a aplicação contém 3 parâmetros:
+### Apply block list to ad account
 
--   _account\_id_: identificação da conta de anúncios em que será aplicada/removida a lista de bloqueios.
-    
--   _business\_id (opcional)_: o ID da empresa proprietária da lista de bloqueio e que tem acesso à conta de anúncios acima.
-    
--   _is\_auto\_blocking\_on_: booliano, verdadeiro/falso.
-    
-
-### Aplicar lista de bloqueio à conta de anúncios
-
-Para aplicar uma lista de bloqueio a uma conta de anúncios, especifique _account\_id_ e defina _is\_auto\_blocking\_on_ como verdadeiro:
+To apply a block list to an AdAccount, specify the *account_id* and set *is_auto_blocking_on* to true:
 
 ```
 curl -X POST \
@@ -412,15 +278,15 @@ curl -X POST \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/auto_applied_ad_accounts"
 ```
 
-A resposta será o ID da lista de bloqueio usada na chamada:
+The response will be the block list ID used in the call:
 
 ```
 {"id":"<BLOCK_LIST_ID>"}
 ```
 
-### Remover lista de bloqueio da conta de anúncios
+### Unapply block list to ad account
 
-Para remover uma lista de bloqueio de uma conta de anúncios, especifique _account\_id_ e defina _is\_auto\_blocking\_on_ como falso:
+To unapply a block list from an AdAccount, specify the *account_id* and set *is_auto_blocking_on* to false:
 
 ```
 curl -X POST \
@@ -431,147 +297,94 @@ curl -X POST \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/auto_applied_ad_accounts"
 ```
 
-A resposta será o ID da lista de bloqueio usada na chamada:
+The response will be the block list ID used in the call:
 
 ```
 {"id":"<BLOCK_LIST_ID>"}
 ```
 
-### Consultar contas de anúncios às quais um ID de lista de bloqueio foi aplicado
+### Get ad accounts a block list ID is applied to
 
-Isso apenas retornará as identificações das contas de anúncios que receberam a lista de bloqueio **por meio de Aplicar chamadas à API acima**. Para determinar em quais contas de anúncio uma lista de bloqueio **compartilhada** foi aplicada, veja que tipo de chamadas à API são oferecidas por meio da documentação da [API de Marketing de insights da conta de anúncios](https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights).
+This will only return the ad account IDs that had the block list applied to them **using the above Apply API calls**. To determine which ad accounts a **shared** block list has been applied to, see what kind of API calls are offered via this [ad account insights Marketing API](reference/ad-account/insights.md) Documentation.
 
-Faça uma solicitação GET para a borda `auto_applied_ad_accounts`:
+Make a GET request to the `auto_applied_ad_accounts` edge:
 
 ```
 curl -X GET \
 "https://graph.facebook.com/<API_VERSION>/<BLOCK_LIST_ID>/auto_applied_ad_accounts/?access_token=<ACCESS_TOKEN>"
 ```
 
-A resposta padrão será uma lista das identificações das contas de anúncios no formato de matriz JSON:
+The default response will be a list of the ad account IDs in JSON array format:
 
 ```
 {"data":[{"id":"act_<ACCOUNT_ID>"},{"id":"act_<ACCOUNT_ID>"},...]}
 ```
 
-Saiba mais sobre os tipos de chamadas à API oferecidos nessa documentação da [API de Marketing de conta de anúncios](https://developers.facebook.com/docs/marketing-api/reference/ad-account#Reading).
+See more on what kind of API calls are offered via this [ad account Marketing API](reference/ad-account.md#Reading) Documentation.
 
-[](#)
+## Error Codes
 
-## Códigos de erro
+See also [Marketing API \| Error Reference](error-reference.md)
 
-Veja também [API de Marketing | Referência do erro](https://developers.facebook.com/docs/marketing-api/error-reference)
+| Code | Subcode | Description |
+| --- | --- | --- |
+| 100 |  | Invalid Parameter |
+|  | 2349019 | Invalid Platform And Position Parameter Combination. |
+|  | 2349020 | Both Start Date And End Date Required. |
+|  | 2349022 | Start Date Out Of Range. |
+|  | 2349023 | End Date Out Of Range. |
+|  | 2349024 | Start Date Or End Date Out Of Range. |
+|  | 2349025 | Start Date Must Be Earlier Than End Date. |
+| 200 |  | Permissions error. |
+| 80011 |  | There have been too many calls to Brand Safety APIs. Wait a bit and try again. |
 
-Código
+`fbtrace_id`: Internal support identifier. When reporting a bug related to a Graph API call, include the fbtrace_id to help us find log data for debugging
 
-Subcódigo
+## Limits
 
-Descrição
+One block list can contain no more than 10,000 unique URLs; if the upload file has more than 10,000 rows, multiple block lists will need to be created.
 
-100
+One business can own up to 200 block lists, if this is exceeded no more block lists are able to be created.
 
-Parâmetro inválido
+If you upload multiple blocklists with the same name, the last blocklist uploaded will replace the ones uploaded prior.
 
-2349019
+## Thresholds
 
-Combinação inválida de parâmetro de plataforma e posição.
+* Facebook In-Stream: able to block up to 401,000 publishers
+* Business Account \| 200,000 publishers
+* Ad Account \| 200,000 publishers
+* Campaign \| 1,000 publishers
 
-2349020
+Audience Network Native/Banner/Interstitial: able to block up to 54,000 publishers
 
-Datas de início e de término obrigatórias.
+* Business Account \| 20,750 publishers
+* Ad Account \| 20,750 publishers
+* Campaign \| 12,500 publishers
 
-2349022
+Audience Network Rewarded Videos: able to block up to 26,100 publishers
 
-Data de início fora do intervalo.
+* Business Account \| 11,350 publishers
+* Ad Account \| 11,350 publishers
+* Campaign \| 3,400 publishers
 
-2349023
+Facebook Reels: able to block up to 401,000 publishers
 
-Data de término fora do intervalo.
+* Business Account \| 200,000 publishers
+* Ad Account \| 200,000 publishers
+* Campaign \| 1,000 publishers
 
-2349024
+## Additional Useful Documentation
 
-Data de início ou de término fora do intervalo.
+[Graph API - Overview](https://developers.facebook.com/docs/graph-api/overview)
 
-2349025
+For a user-friendly, interactive UI, try out [Meta's Graph API Explorer](https://developers.facebook.com/tools/explorer/)
 
-A data de início deve ser anterior à data de término.
+[Marketing API \| Best Practices](best-practices.md)
 
-200
+[Marketing API \| Authorization](get-started/authorization.md)
 
-Erro de permissões.
+[API Changelog \| Developer Doc](https://developers.facebook.com/docs/graph-api/changelog)
 
-80011
+[System Users \| Developer Doc](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users#generate-token)
 
-Ocorreram chamadas em excesso às APIs de Segurança para Marcas. Espere um pouco e tente de novo.
-
-`fbtrace_id`: identificador de suporte interno. Ao relatar um bug relacionado a uma chamada da Graph API, inclua fbtrace\_id para nos ajudar a encontrar os dados de registro para depuração
-
-[](#)
-
-## Limites
-
-Uma lista de bloqueio pode conter no máximo 10 mil URLs exclusivas; se o arquivo carregado tiver mais de 10 mil linhas, será necessário criar várias listas de bloqueio.
-
-Uma empresa pode ter até 200 listas de bloqueio, se esse número for ultrapassado, não será mais possível criar listas de bloqueio.
-
-Se você carregar várias listas de bloqueio com o mesmo nome, a última lista carregada substituirá as anteriores.
-
-[](#)
-
-## Limites
-
--   In-Stream no Facebook: capaz de bloquear até 401 mil publishers
-    
--   Conta comercial | 200 mil publishers
-    
--   Conta de anúncios | 200 mil publishers
-    
--   Campanha | Mil publishers
-    
-
-Audience Network Nativo/Banner/intersticial: capaz de bloquear até 54 mil publishers
-
--   Conta comercial | 20.750 publishers
-    
--   Conta de anúncios | 20.750 publishers
-    
--   Campanha | 12.500 publishers
-    
-
-Vídeos com incentivo do Audience Network: capaz de bloquear até 26.100 publishers
-
--   Conta comercial | 11.350 publishers
-    
--   Conta de anúncios | 11.350 publishers
-    
--   Campanha | 3.400 publishers
-    
-
-Facebook Reels: capaz de bloquear até 401 mil publishers
-
--   Conta comercial | 200 mil publishers
-    
--   Conta de anúncios | 200 mil publishers
-    
--   Campanha | Mil publishers
-    
-
-[](#)
-
-## Documentação adicional útil
-
-[Graph API: visão geral](https://developers.facebook.com/docs/graph-api/overview)
-
-Para uma interface do usuário simples e interativa, experimente o [Explorador da Graph API da Meta](https://developers.facebook.com/tools/explorer/)
-
-[API de Marketing | Boas práticas](https://developers.facebook.com/docs/marketing-api/best-practices)
-
-[API de Marketing | Autorização](https://developers.facebook.com/docs/marketing-api/overview/authorization)
-
-[Registro de alterações de API | Documentação para desenvolvedores](https://developers.facebook.com/docs/graph-api/changelog)
-
-[Usuários do sistema | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/system-users#generate-token)
-
-[Tokens de acesso | Documentação para desenvolvedores](https://developers.facebook.com/docs/facebook-login/guides/access-tokens)
-
-[](#)
+[Access Tokens \| Developer Doc](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens)

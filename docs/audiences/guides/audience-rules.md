@@ -1,36 +1,32 @@
 ---
-title: "Regras de público - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/guides/audience-rules"
-scraped_at: "2026-02-01T13:57:40.895Z"
+title: "Audience Rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/audience-rules"
+scraped_at: "2026-09-12T17:42:28.304Z"
 ---
 
-# Regras de público
+# Audience Rules
 
-As regras de público determinam se uma pessoa é adicionada ao seu público personalizado. As regras são aplicadas na URL de referência ou em eventos e dados específicos.
 
-Forneça suas regras como strings codificadas em JSON estruturadas desta forma:
 
--   Uma [regra de público](#audience-rules-syntax) contém dois [conjuntos de regras](#rule_set_syntax).
-    
--   Cada [conjunto de regras](#rule_set_syntax) pode conter uma [regra de inclusão ou exclusão](#inclusion-exclusion).
-    
--   Cada [regra de inclusão ou exclusão](#inclusion-exclusion) pode conter [filtros](#filter) e [funções de agregação](#aggregate).
-    
--   Cada filtro contém um [conjunto de filtros](#filter-set).
-    
+Audience rules determine whether someone is added to your custom audience. The rules are applied on either the referrer URL or specific events and data.
 
-Use as regras de público para diferentes tipos de públicos personalizados, incluindo [públicos personalizados do site](/docs/marketing-api/audiences/guides/website-custom-audiences), [públicos personalizados de app para celular](/docs/marketing-api/audiences/guides/mobile-app-custom-audiences) e [públicos personalizados offline](/docs/marketing-api/audiences/guides/offline-custom-audiences). Para regras de engajamento, consulte [Públicos personalizados de engajamento](/docs/marketing-api/audiences/guides/engagement-custom-audiences#rules).
+Provide your rules as JSON-encoded strings structured like so:
 
-### Limitações
+- One [audience rule](#audience-rules-syntax) contains two [rule sets](#rule_set_syntax).
+- Each [rule set](#rule_set_syntax) can contain an [inclusion or exclusion rule](#inclusion-exclusion).
+- Each [inclusion or exclusion rule](#inclusion-exclusion) can contain [filters](#filter) and [aggregation functions](#aggregate).
+- Each filter contains a [filter set](#filter-set).
 
--   Cada público pode especificar até 10 regras na regra de público. Isso inclui o número de `rules` em `inclusions` ou `exclusions`.
-    
--   Cada regra pode especificar até 100 filtros, conhecidos como _nós folha_.
-    
+Use audience rules for different types of custom audiences, including [Website Custom Audiences](audiences/guides/website-custom-audiences.md), [Mobile App Custom Audiences](audiences/guides/mobile-app-custom-audiences.md), and [Offline Custom Audiences](audiences/guides/offline-custom-audiences.md). For Engagement Audience Rules, see [Engagement Custom Audiences](audiences/guides/engagement-custom-audiences.md#rules).
 
-## Sintaxe das regras de público
+### Limitations
 
-Para definir uma regra de público, a seguinte estrutura deve ser seguida:
+* Each audience can specify up to 10 rules in the audience rule. This includes the number of `rules` in `inclusions` or `exclusions`.
+* Each rule can specify up to 100 filters, known as *leaf nodes*.
+
+## Audience rules syntax {#audience-rules-syntax}
+
+To define an audience rule, use the following structure:
 
 ```
 rule: {
@@ -39,33 +35,16 @@ rule: {
 }
 ```
 
-#### Campos disponíveis
+#### Available fields
 
-Nome
+| Name | Description |
+| --- | --- |
+| `inclusions`<br><br>type: String | **Required.**<br><br>Rule Set JSON string that defines the inclusion. See [Rule Set Syntax](#rule_set_syntax). |
+| `exclusions`<br><br>type: String | **Required.**<br><br>Rule set JSON string that defines the exclusion. See [Rule Set Syntax](#rule_set_syntax). |
 
-Descrição
+## Rule set syntax  {#rule_set_syntax}
 
-`inclusions`
-
-tipo: string
-
-**Obrigatório.**
-
-A string JSON do conjunto de regras que define a inclusão. Consulte [Sintaxe do conjunto de regras](#rule_set_syntax).
-
-`exclusions`
-
-tipo: string
-
-**Obrigatório.**
-
-A string JSON do conjunto de regras que define a exclusão. Consulte [Sintaxe do conjunto de regras](#rule_set_syntax).
-
-[](#)
-
-## Sintaxe do conjunto de regras
-
-Para cada conjunto de regras, siga esta estrutura:
+For each rule set, follow this structure:
 
 ```
 {
@@ -74,97 +53,39 @@ Para cada conjunto de regras, siga esta estrutura:
 }
 ```
 
-#### Campos disponíveis
+#### Available fields
 
-Nome
+| Name | Description |
+| --- | --- |
+| `operator`<br><br>type: string | **Required.**<br><br>`and` or `or`. |
+| `rules`<br><br>type: string | **Required.**<br><br>JSON string of rules (array of rules). See [Inclusion And Exclusion Rule Syntax](#inclusion-exclusion). |
 
-Descrição
+## Inclusion and exclusion rule syntax {#inclusion-exclusion}
 
-`operator`
-
-tipo: string
-
-**Obrigatório.**
-
-`and` ou `or`.
-
-`rules`
-
-tipo: string
-
-**Obrigatório.**
-
-A string JSON das regras (matriz de regras). Consulte [Sintaxe da regra de inclusão e exclusão](#inclusion-exclusion).
-
-[](#)
-
-## Sintaxe da regra de inclusão e exclusão
-
-Para cada regra de inclusão ou exclusão, siga esta estrutura:
+For each inclusion or exclusion rule, follow this structure:
 
 ```
 {
-  "event_sources" : <EVENT_SOURCE_DEFINITION>, 
+  "event_sources" : <EVENT_SOURCE_DEFINITION>,
   "retention_seconds" : <SECONDS>,
   "filter" : <FILTER>,
-  "aggregation" : <AGGREGATION>, 
+  "aggregation" : <AGGREGATION>,
 }
 ```
 
-Os campos `aggregation` e `retention_seconds` podem ser editados. No entanto, a edição de `aggregation` e `retention_seconds` não apagará o público. As pessoas que somente corresponderem à regra ou à agregação antiga continuarão no público até a expiração.
+**Note:** `aggregation` and `retention_seconds` are editable fields. However, editing `aggregation` and `retention_seconds` does not flush the audience. People who only match the old rule/aggregation continue to be in the audience until they expire.
 
-#### Campos disponíveis
+#### Available fields
+| Name | Description |
+| --- | --- |
+| `event_sources`<br><br>type: String | **Required.**<br><br>JSON object containing the `id` and `type`.<br><br>* For [Website Custom Audiences using Pixel](audiences/guides/website-custom-audiences.md), set `id` to your Pixel's ID and `type`  to `'pixel'`.<br>* For [Mobile App Custom Audiences](audiences/guides/mobile-app-custom-audiences.md), set `id` to your app ID and `type` to `app`.<br><br>More event sources can be added to `type` using a comma-delimited list `"store_visits,pixel,app"`. |
+| `retention_seconds`<br><br>type: Integer | **Required.**<br><br>Integer (in seconds) for the retention window of the audience, should be less than `retention_days`. Min=1; Max=365 days |
+| `filter`<br><br>type: String | **Required.**<br><br>JSON string of the filter rules. See [Filters](#filter). |
+| `aggregation`<br><br>type: Integer | **Optional.**<br><br>JSON string of the aggregation functions. See [Aggregate Functions](#aggregate). |
 
-Nome
+## Filters {#filter}
 
-Descrição
-
-`event_sources`
-
-tipo: string
-
-**Obrigatório.**
-
-O objeto JSON que contém o `id` e o `type`.
-
-  
-
--   Para [públicos personalizados do site que usam pixel](/docs/marketing-api/audiences/guides/website-custom-audiences), defina o `id` como a identificação do seu pixel e o `type` como `'pixel'`.
-    
--   Para [públicos personalizados de app para celular](/docs/marketing-api/audiences/guides/mobile-app-custom-audiences), defina o `id` como a identificação do seu app e o `type` como `app`.
-    
-
-É possível adicionar outras fontes de eventos a `type` usando uma lista delimitada por vírgulas, como `"store_visits,pixel,app"`.
-
-`retention_seconds`
-
-tipo: número inteiro
-
-**Obrigatório.**
-
-Número inteiro (em segundos) referente à janela de retenção do público; deve ser menor que `retention_days`. Mínimo: 1 dia/ máximo: 365 dias.
-
-`filter`
-
-tipo: string
-
-**Obrigatório.**
-
-A string JSON das regras do filtro. Consulte [Filtros](#filter).
-
-`aggregation`
-
-tipo: número inteiro
-
-**Opcional.**
-
-A string JSON das funções de agregação. Consulte [Funções agregadas](#aggregate).
-
-[](#)
-
-## Filtros
-
-A filtragem segue este formato geral:
+Filtration follows this general format:
 
 ```
 "filter" : {
@@ -173,31 +94,14 @@ A filtragem segue este formato geral:
   }
 ```
 
-#### Campos disponíveis
+#### Available fields
 
-Nome
+| Name | Description |
+| --- | --- |
+| `operator`<br><br>type: string | **Required.**<br><br>`and` or `or` |
+| `filters`<br><br>type: string | **Required.**<br><br>Array of JSON objects of filter rules. See [Filter Set Syntax](#filter-set). |
 
-Descrição
-
-`operator`
-
-tipo: string
-
-**Obrigatório.**
-
-`and` ou `or`
-
-`filters`
-
-tipo: string
-
-**Obrigatório.**
-
-A matriz de objetos JSON das regras do filtro. Consulte [Sintaxe das regras do filtro](#filter-rules).
-
-[](#)
-
-## Sintaxe do conjunto de filtros
+## Filter set syntax {#filter-set}
 
 ```
 {
@@ -207,81 +111,16 @@ A matriz de objetos JSON das regras do filtro. Consulte [Sintaxe das regras do f
 }
 ```
 
-#### Campos disponíveis
+#### Available fields
+| Name | Description |
+| --- | --- |
+| `field`<br><br>type: String | **Required.**<br><br>* For [Website Custom Audiences](audiences/guides/website-custom-audiences.md), use `'event'` if the filter is to specify an event. Parameters that match events sent by pixel (for example, `'ViewContent'`, `'Purchase'`).<br>* For [Mobile App Custom Audiences](audiences/guides/mobile-app-custom-audiences.md), Use `'event'` if the filter is to specify an event. Parameters that match App events sent by app; for example, "_appVersion", "_value", and so on. |
+| `operator`<br><br>type: String | **Required.**<br><br>- `=`<br>- `!=`<br>- `>=`<br>- `>`<br>- `<=`<br>- `<`<br>- `i_contains`<br>- `i_not_contains`<br>- `contains`<br>- `not_contains`<br>- `is_any`<br>- `is_not_any`<br>- `i_is_any`<br>- `i_is_not_any`<br>- `i_starts_with`<br>- `starts_with`<br>- `regex_match`<br><br>If `field` set to `event`, must use `=`. |
+| `value`<br><br>type: String | **Required.**<br><br>If the `field` attribute is set to `"event"`, the `value` must be set to an event name. Use the App Event API to see app events and parameters reported by the app. |
 
-Nome
+## Aggregate functions {#aggregate}
 
-Descrição
-
-`field`
-
-tipo: string
-
-**Obrigatório.**
-
-  
-
--   Para [públicos personalizados do site](/docs/marketing-api/audiences/guides/website-custom-audiences), use `'event'` se o filtro for destinado a especificar um evento. Os parâmetros que correspondem a eventos enviados pelo pixel (por exemplo, `'ViewContent'` ou `'Purchase'`).
-    
--   Para [públicos personalizados de app para celular](/docs/marketing-api/audiences/guides/mobile-app-custom-audiences), use `'event'` se o filtro for destinado a especificar um evento. Os parâmetros que correspondem a eventos do app enviados pelo app (por exemplo, "\_appVersion", "\_value" e assim por diante).
-    
-
-`operator`
-
-tipo: string
-
-**Obrigatório.**
-
--   `=`
-    
--   `!=`
-    
--   `>=`
-    
--   `>`
-    
--   `<=`
-    
--   `<`
-    
--   `i_contains`
-    
--   `i_not_contains`
-    
--   `contains`
-    
--   `not_contains`
-    
--   `is_any`
-    
--   `is_not_any`
-    
--   `i_is_any`
-    
--   `i_is_not_any`
-    
--   `i_starts_with`
-    
--   `starts_with`
-    
--   `"regex_match"[INFO]`
-    
-
-Se `field` for definido como `event`, use `=`.
-
-`value`
-
-tipo: string
-
-**Obrigatório.**
-
-Se o atributo `field` for definido como `"event"`, o `value` deverá ser configurado como um nome de evento. Use a API Eventos do App para ver eventos e parâmetros relatados pelo app.
-
-[](#)
-
-## Funções agregadas
-
-Crie públicos personalizados com base na frequência e na intensidade do comportamento usando a `aggregation` no campo de regras de público. Dessa forma, você pode definir uma função agregada, por exemplo:
+Create custom audiences based on the frequency and intensity of behavior using the `aggregation` in the audience rule field. In the aggregation field, define an aggregate function, for example:
 
 ```
 "aggregation" : {
@@ -291,152 +130,44 @@ Crie públicos personalizados com base na frequência e na intensidade do compor
 }
 ```
 
-#### Campos disponíveis
-
-Nome
-
-Descrição
-
-`type`
-
-tipo: string
-
-**Obrigatório.**
-
-O tipo de função de agregação.
-
--   Para públicos personalizados do site, as seguintes funções estão disponíveis: `'count'`, `'sum'`, `'avg'`, `'min'`, `'max'`, `'time_spent'` e `'last_event_time_field'`.
-    
--   Para públicos personalizados de app para celular, as seguintes funções estão disponíveis: `"count"`,`"sum"`, `"avg"`, `"min"` e `"max"`.
-    
-
-`config`
-
-Obrigatório para determinados tipos de funções de agregação.
-
-`method`
-
-tipo: string
-
-**Opcional.**
-
-`"absolute"`, que significa adicionar pessoas que registaram eventos em um intervalo especificado, ou `"percentile"`, que significa adicionar pessoas a partir de um intervalo de percentil especificado. Se você selecionar `percentile`, o operador deverá ser apenas `in_range` e `not_in_range`.
-
-`field`
-
-tipo: string
-
-**Obrigatório. A menos que o tipo seja `count`.**
-
-O parâmetro ao qual a função de agregação é aplicada.
-
-`operator`
-
-tipo: string
-
-**Obrigatório.**
-
-`=`, `!=`, `>=`, `>`, `<=`, `<`, `in_range`, `not_in_range`
-
-`value`
-
-tipo: string
-
-**Obrigatório.**
-
-O valor esperado do parâmetro.
-
-Por exemplo:
-
-```
-"aggregation" : {
-  "type":"count",
-  "operator":">",
-  "value":1
-}
-```
-
-#### Operadores de comparação
-
-Operador
-
-Descrição
-
-`>` ou `gt`
-
-Verdadeiro se o valor do parâmetro do evento for maior que o especificado.
-
-`>=` ou `gte`
-
-Verdadeiro se o valor do parâmetro do evento for maior que ou igual ao especificado.
-
-`<` ou `lt`
-
-Verdadeiro se o valor do parâmetro do evento for menor que o especificado.
-
-`<=` ou `lte`
-
-Verdadeiro se o valor do parâmetro do evento for menor que ou igual ao especificado.
-
-`=` ou `eq`
-
-Verdadeiro se o valor do parâmetro do evento for igual ao especificado. Observação: isso é equivalente a não especificar um operador; ou seja, "'x' : { 'eq' : 'y' }" é o mesmo que "'x' : 'y' }.
-
-`!=` ou `neq`
-
-Verdadeiro se o valor do parâmetro do evento for diferente do especificado.
-
-`contains`
-
-Verdadeiro se o valor do parâmetro do evento, como string, contiver a string especificada. O valor "shoe12345" atenderá a "contains" se "shoe" for especificado.
-
-`not_contains`
-
-Verdadeiro se o valor do parâmetro do evento, como string, não contiver a string especificada. O valor "shoe12345" atenderá a "not\_contains" se "purse" for especificado.
-
-`i_contains`
-
-Contém, não diferencia maiúsculas de minúsculas.
-
-`i_not_contains`
-
-Não contém, não diferencia maiúsculas de minúsculas.
-
-`is_any`
-
-Verdadeiro se o valor do parâmetro do evento corresponder a quaisquer strings na matriz especificada.
-
-`is_not_any`
-
-Verdadeiro se o valor do parâmetro do evento não corresponder a nenhuma string na matriz especificada.
-
-`i_is_any`
-
-"is\_any", não diferencia maiúsculas de minúsculas.
-
-`i_is_not_any`
-
-"is\_not\_any", não diferencia maiúsculas de minúsculas.
-
-`starts_with`
-
-Verdadeiro se o valor do parâmetro do evento começar com a string especificada.
-
-`i_starts_with`
-
-"starts\_with", não diferencia maiúsculas de minúsculas.
-
-`regex_match`
-
-Corresponde a uma expressão regular, como \\"example\\.com.\*purchase$\\". Há compatibilidade com a gramática PCRE (expressões regulares compatíveis com o Perl).
-
-[](#)
-
-## Exemplos
-
-### Públicos personalizados do site
-
-Faça a correspondência de todas as URLs de referência que contêm a string "shoes" nos últimos 30 dias:
+#### Available fields
+
+| Name | Description |
+| --- | --- |
+| `type`<br><br>type: String | **Required.**<br><br>The aggregation function type.<br><br>* For Website Custom Audiences, the following functions are available: `'count'`, `'sum'`, `'avg'`, `'min'`, `'max'`, `'time_spent'`, and `'last_event_time_field'`.<br>* For Mobile App Custom Audiences, the following functions are available: `"count"`,`"sum"`, `"avg"`, `"min"`, and `"max"`. |
+| `config` | Required by certain types of aggregation functions. |
+| `method`<br><br>type: String | **Optional.**<br><br>`"absolute"`, meaning add people that logged events in specified range, or `"percentile"`, meaning add people from a specified percentile range. If you select `percentile`, the operator should only be `in_range` and `not_in_range`. |
+| `field`<br><br>type: String | **Required. Unless type is `count`.**<br><br>The parameter on which the aggregation function is applied. |
+| `operator`<br><br>type: String | **Required.**<br><br>`=`, `!=`, `>=`, `>`, `<=`, `<`,  `in_range`, `not_in_range` |
+| `value`<br><br>type: String | **Required.**<br><br>Expected value of the parameter. |
+
+#### Comparison operators
+
+| Operator | Description |
+| --- | --- |
+| `>` or `gt` | True if event's parameter value greater than specified value. |
+| `>=` or `gte` | True if event's parameter value greater than or equal to specified value. |
+| `<` or `lt` | True if event's parameter value less than specified value. |
+| `<=` or `lte` | True if event's parameter value less than or equal to specified value. |
+| `=` or `eq` | True if event's parameter value equal to specified value. Note: This is equivalent to not specifying an operator at all; that is, "'x' : { 'eq' : 'y' }" is the same as "'x' : 'y' }. |
+| `!=` or `neq` | True if event's parameter value not equal to specified value. |
+| `contains` | True if event's parameter value, as string, contains specified string. Value of "shoe12345" fulfills 'contains' if specified value 'shoe'. |
+| `not_contains` | True if event's parameter value, as string, does not contain specified string. Value "shoe12345" fulfills 'not_contains' if specified value is 'purse'. |
+| `i_contains` | Contains, case-insensitive |
+| `i_not_contains` | Not contains, case-insensitive |
+| `is_any` | True if event's parameter value matches any strings in given array. |
+| `is_not_any` | True if event's parameter value matches no strings in specified array. |
+| `i_is_any` | 'is_any', case-insensitive. |
+| `i_is_not_any` | 'is_not_any', case-insensitive |
+| `starts_with` | True if the event's parameter value starts with the given string |
+| `i_starts_with` | "starts_with", case-insensitive |
+| `regex_match` | Matches a regular expression such as \"example\\.com.*purchase$\". The full PCRE grammar is supported |
+
+## Examples {#examplerules}
+
+### Website Custom Audiences
+
+Match all referring URLs containing the string shoes in the last 30 days:
 
 ```
 {
@@ -467,11 +198,12 @@ Faça a correspondência de todas as URLs de referência que contêm a string "s
 }
 ```
 
-Faça a correspondência dos eventos `ViewContent` em que o preço do artigo é maior que ou igual a US$ 100,00 nos últimos 30 dias. Considere usar essa regra no seguinte evento:
+Match `ViewContent` events where item price is greater than or equal to USD 100 in the last 30 days. Consider using this rule for the following event:
 
 ```
 _fbq.push([ 'track', 'ViewContent', { productId: 1234, category: 'Men > Shoes', price: 199 } ]);
 ```
+
 ```
 {
     "inclusions": {
@@ -511,108 +243,35 @@ _fbq.push([ 'track', 'ViewContent', { productId: 1234, category: 'Men > Shoes', 
 }
 ```
 
-### Públicos personalizados de app para celular
+### Mobile App Custom Audiences
 
-Consulte a seção que mostra um [exemplo das regras de público personalizado de app para celular](/docs/marketing-api/audiences/guides/mobile-app-custom-audiences#example_rules).
+See [Mobile App Custom Audiences, Example Custom Audience Rules](audiences/guides/mobile-app-custom-audiences.md#example_rules).
 
-[](#)
+## Operators and data or events
 
-## Operadores e dados ou eventos
+Rules have the following operators and data or events:
 
-As regras contêm os seguintes operadores e dados ou eventos:
+| Operators | The type of filter |
+| --- | --- |
+| `i_contains` | Contains substring, case insensitive |
+| `i_not_contains` | Does not contain substring, case insensitive |
+| `contains` | Contains substring, case sensitive |
+| `not_contains` | Does not contain substring, case sensitive |
+| `eq` | Equal to, case sensitive |
+| `neq` | Not equal to, case sensitive |
+| `lt` | Less than, numeric fields only |
+| `lte` | Less than or equal to, numeric fields only |
+| `gt` | Greater than, numeric fields only |
+| `gte` | Greater than or equal to, numeric fields only |
+| `regex_match` | Matches a regular expression such as `\"example\\.com.*purchase$\"`. The full PCRE grammar is supported |
 
-Operadores
+| Data | Data being filtered |
+| --- | --- |
+| `url` | Fully escaped URL of the site visited |
+| `domain` | Domain of site visited |
+| `path` | Path of site visited, excluding domain |
+| `event` | Name of pixel `event`, such as `'ViewContent'` |
+| `device_type` | Device that accessed site:<br><br>`desktop`<br><br>`mobile_android_phone`<br><br>`mobile_android_tablet`<br><br>`mobile_ipad`<br><br>`mobile_ipod`<br><br>`mobile_iphone`<br><br>`mobile_tablet`<br><br>`mobile_windows_phone` |
+| _any `customData` field_ | Any field added to `customData` for pixel fires, such as `productId`, `category`, `price` |
 
-Tipo de filtro
-
-`i_contains`
-
-Contém substring (não diferencia maiúsculas de minúsculas)
-
-`i_not_contains`
-
-Não contém substring (não diferencia maiúsculas de minúsculas)
-
-`contains`
-
-Contém substring (diferencia maiúsculas de minúscula)
-
-`not_contains`
-
-Não contém substring (diferencia maiúsculas de minúsculas)
-
-`eq`
-
-Igual a (diferencia maiúsculas de minúsculas)
-
-`neq`
-
-Diferente de (diferencia maiúsculas de minúscula)
-
-`lt`
-
-Menor que (somente campos numéricos)
-
-`lte`
-
-Menor que ou igual a (somente campos numéricos)
-
-`gt`
-
-Maior que (somente campos numéricos)
-
-`gte`
-
-Maior que ou igual a (somente campos numéricos)
-
-`regex_match`
-
-Corresponde a uma expressão regular, como `\"example\\.com.*purchase$\"`. Há compatibilidade com a gramática PCRE (expressões regulares compatíveis com o Perl).
-
-Dados
-
-Dados que estão sendo filtrados
-
-`url`
-
-URL com escape completo do site acessado.
-
-`domain`
-
-Domínio do site acessado.
-
-`path`
-
-Caminho do site acessado, excluindo o domínio.
-
-`event`
-
-Nome do `event` de pixel, como `'ViewContent'`.
-
-`device_type`
-
-Dispositivo que acessou o site:
-
-`desktop`
-
-`mobile_android_phone`
-
-`mobile_android_tablet`
-
-`mobile_ipad`
-
-`mobile_ipod`
-
-`mobile_iphone`
-
-`mobile_tablet`
-
-`mobile_windows_phone`
-
-_qualquer campo `customData`_
-
-Qualquer campo adicionado a `customData` para disparos do pixel, como `productId`, `category` e `price`.
-
-Forneça cada regra como uma string codificada em JSON.
-
-[](#)
+Provide each rule as a JSON-encoded string.

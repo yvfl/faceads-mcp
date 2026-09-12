@@ -1,137 +1,114 @@
 ---
-title: "Autenticação - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/authentication"
-scraped_at: "2026-02-01T13:52:13.549Z"
+title: "Authentication"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authentication"
+scraped_at: "2026-09-12T17:42:28.338Z"
 ---
 
-[Voltar para Português (Brasil)](/docs/marketing-api/get-started/authentication/?translation)
+# Authentication
 
-Este documento foi atualizado.  
-A tradução para Português (Brasil) não foi concluída ainda.
 
-Atualização em inglês: 18 de dez de 2024  
 
-# Autenticação
+Every Marketing API call requires an access token as a parameter.
 
-Na API de Marketing, é preciso enviar um token de acesso como parâmetro em cada chamada de API.
+See [Access Tokens for Meta Technologies](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens) for more information on the various types of access tokens.
 
-Consulte [Tokens de acesso para tecnologias da Meta](/docs/facebook-login/guides/access-tokens) para obter mais informações sobre os vários tipos de tokens de acesso.
+## Get an access token for your app
 
-## Obter um token de acesso para seu app
+### User access tokens
 
-### Tokens de acesso do usuário
+#### Graph API Explorer
 
-#### Explorador da Graph API
+You can get a user access token using the [Graph API Explorer](https://developers.facebook.com/tools/explorer). To learn how to use the Graph API Explorer to make API calls, see the [Graph API Explorer Guide](https://developers.facebook.com/docs/graph-api/explorer).
 
-Você pode obter um token de acesso do usuário usando o [Explorador da Graph API](https://developers.facebook.com/tools/explorer). Se quiser aprender a usar a ferramenta para fazer chamadas de API, consulte o [Guia do Explorador da Graph API](/docs/graph-api/explorer).
+1. In the **Meta App** field, select an app to obtain the access token for.
+2. In the **User or Page** field, select **User Token**.
+3. In the **Add a Permission** drop-down under **Permissions**, select the permissions you need (for example, `ads_read` or `ads_management`).
+4. Click **Generate Access Token**. The box on top of the button displays the access token; [store the token](#storing-the-token) for later use.
 
-1.  No campo **App da Meta**, selecione um app para obter o token de acesso.
-2.  No campo **Usuário ou Página**, selecione **Token do usuário**.
-3.  No menu suspenso **Adicionar uma permissão** em **Permissões**, selecione as permissões necessárias (por exemplo, `ads_read` e/ou `ads_management`).
-4.  Clique em **Gerar token de acesso**. A caixa na parte superior do botão será preenchida com o token de acesso. [Armazene o token](#storing-the-token) para usar mais tarde.
+#### Debug
 
-#### Depurar
+To get more information in the token you just generated, click on the information icon (**i**) in front of the token to open the **Access Token Info** table, which displays some basic information about the token. Click **Open in Access Token Tool** to be redirected to the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken).
 
-Para saber mais sobre o token que você acabou de gerar, clique no ícone de informações (**i**) em frente ao token para abrir a tabela **Informações sobre o token de acesso**, que exibe alguns detalhes básicos. Clique em **Abrir na Ferramenta Token de Acesso** para acessar o [Depurador de Token de Acesso](https://developers.facebook.com/tools/debug/accesstoken).
+While debugging, you can check:
 
-Durante a depuração, você poderá verificar o seguinte:
+* **App ID:** The app ID mentioned in the prerequisite section.
+* **Expires:** A time stamp. A short-lived token expires in an hour or two.
+* **Scopes:** Contains the permissions added in the Graph API Explorer.
 
--   **ID do app:** o ID do app mencionado na seção de pré-requisitos.
-    
--   **Expira:** um carimbo de data e hora. Um token de curta duração expira dentro de uma hora ou duas.
-    
--   **Escopos:** contém as permissões adicionadas no Explorador da Graph API.
-    
+#### Extend your access token
 
-#### Estender token de acesso
+1. Paste your token in the text box of the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken) and click **Debug**.
+2. Click **Extend Access Token** at the bottom of the **Access Token Info** table to get a long-lived token, and copy that token for later use.
 
-1.  Cole seu token na caixa de texto do [Depurador de Token de Acesso](https://developers.facebook.com/tools/debug/accesstoken) e clique em **Depurar**.
-2.  Clique em **Estender token de acesso** na parte inferior da tabela **Informações sobre o token de acesso** para obter um token de longa duração e copiá-lo para uso posterior.
+Check your new token's properties using the Access Token Debugger. It should have a longer expiration time, such as "60 days", or "Never" under **Expires**. See [Long-Lived Access Token](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived) for more information.
 
-Verifique as propriedades do seu novo token usando o Depurador de Token de Acesso. Ele deve ter um tempo de validade mais longo, como 60 dias, ou exibir Nunca no campo **Expira**. Para mais informações, consulte [Tokens de longa duração de acesso](/docs/facebook-login/access-tokens/refreshing).
+### System user access tokens
 
-### Tokens de acesso de usuário do sistema
+A system user access token is a type of access token that is associated with a system user account, which is an account that is created in Meta Business Suite to manage assets and call the Marketing API. System user access tokens are useful for server-to-server interactions where there is no user present to authenticate. System user access tokens can be used to perform actions on behalf of the business, such as reading and writing business data, managing ad campaigns, and other ad objects.
 
-Um token de acesso de usuário do sistema é um tipo de token de acesso associado a uma conta de usuário do sistema, que é uma conta criada no Gerenciador de Negócios da Meta com o objetivo de gerenciar ativos e fazer chamadas à API de Marketing. Os tokens de acesso de usuário do sistema serão úteis para interações entre servidores onde não houver um usuário presente para autenticar. Eles podem ser usados para realizar ações em nome da empresa, como ler e escrever dados do negócio, além de gerenciar campanhas e outros objetos do anúncio.
+One benefit of using a system user access token is that it does not expire, so it can be used in long-running scripts or services that need to access the Marketing API. Additionally, because system user accounts are not tied to a specific individual, they can be used to provide a level of separation between personal and business activity on Meta technologies.
 
-Uma vantagem de usar um token de acesso de usuário do sistema é que ele não expira, o que significa que ele pode ser utilizado em scripts ou serviços de longa duração que precisam acessar a API de Marketing. Além disso, como as contas de usuário do sistema não estão vinculadas a um indivíduo específico, elas podem ser usadas para fornecer um nível de separação entre atividades pessoais e comerciais em tecnologias da Meta.
+System user tokens are also less likely to be invalidated than long-lived user access tokens.
 
-Os tokens de usuário do sistema também são menos propensos a serem invalidados por outros motivos, em comparação aos tokens de acesso de usuário de longa duração.
+See [System Users](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users) for more information.
 
-Consulte [Usuários do sistema](/docs/marketing-api/system-users) para saber mais.
+## Get an access token for ad accounts you manage
 
-[](#)
+After the owner of an ad account you are going to manage clicks the **Allow** button when you prompt for permissions, they are redirected to a URL that contains the value of the `redirect_uri` parameter and an authorization code:
 
-## Obter um token de acesso para contas de anúncios que você gerencia
-
-Quando o proprietário de uma conta de anúncios que será gerenciada por você clicar no botão **Permitir** após a solicitação das permissões, ele será redirecionado para um URL que contém o valor do parâmetro `redirect_uri` e um código de autorização.
-
-```
-http://SEU_URL?code=<AUTHORIZATION_CODE>
+```html
+http://YOUR_URL?code=<AUTHORIZATION_CODE>
 ```
 
-Você poderá então criar o URL para uma chamada de API que inclui o ponto de extremidade com o objetivo de obter um token, o ID do app, o URL do site, a chave secreta do app e o código de autorização que acabou de receber:
+You can then build the URL for an API call that includes the endpoint for getting a token, your app ID, your site URL, your app secret, and the authorization code you just received:
 
+```html
+https://graph.facebook.com/v25.0/oauth/access_token?
+  client_id=<YOUR_APP_ID>
+  &redirect_uri=<YOUR_URL>
+  &client_secret=<YOUR_APP_SECRET>
+  &code=<AUTHORIZATION_CODE>
 ```
-v24.0
-```
 
-A resposta da API deve conter o token de acesso gerado:
+The API response should contain the generated access token:
 
--   Ao seguir o fluxo de autenticação do servidor, você receberá um token persistente.
-    
--   Caso opte pelo fluxo de autenticação do lado do cliente, você receberá um token com um prazo de validade limitado, de uma a duas horas. Ele poderá ser substituído por um token persistente. Basta fazer uma chamada ao [ponto de extremidade da Graph API para tokens estendidos](/docs/facebook-login/access-tokens/expiration-and-extension).
-    
+* If you follow the server-side authentication flow, you get a persistent token.
+* If you follow the client-side authentication flow, you get a token with a finite validity period of about one to two hours. This short-lived token can be exchanged for a persistent token by calling the [Graph API endpoint for Extending Tokens](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived).
 
-Se a API for invocada por um [usuário do sistema](/docs/marketing-api/system-users) de uma empresa, você poderá usar um [token de acesso de usuário do sistema](/docs/marketing-api/system-users/install-apps-and-generate-tokens).
+If a [system user](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users) of a business invokes the API, you can use a [system user access token](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users/install-apps-and-generate-tokens).
 
-É possível depurar o token, verificar a data de expiração e validar as permissões concedidas no [Depurador de Token de Acesso](/tools/accesstoken) ou usando a [API de Validação Programática](/docs/facebook-login/access-tokens#debug).
+You can debug the access token, check for expiration, and validate the permissions granted using the [Access Token Debugger](https://developers.facebook.com/tools/accesstoken) or the [programmatic validation API](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens#debug).
 
-[](#)
+## Storing the token
 
-## Como armazenar o token
+Your Marketing API access token should be safely stored in your database for subsequent API calls. Always move tokens between your client and server securely over HTTPS to ensure account security. [Read more about the implications of moving tokens between your clients and your server](https://developers.facebook.com/documentation/facebook-login/access-tokens/portability).
 
-O token deve ser armazenado com segurança no seu banco de dados para chamadas de API subsequentes. A movimentação de tokens entre seu cliente e o servidor deve ser feita de forma segura via HTTPS para garantir a segurança da conta. [Leia mais sobre as implicações de mover tokens entre os clientes e seu servidor.](/docs/facebook-login/access-tokens/portability)
+You should regularly check for validity of the token, and if necessary, prompt for permissions renewal. Even a persistent token can become invalid in a few cases, including the following:
 
-Verifique regularmente a validade do token e, se necessário, solicite a renovação das permissões. Os tokens persistentes também podem se tornar inválidos em alguns casos, incluindo os seguintes:
+* A password changes
+* A user revokes permissions
 
--   Há alterações na senha.
-    
--   As permissões são revogadas.
-    
+As user access tokens can be invalidated or revoked anytime for some reasons, your app should expect to have a flow to re-request permission from users. Check the validity of the user token when they start your app. If necessary, re-run the authentication flow to get an updated token.
 
-Como os tokens de acesso do usuário podem ser invalidados ou revogados a qualquer momento por razões diversas, é esperado que o app tenha um fluxo para poder solicitar novamente as permissões dos usuários. Verifique a validade do token do usuário quando seu app for iniciado. Se necessário, execute novamente o fluxo de autenticação para obter um token atualizado.
+If re-running the authentication flow is not possible for your app, use a different way to prompt for permissions. This can happen in cases where the API calls are not directly triggered by a user interface or are made by periodically run scripts. Send an email with instructions to prompt for permissions renewal.
 
-Caso isso não seja possível no seu app, talvez você precise solicitar permissões usando outro método. Isso pode ocorrer em casos em que as chamadas de API não são disparadas diretamente por uma interface do usuário ou são feitas periodicamente por meio da execução de scripts. Para solucionar essa questão, você pode enviar um email com instruções.
+## Best practices for secure credential management
 
-[](#)
+To ensure the security of user credentials and access tokens, you should adhere to the following best practices:
 
-## Boas práticas para o gerenciamento seguro de credenciais
+* **Use HTTPS:** Always transmit access tokens over secure connections (HTTPS) to prevent interception by malicious actors.
+* **Store tokens securely:** Use secure storage solutions, such as encrypted databases, for storing access and refresh tokens, minimizing the risk of unauthorized access.
+* **Limit token scope:** Request only the minimum necessary permissions, reducing the risk of overexposure to user data.
+* **Implement token expiration:** Regularly refresh tokens and have a robust mechanism to handle expiration, ensuring continued access without exposing long-lived tokens.
 
-Para garantir a segurança das credenciais do usuário e dos tokens de acesso, siga estas boas práticas:
+## Learn more
 
--   **Use HTTPS:** sempre transmita tokens de acesso por conexões seguras (HTTPS) para evitar interceptação por agentes mal-intencionados.
-    
--   **Armazene tokens de forma segura:** utilize soluções de armazenamento seguras, como bancos de dados criptografados para armazenar acessos e atualizar tokens, minimizando o risco de acesso não autorizado.
-    
--   **Limite o escopo do token:** solicite apenas as permissões mínimas necessárias, reduzindo o risco de superexposição dos dados do usuário.
-    
--   **Implemente a expiração do token:** atualize os tokens regularmente e tenha um mecanismo sólido para lidar com a expiração, garantindo acesso contínuo sem expor tokens de longa duração.
-    
+- [Access Tokens](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens)
 
-[](#)
+- [Long-Lived Tokens](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived)
 
-## Saiba mais
+- [Debugging and Errors](https://developers.facebook.com/docs/facebook-login/access-tokens/debugging-and-error-handling)
 
--   [Tokens de acesso](/docs/facebook-login/access-tokens)
-    
--   [Tokens de acesso de longa duração](/docs/facebook-login/access-tokens/refreshing)
-    
--   [Depuração e erros](/docs/facebook-login/access-tokens/debugging-and-error-handling)
-    
--   [Tokens de acesso à informação da sessão](/docs/facebook-login/access-tokens/session-info-access-token)
-    
--   [Portabilidade](/docs/facebook-login/access-tokens/portability)
-    
+- [Session Info Access Tokens](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-session-info)
 
-[](#)
+- [Portability](https://developers.facebook.com/documentation/facebook-login/access-tokens/portability)

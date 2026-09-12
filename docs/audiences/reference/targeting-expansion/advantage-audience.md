@@ -1,94 +1,168 @@
 ---
-title: "Público Advantage+ - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-expansion/advantage-audience"
-scraped_at: "2026-02-01T14:14:14.138Z"
+title: "Advantage+ audience"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience"
+scraped_at: "2026-09-12T17:42:28.314Z"
 ---
 
-# Público Advantage+
+# Advantage+ audience
 
-Habilite o público Advantage+ nas suas campanhas para criar o público mais amplo possível para fazer pesquisas. As restrições comerciais não negociáveis NÃO são expandidas, incluindo restrições de localização, idade mínima, idioma e exclusões de público personalizado.
 
--   Para aceitar, defina o parâmetro `advantage_audience` dentro de `targeting_automation` para `1`.
-    
--   Para recusar, defina o parâmetro `advantage_audience` dentro de `targeting_automation` para `0`.
-    
 
-Antes da versão 23.0, o parâmetro `advantage_audience` dentro do `targeting_automation` era opcional e não era explicitamente exigido para ser definido na especificação de direcionamento ao criar um novo conjunto de anúncios ou atualizar um existente.
+Enable Advantage+ audience on your campaigns to expand the eligible audience pool the delivery system can search, subject to your non-negotiable constraints. Non-negotiable business constraints are NOT expanded, these include location constraints, minimum age, language, and custom audience exclusions.
 
-A partir da versão 23.0, o parâmetro `advantage_audience` dentro do `targeting_automation` será automaticamente predefinido para `1` ou exigirá uma configuração explícita para `1` ou `0`. Esse comportamento aplica-se apenas ao criar um novo conjunto de anúncios, enquanto a atualização de um conjunto de anúncios existente não demonstrará esse comportamento em nenhuma versão.
+* To opt in, set the `advantage_audience` parameter within `targeting_automation` to `1`.
+* To opt out, set the `advantage_audience` parameter within `targeting_automation` to `0`.
 
-## Habilitar o público Advantage+
+**Warning:** Prior to v23.0, the `advantage_audience` parameter within `targeting_automation` was optional and wasn't explicitly required to be set in the targeting spec when creating a new ad set or updating an existing one.
 
-Quando o público Advantage+ é habilitado, é possível definir o parâmetro `age_range` dentro de `targeting_spec`.
+Beginning with v23.0, the `advantage_audience` parameter within `targeting_automation` defaults to `1` or requires an explicit value of either `1` or `0`. This behavior applies only when creating a new ad set; updating an existing ad set will not exhibit this behavior on any version.
 
-```
-"targeting": { "age_range": [25, 35], "geo_locations": { "countries": ["GB"] }, "targeting_automation": { "advantage_audience": 1 } }
-```
+## Enable Advantage+ audience
 
--   Quando `age_range` não for enviado, a faixa etária será criada a partir de idade mínima/máxima.
-    
--   Quando o público Advantage+ está habilitado, os valores de idade mínima/máxima são redefinidos para valores padrão.
-    
--   Quando o público Advantage+ está habilitado, os anunciantes podem enviar valores `age_min` somente entre 18 e 25.
-    
--   Quando o público Advantage+ está habilitado, os anunciantes não podem definir valores `age_max`. Ele é definido como apenas 65.
-    
+When Advantage+ audience is enabled, you can set the `age_range` parameter within `targeting_spec`.
 
-### Exemplo de solicitação
-
-```
-v24.0
+```json
+"targeting": {
+  "age_range": [25, 35],
+  "geo_locations": {
+    "countries": ["GB"]
+  },
+  "targeting_automation": {
+    "advantage_audience": 1
+  }
+}
 ```
 
-[](#)
+* When you omit `age_range`, the delivery system creates the age range from `age_min` and `age_max`.
+* When Advantage+ audience is enabled, the delivery system resets `age_min` and `age_max` to default values.
+* When Advantage+ audience is enabled, advertisers can pass `age_min` values ranging between 18 to 25 only.
+* When Advantage+ audience is enabled, advertisers cannot set `age_max` values. `age_max` is fixed at 65.
 
-## Casos aceitos padrão
+### Example request
 
-O parâmetro `advantage_audience` dentro do `targeting_automation` será predefinido para `1` salvo se explicitamente especificado nos seguintes cenários:
+The following request enables Advantage+ audience on a new ad set by setting `advantage_audience` to `1` within `targeting_automation`.
 
--   **Configuração de direcionamento padrão:** ao passar valores padrão para idade, gênero, inclusão de público personalizado e inclusão de direcionamento detalhado, ou omitir esses campos.
-    
--   **Configuração de direcionamento flexível:** ao usar uma configuração flexível aplicando configurações de relaxamento individuais para idade, gênero, inclusão de público personalizado e inclusão de direcionamento detalhado.
-    
-
-### Exemplos
-
-#### Configuração padrão
-
-```
-{ "targeting":{ "geo_locations":{ "countries":[ "US" ] }, "age_max":65, "age_min":18, } }
-```
-
-#### Configuração flexível
-
-```
-{ "targeting":{ "age_max":65, "age_min":18, "custom_audiences":[ { "id":"<CUSTOM_AUDIENCE_ID>" }, { "id":"<LOOKALIKE_ID>" } ], "flexible_spec":[ { "interests":[ { "id":"<INTEREST_ID>" } ] } ], "geo_locations":{ "countries":[ "US" ], "location_types":[ "home", "recent" ] }, "targeting_relaxation_types":{ "custom_audience":1, "lookalike":1 }, "targeting_optimization":"expansion_all" } }
+```html
+curl -X POST \
+  -F 'name="advantage audience test"' \
+  -F 'is_autobid="true"' \
+  -F 'daily_budget="100"' \
+  -F 'billing_event="IMPRESSIONS"' \
+  -F 'campaign_id="<CAMPAIGN ID>"' \
+  -F 'targeting={"age_max": 65, "age_min": 18, "age_range": [25,35], "geo_locations": {"countries": ["US", "GB"]},"targeting_automation": {"advantage_audience": 1 }}' \
+  -F 'access_token="<ACCESS_TOKEN>"' \
+https://facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+## Default opted-in cases
 
-## Solução de problemas
+The `advantage_audience` parameter within `targeting_automation` defaults to `1` unless explicitly specified in the following scenarios:
 
-Caso sua configuração não seja padrão ou flexível, ao criar um conjunto de anúncios, um erro será retornado, o que significa que você tem:
+* **Default Targeting Setup:** When passing default values for Age, Gender, Custom Audience Inclusion, and Detailed Targeting Inclusion, or omitting these fields.
+* **Relaxed Targeting Setup:** When using a relaxed setup by applying individual relaxation settings for Age, Gender, Custom Audience Inclusion, and Detailed Targeting Inclusion.
 
--   Configurações não padrão usadas para qualquer idade, gênero, inclusão de público personalizado e inclusão de direcionamento detalhado.
-    
--   Configurações individuais de flexibilização não usadas para estes parâmetros.
-    
+### Examples
 
-### Exemplo
+The following examples show targeting setups that opt in to Advantage+ audience by default without explicitly setting `advantage_audience`.
 
+#### Default setup
+
+The following targeting spec shows a default setup that passes default values for age and location and omits inclusion fields.
+
+```json
+{
+   "targeting":{
+      "geo_locations":{
+         "countries":[
+            "US"
+         ]
+      },
+      "age_max":65,
+      "age_min":18,
+   }
+}
 ```
-{ "targeting":{ "age_max":50, "age_min":30, "custom_audiences":[ { "id":"<CUSTOM_AUDIENCE_ID>" } ], "geo_locations":{ "countries":[ "US" ], "location_types":[ "home", "recent" ] } } }
+
+#### Relaxed setup
+
+The following targeting spec shows a relaxed setup that applies individual relaxation settings for custom audiences and lookalikes.
+
+```json
+{
+   "targeting":{
+      "age_max":65,
+      "age_min":18,
+      "custom_audiences":[
+         {
+            "id":"<CUSTOM_AUDIENCE_ID>"
+         },
+         {
+            "id":"<LOOKALIKE_ID>"
+         }
+      ],
+      "flexible_spec":[
+         {
+            "interests":[
+               {
+                  "id":"<INTEREST_ID>"
+               }
+            ]
+         }
+      ],
+      "geo_locations":{
+         "countries":[
+            "US"
+         ],
+         "location_types":[
+            "home",
+            "recent"
+         ]
+      },
+      "targeting_relaxation_types":{
+         "custom_audience":1,
+         "lookalike":1
+      },
+      "targeting_optimization":"expansion_all"
+   }
+}
 ```
 
-Para resolver isso, será preciso definir explicitamente o parâmetro `advantage_audience` dentro de `targeting_automation` para `1` ou `0`.
+## Troubleshooting
 
-[](#)
+The API returns an error when you create an ad set if your setup is not either default or relaxed, which means you have:
 
-## Saiba mais
+* Used non-default settings for any of Age, Gender, Custom Audience Inclusion, and Detailed Targeting Inclusion.
+* Not used individual relaxation settings for these parameters.
 
--   [Central de Ajuda: Sobre o público Advantage+](https://www.facebook.com/business/help/273363992030035).
-    
+### Example
 
-[](#)
+The following targeting spec triggers this error because it uses a non-default, non-relaxed setup without explicitly setting `advantage_audience`.
+
+```json
+{
+   "targeting":{
+      "age_max":50,
+      "age_min":30,
+      "custom_audiences":[
+         {
+            "id":"<CUSTOM_AUDIENCE_ID>"
+         }
+      ],
+      "geo_locations":{
+         "countries":[
+            "US"
+         ],
+         "location_types":[
+            "home",
+            "recent"
+         ]
+      }
+   }
+}
+```
+
+To resolve this, you must explicitly set the `advantage_audience` parameter within `targeting_automation` to either `1` or `0`.
+
+## Learn more
+
+* [Help Center: About Advantage+ audience](https://www.facebook.com/business/help/273363992030035)

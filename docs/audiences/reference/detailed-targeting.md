@@ -1,62 +1,33 @@
 ---
-title: "Direcionamento detalhado - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/detailed-targeting"
-scraped_at: "2026-02-01T14:28:21.018Z"
+title: "Detailed Targeting"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/detailed-targeting"
+scraped_at: "2026-09-12T17:42:28.311Z"
 ---
 
-# Direcionamento detalhado
+# Detailed Targeting
 
-Com a [Pesquisa de direcionamento](/docs/marketing-api/targeting-search), você pode encontrar um tipo de direcionamento em uma única chamada de API. Já com a API de Direcionamento Detalhado, você pode pesquisar **vários tipos de direcionamento ao mesmo tempo fazendo apenas uma solicitação**. Você também pode obter sugestões com base na sua consulta.
 
-A API tem quatro pontos de extremidade: [Pesquisa](#search), [Sugestões](#suggestions), [Navegação](#browse) e [Validação](#validation).
 
-A resposta para estes pontos de extremidade contém o seguinte:
+With [Targeting Search](audiences/reference/targeting-search.md), you can find targeting with one targeting type in a single API call. With the Detailed Targeting API, you can search for multiple targeting types in a single request. You can also get suggestions based on your query.
 
-Nome
+The API has four endpoints: [Search](#search), [Suggestions](#suggestions), [Browse](#browse), and [Validation](#validation).
 
-Descrição
+The response for these endpoints contains the following:
 
-`id`
+| Name | Description |
+| --- | --- |
+| `id`<br><br>type: string | Target audience ID |
+| `name`<br><br>type: string | Name of the target audience |
+| `audience_size_lower_bound`<br><br>type: integer | Estimated lower bound target audience size |
+| `audience_size_upper_bound`<br><br>type: integer | Estimated upper bound target audience size |
+| `path`<br><br>type: array of strings | Includes the category and any parent categories the targeting falls into |
+| `description`<br><br>type: string | A short description of the target audience |
 
-Tipo: string
+If you do not provide `limit_type`, the API filters results with fewer than 2,000 people into four categories: `work_employers`, `work_positions`, `education_majors`, `education_schools`. Otherwise you get fewer meaningful results. When you use `limit_type`, results are filtered for one of those four categories and not everything is returned.
 
-Identificação do público-alvo.
+## Search {#search}
 
-`name`
-
-Tipo: string
-
-Nome do público-alvo.
-
-`audience_size_lower_bound`
-
-_número inteiro_
-
-O tamanho mínimo estimado do público-alvo.
-
-`audience_size_upper_bound`
-
-_número inteiro_
-
-O tamanho máximo estimado do público-alvo.
-
-`path`
-
-Tipo: matriz de strings
-
-Inclui a categoria e todas as categorias principais que se enquadram no direcionamento.
-
-`description`
-
-Tipo: string
-
-Uma breve descrição sobre o público-alvo.
-
-Se você não fornecer `limit_type`, filtraremos os resultados com menos de 2.000 pessoas em quatro categorias: `work_employers`, `work_positions`, `education_majors`, `education_schools`. Caso contrário, você obterá resultados menos significativos. Quando você usa `limit_type`, filtramos uma dessas quatro categorias e não retornamos tudo.
-
-## Pesquisa
-
-Recupere públicos-alvo para anúncios que correspondam à sua consulta de pesquisa. Você pode fornecer os seguintes parâmetros neste ponto de extremidade:
+Retrieve target audiences for your ads that match your search query. You can provide the following parameters at this endpoint:
 
 ```
 curl -G \
@@ -65,76 +36,16 @@ curl -G \
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/targetingsearch
 ```
 
-Nome
+| Name | Description |
+| --- | --- |
+| `q`<br><br>type: string | **Required.**<br><br>Query string. |
+| `limit`<br><br>type: integer | **Optional.**<br><br>Number of results. |
+| `limit_type`<br><br>type: string | **Optional.**<br><br>Limit the type of audience to retrieve. Defaults to all types.<br><br>Valid values:<br><br>- `interests`<br>- `education_schools`<br>- `education_majors`<br>- `work_positions`<br>- `work_employers`<br>- `relationship_statuses`<br>- `college_years`<br>- `education_statuses`<br>- `family_statuses`<br>- `industries`<br>- `life_events`<br>- `behaviors`<br>- `income` |
+| `locale`<br><br>type: string | **Optional.**<br><br>The locale to display audience names and descriptions, if available. Defaults to the ad account's locale. |
 
-Descrição
+## Suggestions {#suggestions}
 
-`q`
-
-Tipo: string
-
-**Obrigatório.**
-
-String de consulta.
-
-`limit`
-
-Tipo: número inteiro
-
-**Opcional.**
-
-Número de resultados.
-
-`limit_type`
-
-Tipo: string
-
-**Opcional.**
-
-Limite o tipo de público que será recuperado. Por padrão, incluímos todos os tipos.
-
-Valores válidos:
-
--   `interests`
-    
--   `education_schools`
-    
--   `education_majors`
-    
--   `work_positions`
-    
--   `work_employers`
-    
--   `relationship_statuses`
-    
--   `college_years`
-    
--   `education_statuses`
-    
--   `family_statuses`
-    
--   `industries`
-    
--   `life_events`
-    
--   `behaviors`
-    
--   `income`
-    
-
-`locale`
-
-Tipo: string
-
-**Opcional.**
-
-A localidade para mostrar nomes e descrições do público, se disponível. Por padrão, usamos a localidade da conta de anúncios.
-
-[](#)
-
-## Sugestões
-
-Veja públicos adicionais para fazer o direcionamento com base em alguns públicos específicos fornecidos por você.
+Returns additional audiences you can target based on the audiences you provide.
 
 ```
 curl -G \
@@ -143,78 +54,18 @@ curl -G \
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/targetingsuggestions
 ```
 
-Forneça estes parâmetros:
+Provide these parameters:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `targeting_list`<br><br>type: array of `{'type':'{TYPE}', 'id':{ID}}` | **Required.**<br><br>Array of `{'type':'{TYPE}', 'id':{ID}}` pairs as input audience for suggestions. |
+| `limit`<br><br>type: integer | **Optional.**<br><br>Number of results. Default is 30. Maximum is 45. |
+| `limit_type`<br><br>type: string | **Optional.**<br><br>Limit the type of audience to retrieve. Defaults to all types.<br><br>Valid values:<br><br>- `interests`<br>- `education_schools`<br>- `education_majors`<br>- `work_positions`<br>- `work_employers`<br>- `relationship_statuses`<br>- `college_years`<br>- `education_statuses`<br>- `family_statuses`<br>- `industries`<br>- `life_events`<br>- `behaviors`<br>- `income` |
+| `locale`<br><br>type: string | **Optional.**<br><br>The locale to display audience names and descriptions. Defaults to the ad account's locale. |
 
-Descrição
+## Browse {#browse}
 
-`targeting_list`
-
-Tipo: matriz de `{'type':'{TYPE}', 'id':{ID}}`
-
-**Obrigatório.**
-
-Matriz de pares de `{'type':'{TYPE}', 'id':{ID}}` como público de entrada para sugestões.
-
-`limit`
-
-Tipo: número inteiro
-
-**Opcional.**
-
-Número de resultados. O padrão é 30. O máximo é 45.
-
-`limit_type`
-
-Tipo: string
-
-**Opcional.**
-
-Limite o tipo de público que será recuperado. Por padrão, incluímos todos os tipos.
-
-Valores válidos:
-
--   `interests`
-    
--   `education_schools`
-    
--   `education_majors`
-    
--   `work_positions`
-    
--   `work_employers`
-    
--   `relationship_statuses`
-    
--   `college_years`
-    
--   `education_statuses`
-    
--   `family_statuses`
-    
--   `industries`
-    
--   `life_events`
-    
--   `behaviors`
-    
--   `income`
-    
-
-`locale`
-
-Tipo: string
-
-**Opcional.**
-
-A localidade para mostrar nomes e descrições do público. Por padrão, usamos a localidade da conta de anúncios.
-
-[](#)
-
-## Navegação
-
-Obtenha o direcionamento em uma taxonomia estruturada para categorias do Facebook, provedores de dados de terceiros e alguns interesses. Os resultados deste ponto de extremidade aparecem na funcionalidade de navegação no componente da interface do usuário de direcionamento detalhado no Gerenciador de Anúncios.
+Get targeting in a structured taxonomy for Facebook categories, third-party data providers, and some interests. Results from this endpoint appear in the Browse function of the Detailed Targeting UI component in Ads Manager.
 
 ```
 curl -G \
@@ -222,29 +73,16 @@ curl -G \
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/targetingbrowse
 ```
 
-Forneça os seguintes parâmetros opcionais:
+Provide the following optional parameters:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `limit_type`<br><br>type: string | **Optional.**<br><br>Limit the type of audience to retrieve. Defaults to all types. |
+| `locale`<br><br>type: string | **Optional.**<br><br>The locale to display audience names and descriptions. Defaults to the ad account's locale. |
 
-Descrição
+## Validation {#validation}
 
-`limit_type`
-
-Tipo: string
-
-Limite o tipo de público que será recuperado. Por padrão, incluímos todos os tipos.
-
-`locale`
-
-Tipo: string
-
-A localidade para mostrar nomes e descrições do público. Por padrão, usamos a localidade da conta de anúncios.
-
-[](#)
-
-## Validação
-
-Verifique se um público é válido para fazer o direcionamento ou não. Isso será útil se você já tiver criado um conjunto de anúncios e quiser verificar se as especificações de direcionamento ainda são válidas. Caso o direcionamento não seja válido, exclua-o das especificações.
+Verify whether an audience is valid for targeting. Validation is helpful if you have already created an ad set and want to verify its targeting spec is still valid. If the targeting is not valid, remove it from the targeting spec.
 
 ```
 curl -G \
@@ -253,48 +91,19 @@ curl -G \
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/targetingvalidation
 ```
 
-Além dos campos de resposta padrão de direcionamento detalhado, este ponto de extremidade também retorna o seguinte:
+In addition to the standard Detailed Targeting response fields, this endpoint also returns:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `valid`<br><br>type: boolean | Whether the audience is valid. |
 
-Descrição
+Here is the list of input parameters:
 
-`valid`
+| Name | Description |
+| --- | --- |
+| `targeting_list`<br><br>type: array of `{'type':'{TYPE}', 'id':{ID}}` | Array of `{'type':'{TYPE}', 'id':{ID}}` pairs for validation. Preferred. |
+| `id_list`<br><br>type: array of strings | Array of IDs for validation. Succeeds only if an ID is uniquely identifiable in the Meta audience database. |
+| `name_list`<br><br>type: array of strings | Array of strings for validation. Interests only. Case-insensitive. |
+| `locale`<br><br>type: string | Locale to display audience names and descriptions. Defaults to ad account's locale. |
 
-Tipo: booleano
-
-Indica se o público-alvo é válido ou não.
-
-Veja a seguir a lista de parâmetros de entrada:
-
-Nome
-
-Descrição
-
-`targeting_list`
-
-Tipo: matriz de `{'type':'{TYPE}', 'id':{ID}}`
-
-Matriz de pares de `{'type':'{TYPE}', 'id':{ID}}` para validação. Preferencial.
-
-`id_list`
-
-Tipo: matriz de strings
-
-Matriz de identificações para validação. Só terá sucesso se for uma identificação única no nosso banco de dados de público.
-
-`name_list`
-
-Tipo: matriz de strings
-
-Matriz de strings para validação. Apenas interesses (não diferencia maiúsculas de minúsculas).
-
-`locale`
-
-Tipo: string
-
-Localidade para exibição de nomes e descrições do público. Por padrão, usamos a localidade da conta de anúncios.
-
-Forneça pelo menos umas destas opções: `targeting_list`, `id_list` e `name_list`.
-
-[](#)
+Provide at least one of the following: `targeting_list`, `id_list`, or `name_list`.

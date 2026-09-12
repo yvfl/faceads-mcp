@@ -1,51 +1,41 @@
 ---
-title: "Criativo dinâmico - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/dynamic-creative"
-scraped_at: "2026-02-01T14:16:20.463Z"
+title: "Dynamic Creative"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/dynamic-creative"
+scraped_at: "2026-09-12T17:42:28.270Z"
 ---
 
-# Criativo dinâmico
+# Dynamic Creative
 
-O processo de criativo dinâmico permite que você veicule automaticamente diferentes combinações do criativo de um anúncio aos seus usuários. Dessa forma, fica mais fácil encontrar a melhor opção de criativo por impressão e aprender com o desempenho da exibição do ativo a diferentes públicos.
 
-Essa solução também melhora sua capacidade de explorar uma variedade de combinações de ativos de criativo e públicos para que você possa mostrar as melhores opções de imagens, títulos, descrições e outros ativos aos seus usuários.
 
-Finalidades do processo de criativo dinâmico:
+Dynamic Creative allows you to automatically deliver different combinations of an ad's creative to your users. It helps you find the best creative combination per impression and learns from the asset's performance across audiences.
 
--   Automatizar o fluxo de trabalho usado para testar o criativo
-    
--   Usar públicos diferentes para escolher a combinação mais eficaz de ativos de criativo
-    
+This solution also improves your ability to explore a variety of creative asset combinations and audiences, so you can show the best images, titles, descriptions and other assets to your users.
 
-Use esta API para campanhas novas e em andamento, bem como para campanhas que duram mais do que cinco dias. Realize testes A/B com campanhas existentes para encontrar a abordagem que melhor atende às suas necessidades.
+You should use Dynamic Creative to:
 
-## Começar
+* Automate the workflow used to test creative
+* Use different audiences to learn how to pick the most effective combination of creative assets
 
--   Etapa 1: [criar uma campanha e um conjunto de anúncios](#campaign)
-    
--   Etapa 2: [fornecer o criativo do anúncio com a `asset_feed_spec`](#creative)
-    
--   Etapa 3: [criar o anúncio](#ad)
-    
--   Etapa 4 (opcional): [verificar o status da análise do anúncio](#ad_review)
-    
--   Obter [insights](/docs/marketing-api/dynamic-creative/insights) e analisar os resultados
-    
+Use this API for new and ongoing campaigns, as well as campaigns that run longer than five days. You should perform split testing with your existing campaigns to find the best approach for your needs.
 
-[](#)
+## Get started
+* Step 1: [Create Campaign and Ad Set](#campaign)
+* Step 2: [Provide the ad creative with `asset_feed_spec`](#creative)
+* Step 3: [Create your ad](#ad)
+* Optional Step 4: [Check your ad's review status](#ad_review).
+* Get [insights](ad-creative/asset-feed-spec/insights.md) and analyze your results
 
-## Etapa 1: criar uma campanha e um conjunto de anúncios
+## Step 1: Create Campaign and Ad Set {#campaign}
 
-É possível criar uma [campanha de anúncios padrão](/docs/marketing-api/reference/ad-campaign-group) para criativo dinâmico, mas há duas limitações:
+You can create a [standard ad campaign](reference/ad-campaign-group.md) for Dynamic Creative, but there are two limitations:
 
--   Seu `objective` precisa ser: `OUTCOME_SALES`, `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS`, `OUTCOME_AWARENESS`, `OUTCOME_TRAFFIC` ou `OUTCOME_APP_PROMOTION`.
-    
--   `buying_type` deve ser o padrão, ou seja, `AUCTION` ou um campo em branco.
-    
+* Your `objective` must be one of the following: `OUTCOME_SALES`, `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS`, `OUTCOME_AWARENESS`, `OUTCOME_TRAFFIC`, or `OUTCOME_APP_PROMOTION`.
+* `buying_type` must be the default, which is `AUCTION`, or left blank.
 
-Por exemplo, para criar uma campanha de anúncios com o `objective` de `CONVERSIONS`:
+For example, to create an ad campaign with the `objective` of `CONVERSIONS`:
 
-```
+```bash
 curl \
   -F 'name=Dynamic Creative Sample Campaign'
   -F 'objective=OUTCOME_SALES'
@@ -55,18 +45,15 @@ curl \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-Quando a campanha estiver pronta, crie um conjunto de anúncios usando o [ponto de extremidade de conjunto de anúncios padrão](/docs/marketing-api/reference/ad-campaign/).
+Once you have your campaign, create an ad set by using the [standard ad set endpoint](reference/ad-campaign.md).
 
--   Você poderá usar todas as opções de `billing_event`, `targeting` e `promoted_object`, desde que elas sejam compatíveis com o `objective` da campanha de anúncios principal.
-    
--   Você deve definir a `optimization_goal` como `OFFSITE_CONVERSIONS` para os objetivos `OUTCOME_SALES`, `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS` e `OUTCOME_TRAFFIC`.
-    
--   Depois, defina `is_dynamic_creative` como `true`.
-    
+* You can use all `billing_event`s, `targeting`, and `promoted_object`s, as long as they are compatible with the parent ad campaign's `objective`.
+* You must set the `optimization_goal` to `OFFSITE_CONVERSIONS` for `OUTCOME_SALES`, `OUTCOME_ENGAGEMENT`, `OUTCOME_LEADS`, and `OUTCOME_TRAFFIC` objectives.
+* Then set `is_dynamic_creative` to `true`.  
 
-Para criar um conjunto de anúncios em uma campanha com a `optimization_goal` definida como `conversions`:
+To create an ad set in a campaign with `optimization_goal` set to `conversions`:
 
-```
+```bash
 curl \
   -F 'status=PAUSED'
   -F 'name=Dynamic Creative Ad Set'
@@ -84,23 +71,23 @@ curl \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Isso retorna uma nova identificação do conjunto de anúncios:
+This returns a new ad set ID:
 
 ```
 {"id":"23842500259260001"}
 ```
 
-Se você usar `asset_feed_spec` com um conjunto de anúncios otimizado para `APP_INSTALLS`, será preciso especificar `link_url` (por exemplo, `http://www.abc.com`). A `link_url`**deve ser igual à**`object_store_url` no `promoted_object`. Forneça apenas um parâmetro `link_url` no campo `asset_feed_spec`.
+If you use `asset_feed_spec` with an ad set optimized for `APP_INSTALLS`, you should specify `link_url`, such as `http://www.abc.com`. The `link_url` **should be the same as** `object_store_url` in `promoted_object`. You should provide only one `link_url` parameter in `asset_feed_spec`.
 
-```
-curl 
+```bash
+curl
 -F "name=Dynamic Creative AdSet"
 -F "campaign_id=CAMPAIGN_ID"
 -F "optimization_goal=APP_INSTALLS"
 -F 'is_dynamic_creative=true'
 -F "billing_event=IMPRESSIONS"
 -F "is_autobid=true"
--F "promoted_object={'object_store_url':'https://itunes.apple.com/us/app/facebook/id284882215','application_id':ADVERTISED_APP_ID}"  // object_store_url must match what is provided in asset feed's link_urls 
+-F "promoted_object={'object_store_url':'https://itunes.apple.com/us/app/facebook/id284882215','application_id':ADVERTISED_APP_ID}"  // object_store_url must match what is provided in asset feed's link_urls
 -F "lifetime_budget=20000"
 -F "end_time=1461974400"
 -F "targeting={
@@ -110,92 +97,75 @@ curl
      'publisher_platforms':['facebook', 'audience_network'],
      'user_os':['ios']
    }"
--F "access_token=ACCESS_TOKEN" 
+-F "access_token=ACCESS_TOKEN"
 https://graph.facebook.com/<API_VERSION>/act_AD_ACCOUNT_ID/adsets
 ```
 
-[](#)
+## Step 2: Provide Ad Creative with `asset_feed_spec` {#creative}
 
-## Etapa 2: fornecer o criativo do anúncio com a `asset_feed_spec`
+Provide your creative through the `asset_feed_spec` field, also known as Asset Feed. In this field, you can specify multiple creative assets for each asset type. Some examples of asset types are images, videos, headlines and link descriptions. See the following:
 
-Forneça seu criativo por meio do campo `asset_feed_spec`, também conhecido como feed de ativos. Nesse campo, você pode especificar vários ativos de criativo para cada tipo de ativo. Alguns exemplos de tipos são imagens, vídeos, títulos e descrições de links. Consulte estas páginas:
+* [Setup Your Asset Feed](ad-creative/asset-feed-spec.md)
+* [Asset Feed Options](ad-creative/asset-feed-spec/options.md)
 
--   [Especificação do feed de ativos](/docs/marketing-api/dynamic-creative/dynamic-creative-optimization)
-    
--   [Opções de especificações do feed de ativos](/docs/marketing-api/dynamic-creative/asset-feed-spec)
-    
+Note you may also need to set `page_id` and `instagram_user_id`.
 
-Talvez seja necessário definir `page_id` e `instagram_user_id`.
+**Note:** `asset_feed_id` is only supported in Marketing API v3.1 and earlier. You should use `asset_feed_spec` instead.
 
-`asset_feed_id` só é compatível com a API de Marketing 3.1 e versões anteriores. Como alternativa, use `asset_feed_spec`.
+### Image cropping
+Dynamic creative supports image cropping. Specify the image cropping parameter in your image spec. You can provide only one crop per image. We apply your crops to all placements of your image. See [Marketing API, Image Cropping](image-crops.md).  
 
-### Corte de imagem
+## Step 3: Create Your Ad {#ad}
 
-O processo de criativo dinâmico é compatível com o corte de imagem. Informe o parâmetro de corte nas especificações da imagem. Só é possível fornecer um corte por imagem. Aplicaremos os cortes definidos por você a todos os posicionamentos da sua imagem. Consulte [Corte de imagem](/docs/marketing-api/image-crops/).
+At this point, your ad set **must be empty**. When you create your ad, provide a reference to the creative ID. You can only create one ad per ad set. However, you can create additional Dynamic Creative ads in other, new ad sets.
 
-[](#)
-
-## Etapa 3: criar o anúncio
-
-Neste ponto, seu conjunto de anúncios **precisa estar vazio**. Ao criar o anúncio, forneça uma referência para a identificação do criativo. Só é possível criar um anúncio por conjunto. No entanto, você pode criar anúncios adicionais do processo de criativo dinâmico em novos conjuntos.
-
-```
-curl 
-  -F 'name=Dynamic Creative Ad' 
-  -F 'adset_id=<ADSET_ID>' 
-  -F 'access_token=<ACCESS_TOKEN>' 
+```bash
+curl
+  -F 'name=Dynamic Creative Ad'
+  -F 'adset_id=<ADSET_ID>'
+  -F 'access_token=<ACCESS_TOKEN>'
   -F 'creative={
       "creative_id": <CREATIVE_ID>,
-   }' 
+   }'
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/ads
 ```
 
-Depois de criar o anúncio:
+After you create your ad:
 
--   Sua campanha aparecerá no [Gerenciador de Anúncios](https://business.facebook.com/adsmanager/manage).
-    
--   O Facebook [analisará o anúncio](#ad_review) e verificará se ele atende às nossas [Políticas de Publicidade](https://www.facebook.com/policies/ads/).
-    
+* Your campaign appears in [Ads Manager](https://business.facebook.com/adsmanager/manage).
+* Facebook [reviews your ad](#ad_review) and checks if it meets our [Advertising Policies](https://www.facebook.com/policies/ads/).
 
-Não será possível [excluir nem arquivar o anúncio](/docs/marketing-api/best-practices/storing_adobjects) depois que ele for criado para o processo de criativo dinâmico. Em vez disso, [exclua ou arquive](/docs/marketing-api/best-practices/storing_adobjects) o conjunto de anúncios principal.
+Once you create an ad for Dynamic Creative, you cannot [delete or archive it](best-practices/manage-your-ad-object-status.md). Instead, you should [delete or archive](best-practices/manage-your-ad-object-status.md) the parent ad set.
 
-O criativo dinâmico é compatível com todos os posicionamentos, exceto `sponsored_messages` no Messenger.
+Dynamic Creative supports all placements except `sponsored_messages` on Messenger.
 
-### Anúncios em carrossel
+### Carousel ads
+Dynamic Creative delivers the best combination of assets in [carousel ad format](guides/videoads.md#carousel). If your feed has less than 10 images, the number of carousel cards is the same as the number of images. If you are using more than 10 images, we display a carousel with 10 cards. **We recommend square sizes for images**.
 
-O processo de criativo dinâmico oferece a melhor combinação de ativos no [formato de anúncio em carrossel](/docs/marketing-api/guides/videoads#carousel). Caso seu feed tenha menos de 10 imagens, o número de cartões do carrossel será igual ao número de imagens. Se você usar mais de 10 imagens, exibiremos um carrossel com 10 cartões. **Recomendamos usar tamanhos quadrados para imagens.**
+If you are using [carousel](guides/videoads.md#carousel) with Dynamic Creative, you **cannot** use these features from carousel ads:
 
-Se estiver usando um [carrossel](/docs/marketing-api/guides/videoads#carousel) com criativo dinâmico, **não será possível** aplicar estes recursos de anúncios em carrossel:
+* `BODY_LABEL`
+* `CALL_TO_ACTION_TYPE_LABEL`
+* `LINK_URL_LABEL`
+* `CAPTION_LABEL`
+* `AD_FORMAT_LABEL`
 
--   `BODY_LABEL`
-    
--   `CALL_TO_ACTION_TYPE_LABEL`
-    
--   `LINK_URL_LABEL`
-    
--   `CAPTION_LABEL`
-    
--   `AD_FORMAT_LABEL`
-    
+In the asset insights breakdown, we aggregate impression-based metrics for in-card assets for all cards to the assets in the first card. In-card assets include images, title, and description
 
-No detalhamento dos insights de ativos, agregamos métricas baseadas em impressões relacionadas aos ativos no cartão de todos os cartões para ativos do primeiro cartão. Os ativos no cartão incluem imagens, título e descrição
+For background information, see [Carousel ads](guides/videoads.md#carousel).
 
-Para obter mais informações de contexto, consulte [Anúncios em vídeo e em carrossel](/docs/marketing-api/guides/videoads#carousel).
+## Optional Step 4: Check Review Status {#ad_review}
 
-[](#)
+After you create your campaign, ad set, and ad, check [ad review status](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adgroup/feedback):
 
-## Etapa 4 (opcional): verificar o status da análise
-
-Depois de criar uma campanha, um conjunto de anúncios e um anúncio, verifique o [status da análise do anúncio](/docs/marketing-api/adgroup/feedback):
-
-```
-curl -G 
--d "access_token=<ACCESS_TOKEN>" 
--d 'fields=review_feedback' 
+```bash
+curl -G
+-d "access_token=<ACCESS_TOKEN>"
+-d 'fields=review_feedback'
 https://graph.facebook.com/<API_VERSION>/<ADSET_ID>
 ```
 
-O resultado inclui o feedback da análise do anúncio. Uma matriz vazia significa que seu anúncio foi aprovado no processo de análise:
+The result includes ad review feedback. An empty array means that your ad passed review:
 
 ```
 {
@@ -204,7 +174,7 @@ O resultado inclui o feedback da análise do anúncio. Uma matriz vazia signific
 }
 ```
 
-Caso seu anúncio não seja aprovado na análise, você verá o seguinte:
+If your ad does not pass review, you see:
 
 ```
 {
@@ -213,8 +183,6 @@ Caso seu anúncio não seja aprovado na análise, você verá o seguinte:
     {"id":23842500258160001,"text":"Title 1","reason":["ALCOHOL"]},
     {"id":23842500258170001,"text":"Title 2","reason":["ALCOHOL"]}
   }",
-  "id": "<AD_ID>"  
+  "id": "<AD_ID>"
 }
 ```
-
-[](#)

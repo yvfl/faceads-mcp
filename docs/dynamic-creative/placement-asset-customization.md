@@ -1,170 +1,337 @@
 ---
-title: "Personalização de ativo conforme o posicionamento - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/dynamic-creative/placement-asset-customization"
-scraped_at: "2026-02-01T14:21:57.019Z"
+title: "Placement Asset Customization"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/placement-asset-customization"
+scraped_at: "2026-09-12T17:42:28.334Z"
 ---
 
-# Personalização de ativo conforme o posicionamento
+# Placement Asset Customization
 
-Use esta solução para personalizar os ativos de criativos exibidos em diferentes [posicionamentos](/docs/marketing-api/buying-api/ad-units#placements) de anúncio. Mantenha o controle sobre o criativo enquanto usa vários posicionamentos diferentes.
 
-A personalização de ativos por posicionamento é uma das nossas três APIs que usam regras de personalização de ativos. Saiba mais sobre as [regras de personalização de ativos](/docs/marketing-api/asset-customization-rules).
 
-## Começar
+Use Placement Asset Customization to customize the creative assets displayed in different ad [placements](https://developers.facebook.com/documentation/ads-commerce/marketing-api/buying-api/ad-units#placements). Maintain control over each creative asset, while using several different placements.
 
--   Etapa 1: [criar uma campanha e um conjunto de anúncios](/docs/marketing-api/asset-customization-rules#campaign)
-    
--   Etapa 2: [fornecer um criativo e personalizar os ativos](#asset-feed)
-    
--   Etapa 3: [criar o anúncio](/docs/marketing-api/asset-customization-rules#ad)
-    
--   Etapa 4 (opcional): consultar [insights](/docs/marketing-api/dynamic-creative/insights) e analisar os resultados
-    
--   Etapa 5 (opcional): [ler o criativo do anúncio](#read-ad-creative)
-    
+Placement Asset Customization is one of three APIs that use asset customization rules. Learn more about [Asset Customization Rules](ad-creative/asset-feed-spec/asset-customization-rules.md).
 
-A personalização de ativos por posicionamento com posts existentes não é mais compatível com a API. Só é possível usar essa opção no Gerenciador de Anúncios.
+## Get started
 
-[](#)
+- Step 1: [Create an ad campaign and ad set](ad-creative/asset-feed-spec/asset-customization-rules.md#campaign)
+- Step 2: [Provide creative and customize assets](#asset-feed)
+- Step 3: [Create your ad](ad-creative/asset-feed-spec/asset-customization-rules.md#ad)
+- Optional Step 4: Get [insights](ad-creative/asset-feed-spec/insights.md) and analyze results
+- Optional Step 5: [Read Ad Creative](#read-ad-creative)
 
-## Etapa 2: fornecer um criativo
+**Warning:** Placement Asset Customization with existing posts is no longer supported via the API. You can only use this option in Ads Manager.
 
-Use `asset_feed_spec` para fornecer seu criativo. Você pode especificar vários ativos de criativo para cada tipo, incluindo imagens, vídeos, carrosséis, títulos e corpo de texto. Forneça apenas uma descrição do link, já que ela não pode ser personalizada por posicionamento.
+## Step 2: Provide creative {#asset-feed}
 
-Para aplicar a personalização:
+Use `asset_feed_spec` to provide your creative. You can specify multiple creative assets for each asset type, including images, videos, carousels, headlines, and body text. Only provide one link description, since the link description cannot be customized per placement.
 
-1.  Inclua [`asset_customization_rules`](/docs/marketing-api/asset-customization-rules) nas `asset_feed_spec`.
-2.  Para cada regra, adicione `customization_spec` e rótulos de ativos.
+To apply customization:
 
-Para a personalização de ativos por posicionamento, cada `asset_feed_spec` precisa ter mais de uma regra de personalização anexada a ela.
+1. Set [`asset_customization_rules`](ad-creative/asset-feed-spec/asset-customization-rules.md) inside your `asset_feed_spec`.
+2. For each rule, add `customization_spec` and asset labels.
 
-Consulte as [regras de personalização de ativos](/docs/marketing-api/asset-customization-rules).
+**Note:** For Placement Asset Customization, every `asset_feed_spec` needs to have more than one customization rule attached to it.
 
-### Propriedades aceitas
+See [Asset Customization Rules](ad-creative/asset-feed-spec/asset-customization-rules.md).
+### Supported properties
 
-  
+| Property name | Description |
+| --- | --- |
+| `customization_spec`<br><br>type: [Supported Fields](#supported-fields) | **Required.**<br><br>Placements where you want to display the assets. |
+| `image_label`<br><br>format: `{"name": "{LABEL_NAME}"}` | **Required for `SINGLE_IMAGE` format.**<br><br>Label of the image you want to display. This label attaches to the image assets in `asset_feed_spec`. |
+| `video_label`<br><br>format: `{"name": "{LABEL_NAME}"}` | **Required for `SINGLE_VIDEO` format.**<br><br>Label of the video you want to display. This label attaches to the video assets in `asset_feed_spec`. |
+| `carousel_label`<br><br>format: `{"name": "{LABEL_NAME}"}` | **Required for `CAROUSELS` format.**<br><br>Label of the carousel you want to display. This label attaches to the carousel assets in `asset_feed_spec`.<br><br>**Note:** if providing carousels via Placement Asset Customization, all child attachments must be defined within the Asset Feed Spec and referenced via `adlabels` (ad labels). Child attachments may not be defined inline. See [Asset Feed Spec Options](ad-creative/asset-feed-spec/options.md) for more details on the `carousels` format. |
 
-Nome da propriedade
+### Supported fields in `customization_spec` {#supported-fields}
 
-Descrição
+| Property name | Description |
+| --- | --- |
+| `publisher_platforms` | **Required**.<br><br>Possible placements for your ad. Options are: `facebook`, `instagram`, `messenger`, `audience_network`, and `threads`. |
+| `facebook_positions` | **Optional, but required if Facebook is selected in `publisher_platforms`.**<br><br>Facebook specific placement. Options are: `feed`, `right_hand_column`, `marketplace`, `video_feeds`, `search`, `story`, and `notification`. |
+| `instagram_positions` | **Optional, but required if Instagram is selected in `publisher_platforms`.**<br><br>Instagram specific placements. Options are: `stream`, `story`, `explore`, `explore_home`, `profile_feed` and `ig_search`.<br><br>**Note:** The `explore_home` placement only supports the `SINGLE_IMAGE` format. |
+| `messenger_positions` | **Optional, but required if Messenger is selected in `publisher_platforms`.**<br><br>Messenger specific placements. Options are: `sponsored_messages` and `story`. |
+| `audience_network_positions` | **Optional, but required if Audience Networks is selected in `publisher_platforms`.**<br><br>Audience Network specific placement. Options are: `classic`, `instream_video`, and `rewarded_video`. |
+| `threads_positions` | **Optional, but required if Threads is selected in `publisher_platforms`.**<br><br>Threads specific placement: `threads_stream`<br><br>**Note:** `publisher_platform: instagram` and `instagram_positions: stream` are required to select `threads_positions: threads_stream`. |
 
-`customization_spec`
+Learn more about our [available placement options](audiences/reference/placement-targeting.md).
 
-Tipo: [campos compatíveis](#supported-fields)
+**Example** — Feed Setup
 
-**Obrigatório.**
-
-Posicionamentos onde você quer exibir os ativos.
-
-`image_label`
-
-Formato: `{"name": "{LABEL_NAME}"}`
-
-**Obrigatório para o formato `SINGLE_IMAGE`.**
-
-Rótulo da imagem que você quer exibir. Está anexado aos ativos de imagem nas `asset_feed_spec`.
-
-`video_label`
-
-Formato: `{"name": "{LABEL_NAME}"}`
-
-**Obrigatório para o formato `SINGLE_VIDEO`.**
-
-Rótulo do vídeo que você quer exibir. Está anexado aos ativos de vídeo nas `asset_feed_spec`.
-
-`carousel_label`  
-Formato: `{"name": "{LABEL_NAME}"}`
-
-**Obrigatório para o formato `CAROUSELS`.**
-
-Rótulo do carrossel que você quer exibir. Está anexado aos ativos de carrossel nas `asset_feed_spec`.
-
-**Observação**: se estiver fornecendo carrosséis por meio do processo de personalização de ativos por posicionamento, todos os anexos derivados precisarão ser definidos nas especificações do feed de ativos e referenciados usando rótulos de anúncios. Os anexos derivados não podem ser definidos inline. Consulte [Opções de especificações do feed de ativos](https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/options) para saber mais sobre o formato `carousels`.
-
-### Campos compatíveis nas `customization_spec`
-
-  
-
-Nome da propriedade
-
-Descrição
-
-`publisher_platforms`
-
-**Obrigatório.**
-
-Representa possíveis posicionamentos para seu anúncio. Opções aceitas: `facebook`, `instagram`, `messenger`, `audience_network` e `threads`.
-
-`facebook_positions`
-
-**Opcional; será necessário se o Facebook for selecionado em `publisher_platforms`.**
-
-Posicionamento específico do Facebook. Opções compatíveis: `feed`, `right_hand_column`, `marketplace`, `video_feeds`, `search`, `story` e `notification`.
-
-`instagram_positions`
-
-**Opcional; será necessário se o Instagram for selecionado em `publisher_platforms`.**
-
-Posicionamentos específicos do Instagram. Opções aceitas: `stream`, `story`, `explore`, `explore_home`, `profile_feed` e `ig_search`.
-
-**Observação:** o posicionamento `explore_home` é compatível apenas com o formato `SINGLE_IMAGE`.
-
-`messenger_positions`
-
-**Opcional; será necessário se o Messenger for selecionado em `publisher_platforms`.**
-
-Posicionamentos específicos do Messenger. Opções aceitas: `sponsored_messages` e `story`.
-
-`audience_network_positions`
-
-**Opcional; será necessário se o Audience Network for selecionado em `publisher_platforms`.**
-
-Posicionamento específico do Audience Network. Opções aceitas: `classic`, `instream_video` e `rewarded_video`.
-
-`threads_positions`
-
-**Opcional, mas necessário se o Threads for selecionado em `publisher_platforms`.**
-
-É um posicionamento específico do Threads: `threads_stream`
-
-**Observação:**`publisher_platform: instagram` e `instagram_positions: stream` são necessários para selecionar `threads_positions: threads_stream`.
-
-Saiba mais sobre nossas [opções de posicionamento disponíveis](/docs/marketing-api/audiences/reference/placement-targeting).
-
-**Exemplo** – configuração do feed
-
-```
-v24.0
+```curl
+curl -X POST \
+  -F 'object_story_spec={
+      "page_id": "<PAGE_ID>",
+      "instagram_user_id": "<IG_USER_ID>",
+    }' \
+  -F 'asset_feed_spec={
+      "videos": [{
+        "adlabels": [{"name": "labelfb"}],
+        "video_id": "<VIDEO_ID>"
+      },
+      {
+        "adlabels": [{"name": "labelig"}],
+        "video_id": "<VIDEO_ID>"
+      }],
+      "bodies": [{"text": "Begin Your Adventure"}],
+      "link_urls": [{
+        "website_url": "<WEBSITE_URL>",
+        "display_url": "<DISPLAY_URL>"
+      }],
+      "titles": [{"text": "Level Up"}],
+      "ad_formats": ["SINGLE_VIDEO"],
+      "call_to_action_types": ["WATCH_MORE"],
+      "descriptions": [{"text": "Description"}],
+      "asset_customization_rules": [{
+        "customization_spec": {
+          "publisher_platforms": ["facebook"],
+          "facebook_positions": ["feed","instream_video"]
+        },
+        "video_label": {
+          "name": "labelfb"
+        }
+      },
+      {
+        "customization_spec": {
+          "publisher_platforms": ["instagram"],
+          "instagram_positions": ["stream"]
+        },
+        "video_label": {
+          "name": "labelig"
+        }
+      }]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-**Exemplo** – personalização de ativos na página Explorar do Instagram
+**Example** — Instagram Explore home asset customization
 
+```curl
+curl -X POST \
+  -F 'object_story_spec={
+      "page_id": "<PAGE_ID>",
+      "instagram_user_id": "<INSTAGRAM_ID>",
+    }' \
+  -F 'asset_feed_spec={
+    "ad_formats": ["SINGLE_IMAGE"],
+    "asset_customization_rules": [{
+      "image_label": {
+        "name": "<IMAGE_LABEL>"
+      },
+      "customization_spec": {
+        "publisher_platforms": ["instagram"],
+        "instagram_positions": ["explore_home"]
+      }
+    }],
+    "bodies": [{
+      "text": "",
+      "adlabels": [{
+        "name": "adlabel1"
+      },
+      {
+        "name": "adlabel2"
+      }]
+    }],
+    "call_to_action_types": ["LEARN_MORE"],
+    "images": [{
+      "hash": "<IMAGE_HASH>",
+      "adlabels": [{"name": "adlabel1"}]
+    },
+    {
+      "hash": "<IMAGE_HASH>",
+      "image_crops": {
+        "100x100": [
+          [
+            604,
+            0
+          ],
+          [
+            1659,
+            1055
+          ]
+        ]
+      },
+      "adlabels": [{"name": "adlabel2"}]
+    }],
+    "link_urls": [{
+      "website_url": "<WEBSITE_URL>",
+      "display_url": "<DISPLAY_URL>",
+      "deeplink_url": "<DEEPLINK_URL>",
+      "adlabels": [
+        {
+          "name": "adlabel1"
+        },
+        {
+          "name": "adlabel2"
+        }
+      ]
+    }],
+    "optimization_type": "PLACEMENT",
+    "titles": [{
+      "text": "<TEXT>",
+      "adlabels": [
+        {
+          "name": "adlabel1"
+        },
+        {
+          "name": "adlabel2"
+        }
+      ]
+      }]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
+
+**Example** - Instagram search results Asset Customization
+
+```curl
+curl -X POST \
+  -F 'object_story_spec={
+      "page_id": "<PAGE_ID>",
+      "instagram_user_id": "<INSTAGRAM_ID>",
+    }' \
+  -F 'asset_feed_spec={
+    "ad_formats": ["SINGLE_IMAGE"],
+    "asset_customization_rules": [{
+      "image_label": {
+        "name": "placement_asset_f1048d832ecd558_1661539731099"
+      },
+      "customization_spec": {
+        "publisher_platforms": ["instagram"],
+        "instagram_positions": ["ig_search"]
+      }
+    }],
+    "bodies": [{
+      "text": "<TEXT>",
+      "adlabels": [
+        {
+          "name": "adlabel1"
+        },
+        {
+          "name": "adlabel2"
+        }
+      ]
+    }],
+    "call_to_action_types": ["LEARN_MORE"],
+    "images": [{
+      "hash": "9ffd7307eae1f9c6e5250fc8760d285f",
+      "adlabels": [{"name": "adlabel1"}]
+    },
+    {
+      "hash": "9ffd7307eae1f9c6e5250fc8760d285f",
+      "image_crops": {
+        "100x100": [
+          [
+            604,
+            0
+          ],
+          [
+            1659,
+            1055
+          ]
+        ]
+      },
+      "adlabels": [{"name": "adlabel2"}]
+    }],
+    "link_urls": [{
+      "website_url": "<WEBSITE_URL>",
+      "display_url": "<DISPLAY_URL>",
+      "deeplink_url": "<DEEPLINK_URL>",
+      "adlabels": [
+        {
+          "name": "adlabel1"
+        },
+        {
+          "name": "adlabel2"
+        }
+      ]
+    }],
+    "optimization_type": "PLACEMENT",
+    "titles": [{
+      "text": "",
+      "adlabels": [
+        {
+          "name": "adlabel1"
+        },
+        {
+          "name": "adlabel2"
+        }
+      ]
+    }]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-**Exemplo** – personalização de ativos nos resultados da pesquisa do Instagram
+**Example** — Threads Feed Setup
 
+```curl
+curl -X POST \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>",
+    "instagram_user_id": "<IG_USER_ID>",
+    "threads_user_id" : "<THREADS_USER_ID>",
+  }' \
+  -F 'asset_feed_spec={
+    "videos": [{
+      "adlabels": [{"name": "labelfb"}],
+      "video_id": "<VIDEO_ID>"
+    },
+    {
+      "adlabels": [{"name": "labelig"}],
+      "video_id": "<VIDEO_ID>"
+    },
+    {
+      "adlabels": [{"name": "labelthreads"}],
+      "video_id": "<VIDEO_ID>"
+    }],
+    "bodies": [{"text": "Begin Your Adventure"}],
+    "link_urls": [{
+      "website_url": "<WEBSITE_URL>",
+      "display_url": "<DISPLAY_URL>"
+    }],
+    "titles": [{"text": "Level Up"}],
+    "ad_formats": ["SINGLE_VIDEO"],
+    "call_to_action_types": ["WATCH_MORE"],
+    "descriptions": [{"text": "Description"}],
+    "asset_customization_rules": [{
+      "customization_spec": {
+        "publisher_platforms": ["instagram"],
+        "instagram_positions": ["stream"]
+      },
+      "video_label": {
+        "name": "labelig"
+      }
+    },
+    {
+      "customization_spec": {
+        "publisher_platforms": ["threads"],
+        "threads_positions": ["threads_stream"]
+      },
+      "video_label": {
+        "name": "labelthreads"
+      }
+    },
+    {
+      "customization_spec": {},
+      "video_label": {
+        "name": "labelfb"
+      }
+    }],
+    "optimization_type": "PLACEMENT"
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v23.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
-v24.0
+
+See [all available options for Asset Feed Spec](ad-creative/asset-feed-spec/options.md).
+
+## Optional step 5: Read ad creative {#read-ad-creative}
+
+For Placement Asset Customization ads, retrieve Instagram-related creative fields via `act_<AD_ACCOUNT_ID>/ads`. For example:
+
+```text
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads?fields=creative{effective_instagram_media_id,instagram_permalink_url}
 ```
-
-**Exemplo** – configuração do feed do Threads
-
-```
-curl -X POST \ -F 'object_story_spec={ "page_id": "<PAGE_ID>", "instagram_user_id": "<IG_USER_ID>", "threads_user_id" : "<THREADS_USER_ID>", }' \ -F 'asset_feed_spec={ "videos": [{ "adlabels": [{"name": "labelfb"}], "video_id": "<VIDEO_ID>" }, { "adlabels": [{"name": "labelig"}], "video_id": "<VIDEO_ID>" }, { "adlabels": [{"name": "labelthreads"}], "video_id": "<VIDEO_ID>" }], "bodies": [{"text": "Begin Your Adventure"}], "link_urls": [{ "website_url": "<WEBSITE_URL>", "display_url": "<DISPLAY_URL>" }], "titles": [{"text": "Level Up"}], "ad_formats": ["SINGLE_VIDEO"], "call_to_action_types": ["WATCH_MORE"], "descriptions": [{"text": "Description"}], "asset_customization_rules": [{ "customization_spec": { "publisher_platforms": ["instagram"], "instagram_positions": ["stream"] }, "video_label": { "name": "labelig" } }, { "customization_spec": { "publisher_platforms": ["threads"], "threads_positions": ["threads_stream"] }, "video_label": { "name": "labelthreads" } }, { "customization_spec": {}, "video_label": { "name": "labelfb" } }], "optimization_type": "PLACEMENT" }' \ -F 'access_token=<ACCESS_TOKEN>' \ https://graph.facebook.com/v23.0/act_<AD_ACCOUNT_ID>/adcreatives
-```
-
-Veja todas as [opções disponíveis para especificação do feed de ativos](/docs/marketing-api/dynamic-creative/asset-feed-spec).
-
-[](#)
-
-## Etapa 5 (opcional): ler o criativo do anúncio
-
-Para anúncios de personalização de ativos por posicionamento, os campos do criativo relacionados ao Instagram devem ser recuperados por meio de `act_<AD_ACCOUNT_ID>/ads`. Por exemplo:
-
-```
-v24.0
-```
-
-[](#)

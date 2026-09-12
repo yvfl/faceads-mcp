@@ -1,63 +1,56 @@
 ---
-title: "Imagens com taxa de várias proporções - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/multi-ratio-images"
-scraped_at: "2026-02-01T14:17:21.351Z"
+title: "Managing Multiple Aspect Ratio Images in Advantage+ Catalog Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/multi-ratio-images"
+scraped_at: "2026-09-12T17:42:28.299Z"
 ---
 
-# Como gerenciar imagens com taxa de várias proporções em anúncios de catálogo Advantage+
+# Managing Multiple Aspect Ratio Images in Advantage+ Catalog Ads
 
-O feed do catálogo aceita o carregamento de várias imagens para um produto, e existem diversas opções para selecionar qual imagem será exibida ao cliente.
 
-## Seleção de imagem por tag
 
-Você pode usar tags de imagem no seu feed para selecionar a imagem que deseja exibir. Algumas tags são automaticamente correspondidas com base no posicionamento dos anúncios.
+Catalog feed supports uploading multiple images for one product, and there are different options to select which image is going to be displayed to the customer.
 
--   `INSTAGRAM_PREFERRED`: usada no Instagram (por exemplo, para exibir imagens diferentes entre o Instagram e o Facebook).
-    
--   `STORY_PREFERRED`: usada para o Facebook e Instagram Stories (taxa 9:16).
-    
--   `REELS_PREFERRED`: usada para o Facebook e Instagram Reels (taxa 9:16).
-    
--   `ASPECT_RATIO_4_5_PREFERRED`: usada se o posicionamento for elegível para exibir imagens 4:5.
-    
--   `ASPECT_RATIO_9_16_PREFERRED`: usada se o posicionamento for elegível para exibir imagens 9:16.
-    
+## Image selection by tag
 
-Existem 2 tags distintas para posicionamentos 9:16, porque há diferentes zonas seguras para Stories e Reels, e é possível carregar diversas imagens 9:16 para cada posicionamento.
+You can use image tags in your feed to select the image you want to display. Some tags are automatically matched based on the placement of the ads.
 
-Você também pode usar tags personalizadas (por exemplo, para selecionar imagens diferentes dependendo do anúncio exibido) utilizando o [parâmetro `preferred_image_tags`](/docs/marketing-api/reference/ad-creative-link-data/).
+* `INSTAGRAM_PREFERRED`: Used on Instagram (e.g., to display different images between Instagram and Facebook)
+* `STORY_PREFERRED`: Used for Facebook and Instagram Stories (9:16 ratio)
+* `REELS_PREFERRED`: Used for Facebook and Instagram reels (9:16 ratio)
+* `ASPECT_RATIO_4_5_PREFERRED`: Used if the placement is eligible to display 4:5 images
+* `ASPECT_RATIO_9_16_PREFERRED`: Used if the placement is eligible to display 9:16 images
 
-Outros tipos de seleções de imagens antigas, como por índice, não são recomendadas e posteriormente serão removidas.
+There are 2 different tags for 9:16 placements because the safe zone for Stories and Reels is different and you may want to upload different 9:16 images for each placement.
 
-[](#)
+You can also use custom tags (for example, to select different images depending on the ad displayed) using the [`preferred_image_tags` parameter](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-link-data).
 
-## Imagens com taxa de proporção de 9:16
+Other legacy image selections, such as by index, are discouraged and will be eventually removed.
 
-Imagens com taxa de proporção de 9:16 podem ser exibidas em tela cheia para os clientes nos Stories e no Reels para anúncios em carrossel e de imagem única.
+## 9:16 aspect ratio images
 
-Para habilitar a exibição de tela cheia, é necessário ativar a opção **Adaptar ao posicionamento** nas otimizações de anúncios de catálogo Advantage+ no Gerenciador de Anúncios ou utilizar o [campo `adapt_to_placement`](/docs/marketing-api/advantage-creative-for-catalog/) no parâmetro `creative_spec`.
+9:16 aspect ratio images can be displayed full screen to customers on Stories and Reels for carousel and single image ads.
 
-Quando a opção "Adaptar ao posicionamento" é ativada, tentamos analisar todas as imagens do seu produto para encontrar uma que corresponda a posicionamentos 9:16. Por exemplo, se você tiver uma imagem 1:1 e uma 9:16, a imagem 9:16 será usada para posicionamentos 9:16. Recomenda-se revisar as imagens 9:16 disponíveis no seu catálogo antes de ativar essa opção.
+To activate the full screen display, you need to activate the **Adapt to placement** option in the Advantage+ catalog ads optimizations in Ads Manager or use the [`adapt_to_placement` field](advantage-creative-for-catalog.md) in the `creative_spec` parameter.
 
-Você também pode usar tags no seu feed para selecionar a imagem se tiver várias imagens 9:16. A imagem marcada deve ter uma taxa de proporção de 9:16 para ser selecionada (caso contrário, voltaremos para a primeira imagem disponível de 9:16, se houver).
+When adapt to placement is activated, the system searches all images of your product to find a matching one for 9:16 placements. For example, if you have a 1:1 image and 9:16 image, 9:16 placements use the 9:16 image. Review the 9:16 images available in your catalog before activating the option.
 
-Depois de ativada, a opção "Adaptar ao posicionamento" também permite desativar o cartão de apresentação nos Instagram Stories, que mostra uma miniatura de 4 produtos em um cartão, a fim de exibir o primeiro produto selecionado em tela cheia.
+You can also use tags in your feed to select the image yourself if you have multiple 9:16 images. The tagged image must be 9:16 aspect-ratio to be selected (otherwise the first available 9:16 image is used, if one exists).
 
-**Nota:** no momento, o título e a legenda do produto não são mostrados nos Stories se a imagem for exibida em tela cheia.
+Once activated, adapt to placement also provides an option to deactivate the showcase card in Instagram Stories, which displays a thumbnail of 4 products in one card, in order to display the first selected product full screen instead.
+
+**Note:** On Stories, the title and caption of the product are currently not displayed if the image is displayed full screen.
 
 ### Fallback
 
-Se você ativar a opção "Adaptar ao posicionamento" e nenhum dos produtos a ser exibido no carrossel tiver imagens 9:16, usaremos a exibição padrão. Se pelo menos um dos produtos tiver uma imagem de 9:16, preencheremos o resto da imagem com sua cor de fundo.
+If you activate the adapt to placement option and none of the products to be displayed in the carousel have 9:16 images, the default display is used. If at least one of the products has a 9:16 image, the rest of the image is filled with the image background color.
 
-[](#)
+## `preferred_image_tags` multi-ratio support
 
-## Suporte a várias taxas de `preferred_image_tags`
+You can combine the selection of different images for different ads with multi-ratio support. Instead of providing a simple tag, you can replace the tag with serialized (and escaped) JSON that may provide different tags for different aspect ratios.
 
-Você pode combinar a seleção de diferentes imagens para diversos anúncios com suporte a várias taxas. Em vez de fornecer uma tag simples, você pode substituir a tag por JSON serializado (e com escape) que pode fornecer tags diferentes para diversas taxas de proporção.
+The deserialized JSON should be this format (each ratio is optional):
 
-O JSON sem série deve ter este formato (as taxas são opcionais):
-
-```
+```json
 {
  "DEFAULT":"my-tag",
  "4_5":"my-tag-4-5",
@@ -65,12 +58,10 @@ O JSON sem série deve ter este formato (as taxas são opcionais):
 }
 ```
 
-**Exemplo**
+**Example**
 
-```
+```json
 preferred_image_tags: ["{\"DEFAULT\":\"my_default_tag_1\",\"9_16\":\"my_9_16_tag_1\"}","{\"DEFAULT\":\"my_default_tag_2\",\"9_16\":\"my_9_16_tag_2\"}"]
 ```
 
-Nesse caso, uma imagem com tag `my_9_16_tag_1` ou `my_9_16_tag_2` será usada para posicionamentos 9:16, e uma imagem com `my_default_tag_1` ou `my_default_tag_2` será usada de outra forma.
-
-[](#)
+In this case, 9:16 placements use an image with tag `my_9_16_tag_1` or `my_9_16_tag_2`, and other placements use an image with `my_default_tag_1` or `my_default_tag_2`.

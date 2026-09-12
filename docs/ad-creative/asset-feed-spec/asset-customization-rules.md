@@ -1,105 +1,100 @@
 ---
-title: "Regras de personalização de ativo - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/asset-customization-rules"
-scraped_at: "2026-02-01T14:16:25.361Z"
+title: "Asset Customization Rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/asset-customization-rules"
+scraped_at: "2026-09-12T17:42:28.269Z"
 ---
 
-# Regras de personalização de ativo
+# Asset Customization Rules
 
-Use esta solução para definir quais criativos você quer exibir nos seus anúncios. Durante a criação de anúncio, você poderá selecionar a combinação de ativos a ser exibida com base nas suas regras de personalização de ativo. Exemplos de ativos criativos incluem imagens, vídeos, texto e corpo de um anúncio.
 
-Oferecemos três APIs que usam regras de personalização de ativo:
 
--   [**Personalização de ativo de posicionamento**](/docs/marketing-api/dynamic-creative/placement-asset-customization): personalize os ativos criativos exibidos em diferentes posicionamentos de anúncio.
-    
--   [**Anúncios em vários idiomas**](/docs/marketing-api/dyn-language-optimization): personalize diferentes partes do criativo do anúncio (como a imagem, o vídeo, o texto e o corpo) para alcançar falantes de idiomas diferentes.
-    
--   [**Personalização de ativo de segmento**](/docs/marketing-api/dynamic-creative/segment-asset-customization): personalize os ativos de anúncio conforme os tipos de direcionamento.
-    
+Use asset customization rules to define which creative assets appear in your ads. At the time of ad creation, you can pick the combination of assets you want to display, based on your asset customization rules. Examples of creative assets are images, videos, text, and ad body.
 
-Todos os anúncios que usam `asset_feed_spec` precisam conter ao menos duas regras de personalização de direcionamento. Caso o criativo use `asset_feed_spec`**e** tenha menos de duas regras, não será possível criar o anúncio.
+Three APIs use asset customization rules:
 
-## Começar
+* [**Placement Asset Customization**](dynamic-creative/placement-asset-customization.md): Customize the creative assets displayed in different ad placements.
+* [**Multi-Language Ads**](multi-language-ads.md): Customize different parts of ad creative such as the image, video, text, and body of an ad to reach speakers of different languages.
+* [**Segment Asset Customization**](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization): Customize ad assets according to targeting types.
 
--   Etapa 1: [criar uma campanha de anúncios e um conjunto de anúncios](#campaign).
-    
--   Etapa 2: [fornecer o criativo do anúncio](#creative).
-    
--   Etapa 3: [criar um anúncio](#ad).
-    
--   Etapa 4: obter [insights](/docs/marketing-api/dynamic-creative/insights) e analisar os resultados.
-    
+**Note:** All ads using `asset_feed_spec` must contain at least two target customization rules. If your creative uses `asset_feed_spec` **and** includes fewer than two rules, you will not be able to create that ad.
 
-[](#)
+## Get started
+- Step 1: [Create ad campaign and ad set](#campaign).
+- Step 2: [Provide the ad creative](#creative).
+- Step 3: [Create your ad](#ad).
+- Step 4: Get [insights](ad-creative/asset-feed-spec/insights.md) and analyze your results.
 
-## Etapa 1: criar uma campanha de anúncios e um conjunto de anúncios
+## Step 1: Create campaign and ad set {#campaign}
 
-É possível criar uma [campanha de anúncios padrão](/docs/marketing-api/reference/ad-campaign-group) para regras de personalização de ativo, mas há limitações:
+You can create a [standard ad campaign](reference/ad-campaign-group.md) for asset customization rules, but there are limitations:
 
-API
+| API | Supported campaign objectives |
+| --- | --- |
+| Segment Asset Customization | `APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`. |
+| Placement Asset Customization | `APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LEAD_GENERATION`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`. |
+| Multi-Language Ads | `APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`. |
 
-Objetivos de campanha compatíveis
+For the Ad Set, use the [standard ad set endpoint](reference/ad-campaign.md) and set `is_dynamic_creative` to `false`.
 
-Personalização de ativo de segmento
+To create an ad set in a campaign with `optimization_goal` set to `conversions`:
 
-`APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`.
-
-Personalização de ativo conforme o posicionamento
-
-`APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LEAD_GENERATION`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`.
-
-Anúncios em vários idiomas
-
-`APP_INSTALLS`, `BRAND_AWARENESS`, `CONVERSIONS`, `LINK_CLICKS`, `REACH`, `VIDEO_VIEWS`.
-
-Para o conjunto de anúncios, use o [ponto de extremidade do conjunto de anúncios padrão](/docs/marketing-api/reference/ad-campaign/) e defina `is_dynamic_creative` como `false`.
-
-Para criar um conjunto de anúncios em uma campanha com `optimization_goal` definido como `conversions`:
-
-```
-v24.0
+```bash
+curl \
+  -F 'status=PAUSED'
+  -F 'name=Sample Ad Set'
+  -F 'campaign_id=<CAMPAIGN_ID>'
+  -F 'optimization_goal=OFFSITE_CONVERSIONS'
+  -F 'is_dynamic_creative=false'
+  -F 'lifetime_budget=1000'
+  -F 'promoted_object={"pixel_id": "<PIXEL_ID>", "custom_event_type": "PURCHASE"}'
+  -F 'billing_event=IMPRESSIONS'
+  -F 'bid_strategy=LOWEST_COST_WITHOUT_CAP'
+  -F 'targeting={"geo_locations": {"countries": ["US"]}}'
+  -F 'start_time=2019-04-02'
+  -F 'end_time=2019-04-09'
+  -F 'access_token=<ACCESS_TOKEN>'
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Se você usar `asset_feed_spec` com um conjunto de anúncios otimizado para `APP_INSTALLS`, você precisará especificar `link_url` (por exemplo, `http://www.abc.com`). A `link_url`**deve ser igual à**`object_store_url` no `promoted_object`. Forneça apenas um parâmetro `link_url` no `asset_feed_spec`.
+If you use `asset_feed_spec` with an ad set optimized for `APP_INSTALLS`, specify `link_url`, such as `https://www.example.com`. The `link_url` **must be the same as** `object_store_url` in `promoted_object`. Provide only one `link_url` parameter in `asset_feed_spec`.
 
-`asset_feed_spec` fornece o criativo para [criativo dinâmico](/docs/marketing-api/dynamic-creative/overview), [personalização de ativo de posicionamento](/docs/marketing-api/dynamic-creative/placement-asset-customization), [anúncios em vários idiomas](/docs/marketing-api/dyn-language-optimization) e [personalização de ativo de segmento](/docs/marketing-api/dynamic-creative/segment-asset-customization). O formato da especificação é diferente para cada solução.
+**Note:** `asset_feed_spec` provides creative for [Dynamic Creative](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/overview), [Placement Asset Customization](dynamic-creative/placement-asset-customization.md), [Multi-Language Ads](multi-language-ads.md), and [Segment Asset Customization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization). The spec's format is different for each solution.
 
-[](#)
+## Step 2: Provide the ad creative {#creative}
 
-## Etapa 2: fornecer o criativo do anúncio
+Provide your creative through `asset_feed_spec`. An asset feed is a collection of different creative elements, such as images, titles, bodies, and so on. You can specify multiple creative assets for each asset type.
 
-Forneça seu criativo por meio de `asset_feed_spec`. Um feed de ativos é uma coleção de diferentes elementos de criativo, como imagens, títulos, corpos e assim por diante. É possível especificar diferentes ativos criativos para cada tipo de ativo.
+Create an `asset_feed_spec` at [`/adcreative`](reference/ad-creative.md). To apply customization options, set `asset_customization_rules` inside your `asset_feed_spec`.
 
-Crie um `asset_feed_spec` em [`/adcreative`](/docs/marketing-api/reference/ad-creative). Para aplicar as opções de personalização, defina `asset_customization_rules` em `asset_feed_spec`.
+* [Asset Feed Setup for Placement Asset Customization](dynamic-creative/placement-asset-customization.md#asset-feed)
+* [Asset Feed Setup for Multi-Language Ads](multi-language-ads.md#asset)
+* [Asset Feed Setup for Segment Asset Customization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-creative/segment-asset-customization#add-creative)
 
--   [Configuração do feed de ativo para personalização de ativo de posicionamento](/docs/marketing-api/dynamic-creative/placement-asset-customization#asset-feed)
-    
--   [Configuração do feed de ativo para anúncios em vários idiomas](/docs/marketing-api/dyn-language-optimization#asset)
-    
--   [Configuração do feed de ativo para personalizações de ativo de segmento](/docs/marketing-api/dynamic-creative/segment-asset-customization#add-creative)
-    
+After setup, verify your `asset_feed_spec`:
 
-Após a configuração, verifique seu `asset_feed_spec`:
-
-```
-v24.0
+```bash
+curl -G
+-d "access_token=<ACCESS_TOKEN>"
+-d "fields=asset_feed_spec"
+https://graph.facebook.com/v25.0/<AD_CREATIVE_ID>
 ```
 
-[](#)
+## Step 3: Create your ad {#ad}
 
-## Etapa 3: criar um anúncio
+When you create your ad, provide a reference to the creative ID. You can create multiple ads per ad set.
 
-Ao criar o anúncio, forneça uma referência para a identificação do criativo. É possível criar diversos anúncios por conjunto de anúncios.
-
+```bash
+curl
+      -F 'name=Asset Custom Rule Ad'
+      -F 'adset_id=<ADSET_ID>'
+      -F 'access_token=<ACCESS_TOKEN>'
+      -F 'creative={
+          "creative_id": <CREATIVE_ID>,
+       }'
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
-v24.0
-```
 
-Após a criação:
+After creation:
 
--   Sua campanha aparecerá no [Gerenciador de Anúncios](https://business.facebook.com/adsmanager/manage).
-    
--   O Facebook [analisará o anúncio](#ad_review) e verificará se ele atende às nossas [Políticas de Publicidade](https://www.facebook.com/policies/ads/).
-    
-
-[](#)
+* Your campaign appears in [Ads Manager](https://business.facebook.com/adsmanager/manage).
+* Meta reviews your ad and checks if it meets our [Advertising Policies](https://www.facebook.com/policies/ads/).

@@ -1,53 +1,60 @@
 ---
-title: "Mecanismo de regras de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules"
-scraped_at: "2026-02-01T13:47:46.976Z"
+title: "Ad Rules Engine"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules"
+scraped_at: "2026-09-12T17:42:28.287Z"
 ---
 
-# Mecanismo de regras de anúncios
+# Ad Rules Engine
 
-O mecanismo de regras de anúncios é um serviço central de gerenciamento de regras que ajuda você a gerenciar anúncios de forma fácil, eficiente e inteligente. Sem ele, você precisaria consultar a API de Marketing para monitorar o desempenho de um anúncio e executar ações manualmente em determinadas condições.
 
-Como a maioria das condições pode ser representada por expressões lógicas, conseguimos automatizar o gerenciamento de duas formas: por meio de [regras baseadas em cronograma](/docs/marketing-api/ad-rules/scheduled-based-rules) ou [regras baseadas em gatilho](/docs/marketing-api/ad-rules/trigger-based-rules).
 
-## Objetos das regras de anúncios
+The ad rules engine is a central rule management service that helps you manage ads automatically based on rules you define. Without the ad rules engine, you must query the Marketing API to monitor an ad's performance and manually take actions on certain conditions.
 
-As regras de anúncios são objetos independentes criados e armazenados em uma biblioteca e contêm, no mínimo, um `name`, uma [`evaluation_spec`](/docs/marketing-api/ad-rules/evaluation-spec) e uma [`execution_spec`](/docs/marketing-api/ad-rules/execution-spec).
+Since most conditions can be expressed as logical expressions, you can automate management in two ways: [Schedule-based rules](ad-rules/guides/scheduled-based-rules.md) or [Trigger-based rules](ad-rules/guides/trigger-based-rules.md).
 
-### Estrutura básica
+## Ad rules objects
 
+You create ad rules as standalone objects and store them in the ad rules library. Each ad rule minimally contains a `name`, an [`evaluation_spec`](ad-rules/overview/evaluation-spec.md) and an [`execution_spec`](ad-rules/overview/execution-spec.md).
+
+### Basic structure
+
+To create an ad rule, send a `POST` request to the `adrules_library` edge of your ad account, as shown in the following example:
+
+```bash
+curl -X POST \
+  -F 'name=Rule 1' \
+  -F 'evaluation_spec={
+    ...
+  }' \
+  -F 'execution_spec={
+    ...
+  }' \
+  -F "access_token=<ACCESS_TOKEN>" \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adrules_library
 ```
-v24.0
-```
 
-[](#)
+## Options
 
-## Opções
+### [Trigger-based rules](ad-rules/guides/trigger-based-rules.md)
 
-### [Regras baseadas em gatilho](/docs/marketing-api/ad-rules/trigger-based-rules)
+Monitor the state of your ads in real-time. The ad rules engine evaluates a trigger-based rule as soon as the relevant ad objects' metadata or [Ad Insights](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/insights) data change.
 
-Monitore o estado dos anúncios em tempo real. Uma regra baseada em gatilho é avaliada assim que os metadados dos objetos de anúncio pertinentes ou os dados de [Insights sobre Anúncios](/docs/marketing-api/reference/adgroup/insights) são alterados.
+### [Schedule-based rules](ad-rules/guides/scheduled-based-rules.md)
 
-### [Regras baseadas em cronograma](/docs/marketing-api/ad-rules/scheduled-based-rules)
+Monitor the state of your ads by checking them at a set time interval to see if they meet the `evaluation_spec` criteria.
 
-Monitore o status dos seus anúncios verificando-os em intervalos de tempo definidos para ver se atendem aos critérios da `evaluation_spec`.
+## Components
 
-[](#)
+### [Evaluation spec](ad-rules/overview/evaluation-spec.md)
 
-## Componentes
+The main purpose of the `evaluation_spec` of a rule is to determine the objects upon which the rule should execute its action.
 
-### [Especificação de avaliação](/docs/marketing-api/ad-rules/evaluation-spec)
+### [Execution spec](ad-rules/overview/execution-spec.md)
 
-O objetivo principal da `evaluation_spec` de uma regra é determinar os objetos sobre os quais a regra deve executar a ação.
-
-### [Especificação de execução](\(/docs/marketing-api/ad-rules/execution-spec\))
-
-A `execution_spec` de uma regra determina a ação que se aplica a todos os objetos que passam pela avaliação.
+The `execution_spec` of a rule determines the action that applies to all objects that pass evaluation.
 
 ### Status
 
-O `status` de uma regra determina se a regra deve estar em execução.
+The `status` of a rule determines whether the rule should be running.
 
-Para desativar temporariamente uma regra, defina seu status como `DISABLED`. Para reativar, defina o status da regra como `ENABLED`. Se quiser remover uma regra de modo permanente, será preciso excluí-la.
-
-[](#)
+To temporarily turn off a rule, set its status to `DISABLED`. To reactivate a rule, set its status to `ENABLED`. To permanently remove a rule, delete it.

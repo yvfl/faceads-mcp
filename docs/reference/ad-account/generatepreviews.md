@@ -1,57 +1,50 @@
 ---
-title: "Ad account preview"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/generatepreviews"
-scraped_at: "2026-02-01T15:44:03.968Z"
+title: "Ad Account Generatepreviews"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/generatepreviews"
+scraped_at: "2026-09-12T17:42:28.363Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Generatepreviews
 
-[](#)
 
-When you use a Page Post which links to an app on the [Google Play Store](https://l.facebook.com/l.php?u=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.my.app&h=AT1a3Wo6QXGSg_zUhffdWSgvdxuuCSBxmcgO422luG890NgHbPBtvD9rBlCr9iQ_sPTGkRErSUe2sj4fS4ZnZS-1soD6C5ang2rcaQ-zhmzW7Zkt1hlGhkPlQtbP38lMQmExvXA6D6_tDIqzXdTalRDG1fyp9F1eRrkIyVJpw20) or an app on the [Apple App Store](https://l.facebook.com/l.php?u=https%3A%2F%2Fitunes.apple.com%2Fen%2Fapp%2Fmyapp%2Fid1234567890&h=AT3J_GLkTE0978BV5thZM5DdAcAeX4lHjzUDXwFtMPGn_01KFNvU4unnEz_iLB-kqyQXrhpJwLuhanECCYdM-FYIept1t34nHRdp0NFKts7MKuxXWW15ZFDIkx6WFiA3tEmwXWAq8UWBWbnS-nbeqRa521vA33V7hK31B0IavzU) Facebook overrides the following fields:
 
--   We overwrite the `name` parameter of the Page Post with the name of the app from the Play Store or App Store.
-    
--   We import the thumbnail icon of the app associated with the Page Post from the Play Store or App Store.
-    
+When you use a Page Post which links to an app on the [Google Play Store](https://play.google.com/store/apps/details?id=com.my.app) or an app on the [Apple App Store](https://itunes.apple.com/en/app/myapp/id1234567890) Facebook overrides the following fields:
+
+- We overwrite the `name` parameter of the Page Post with the name of the app from the Play Store or App Store.
+
+- We import the thumbnail icon of the app associated with the Page Post from the Play Store or App Store.
 
 We only support certain combinations of creatives and `ad_format`:
 
--   Link ad not connected to a page - `RIGHT_COLUMN_STANDARD`
-    
--   Page like ad - `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD`
-    
--   Event ad: `RIGHT_COLUMN_STANDARD`
-    
--   Page like ad - `RIGHT_COLUMN_STANDARD`
-    
--   Page post ad - `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`
-    
--   Desktop app ad - `DESKTOP_FEED_STANDARD`
-    
--   Mobile app install - `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `MOBILE_BANNER`, `MOBILE_INTERSTITIAL`",
-    
--   Collection ads - Standard ads, no ads with product sets.
-    
+- Link ad not connected to a page - `RIGHT_COLUMN_STANDARD`
 
-[](#)
+- Page like ad - `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD`
 
-## Leitura
+- Event ad: `RIGHT_COLUMN_STANDARD`
+
+- Page like ad - `RIGHT_COLUMN_STANDARD`
+
+- Page post ad - `RIGHT_COLUMN_STANDARD`, `DESKTOP_FEED_STANDARD`, `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`
+
+- Desktop app ad - `DESKTOP_FEED_STANDARD`
+
+- Mobile app install - `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `MOBILE_BANNER`, `MOBILE_INTERSTITIAL`",
+
+- Collection ads - Standard ads, no ads with product sets.
+
+## Reading
 
 Generate previews for a creative specification
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDKcURL[Graph API Explorer](/tools/explorer/?method=GET&path=act_%3CAD_ACCOUNT_ID%3E%2Fgeneratepreviews%3Fcreative%3D%253CCREATIVE_SPEC%253E%26ad_format%3D%253CAD_FORMAT%253E&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/act_<AD_ACCOUNT_ID>/generatepreviews?creative=%3CCREATIVE_SPEC%3E&ad_format=%3CAD_FORMAT%3E HTTP/1.1
+GET /v25.0/act_<AD_ACCOUNT_ID>/generatepreviews?creative=%3CCREATIVE_SPEC%3E&ad_format=%3CAD_FORMAT%3E HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -71,6 +64,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -86,6 +81,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 Bundle params = new Bundle();
 params.putString("creative", "<CREATIVE_SPEC>");
@@ -103,6 +100,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 NSDictionary *params = @{
   @"creative": @"<CREATIVE_SPEC>",
@@ -119,470 +118,76 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
     // Handle the result
 }];
 ```
+
+### cURL
 ```
 curl -X GET -G \
   -d 'creative="<CREATIVE_SPEC>"' \
   -d 'ad_format="<AD_FORMAT>"' \
   -d 'access_token=<ACCESS_TOKEN>' \
-  https://graph.facebook.com/v24.0/act_<AD_ACCOUNT_ID>/generatepreviews
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
-
-### Parâmetros
-
-Parâmetro
-
-Descrição
-
-`ad_format`
-
-enum{AUDIENCE\_NETWORK\_INSTREAM\_VIDEO, AUDIENCE\_NETWORK\_INSTREAM\_VIDEO\_MOBILE, AUDIENCE\_NETWORK\_OUTSTREAM\_VIDEO, AUDIENCE\_NETWORK\_REWARDED\_VIDEO, BIZ\_DISCO\_FEED\_MOBILE, DESKTOP\_FEED\_STANDARD, FACEBOOK\_IFU\_REELS\_MOBILE, FACEBOOK\_PROFILE\_FEED\_DESKTOP, FACEBOOK\_PROFILE\_FEED\_MOBILE, FACEBOOK\_PROFILE\_REELS\_MOBILE, FACEBOOK\_REELS\_BANNER, FACEBOOK\_REELS\_BANNER\_DESKTOP, FACEBOOK\_REELS\_BANNER\_FEED\_ANDROID, FACEBOOK\_REELS\_BANNER\_FEED\_ANDROID\_LARGE, FACEBOOK\_REELS\_BANNER\_FULLSCREEN\_IOS, FACEBOOK\_REELS\_BANNER\_FULLSCREEN\_MOBILE, FACEBOOK\_REELS\_MOBILE, FACEBOOK\_REELS\_POSTLOOP, FACEBOOK\_REELS\_POSTLOOP\_FEED, FACEBOOK\_REELS\_STICKER, FACEBOOK\_STORY\_MOBILE, FACEBOOK\_STORY\_STICKER\_MOBILE, INSTAGRAM\_EXPLORE\_CONTEXTUAL, INSTAGRAM\_EXPLORE\_GRID\_HOME, INSTAGRAM\_EXPLORE\_IMMERSIVE, INSTAGRAM\_FEED\_WEB, INSTAGRAM\_FEED\_WEB\_M\_SITE, INSTAGRAM\_LEAD\_GEN\_MULTI\_SUBMIT\_ADS, INSTAGRAM\_PROFILE\_FEED, INSTAGRAM\_PROFILE\_REELS, INSTAGRAM\_REELS, INSTAGRAM\_REELS\_INSTREAM, INSTAGRAM\_REELS\_OVERLAY, INSTAGRAM\_REELS\_WEB, INSTAGRAM\_REELS\_WEB\_M\_SITE, INSTAGRAM\_SEARCH\_CHAIN, INSTAGRAM\_SEARCH\_GRID, INSTAGRAM\_STANDARD, INSTAGRAM\_STORY, INSTAGRAM\_STORY\_EFFECT\_TRAY, INSTAGRAM\_STORY\_WEB, INSTAGRAM\_STORY\_WEB\_M\_SITE, INSTANT\_ARTICLE\_RECIRCULATION\_AD, INSTANT\_ARTICLE\_STANDARD, INSTREAM\_BANNER\_DESKTOP, INSTREAM\_BANNER\_FEED\_IOS, INSTREAM\_BANNER\_FULLSCREEN\_IOS, INSTREAM\_BANNER\_FULLSCREEN\_MOBILE, INSTREAM\_BANNER\_IMMERSIVE\_MOBILE, INSTREAM\_BANNER\_MOBILE, INSTREAM\_VIDEO\_DESKTOP, INSTREAM\_VIDEO\_FULLSCREEN\_IOS, INSTREAM\_VIDEO\_FULLSCREEN\_MOBILE, INSTREAM\_VIDEO\_IMAGE, INSTREAM\_VIDEO\_IMMERSIVE\_MOBILE, INSTREAM\_VIDEO\_MOBILE, JOB\_BROWSER\_DESKTOP, JOB\_BROWSER\_MOBILE, MARKETPLACE\_MOBILE, MESSENGER\_MOBILE\_INBOX\_MEDIA, MESSENGER\_MOBILE\_STORY\_MEDIA, MOBILE\_BANNER, MOBILE\_FEED\_BASIC, MOBILE\_FEED\_STANDARD, MOBILE\_FULLWIDTH, MOBILE\_INTERSTITIAL, MOBILE\_MEDIUM\_RECTANGLE, MOBILE\_NATIVE, RIGHT\_COLUMN\_STANDARD, SUGGESTED\_VIDEO\_DESKTOP, SUGGESTED\_VIDEO\_FULLSCREEN\_MOBILE, SUGGESTED\_VIDEO\_IMMERSIVE\_MOBILE, SUGGESTED\_VIDEO\_MOBILE, WATCH\_FEED\_HOME, WATCH\_FEED\_MOBILE}
-
-Use this to select what placement on Facebook the ad preview should be for. The API returns an iframe, which is only valid for 24 hours.
-
-Obrigatório
-
-`creative`
-
-AdCreative
-
-[Ad creative spec](/docs/marketing-api/adcreative)
-
-ObrigatórioSupports Emoji
-
-`creative_feature`
-
-enum{product\_metadata\_automation, profile\_card, standard\_enhancements\_catalog, text\_overlay\_translation}
-
-creative\_feature
-
-`dynamic_asset_label`
-
-string
-
-Provide a label for rendering specific variation of an asset customization ad
-
-`dynamic_creative_spec`
-
-Object
-
-Dynamic creative spec for dynamic ads.
-
-Supports Emoji
-
-`dynamic_customization`
-
-Object
-
-For dynamic ads in multiple languages, specify the customization to be applied to the ad
-
-`end_date`
-
-datetime
-
-Provide an end date for trip.\* parameters in the creative
-
-`height`
-
-int64
-
-Custom height of the resulting iframe, recommended at least 280 x 280 for the large right hand size height.  
-Note: the parameter affects only the size of the iframe containing the preview object. It has no affect on the actual size of the previewed ad.
-
-`place_page_id`
-
-Page ID
-
-Place page ID to use when rendering a dynamic local ad preview
-
-`post`
-
-Object
-
-Specs for a page post. This field is used when the creative field contains only a Page id as `object_id` in it. Not supported for `ad_format = RIGHT_COLUMN_STANDARD`
-
-`link`
-
-URL
-
-Destination URL of the ad
-
-Obrigatório
-
-`message`
-
-UTF-8 string
-
-Post message
-
-Supports Emoji
-
-`picture`
-
-URL
-
-Image URL
-
-`name`
-
-UTF-8 encoded string
-
-Post name
-
-`caption`
-
-UTF-8 encoded string
-
-Post caption
-
-`description`
-
-UTF-8 encoded string
-
-Post description
-
-`call_to_action`
-
-Object
-
-Call to action
-
-Supports Emoji
-
-`type`
-
-enum{BOOK\_TRAVEL, CONTACT\_US, DONATE, DONATE\_NOW, DOWNLOAD, GET\_DIRECTIONS, GO\_LIVE, INTERESTED, LEARN\_MORE, SEE\_DETAILS, LIKE\_PAGE, MESSAGE\_PAGE, RAISE\_MONEY, SAVE, SEND\_TIP, SHOP\_NOW, SIGN\_UP, VIEW\_INSTAGRAM\_PROFILE, INSTAGRAM\_MESSAGE, LOYALTY\_LEARN\_MORE, PURCHASE\_GIFT\_CARDS, PAY\_TO\_ACCESS, SEE\_MORE, TRY\_IN\_CAMERA, WHATSAPP\_LINK, GET\_IN\_TOUCH, TRY\_NOW, BOOK\_NOW, CHECK\_AVAILABILITY, ORDER\_NOW, WHATSAPP\_MESSAGE, GET\_MOBILE\_APP, INSTALL\_MOBILE\_APP, USE\_MOBILE\_APP, INSTALL\_APP, USE\_APP, PLAY\_GAME, TRY\_DEMO, WATCH\_VIDEO, WATCH\_MORE, OPEN\_LINK, NO\_BUTTON, LISTEN\_MUSIC, MOBILE\_DOWNLOAD, GET\_OFFER, GET\_OFFER\_VIEW, BUY\_NOW, BUY\_TICKETS, UPDATE\_APP, BET\_NOW, ADD\_TO\_CART, SELL\_NOW, GET\_SHOWTIMES, LISTEN\_NOW, GET\_EVENT\_TICKETS, REMIND\_ME, SEARCH\_MORE, PRE\_REGISTER, SWIPE\_UP\_PRODUCT, SWIPE\_UP\_SHOP, PLAY\_GAME\_ON\_FACEBOOK, VISIT\_WORLD, OPEN\_INSTANT\_APP, JOIN\_GROUP, GET\_PROMOTIONS, SEND\_UPDATES, INQUIRE\_NOW, VISIT\_PROFILE, CHAT\_ON\_WHATSAPP, EXPLORE\_MORE, CONFIRM, JOIN\_CHANNEL, MAKE\_AN\_APPOINTMENT, ASK\_ABOUT\_SERVICES, BOOK\_A\_CONSULTATION, GET\_A\_QUOTE, BUY\_VIA\_MESSAGE, ASK\_FOR\_MORE\_INFO, CHAT\_WITH\_US, VIEW\_PRODUCT, VIEW\_CHANNEL, WATCH\_LIVE\_VIDEO, IMAGINE, CALL, MISSED\_CALL, CALL\_NOW, CALL\_ME, APPLY\_NOW, BUY, GET\_QUOTE, SUBSCRIBE, RECORD\_NOW, VOTE\_NOW, GIVE\_FREE\_RIDES, REGISTER\_NOW, OPEN\_MESSENGER\_EXT, EVENT\_RSVP, CIVIC\_ACTION, SEND\_INVITES, REFER\_FRIENDS, REQUEST\_TIME, SEE\_MENU, SEARCH, TRY\_IT, TRY\_ON, LINK\_CARD, DIAL\_CODE, FIND\_YOUR\_GROUPS, START\_ORDER}
-
-The type of the action. Not all types can be used for all ads. Check [Ads Product Guide](https://www.facebook.com/business/ads-guide) to see which type can be used for based on the `objective` of your campaign.
-
-Obrigatório
-
-`value`
-
-Object
-
-Valor padrão: `Vec`
-
-JSON containing the call to action data.
-
-Supports Emoji
-
-`android_url`
-
-string
-
-`ios_url`
-
-string
-
-`link`
-
-URL
-
-`app_link`
-
-string
-
-`page`
-
-numeric string or integer
-
-`link_format`
-
-enum {VIDEO\_LEAD, VIDEO\_LPP, VIDEO\_NEKO, VIDEO\_NON\_LINK, VIDEO\_SHOP, WHATSAPP\_CATALOG\_ATTACHMENT}
-
-`application`
-
-numeric string or integer
-
-`link_title`
-
-string
-
-Supports Emoji
-
-`link_description`
-
-string
-
-Supports Emoji
-
-`link_caption`
-
-string
-
-`product_link`
-
-string
-
-`get_movie_showtimes`
-
-boolean
-
-`sponsorship`
-
-Object
-
-`link`
-
-URL
-
-`image`
-
-URL
-
-`video_annotation`
-
-Object
-
-`annotations`
-
-list<Object>
-
-`start_time_in_sec`
-
-int64
-
-`end_time_in_sec`
-
-int64
-
-`link`
-
-URL
-
-`link_title`
-
-string
-
-`link_description`
-
-string
-
-`link_caption`
-
-string
-
-`image_url`
-
-URL
-
-`header_color`
-
-string
-
-`logo_url`
-
-URL
-
-`post_click_cta_title`
-
-string
-
-`post_click_description_title`
-
-string
-
-`offer_id`
-
-numeric string or integer
-
-`offer_view_id`
-
-numeric string or integer
-
-`advanced_data`
-
-Object
-
-`offer_id`
-
-numeric string or integer
-
-`lead_gen_form_id`
-
-numeric string or integer
-
-`referral_id`
-
-numeric string or integer
-
-`search_dialog_id`
-
-numeric string or integer
-
-`fundraiser_campaign_id`
-
-numeric string or integer
-
-`event_id`
-
-numeric string or integer
-
-`event_tour_id`
-
-numeric string or integer
-
-`app_destination`
-
-enum {MESSENGER, MESSENGER\_EXTENSIONS, MESSENGER\_GAMES, LINK\_CARD, MARKETPLACE, WHATSAPP, INSTAGRAM\_DIRECT, INSTAGRAM\_LIVE\_VIDEO, FACEBOOK\_LIVE\_VIDEO}
-
-`app_destination_page_id`
-
-numeric string or integer
-
-`is_canvas_video_transition_enabled`
-
-boolean
-
-`whatsapp_number`
-
-string
-
-`preinput_text`
-
-string
-
-`customized_message_page_cta_text`
-
-string
-
-`external_offer_provider_id`
-
-numeric string or integer
-
-`origins`
-
-enum {COMPOSER, CAMERA}
-
-`object_store_urls`
-
-array<string>
-
-`facebook_login_spec`
-
-Object
-
-`facebook_login_app_id`
-
-numeric string or integer
-
-`offer_type`
-
-enum {NO\_OFFER, PERCENTAGE\_BASED, AMOUNT\_BASED}
-
-`offer_pct_call_to_action`
-
-enum {TEN}
-
-`offer_amt_call_to_action`
-
-enum {TEN}
-
-`product_id`
-
-numeric string or integer
-
-`group_id`
-
-numeric string or integer
-
-`channel_id`
-
-string
-
-`land_on_whatsapp_catalog`
-
-enum{1, 2}
-
-`land_on_whatsapp_profile`
-
-string
-
-`photo_replacement_preview_fbid`
-
-`product_item_ids`
-
-list<string>
-
-A list of Product Item IDs to use when rendering a dynamic ad preview.
-
-`start_date`
-
-datetime
-
-Provide a start date for trip.\* parameters in the creative
-
-`width`
-
-int64
-
-Custom width of the resulting iframe, recommended at least 280 x 280 for the large right hand size widths.  
-Note: the parameter affects only the size of the iframe containing the preview object. It has no affect on the actual size of the previewed ad.
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=act_%3CAD_ACCOUNT_ID%3E%2Fgeneratepreviews%3Fcreative%3D%253CCREATIVE_SPEC%253E%26ad_format%3D%253CAD_FORMAT%253E&version=v25.0)
+
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
+
+#### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| `ad_format`<br><br>*enum{AUDIENCE_NETWORK_INSTREAM_VIDEO, AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE, AUDIENCE_NETWORK_OUTSTREAM_VIDEO, AUDIENCE_NETWORK_REWARDED_VIDEO, BIZ_DISCO_FEED_MOBILE, DESKTOP_FEED_STANDARD, FACEBOOK_IFU_REELS_MOBILE, FACEBOOK_PROFILE_FEED_DESKTOP, FACEBOOK_PROFILE_FEED_MOBILE, FACEBOOK_PROFILE_REELS_MOBILE, FACEBOOK_REELS_BANNER, FACEBOOK_REELS_BANNER_DESKTOP, FACEBOOK_REELS_BANNER_FEED_ANDROID, FACEBOOK_REELS_BANNER_FEED_ANDROID_LARGE, FACEBOOK_REELS_BANNER_FULLSCREEN_IOS, FACEBOOK_REELS_BANNER_FULLSCREEN_MOBILE, FACEBOOK_REELS_MOBILE, FACEBOOK_REELS_POSTLOOP, FACEBOOK_REELS_POSTLOOP_FEED, FACEBOOK_REELS_SIMILAR_PRODUCTS_MOBILE, FACEBOOK_REELS_STICKER, FACEBOOK_STORY_MOBILE, FACEBOOK_STORY_STICKER_MOBILE, INSTAGRAM_EXPLORE_CONTEXTUAL, INSTAGRAM_EXPLORE_GRID_HOME, INSTAGRAM_EXPLORE_IMMERSIVE, INSTAGRAM_FEED_WEB, INSTAGRAM_FEED_WEB_M_SITE, INSTAGRAM_LEAD_GEN_MULTI_SUBMIT_ADS, INSTAGRAM_PROFILE_FEED, INSTAGRAM_PROFILE_REELS, INSTAGRAM_REELS, INSTAGRAM_REELS_OVERLAY, INSTAGRAM_REELS_WEB, INSTAGRAM_REELS_WEB_M_SITE, INSTAGRAM_SEARCH_CHAIN, INSTAGRAM_SEARCH_GRID, INSTAGRAM_STANDARD, INSTAGRAM_STORY, INSTAGRAM_STORY_EFFECT_TRAY, INSTAGRAM_STORY_WEB, INSTAGRAM_STORY_WEB_M_SITE, INSTANT_ARTICLE_RECIRCULATION_AD, INSTANT_ARTICLE_STANDARD, INSTREAM_BANNER_DESKTOP, INSTREAM_BANNER_FEED_IOS, INSTREAM_BANNER_FULLSCREEN_IOS, INSTREAM_BANNER_FULLSCREEN_MOBILE, INSTREAM_BANNER_IMMERSIVE_MOBILE, INSTREAM_BANNER_MOBILE, INSTREAM_VIDEO_DESKTOP, INSTREAM_VIDEO_FULLSCREEN_IOS, INSTREAM_VIDEO_FULLSCREEN_MOBILE, INSTREAM_VIDEO_IMAGE, INSTREAM_VIDEO_IMMERSIVE_MOBILE, INSTREAM_VIDEO_MOBILE, JOB_BROWSER_DESKTOP, JOB_BROWSER_MOBILE, MARKETPLACE_MOBILE, MESSENGER_MOBILE_INBOX_MEDIA, MESSENGER_MOBILE_STORY_MEDIA, MOBILE_BANNER, MOBILE_FEED_BASIC, MOBILE_FEED_STANDARD, MOBILE_FULLWIDTH, MOBILE_INTERSTITIAL, MOBILE_MEDIUM_RECTANGLE, MOBILE_NATIVE, RIGHT_COLUMN_STANDARD, SUGGESTED_VIDEO_DESKTOP, SUGGESTED_VIDEO_FULLSCREEN_MOBILE, SUGGESTED_VIDEO_IMMERSIVE_MOBILE, SUGGESTED_VIDEO_MOBILE, WATCH_FEED_HOME, WATCH_FEED_MOBILE, WHATSAPP_STATUS_MEDIA}* | Use this to select what placement on Facebook the ad preview should be for. The API returns an iframe, which is only valid for 24 hours.<br><br>**[required]**<br> |
+| `creative`<br><br>*AdCreative* | [Ad creative spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/adcreative)<br><br>**[required]**<br><br>**[supports emoji]**<br> |
+| `creative_feature`<br><br>*enum{ig_video_native_subtitle, image_animation, product_browsing, product_metadata_automation, profile_card, standard_enhancements_catalog, text_overlay_translation}* | creative_feature<br> |
+| `dynamic_asset_label`<br><br>*string* | Provide a label for rendering specific variation of an asset customization ad<br> |
+| `dynamic_creative_spec`<br><br>*Object* | Dynamic creative spec for dynamic ads.<br><br>**[supports emoji]**<br> |
+| `dynamic_customization`<br><br>*Object* | For dynamic ads in multiple languages, specify the customization to be applied to the ad<br> |
+| `end_date`<br><br>*datetime* | Provide an end date for trip.* parameters in the creative<br> |
+| `height`<br><br>*int64* | Custom height of the resulting iframe, recommended at least 280 x 280 for the large right hand size height.<br>Note: the parameter affects only the size of the iframe containing the preview object. It has no affect on the actual size of the previewed ad.<br> |
+| `place_page_id`<br><br>*Page ID* | Place page ID to use when rendering a dynamic local ad preview<br> |
+| `post`<br><br>*Object* | Specs for a page post. This field is used when the creative field contains only a Page id as `object_id` in it. Not supported for `ad_format = RIGHT_COLUMN_STANDARD`<br><br><br>`link` *URL*<br>Destination URL of the ad<br><br>**[required]**<br><br><br>`message` *UTF-8 string*<br>Post message<br><br>**[supports emoji]**<br><br><br>`picture` *URL*<br>Image URL<br><br><br>`name` *UTF-8 encoded string*<br>Post name<br><br><br>`caption` *UTF-8 encoded string*<br>Post caption<br><br><br>`description` *UTF-8 encoded string*<br>Post description<br><br><br>`call_to_action` *Object*<br>Call to action<br><br>**[supports emoji]**<br><br><br>`type` *enum{BOOK_TRAVEL, CONTACT_US, DONATE, DONATE_NOW, DOWNLOAD, GET_DIRECTIONS, GO_LIVE, INTERESTED, LEARN_MORE, SEE_DETAILS, LIKE_PAGE, MESSAGE_PAGE, RAISE_MONEY, SAVE, SEND_TIP, SHOP_NOW, SIGN_UP, VIEW_INSTAGRAM_PROFILE, INSTAGRAM_MESSAGE, LOYALTY_LEARN_MORE, PURCHASE_GIFT_CARDS, PAY_TO_ACCESS, SEE_MORE, TRY_IN_CAMERA, WHATSAPP_LINK, GET_IN_TOUCH, TRY_NOW, ASK_A_QUESTION, START_A_CHAT, CHAT_NOW, ASK_US, CHAT_WITH_US, BOOK_NOW, CHECK_AVAILABILITY, ORDER_NOW, WHATSAPP_MESSAGE, GET_MOBILE_APP, INSTALL_MOBILE_APP, USE_MOBILE_APP, INSTALL_APP, USE_APP, PLAY_GAME, TRY_DEMO, WATCH_VIDEO, WATCH_MORE, OPEN_LINK, NO_BUTTON, LISTEN_MUSIC, MOBILE_DOWNLOAD, GET_OFFER, GET_OFFER_VIEW, BUY_NOW, BUY_TICKETS, UPDATE_APP, BET_NOW, ADD_TO_CART, SELL_NOW, GET_SHOWTIMES, LISTEN_NOW, GET_EVENT_TICKETS, REMIND_ME, SEARCH_MORE, PRE_REGISTER, SWIPE_UP_PRODUCT, SWIPE_UP_SHOP, PLAY_GAME_ON_FACEBOOK, VISIT_WORLD, OPEN_INSTANT_APP, JOIN_GROUP, GET_PROMOTIONS, SEND_UPDATES, INQUIRE_NOW, VISIT_PROFILE, CHAT_ON_WHATSAPP, EXPLORE_MORE, CONFIRM, JOIN_CHANNEL, MAKE_AN_APPOINTMENT, ASK_ABOUT_SERVICES, BOOK_A_CONSULTATION, GET_A_QUOTE, BUY_VIA_MESSAGE, ASK_FOR_MORE_INFO, VIEW_PRODUCT, VIEW_CHANNEL, WATCH_LIVE_VIDEO, JOIN_LIVE_VIDEO, IMAGINE, CALL, MISSED_CALL, CALL_NOW, CALL_ME, APPLY_NOW, BUY, GET_QUOTE, SUBSCRIBE, RECORD_NOW, VOTE_NOW, GIVE_FREE_RIDES, REGISTER_NOW, OPEN_MESSENGER_EXT, EVENT_RSVP, CIVIC_ACTION, SEND_INVITES, REFER_FRIENDS, REQUEST_TIME, SEE_MENU, SEARCH, TRY_IT, TRY_ON, LINK_CARD, DIAL_CODE, FIND_YOUR_GROUPS, START_ORDER}*<br>The type of the action. Not all types can be used for all<br>ads. Check<br>[Ads Product Guide](https://www.facebook.com/business/ads-guide)<br>to see which type can be used for based on the `objective` of your<br>campaign.<br><br>**[required]**<br><br><br>`value` *Object*<br><br>**Default value: **`Vec`<br>JSON containing the call to action data.<br><br>**[supports emoji]**<br><br><br>`android_url` *string*<br><br>`ios_url` *string*<br><br>`link` *URL*<br><br>`app_link` *string*<br><br>`page` *numeric string or integer*<br><br>`link_format` *enum {VIDEO_LEAD, VIDEO_LPP, VIDEO_NEKO, VIDEO_NON_LINK, VIDEO_SHOP, WHATSAPP_CATALOG_ATTACHMENT}*<br><br>`application` *numeric string or integer*<br><br>`link_title` *string*<br>**[supports emoji]**<br><br><br>`link_description` *string*<br>**[supports emoji]**<br><br><br>`link_caption` *string*<br><br>`product_link` *string*<br><br>`get_movie_showtimes` *boolean*<br><br>`sponsorship` *Object*<br><br>`link` *URL*<br><br>`image` *URL*<br><br>`video_annotation` *Object*<br><br>`annotations` *list<Object>*<br><br>`start_time_in_sec` *int64*<br><br>`end_time_in_sec` *int64*<br><br>`link` *URL*<br><br>`link_title` *string*<br><br>`link_description` *string*<br><br>`link_caption` *string*<br><br>`image_url` *URL*<br><br>`header_color` *string*<br><br>`logo_url` *URL*<br><br>`post_click_cta_title` *string*<br><br>`post_click_description_title` *string*<br><br>`offer_id` *numeric string or integer*<br><br>`offer_view_id` *numeric string or integer*<br><br>`advanced_data` *Object*<br><br>`offer_id` *numeric string or integer*<br><br>`lead_gen_form_id` *numeric string or integer*<br><br>`referral_id` *numeric string or integer*<br><br>`search_dialog_id` *numeric string or integer*<br><br>`fundraiser_campaign_id` *numeric string or integer*<br><br>`event_id` *numeric string or integer*<br><br>`event_tour_id` *numeric string or integer*<br><br>`app_destination` *enum {MESSENGER, MESSENGER_EXTENSIONS, MESSENGER_GAMES, LINK_CARD, MARKETPLACE, WHATSAPP, INSTAGRAM_DIRECT, INSTAGRAM_LIVE_VIDEO, FACEBOOK_LIVE_VIDEO}*<br><br>`app_destination_page_id` *numeric string or integer*<br><br>`is_canvas_video_transition_enabled` *boolean*<br><br>`whatsapp_number` *string*<br><br>`preinput_text` *string*<br><br>`customized_message_page_cta_text` *string*<br><br>`external_offer_provider_id` *numeric string or integer*<br><br>`origins` *enum {COMPOSER, CAMERA}*<br><br>`object_store_urls` *array<string>*<br><br>`facebook_login_spec` *Object*<br><br>`facebook_login_app_id` *numeric string or integer*<br><br>`offer_type` *enum {NO_OFFER, PERCENTAGE_BASED, AMOUNT_BASED}*<br><br>`offer_pct_call_to_action` *enum {TEN}*<br><br>`offer_amt_call_to_action` *enum {TEN}*<br><br>`product_id` *numeric string or integer*<br><br>`group_id` *numeric string or integer*<br><br>`channel_id` *string*<br><br>`land_on_whatsapp_catalog` *enum{1, 2}*<br><br>`land_on_whatsapp_profile` *string*<br><br>`photo_replacement_preview_fbid` ** |
+| `product_item_ids`<br><br>*list<string>* | A list of Product Item IDs to use when rendering a dynamic ad preview.<br> |
+| `start_date`<br><br>*datetime* | Provide a start date for trip.* parameters in the creative<br> |
+| `width`<br><br>*int64* | Custom width of the resulting iframe, recommended at least 280 x 280 for the large right hand size widths.<br>Note: the parameter affects only the size of the iframe containing the preview object. It has no affect on the actual size of the previewed ad.<br> |
+
+#### Fields
+
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós [AdPreview](/docs/marketing-api/reference/ad-preview/).
+A list of [AdPreview](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-preview) nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 100 | Invalid parameter |
+| 200 | Permissions error |
+| 194 | Missing at least one required parameter |
+| 1500 | The url you supplied is invalid |
+| 80004 | There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting#ads-management. |
+| 2635 | You are calling a deprecated version of the Ads API. Please update to the latest version. |
 
-Descrição
+## Creating
 
-100
+You can't perform this operation on this endpoint.
 
-Invalid parameter
+## Updating
 
-200
+You can't perform this operation on this endpoint.
 
-Permissions error
+## Deleting
 
-194
-
-Missing at least one required parameter
-
-1500
-
-The url you supplied is invalid
-
-80004
-
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
-
-2635
-
-You are calling a deprecated version of the Ads API. Please update to the latest version.
-
-[](#)
-
-## Criando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.

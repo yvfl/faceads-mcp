@@ -1,144 +1,122 @@
 ---
-title: "Configuração da integração - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/brand-safety-and-suitability/brand-safety-partners"
-scraped_at: "2026-02-01T14:01:58.986Z"
+title: "Introduction"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/brand-safety-partners"
+scraped_at: "2026-09-12T17:42:28.324Z"
 ---
 
-# Introdução
+# Introduction
 
-A finalidade desta página é fornecer uma visão geral das etapas iniciais de configuração necessárias para a participação no programa. Estes serão os principais elementos abordados:
 
-1.  Configurar uma **empresa** e um **Gerenciador de Negócios**
-2.  Criar e obter acesso às contas de anúncios
-3.  Criar um **app** para acessar a API da Meta
-4.  Fornecer a documentação sobre **adequação e segurança para marcas**
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
-**Empresas e Gerenciador de Negócios**
+**No code changes are needed.**
 
-O Gerenciador de Negócios é a principal ferramenta que você usa para coordenar as operações da sua empresa com a Meta. Ele ajuda a gerenciar seu negócio e atua como um contêiner para objetos importantes da Meta, como contas de anúncios, apps e assim por diante.
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
 
-## Como criar uma empresa
+The purpose of this page is to provide an overview of the initial setup steps required for program participation. The main elements it addresses include:
 
-As páginas a seguir contêm informações gerais, etapas para criar uma empresa e um Gerenciador de Negócios, bem como a documentação para desenvolvedores de API:
+1. Setting up a **Business** and **Business Manager**
+2. Creating and obtaining access to Ad Accounts
+3. Creating an **App** to access Meta's API
+4. Provide documentation for **Brand Safety and Suitability**
 
--   Criar um Gerenciador de Negócios da Meta
-    
--   Visão geral sobre empresas
-    
--   Sobre o Gerenciador de Negócios da Meta
-    
--   Sobre funções e permissões de contas empresariais
-    
--   API do Gerenciador de Negócios (documentação para desenvolvedores)
-    
+**Business and Business Manager**
 
-[](#)
+Business Manager is the main tool you use to coordinate your company's operations with Meta. It helps you manage your Business, and acts as a container for key Meta objects like Ad Accounts, Apps, and so on.
 
-## Como estender o acesso a colegas de trabalho
+## Create a Business
 
-Uma empresa pode ser criada por um indivíduo, mas deve ser estendida ao pessoal relevante da empresa. Consulte as páginas sobre [como adicionar pessoas ao seu Gerenciador de Negócios](https://business.facebook.com/business/help/2169003770027706?helpref=faq_content) e sobre [funções e permissões do Gerenciador de Negócios](https://business.facebook.com/business/help/442345745885606) para saber mais.
+The following pages contain overview information, steps to create a Business and Business Manager, as well as API developer documentation:
 
-Os convidados recebem um email contendo um link que os solicita a fazer login nas respectivas contas pessoais do Facebook.
+* Create a Meta Business Manager
+* Business Overview
+* About Meta Business Manager
+* About Business Account Roles and Permissions
+* Business Manager API (Developer Documentation)
 
-É preciso ter uma conta pessoal do Facebook para usar o Gerenciador de Negócios. Contudo, os colegas de trabalho não veem as contas uns dos outros no Facebook e não precisam ser amigos na plataforma.
+## Extending Coworker Access
 
-Observe também que muitas funções de Parceiro de Negócios da Meta exigem acesso de administrador.
+A Business may be created by an individual but should be extended to relevant company personnel. See [Add People to Your Business Manager](https://business.facebook.com/business/help/2169003770027706?helpref=faq_content) and [About Business Manager Roles and Permissions](https://business.facebook.com/business/help/442345745885606) for more information.
 
-[](#)
+Invitees receive an email containing a link that prompts them to sign into their personal Facebook accounts.
 
-## Antes de começar
+Note that personal Facebook accounts are required to use Business Manager — but coworkers do not see each others' Facebook accounts and are not required to be friends on Facebook.
 
-Para usar a API de Marketing da Meta (necessária para participação no programa), você precisa [configurar uma conta de desenvolvedor](https://developers.facebook.com/docs/development) e [criar um app](https://developers.facebook.com/docs/development/create-an-app) da Meta.
+Note also that many Meta Business Partner functions require Admin access.
 
-### Criar um app
+## Before you Start
 
-1.  Acesse [developers.facebook.com](https://developers.facebook.com/).
-2.  Entre na sua conta pessoal do Facebook. Esta etapa deve habilitar o acesso de desenvolvedor na sua conta do Facebook.
-3.  Depois de fazer login, selecione "Meus apps" e clique em "Criar aplicativo".
-4.  Na próxima tela, verifique se o app está vinculado à sua empresa. Depois, escolha um nome relevante, inclua um email para contato e descreva a finalidade do app antes de clicar em "Criar".
+To leverage Meta's Marketing API (required for program participation), you need to setup a [Meta Developer account](https://developers.facebook.com/docs/development) and [create a Meta App](https://developers.facebook.com/docs/development/create-an-app).
 
-### Estender o acesso a colegas de trabalho
+### Create an App
 
-1.  Acesse as configurações do negócio.
-2.  Clique em "Contas" e em "Apps".
-3.  Selecione seu app e clique em "Adicionar pessoas".
-4.  Atribua colegas de trabalho relevantes às funções que permitem desenvolver ou gerenciar apps (ou seja, função de administrador).
+1. Go to [developers.facebook.com](http://developers.facebook.com).
+2. Log in with your personal Facebook account. (This step should enable Developer access for your Facebook account.)
+3. Once logged in, select My Apps and click on Create App.
+4. In the subsequent screen, ensure that the App is linked to your Business; choose a relevant name and contact email, and describe the purpose of the App, before clicking Create.
 
-Observe que é preciso adicionar os colegas de trabalho à sua empresa primeiro para que eles fiquem disponíveis para seleção no fluxo acima.
+### Extend Coworker Access
 
-### Verificação da empresa
+1. Go to Business Settings.
+2. Click Accounts and click Apps.
+3. Select your App and click Add People.
+4. Assign relevant coworkers to either App Developer or Manage App (i.e., admin) roles.
 
-A verificação da empresa é um processo que permite confirmar sua identidade como entidade comercial. Os apps que solicitam acesso avançado para permissões e permitem que outras empresas acessem os próprios dados devem estar conectados a uma empresa que tenha passado pelo [processo de verificação](https://developers.facebook.com/docs/development/release/business-verification).
+Note that coworkers must be added to your Business prior to becoming available for selection in the above flow.
 
-Saia mais sobre a [verificação da empresa](https://developers.facebook.com/docs/development/release/business-verification).
+### Business Verification
 
-Leia o post de blog – [Agora a Plataforma do Desenvolvedor exigirá a verificação da empresa para acesso avançado](https://developers.facebook.com/blog/post/2023/02/01/developer-platform-requiring-business-verification-for-advanced-access/).
+Business Verification is a process that allows us to verify your identity as a business entity. Apps that request advanced access for permissions and apps that allow other Businesses to access their own data must be connected to a Business that has completed [Business Verification](https://developers.facebook.com/docs/development/release/business-verification).
 
-[](#)
+Learn more about [Business Verification](https://developers.facebook.com/docs/development/release/business-verification).
 
-## Como enviar o app para análise
+See blog post - [Developer Platform will now require Business Verification for Advanced Access](https://developers.facebook.com/blog/post/2023/02/01/developer-platform-requiring-business-verification-for-advanced-access/)
 
-Antes de enviar um app para análise, é importante entender o seguinte:
+## Submitting for App Review  
 
--   Aplicamos [múltiplas camadas de segurança e permissões, bem como processos](https://developers.facebook.com/docs/marketing-api/overview/authorization#standard) para garantir a proteção dos dados da Meta (sejam eles de usuários ou de anunciantes). Tudo isso é gerenciado por diversas equipes de privacidade e segurança que mantêm nossa documentação para desenvolvedores atualizada.
-    
--   Algumas dessas medidas são implementadas no âmbito empresarial, como a [avaliação de terceiros](https://about.meta.com/privacy-progress/) e a [verificação da empresa](https://www.facebook.com/business/help/2058515294227817?id=180505742745347). Outros processos ocorrem quando o parceiro começa a tentar acessar dados mais confidenciais (insights sobre anúncios, informações do publisher, entre outros). Isso inclui, mas não está limitado a, concessões da capacidade de adequação e segurança para marcas, [permissões e recursos](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types#available-permissions) para tipos específicos de dados, [análise do app](https://developers.facebook.com/docs/app-review), [Checkup de Uso de Dados](https://developers.facebook.com/docs/development/maintaining-data-access/data-use-checkup), [Avaliação da Proteção dos Dados](https://developers.facebook.com/docs/development/maintaining-data-access/data-protection-assessment) e [perguntas sobre o uso de dados](https://developers.facebook.com/docs/development/release/data-handling-questions). Além disso, para [extrair os dados do anunciante](https://business.facebook.com/business/help/915885887059947?id=420299598837059), você precisará receber consentimento explícito.
-    
+Before submitting an App for review, it is important to understand the following:
 
-Todas as permissões e os acessos do app são registrados na documentação para desenvolvedores. À medida que você desenvolve sua integração:
+* Meta has [multiple layers of security and permissioning  as well as processes](get-started/authorization.md#standard) to ensure Meta's data (whether it be our users or our advertisers) is protected, all of which are handled by various privacy and security teams who keep our developer documentation up to date.
 
-1.  Sempre que um documento mencionar "permissão", "recurso" ou "acesso", siga as instruções na documentação para desenvolvedores antes de solicitar acesso.
-    
-2.  Se você receber um erro que diz "permissão" ao fazer uma chamada de API, consulte a documentação para desenvolvedores, pesquise por "permissão" e confirme que você tem todas as permissões exigidas pelo produto em questão.
-    
+* Some of these measures are at an overall business level, such as the [third party assessment](https://about.meta.com/privacy-progress/) and [business verification](https://www.facebook.com/business/help/2058515294227817?id=180505742745347). Other processes occur as the partner begins to try and access more sensitive data (ads insights, publisher info etc.). These include but are not limited to the Brand Safety and Suitability capability grants, App [permissions and features](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types#available-permissions) to access specific types of data, [App review](https://developers.facebook.com/docs/app-review), [data use checkup](https://developers.facebook.com/docs/development/maintaining-data-access/data-use-checkup), [data protection assessment](https://developers.facebook.com/docs/development/maintaining-data-access/data-protection-assessment) and [data handling questions](https://developers.facebook.com/docs/development/release/data-handling-questions).
+In addition, an advertiser must explicitly consent to you [pulling their data](https://business.facebook.com/business/help/915885887059947?id=420299598837059).
 
-Por exemplo, ao consultar o [documento sobre lista de bloqueio](https://developers.facebook.com/docs/marketing-api/brand_safety/block_list), você verá um conteúdo completo sobre os diferentes tipos de permissões (Ver desempenho, [ads\_read](https://developers.facebook.com/docs/permissions), [ads\_management](https://developers.facebook.com/docs/permissions) e [Acesso Padrão ao Gerenciamento de Anúncios](https://developers.facebook.com/docs/marketing-api/overview/authorization#standard)) e links para documentação adicional sobre cada um. As permissões e os recursos são usados ​​para garantir a segurança dos dados em diversas das nossas integrações de API, incluindo programas fora da adequação e segurança para marcas. Além disso, os apps são revisados ​​pelas nossas equipes de segurança e privacidade.
+All app permissions and access are documented throughout the developer documentation. As you develop your integration:
 
-Nossas equipes de segurança e privacidade analisarão seu app. Essas equipes são mantidas propositalmente separadas das equipes de vendas, parcerias e produtos. Isso significa que elas não estão familiarizadas com os produtos de anúncios da Meta nem com cada caso de uso e seu objetivo é proteger os dados do usuário e do anunciante.
+1. Anytime a document lists "permission", "feature" or "access", follow the instructions within the Developer Documentation to apply for that access.
 
-Ao enviar o app para análise, você precisará descrever claramente o seguinte:
+2. When making an API call, if you get an error that says "permission", go to the Developer Documentation, search for "permission" and ensure that you have all of the permissions listed within that document for that product.
 
-1.  Qual funcionalidade do app requer essa permissão?
-2.  Como a permissão melhorará a funcionalidade do app? Como a permissão melhorará o funcionamento da integração? Envie detalhes específicos sobre o motivo para a solicitação da permissão/do acesso, incluindo:
-    
-    a. Escreva uma descrição detalhada de como a permissão será aplicada, usando especificamente o texto da permissão descrito na documentação. Por exemplo, usar a permissão ads\_read para criar e aplicar [listas de bloqueio](https://www.facebook.com/business/help/255483958155378?id=1769156093197771), bem como acessar dados de desempenho de anúncios para campanhas dos anunciantes e fornecer a eles um painel sobre [adequação e segurança para marcas](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771) dos anúncios em questão.
-    
-3.  Deixe claro que seus usuários finais são anunciantes e você, como parceiro, está fornecendo a eles relatórios sobre o desempenho da publicidade. Como a permissão melhorará a experiência do usuário final?
-    
-    a. Indique qual será o produto final do uso desses dados. Por exemplo, fornecer uma descrição de [listas de bloqueio](https://www.facebook.com/business/help/255483958155378?id=1769156093197771) e [adequação e segurança para marcas](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771) e vincular à documentação de propriedade da Meta para que a equipe de segurança e privacidade possa entender que esse é um caso de uso aprovado.
-    
+For example, if you search the [Block List documentation](brand-safety-and-suitability/block-list.md), you will see it provides thorough documentation regarding the different types of permissions (View Performance, [ads_read](https://developers.facebook.com/docs/permissions), [ads_management](https://developers.facebook.com/docs/permissions), and [Marketing API Access Tier](get-started/authorization.md#standard)) and links to further documentation on each. Each of these permissions and features are used to ensure data security across a number of our API integrations, including programs outside of Brand Safety and Suitability, and the applications are reviewed by our security and privacy teams.
 
-Consulte [Server-to-Server App Sample Submission](https://developers.facebook.com/docs/app-review/resources/sample-submissions/server-to-server).
+Our security and privacy teams will be reviewing your App. These teams are purposefully kept separate from the sales, partnerships and product teams. Therefore, they are not familiar with Meta's Ads products nor each use case and their aim is to protect user and advertiser data.
 
-[](#)
+In your App review submission, you need to clearly outline the following:  
 
-## Como acessar contas de anúncios do cliente
+1. Which functionality of your app requires this permission?
+2. How will the permission enhance your app's functionality? How will the permission enhance how the integration works? Submit specific details on why the permission/access is needed, including:
 
-Você precisa obter acesso às contas de anúncios que seu cliente deseja incluir para adequação e segurança para marcas. Para isso, seu cliente e os respectivos parceiros precisam compartilhar todas as contas de anúncios relevantes com seu Gerenciador de Negócios. Peça ao cliente para acessar a conta de anúncios nas configurações do negócio e clicar em "Atribuir parceiro". Forneça a ele a identificação da sua empresa e solicite o acesso "Ver desempenho". Assim, ele poderá concluir o fluxo de atribuição do parceiro. Consulte [Como adicionar contas de anúncios no Gerenciador de Negócios da Meta](https://business.facebook.com/business/help/915885887059947?id=420299598837059). Neste ponto, a conta de anúncios do cliente deve estar visível nas configurações do negócio.
+a. Detailed description of how you will be using the permission specifically using the wording for the permission outlined in the documentation. For example, using the ads_read permission to create and apply [block lists](https://www.facebook.com/business/help/255483958155378?id=1769156093197771) as well as access ad performance data for your advertisers campaigns and provide them a dashboard on the [brand safety and suitability](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771) of their ad.
 
-[](#)
+3. Make it clear that your end users are advertisers and you as the partner are providing them reporting on their ads performance. How will the permission enhance the end user's experience?
 
-## Outras informações
+a. What the end product of using that data will be. For example providing a description of [block lists](https://www.facebook.com/business/help/255483958155378?id=1769156093197771) and [brand safety and suitability](https://www.facebook.com/business/help/1559334364175848?id=1769156093197771) and linking to Meta owned documentation so the security and privacy team's can understand this is an approved Meta use case.
 
--   [Como verificar sua empresa nas configurações do negócio](https://www.facebook.com/business/help/2058515294227817?id=180505742745347)
-    
--   [Adicionar usuários do sistema ao seu portfólio empresarial](https://www.facebook.com/business/help/503306463479099?id=2190812977867143)
-    
--   Para se comunicar de modo efetivo com os clientes, acesse [Sobre a estrutura dos anúncios criados no Gerenciador de Anúncios da Meta](https://www.facebook.com/business/help/706063442820839?helpref=page_content) e saiba mais sobre os objetos das contas de anúncios (campanha, conjunto de anúncios e anúncio).
-    
--   [Referência da Graph API: Empresa | Contas de anúncios](https://developers.facebook.com/docs/marketing-api/reference/business/ad_accounts/)
-    
--   [Conta de anúncios | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/reference/ad-account)
-    
--   [Conta de anúncios e insights | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights)
-    
--   [Referência da Graph API: Conta de anúncios | Campanhas](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/)
-    
--   [Conjunto de anúncios | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign)
-    
--   [Insights sobre o conjunto de anúncios | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/insights/)
-    
--   [Referência da Graph API: Campanha | Conjuntos de anúncios](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/adsets/)
-    
+See [Server-to-Server App Sample Submission](https://developers.facebook.com/docs/app-review/resources/sample-submissions/server-to-server)
 
-[](#)
+## Accessing Client Ad Accounts
+
+You need to obtain access to the relevant Ad Accounts your client wants included for Brand Safety and Suitability. This is achieved by your client, and their third-parties, sharing all relevant Ad Accounts to your Business Manager. Ask the client to go to the Ad Account in their own Business Settings and click Assign Partner. Provide them with your Business ID and ask for View Performance access, so that they can complete the Assign Partner flow. See [Add ad accounts in Meta Business Manager](https://business.facebook.com/business/help/915885887059947?id=420299598837059). At this point, the Client Ad Account should be visible in Business Settings.
+
+## Additional Info
+
+* [Verify your business in Business settings](https://www.facebook.com/business/help/2058515294227817?id=180505742745347)
+* [Add System Users to Your Business Manager](https://www.facebook.com/business/help/503306463479099?id=2190812977867143)
+* In order to communicate effectively with clients, you may want to visit [About the structure](https://www.facebook.com/business/help/706063442820839?helpref=page_content) of Facebook Ads to learn about Ad Accounts' underlying ad objects (Campaign, Ad Set, and Ad).
+* [Graph API Reference: Business \| Ad Accounts](reference/business/ad_accounts.md)
+* [Ad Account \| Developer Doc](reference/ad-account.md)
+* [Ad Account, Insights \| Developer Doc](reference/ad-account/insights.md)
+* [Graph API Reference: Ad Account \| Campaigns](reference/ad-account/campaigns.md)
+* [Ad Set \| Developer Doc](reference/ad-campaign.md)
+* [Ad Set Insights \| Developer Doc](reference/ad-campaign/insights.md)
+* [Graph API Reference: Campaign \| Adsets](reference/ad-campaign-group/adsets.md)

@@ -1,47 +1,47 @@
 ---
-title: "Anúncios de mensagem - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/messaging-ads"
-scraped_at: "2026-02-01T13:53:09.038Z"
+title: "Messaging Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads"
+scraped_at: "2026-09-12T17:42:28.271Z"
 ---
 
-# Anúncios de mensagem
+# Messaging Ads
 
-Este guia explica como criar e publicar diferentes anúncios de mensagem usando a API de Marketing.
 
-Os anúncios de mensagem direcionam as pessoas que clicam neles diretamente para conversas com sua empresa no Messenger, no Instagram e/ou no WhatsApp. Eles são compatíveis com mensagens de imagem, vídeo, carrossel ou apresentação multimídia. Também é possível incluir um comando interativo para ligação telefônica ou mais de um modelo de mensagem nesses anúncios.
 
-Esses anúncios podem ser usados para alcançar pessoas em grande escala e fornecer serviço individualizado e com destaque.
+This guide explains how to create and publish a variety of messaging ads using the Marketing API.
 
-## Tipos de anúncio
+Messaging ads send people who click on your ads directly into conversations with your business in Messenger, Instagram, and/or WhatsApp. Messaging ads support messages with an image, a video, a carousel, or a slideshow. You can also include a call prompt or multiple message templates in your ad.
 
-### [Anúncios de clique para o Messenger](/docs/marketing-api/ad-creative/messaging-ads/click-to-messenger)
+Use messaging ads to reach people at scale and deliver standout, individualized service.
 
-Os anúncios de clique para o Messenger direcionam as pessoas que clicam neles diretamente para conversas com sua empresa no Messenger.
+## Ad types
 
-#### Geração de lead com anúncios de clique para o Messenger
+### [Ads that click to Messenger](ad-creative/messaging-ads/click-to-messenger.md)
 
-Com os anúncios de clique para o Messenger destinados à geração de leads, as empresas podem gerar e qualificar leads por meio de um fluxo automatizado de perguntas e respostas no Messenger usando um modelo de conversa automatizada. Esse modelo cria um anúncio de clique para o Messenger, permitindo que sua empresa qualifique leads e continue a conversa com pessoas interessadas nos seus serviços. As empresas podem identificar as preferências do cliente e criar perguntas de desqualificação para priorizar os melhores leads.
+Ads that click to Messenger send people who click on your ads directly into conversations with your business in Messenger.
 
-#### Anúncios de clique para o Messenger com extensões de produto
+#### Ads that click to Messenger, lead generation
 
-As extensões de produto (recurso "Mostrar produto" no Gerenciador de Anúncios da Meta) é uma otimização do criativo Advantage+ que exibe produtos do seu catálogo abaixo da mídia principal nos seus anúncios. São habilitadas em anúncios de clique para o Messenger.
+Ads that click to Messenger for lead generation give businesses the ability to generate and qualify leads through an automated question and answer flow in Messenger using an automated chat template. The automated chat template will create an ad that clicks to Messenger that allows your business to qualify leads and continue the conversation with people interested in your business. Businesses can gather customer preferences and create disqualifying questions to prioritize the most qualified leads.
 
-#### Anúncios de clique para assinar
+#### Ads that click to Messenger with product extensions
 
-Os anúncios de clique para assinar podem ajudar você a alcançar novos clientes interessados em receber mensagens de marketing no Messenger. As mensagens de marketing (anteriormente "notificações recorrentes") permitem que você se conecte e interaja com seus clientes em conversas automatizadas e contínuas. Quando você configura um anúncio com modelo de mensagem de marketing, as pessoas que clicam nele veem um convite para aceitar o recebimento de mensagens desse tipo. Depois que elas aceitarem, você poderá enviar mensagens de marketing uma vez por dia. Isso pode ajudar a aumentar o engajamento do seu conteúdo ou impulsionar as vendas do seu produto.
+Product extensions (the "Show product" feature in Meta Ads Manager) is an Advantage+ creative optimization that showcases products from your catalog below your main media on your ads. Product extensions support ads that click to Messenger.
 
-**Observação**: se um cliente não confirmar o aceite, ele não receberá mensagens de marketing.
+#### Ads that click to subscribe
 
-### [Anúncios de clique para o Instagram](/docs/marketing-api/ad-creative/messaging-ads/click-to-instagram)
+Ads that click to subscribe can help you reach new customers interested in receiving marketing messages from you in Messenger. Marketing messages (formerly known as Recurring Notifications) allow you to connect and engage with your customers in an automated and ongoing conversation. When you set up ads with the marketing messages template, people who click on your ad will see an invitation allowing them to opt-in to your marketing messages. Once a person opts in, you can send marketing messages up to once per day, which can boost engagement of your content or drive sales of your product.
 
-Os anúncios de clique para o Instagram Direct direcionam as pessoas que clicam neles diretamente para conversas com sua empresa no Instagram Direct.
+**Note:** If a customer does not opt-in, the customer will not receive marketing messages.
 
-### [Anúncios de clique para o WhatsApp](/docs/marketing-api/ad-creative/messaging-ads/click-to-whatsapp)
+### [Ads that click to Instagram](ad-creative/messaging-ads/click-to-instagram.md)
 
-Os anúncios de clique para o WhatsApp direcionam as pessoas diretamente para conversas com sua empresa no WhatsApp.
+Ads that click to Instagram Direct send people who click on your ads directly into conversations with your business in Instagram Direct.
 
-### [Anúncios de clique com vários destinos](/docs/marketing-api/ad-creative/messaging-ads/click-to-multidestination)
+### [Ads that click to WhatsApp](ad-creative/messaging-ads/click-to-whatsapp.md)
 
-Os anúncios de clique com vários destinos enviam as pessoas que clicam neles diretamente para conversas com sua empresa no app ou nos apps de mensagem (Messenger, Instagram ou WhatsApp) em que elas têm maior probabilidade de responder.
+Ads that click to WhatsApp send people who click on your ads directly into conversations with your business in WhatsApp.
 
-[](#)
+### [Ads that click to multidestination](ad-creative/messaging-ads/click-to-multidestination.md)
+
+Ads that click to multiple destinations send a person who clicks on your ads directly into conversations with your business in the messaging app or apps (Messenger, Instagram, or WhatsApp) that the person is most likely to respond from.

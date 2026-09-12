@@ -1,155 +1,122 @@
 ---
-title: "Públicos Personalizados do aplicativo móvel - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/guides/mobile-app-custom-audiences"
-scraped_at: "2026-02-01T13:57:59.217Z"
+title: "Mobile App Custom Audiences"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/mobile-app-custom-audiences"
+scraped_at: "2026-09-12T17:42:28.307Z"
 ---
 
-# Públicos Personalizados do aplicativo para celular
+# Mobile App Custom Audiences
 
-Crie públicos com base nas ações das pessoas em seu aplicativo que atendem a seus critérios. Este recurso permite a criação de públicos com base em diferentes critérios. Por exemplo:
 
--   “Passou do nível 8 nos últimos 10 dias”
-    
--   “Usou o aplicativo nos últimos 8 dias, mas ainda não fez uma compra”
-    
--   “Adicionou um produto ao carrinho, mas não finalizou a compra”
-    
 
-Esta solução usa eventos com nome registrado por meio dos [SDKs do Facebook](/docs/app-ads/sdk), da [API de Eventos do Aplicativo](/docs/app-events/) ou dos [Mobile Measurement Partners](/docs/app-ads/measuring/measurement-partners). Exemplos de eventos a serem registrados incluem “Instalou", “Adicionou ao carrinho", “Comprou" ou “Atingiu um nível”.
+Build audiences based on people's actions in your app that meet your criteria. This feature allows you to build an audience who, for example:
 
-### Limitações
+- "Passed Level 8 in the last 10 days"
+- "Used app in the last 8 days but hasn't purchased anything"
+- "Added to cart but not purchased"
 
--   O `subtype` para públicos personalizados de engajamento só tem compatibilidade com vídeo.
-    
--   Os Públicos Personalizados do aplicativo para celular de direcionamento de inclusão não têm mais compatibilidade com o ponto de extremidade `POST /{ad-account-id}/adsets` das campanhas da SKAdNetwork para o iOS 14.5.
-    
--   Novas campanhas de instalação do aplicativo para o iOS 14.5 não poderão mais usar o direcionamento de conexões do aplicativo.
-    
+This solution uses logged named events through our [Facebook SDKs](https://developers.facebook.com/docs/app-ads/sdk), [App Events API](https://developers.facebook.com/docs/app-events), or via [Mobile Measurement Partners](https://developers.facebook.com/docs/app-ads/measuring/measurement-partners). Examples of events to log include "Installed", "Added to Cart", "Purchased", or "Achieved a Level".
 
-## Criar um público
+### Limitations
 
-Para criar Públicos Personalizados do seu aplicativo para celular, a conta de anúncios precisa aceitar os [Termos de Serviço para Públicos Personalizados](https://www.facebook.com/ads/manage/customaudiences/tos.php) em [Gerenciador de Anúncios](https://business.facebook.com/adsmanager/manage). Veja os requisitos necessários para assinar os termos:
+* `subtype` for engagement custom audiences is only supported for video.
+* Mobile App Custom Audiences for inclusion targeting is no longer supported for the `POST /{ad-account-id}/adsets` endpoint for iOS 14.5 SKAdNetwork campaigns.
+* New iOS 14.5 app install campaigns will no longer be able to use app connections targeting.
 
--   Você precisa ser um usuário Administrador, Desenvolvedor ou de Informações para a conta de anúncios.
-    
--   A conta de anúncios deve estar listada como tal nas [configurações do seu aplicativo](https://developers.facebook.com/apps).
-    
+## Create an audience {#create}
 
-Para criar seu público:
+To create Custom Audiences from your mobile app, the ad account must accept the [Terms of Service for Custom Audiences](https://www.facebook.com/ads/manage/customaudiences/tos.php), in [Ads Manager](https://business.facebook.com/adsmanager/manage). To sign the terms:
 
+- You need to be an Admin, Developer, or Insights User for the ad account.
+- Your ad account should be listed as an Advertising account on [your app](https://developers.facebook.com/apps) settings.
+
+To create your audience:
+
+```html
+curl -X POST \
+  -F 'name="My Test Mobile App Custom Audience"' \
+  -F 'rule={
+       "inclusions": {
+         "operator": "or",
+         "rules": [
+           {
+             "event_sources": [
+               {
+                 "id": "<APP_ID>",
+                 "type": "app"
+               }
+             ],
+             "retention_seconds": 8400,
+             "filter": {
+               "operator": "and",
+               "filters": [
+                 {
+                   "field": "event",
+                   "operator": "eq",
+                   "value": "fb_mobile_purchase"
+                 }
+               ]
+             }
+           }
+         ]
+       }
+     }' \
+  -F 'prefill=1' \
+  -F 'audience_labels=["HIGH_VALUE_CUSTOMERS"]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/customaudiences
 ```
-v24.0
-```
 
-Exibe o `id` do público em caso de sucesso. Estes parâmetros são os mais relevantes:
+This returns the `id` of the audience upon success. These parameters are most relevant:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name`<br><br>type: String | **Required.**<br><br>Name of your custom audience. |
+| `description`<br><br>type: String | **Optional.**<br><br>Description of your custom audience. |
+| `rule`<br><br>type: JSON object | **Optional.**<br><br>Rule to define the audience. See [Audience Rules](audiences/guides/audience-rules.md). |
 
-Descrição
-
-`name`
-
-tipo: Cadeia de caracteres
-
-**Obrigatório.**
-
-Nome do Público Personalizado.
-
-`description`
-
-tipo: Cadeia de caracteres
-
-**Opcional.**
-
-Descrição do público personalizado.
-
-`rule`
-
-tipo: objeto JSON
-
-**Opcional.**
-
-Regra para definir o público. Consulte [Regras de público](/docs/marketing-api/audiences/overview/audience-rules).
-
-Cada conta de anúncios pode criar no máximo `200` Públicos Personalizados a partir do aplicativo para celular. Faça uma solicitação `POST` para:
+Each ad account can create a maximum of `200` custom audiences via Custom Audiences from Your Mobile App. Make a `POST` request to:
 
 ```
 https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/customaudiences
 ```
 
-Use estes campos:
+Use these fields:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `name`<br><br>type: string | **Required.**<br><br>Name of your Custom Audience |
+| `retention_days`<br><br>type: integer | **Required.**<br><br>How long someone is in this audience. The minimum number is `1`. The maximum number is `180`.<br>If `retention_days` is 14, and on day 13, an audience member triggers an app event matching your criteria, then Facebook extends their time in the audience 14 more days. Someone is in an audience N days from the last matching event they triggered. |
+| `rule`<br><br>type: JSON Object | **Required.**<br><br>Rules to define the audience. See [Audience Rules](#rules) |
+| `audience_labels`<br><br>type: string | **Optional.**<br><br>Choose a label that describes this audience. Labels may be used to find audiences for your ads more effectively. [About audience labels](https://www.facebook.com/business/help/706325895111530).<br><br>**Engaged audiences:**<br><br>* `QUALIFIED_LEADS` — Leads that meet your qualification criteria.<br>* `DISQUALIFIED_LEADS` — Leads that don't meet your qualification criteria.<br>* `APP_USERS` — People that are currently using your app.<br>* `TRIAL_USERS` — People who started a trial of your product.<br>* `ENGAGED_USERS` — People that showed interest but are not customers.<br><br>**Customers:**<br><br>* `HIGH_VALUE_CUSTOMERS` — Customers you consider valuable to your business.<br>* `LOW_VALUE_CUSTOMERS` — Customers who are of low or negative value to your business.<br>* `AT_RISK` — Customers who are showing signs of disengaging or churning.<br>* `DISENGAGED` — Customers who have not made a purchase recently or stopped subscribing.<br>* `CUSTOMERS` — Your existing customers. |
 
-Descrição
+## Audience rules {#rules}
 
-`name`
+To determine who gets added to the Custom Audience, define a rule based on events in your app. A rule is a JSON object with key-value pairs and can reference multiple app events. You can define the rule based on specific events and their parameters and also the aggregation. See [Audience Rules](audiences/guides/audience-rules.md) for more information. See also:
 
-tipo: cadeia de caracteres
+* [Audience Rule Syntax](audiences/guides/audience-rules.md#audience-rules-syntax)
+* [Rule Set Syntax](audiences/guides/audience-rules.md#rule_set_syntax)
+* [Inclusion And Exclusion Rule Syntax](audiences/guides/audience-rules.md#inclusion-exclusion): Under `event_sources`, set `id` to your app's ID and `type` to `app`.
+* [Filters](audiences/guides/audience-rules.md#filter)
+* [Filter Rules](audiences/guides/audience-rules.md#filter-rules):
+    * Use `'event'` as `field`, if the filter is to specify an event. Parameters that match App events sent by app; for example, "_appVersion", "_value", and so on.
+    * If the `field` attribute is set to `"event"`, the value must be set to an event name. Use the App Event API to see app events and parameters reported by the pixel.
+* [Aggregation Functions](audiences/guides/audience-rules.md#aggregate): The following aggregation functions are available for Mobile App Custom Audiences: `"count"`,`"sum"`, `"avg"`, `"min"`, and `"max"`.
 
-**Obrigatório.**
+### Example mobile app custom audience rules {#example_rules}
 
-O nome do seu Público Personalizado.
+#### Standard event example
 
-`retention_days`
-
-tipo: número inteiro
-
-**Obrigatório.**
-
-Há quanto tempo alguém está nesse público. O número mínimo é `1`. O número máximo é `180`.
-
-  
-
-Se `retention_days` for definido como 14 e, no 13º dia, um membro do público acionar um evento do aplicativo que atenda aos seus critérios, o Facebook ampliará o tempo no público por mais 14 dias. Alguém está no público N dias desde que o último evento correspondente foi acionado.
-
-`rule`
-
-tipo: objeto JSON
-
-**Obrigatório.**
-
-Regras para definir o público. Consulte [Regras de público](#rules).
-
-[](#)
-
-## Regras de público
-
-Para determinar quem é adicionado ao Público Personalizado, defina uma regra com base em eventos em seu aplicativo. Uma regra é um objeto JSON com pares de valores chave e pode fazer referência a vários eventos do aplicativo. Você pode definir a regra com base em eventos específicos e seus parâmetros e também em agregação. Consulte [Regras de público](/docs/marketing-api/audiences/overview/audience-rules) para saber mais. Veja também:
-
--   [Sintaxe das regras de público](/docs/marketing-api/audiences/overview/audience-rules#audience-rules-syntax)
-    
--   [Sintaxe do conjunto de regras](/docs/marketing-api/audiences/overview/audience-rules#rule_set_syntax)
-    
--   [Sintaxe da regra de inclusão e exclusão](/docs/marketing-api/audiences/overview/audience-rules#inclusion-exclusion): em `event_sources`, defina `id` como o ID do seu aplicativo e `type` como `app`.
-    
--   [Filtros](/docs/marketing-api/audiences/overview/audience-rules#filter)
-    
--   [Regras de filtro](/docs/marketing-api/audiences/overview/audience-rules#filter-rules):
-    
-    -   Use `'event'` como `field` se o filtro especificar um evento. Os parâmetros que correspondem a Eventos do aplicativo enviados pelo aplicativo (por exemplo, "\_appVersion", "\_value” e assim por diante).
-        
-    -   Se o atributo `field` for definido como `"event"`, o valor deverá ser configurado como um nome de evento. Use a API de Evento do Aplicativo para ver os eventos do aplicativo e parâmetros relatados pelo pixel.
-        
-    
--   [Funções de agregação](/docs/marketing-api/audiences/overview/audience-rules#aggregate): as funções de agregação `"count"`, `"sum"`, `"avg"`, `"min"` e `"max"` estão disponíveis para os Públicos Personalizados do aplicativo para celular.
-    
-
-### Exemplo das regras de Público Personalizado do aplicativo para celular
-
-#### Exemplo de evento padrão
-
-Todas as pessoas que fizeram uma compra no aplicativo para celular nos últimos 30 dias para o ID `55064006` do aplicativo:
+All mobile app purchasers in the last 30 days for app id `55064006`:
 
 ```
 {
     "inclusions: {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app"
                     }
                 ],
@@ -170,19 +137,19 @@ Todas as pessoas que fizeram uma compra no aplicativo para celular nos últimos 
 }
 ```
 
-#### Evento personalizado com exemplo de parâmetros
+#### Custom event with parameters example
 
-Todos os usuários que reverteram eventos `“timeOnPanel”` personalizados nos últimos 30 dias para o ID `55064006` do aplicativo:
+All users who passed back custom `"timeOnPanel"` events in the last 30 days for app id `55064006`:
 
 ```
 {
     "inclusions: {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app"
                     }
                 ],
@@ -203,17 +170,17 @@ Todos os usuários que reverteram eventos `“timeOnPanel”` personalizados nos
 }
 ```
 
-Todos os usuários que reverteram eventos `“timeOnPanel”` personalizados em que o valor do evento é maior que 30, a cor é `“red”` ou `“blue”` e que têm `“banana”` como sobremesa favorita:
+All users who passed back custom `"timeOnPanel"` events where event value is greater than 30, color is `"red"` or `"blue"`, and favorite dessert contains `"banana"`:
 
 ```
 {
     "inclusions: {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app",
                     }
                 ],
@@ -249,19 +216,19 @@ Todos os usuários que reverteram eventos `“timeOnPanel”` personalizados em 
 }
 ```
 
-#### Exemplo de agregação
+#### Aggregation example
 
-Compradores 20% melhores com base nas compras nos últimos 30 dias:
+Top 20% purchasers based on the purchases in the last 30 days:
 
 ```
 {
     "inclusions: {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app"
                     }
                 ],
@@ -280,7 +247,7 @@ Compradores 20% melhores com base nas compras nos últimos 30 dias:
                     "type": "count",
                     "method": "percentile",
                     "operator": "in_range",
-                    "from": 75,  
+                    "from": 75,
                     "to": 100,
                 }
             }
@@ -289,19 +256,19 @@ Compradores 20% melhores com base nas compras nos últimos 30 dias:
 }
 ```
 
-#### Exemplo de exclusão
+#### Exclusions example
 
-O exemplo a seguir inclui pessoas que adicionaram produtos ao carrinho, mas não finalizaram a compra:
+The following example includes people who added to cart, but not purchased:
 
 ```
 {
     "inclusions: {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app"
                     }
                 ],
@@ -321,11 +288,11 @@ O exemplo a seguir inclui pessoas que adicionaram produtos ao carrinho, mas não
     },
     "exclusions": {
         "operator": "or",
-        "rules": [    
+        "rules": [
             {
                 "event_sources": [
                     {
-                        "id": 55064006, 
+                        "id": 55064006,
                         "type": "app"
                     }
                 ],
@@ -346,88 +313,74 @@ O exemplo a seguir inclui pessoas que adicionaram produtos ao carrinho, mas não
 }
 ```
 
-[](#)
+## App events API {#app_events_api}
+Query which app events and parameters an app reported to Facebook. You can use these events and parameters directly for [creating Custom Audiences](#create). You need an access token associated with the `app_id` with an admin, developer, or advertiser role.
 
-## API de Eventos do App
-
-Consulte quais eventos do aplicativo e parâmetros um aplicativo relatou ao Facebook. Você pode usar esses eventos e parâmetros para [criar Públicos Personalizados](#create) de forma direta. Você precisa de um token de acesso associado ao `app_id` com uma função de administrador, desenvolvedor ou anunciante.
-
-Faça uma solicitação `GET`:
+Make a `GET` request:
 
 ```
 https://graph.facebook.com/<API_VERSION>/<APP_ID>/app_event_types
 ```
 
-A resposta é JSON contendo uma matriz `data` dos dicionários JSON com estes campos:
+The response is JSON containing a `data` array of JSON dictionaries having these fields:
 
-Nome
+| Name | Description |
+| --- | --- |
+| `event_name`<br><br>type: string | App event type to use in [rule](#rules). |
+| `display_name`<br><br>type: string | Human-readable name of event type |
+| `description`<br><br>type: string | Verbose description of standard event |
+| `parameters`<br><br>type: array | array of JSON dictionaries describing parameters for this event `{`<br>`"parameter_name": "fb_currency", `<br>`"display_name": "Currency", `<br>`"description": "Currency for event"`<br>`}`<br><br>`parameter_name`: string, App param type to use in [rule](#rules)<br><br>`display_name`: string, Human-readable name of event type<br><br>`description`: string, Verbose description of parameter, if a standard param |
 
-Descrição
+Shows [iOS SDK](https://developers.facebook.com/docs/ios/app-events#events) and [Android SDK](https://developers.facebook.com/docs/android/app-events#events) constants for predefined event names to send via App Events, and "wire name" for event sent over the network. You should specify the wire name in Custom Audiences from your mobile app rules. You can send custom events using your own names; if so, build rules based on strings used for names.
 
-`event_name`
+|iOS SDK constant|Android SDK constant|Wire name|
+|-|-|-|
+|`FBAppEventNameAchievedLevel`|`EVENT_NAME_ACHIEVED_LEVEL`|`fb_mobile_level_achieved`|
+|`FBAppEventNameActivatedApp`|`EVENT_NAME_ACTIVATED_APP`|`fb_mobile_activate_app`|
+|`FBAppEventNameAddedPaymentInfo`|`EVENT_NAME_ADDED_PAYMENT_INFO`|`fb_mobile_add_payment_info`|
+|`FBAppEventNameAddedToCart`|`EVENT_NAME_ADDED_TO_CART`|`fb_mobile_add_to_cart`|
+|`FBAppEventNameAddedToWishList`|`EVENT_NAME_ADDED_TO_WISHLIST`|`fb_mobile_add_to_wishlist`|
+|`FBAppEventNameCompletedRegistration`|`EVENT_NAME_COMPLETED_REGISTRATION`|`fb_mobile_complete_registration`|
+|`FBAppEventNameCompletedTutorial`|`EVENT_NAME_COMPLETED_TUTORIAL`|`fb_mobile_tutorial_completion`|
+|`FBAppEventNameInitiatedCheckout`|`EVENT_NAME_INITIATED_CHECKOUT`|`fb_mobile_initiated_checkout`|
+|`FBAppEventNamePurchased`|`EVENT_NAME_PURCHASED`|`fb_mobile_purchase`|
+|`FBAppEventNameRated`|`EVENT_NAME_RATED`|`fb_mobile_rate`|
+|`FBAppEventNameSearched`|`EVENT_NAME_SEARCHED`|`fb_mobile_search`|
+|`FBAppEventNameSpentCredits`|`EVENT_NAME_SPENT_CREDITS`|`fb_mobile_spent_credits`|
+|`FBAppEventNameUnlockedAchievement`|`EVENT_NAME_UNLOCKED_ACHIEVEMENT`|`fb_mobile_achievement_unlocked`|
+|`FBAppEventNameViewedContent`|`EVENT_NAME_VIEWED_CONTENT`|`fb_mobile_content_view`|
 
-tipo: cadeia de caracteres
+See full list of event names
 
-Tipo de evento do aplicativo para uso na [regra](#rules).
+[iOS SDK](https://developers.facebook.com/docs/ios/app-events#params) and [Android SDK](https://developers.facebook.com/docs/android/app-events#params) constants for "standard" parameter names sent with app events. Include "wire names" for parameters sent over the network. Use the "wire name" in Custom Audiences from your mobile app rules with standard parameters. Use any string names you define for custom parameters sent via App Events to build rules.
 
-`display_name`
+|iOS SDK constant|Android SDK constant|Wire name|
+|-|-|-|
+|`FBAppEventParameterNameContentID`|EVENT_PARAM_CONTENT_ID|`fb_content_id`|
+|`FBAppEventParameterNameContentType`|EVENT_PARAM_CONTENT_TYPE|`fb_content_type`|
+|`FBAppEventParameterNameCurrency`|EVENT_PARAM_CURRENCY|`fb_currency`|
+|`FBAppEventParameterNameDescription`|EVENT_PARAM_DESCRIPTION|`fb_description`|
+|`FBAppEventParameterNameLevel`|EVENT_PARAM_LEVEL|`fb_level`|
+|`FBAppEventParameterNameMaxRatingValue`|EVENT_PARAM_MAX_RATING_VALUE|`fb_max_rating_value`|
+|`FBAppEventParameterNameNumItems`|EVENT_PARAM_NUM_ITEMS|`fb_num_items`|
+|`FBAppEventParameterNamePaymentInfoAvailable`|EVENT_PARAM_PAYMENT_INFO_AVAILABLE|`fb_payment_info_available`|
+|`FBAppEventParameterNameRegistrationMethod`|EVENT_PARAM_REGISTRATION_METHOD|`fb_registration_method`|
+|`FBAppEventParameterNameSearchString`|EVENT_PARAM_SEARCH_STRING|`fb_search_string`|
+|`FBAppEventParameterNameSuccess`|EVENT_PARAM_SUCCESS|`fb_success`|
 
-tipo: cadeia de caracteres
+See full list of parameter names
 
-Nome legível do tipo de evento
+## Managing audiences {#read}
 
-`description`
+- To get information about your audience, see [Custom Audience, Read](reference/custom-audience.md#read).
+- To update, see [Custom Audience, Update](reference/custom-audience.md#update).
+- To delete, see [Custom Audience, Delete](reference/custom-audience.md#delete).
 
-tipo: cadeia de caracteres
+## Resources {#resources}
 
-Descrição detalhada do evento padrão
-
-`parameters`
-
-tipo: matriz
-
-Matriz de dicionários JSON descrevendo parâmetros desse evento `{``"parameter_name": "fb_currency",``"display_name": "Currency",``"description": "Currency for event"``}`
-
-  
-
-`parameter_name`: cadeia de caracteres, tipo de parâmetro do aplicativo para uso na [regra](#rules).
-
-  
-
-`display_name`: cadeia de caracteres, nome legível do tipo de evento.
-
-  
-
-`description`: cadeia de caracteres, descrição detalhada do parâmetro, caso ele seja padrão.
-
-Consulte a lista completa de nomes de eventosClique aqui para ver lista completa de nomes de parâmetros  
-
-[](#)
-
-## Como gerenciar públicos
-
--   Para obter informações sobre públicos, consulte [Público Personalizado, Leitura](/docs/reference/ads-api/custom-audience-targeting/#read).
-    
--   Para atualizar, consulte [Público Personalizado, Atualização](/docs/reference/ads-api/custom-audience-targeting/#update).
-    
--   Para excluir, consulte [Público Personalizado, Exclusão](/docs/reference/ads-api/custom-audience-targeting/#delete).
-    
-
-[](#)
-
-## Recursos
-
--   [Aplicativos iOS, Redirecionamento com Eventos do Aplicativo](/docs/ios/app-events) – retome a interação dos usuários com seu aplicativo iOS.
-    
--   [Aplicativos Android, Redirecionamento com Eventos do Aplicativo](/docs/android/app-events) – redirecione anúncios no seu aplicativo Android.
-    
--   [Direcionamento do Público Personalizado](/docs/reference/ads-api/custom-audience-targeting/)
-    
--   [Direcionamento de semelhantes](/docs/reference/ads-api/lookalike-audience-targeting)
-    
--   [Referência, Especificações de direcionamento](/docs/reference/ads-api/targeting-specs/)
-    
--   [Referência, Anúncios de aplicativo para celular para engajamento](/docs/reference/ads-api/mobile-app-ads-engagement/)
-    
-
-[](#)
+- [iOS Apps, Retargeting with App Events](https://developers.facebook.com/docs/ios/app-events) - Reengaging users on your iOS app.
+- [Android Apps, Retargeting with App Events](https://developers.facebook.com/docs/android/app-events) - Retarget ads on your Android app.
+- [Custom Audience Targeting](reference/custom-audience.md)
+- [Lookalike Targeting](audiences/guides/lookalike-audiences.md)
+- [Reference, Targeting Spec](audiences/reference/advanced-targeting.md)
+- [Reference, Mobile App Ads for Engagement](https://developers.facebook.com/docs/reference/ads-api/mobile-app-ads-engagement)

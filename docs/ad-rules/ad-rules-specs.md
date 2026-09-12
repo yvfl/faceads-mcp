@@ -1,21 +1,23 @@
 ---
-title: "Especificações de regras de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/ad-rules-specs"
-scraped_at: "2026-02-01T13:56:06.817Z"
+title: "Ad Rules Specs"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/ad-rules-specs"
+scraped_at: "2026-09-12T17:42:28.288Z"
 ---
 
-# Especificações de regras de anúncios
+# Ad Rules Specs
 
-As especificações de regras de anúncios determinam as ações que devem ser executadas e os objetos sobre os quais essas ações devem ser aplicadas.
 
-### [Especificação de avaliação](/docs/marketing-api/ad-rules/overview/evaluation-spec)
 
-Determina os objetos sobre os quais a regra deve executar a ação.
+Ad rule specs determine which actions to take and which objects those actions apply to.
 
-### [Especificação de execução](/docs/marketing-api/ad-rules/overview/execution-spec)
+### [Evaluation spec](ad-rules/overview/evaluation-spec.md)
 
-Determina a ação que se aplica a todos os objetos que passam na avaliação.
+An ad rule evaluation spec determines the objects upon which the rule executes its action.
 
-### [Especificação de alteração](/docs/marketing-api/ad-rules/overview/change-spec)
+### [Execution spec](ad-rules/overview/execution-spec.md)
 
-É a opção usada para tipos de execução, como `CHANGE_BUDGET` e `CHANGE_BID`.
+An ad rule execution spec determines the action that applies to all objects that pass evaluation.
+
+### [Change spec](ad-rules/overview/change-spec.md)
+
+The change spec applies to execution types such as `CHANGE_BUDGET` and `CHANGE_BID`.

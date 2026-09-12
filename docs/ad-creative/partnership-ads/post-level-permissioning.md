@@ -1,75 +1,60 @@
 ---
-title: "Post-Level Permissioning - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/partnership-ads/post-level-permissioning"
-scraped_at: "2026-02-01T14:13:29.320Z"
+title: "Post-level permissioning"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning"
+scraped_at: "2026-09-12T17:42:28.282Z"
 ---
 
-# Post-Level Permissioning
+# Post-level permissioning
 
-Branded content ads are now called partnership ads.
 
-Post-Level Permissioning allows brands to add, remove and check creators who are on their approved list for tagging them in the paid partnership label on branded content posts. It also allows creators to give businesses permission to promote their organic branded content posts as partnership ads.
 
-## Permissions
-
-In order to use this API, you must have a Facebook User [access token](/docs/instagram-api/overview#authentication) with the following:
-
--   [Advanced Access](/docs/graph-api/overview/access-levels/#advanced-access) access level
--   [Permissions](/docs/pages/overview#permissions):
-    -   `instagram_basic`
-    -   `instagram_branded_content_brand` (for the `/branded_content_tag_approval` endpoint)
-    -   `instagram_branded_content_creator` (for the `/branded_content_partner_promote` endpoint)
-
-[](#)
-
-## How it Works
+Post-level permissioning allows you to add, remove, and check creators on your list of those approved to tag your brand in the paid partnership label on branded content posts. It also lets creators give you permission to promote their organic branded content posts as partnership ads.
 
 The general flow for enabling post-level permissions is:
 
-1.  Businesses can [see which creators are approved to tag them in the paid partnership label on branded content posts](#reading).
-2.  Businesses can [add creator user IDs to the approved list](#updating).
-3.  Businesses can [remove creator user IDs from the approved list](#deleting).
-4.  Creators can [check which businesses they have given permission to promote a given organic post as a partnership ad](#business-partner-promotion-status).
-5.  Creators can [give a business permission to promote the given organic post as a partnership ad](#allow-brand-partner-to-boost-setting).
+1. [See which creators are approved to tag your brand in the paid partnership label on branded content posts.](#verify-if-creators-are-approved)
+2. [Add creator user IDs to the approved tagging list.](#update-the-creator-approval-list)
+3. [Remove creator user IDs from the approved tagging list.](#delete-creators-from-the-approval-list)
+4. [Creators can check who they have given permission to promote a given organic post as a partnership ad.](#check-brand-partnership-status)
+5. [Creators can give you permission to promote the given organic post as a partnership ad.](#allow-brand-partnerships)
 
-[](#)
+## Permissions
 
-## Approve Creators
+In order to use post-level permissioning, you must have a Facebook User access token with the following:
 
-Business accounts have the option to restrict who can tag them in the paid partnership label on branded content posts. If restrictions are turned on, the business can allow users to tag them in branded content posts by adding them to their approved creator allowlist.
+* `instagram_basic`
+* `instagram_branded_content_brand` (for the `/branded_content_tag_approval` endpoint)
+* `instagram_branded_content_creator` (for the `/branded_content_partner_promote` endpoint)
+* [Advanced Access](https://developers.facebook.com/docs/graph-api/overview/access-levels#advanced-access)
 
-This endpoint allows business accounts to add, remove, and view the creators in their approved accounts list, if approval is required.
+## Approved creators
 
-### Reading
+You have the option to restrict who can tag your brand in the paid partnership label on branded content posts. When restrictions are turned on, you can allow users to tag your brand in branded content posts by adding them to your approved creator list.
 
-#### Approval List
+The `/{user-id}/branded_content_tag_approval` endpoint allows you to add, remove, and view the creators on your approved accounts list, if approval is required.
 
-Queries the approval list for the existence of a set of creator account types and returns a list of approved user IDs.
+### Verify if creators are approved
 
-##### Request
+Use a `GET` call to the `/{user-id}/branded_content_tag_approval` endpoint to verify if creators are on the approval list.
 
-Access Token = BUSINESS\_ACCESS\_TOKEN
+#### Example request
 
+```bash
+curl -G \
+  -d 'user_ids=<USER_ID1, USER_ID2, ...>' // list of creator user IDs
+  -d 'access_token=<BUSINESS_ACCESS_TOKEN>'
+'https://graph.facebook.com/v25.0/<USER_ID>/branded_content_tag_approval'
 ```
-v24.0
-```
 
-##### Parameters
+#### Parameters
+| Name | Description |
+| --- | --- |
+| `user_ids` | **Required.**<br>A comma-separated list of user IDs to check against the approval list. A maximum of 100 user IDs can be queried per request. |
 
-Name
+#### Example response
+If successful, the API returns a list of approved creators, filtered by the user IDs provided.
 
-Description
-
-`user_ids`
-
-**Required.**  
-A comma-separated list of users IDs to check against the permission list. At most 100 IDs can be queried per request.
-
-##### Response
-
-This endpoint will return a list of approved creators, filtered by the account IDs provided.
-
-```
+```json
 {
  "data": [
   {
@@ -79,137 +64,125 @@ This endpoint will return a list of approved creators, filtered by the account I
 }
 ```
 
-### Updating
+### Update the creator approval list
 
-Adds users to the approval list and returns a Boolean.
+Use a `POST` call to the `/{user-id}/branded_content_tag_approval` endpoint to add creators to the approval list.
 
-#### Request
+#### Example request
 
-Access Token = BRAND\_ACCESS\_TOKEN
-
-```
-v24.0
-```
-
-#### Parameters
-
-Name
-
-Description
-
-`user_ids`
-
-**Required.**  
-Users to add to the permission list.
-
-#### Response
-
-```
-{
-  "success": true 
-  // false is returned if one or more IDs fail to update; in that case, no IDs will be added
-}
-```
-
-### Deleting
-
-Removes users from the approval list and returns a Boolean.
-
-#### Request
-
-Access Token = BUSINESS\_ACCESS\_TOKEN
-
-```
-v24.0
+```bash
+curl -X POST \
+  -d 'user_ids=<USER_ID5, USER_ID10, USER_ID15, ...>' // list of creator user IDs
+  -d 'access_token=<BUSINESS_ACCESS_TOKEN>'
+'https://graph.facebook.com/v25.0/<USER_ID>/branded_content_tag_approval'
 ```
 
 #### Parameters
 
-Name
+| Name | Description |
+| --- | --- |
+| `user_ids` | **Required.**<br>A comma-separated list of user IDs to add to the approval list. |
 
-Description
+#### Example response
 
-`user_ids`
-
-**Required.**  
-Users to remove from permission list.
-
-#### Response
-
-```
+```json
 {
-  "success": true 
-  // false is returned if one or more IDs fail to be deleted; in that case, no IDs will be deleted
+  "success": true
 }
 ```
 
-[](#)
+**Note:** The API returns `false` if one or more user IDs fail to update; in that case it adds no user IDs to the approval list.
 
-## Allow Brand Partner to Boost
+### Delete creators from the approval list
 
-In order for a business to promote a branded content post that they are tagged in with the "paid partnerships" tag as partnership ads, the creator must first give the business permission for individual posts.
+Use a `DELETE` call to the `/{user-id}/branded_content_tag_approval` endpoint to remove user IDs from the approval list.
 
-### Business partner promotion status
+#### Example request
 
-This API call allows the creator to get the list of businesses that are approved to promote a given branded content post that they are tagged in.
-
-#### Request
-
-Access Token = CREATOR\_ACCESS\_TOKEN
-
-```
-v24.0
-```
-
-#### Response
-
-```
-{
-  "approved": {comma-separated list of approved user IDs}
-}
-```
-
-### Allow brand partner to boost setting
-
-This API call allows the creator to turn on the **Allow brand partner to boost** setting outside of the Instagram app.
-
-**Note:** Creators will create their post and tag the brand partner via the Instagram platform.
-
-#### Request
-
-Access Token = CREATOR\_ACCESS\_TOKEN
-
-```
-v24.0
+```bash
+curl -X DELETE\
+  -d 'user_ids=<USER_ID3, USER_ID5, ...>' // list of creator user IDs
+  -d 'access_token=<BUSINESS_ACCESS_TOKEN>'
+'https://graph.facebook.com/v25.0/<USER_ID>/branded_content_tag_approval'
 ```
 
 #### Parameters
 
-Name
+| Name | Description |
+| --- | --- |
+| `user_ids` | **Required.**<br>A comma-separated list of user IDs to remove from the approval list. |
 
-Description
+#### Example response
 
-`permission`
-
-**Required.**  
-Set to `true` if permission is given to the tagged brand, or `false` if not.
-
-#### Response
-
-```
+```json
 {
-  "success": true 
-  // false is returned on error; permission will not be granted
+  "success": true
 }
 ```
 
-[](#)
+**Note:** The API returns `false` if one or more user IDs fail to delete; in that case it removes no user IDs from the approval list.
 
-## Learn More
+## Allow branded content post to be boosted
 
--   [IG User](/docs/instagram-api/reference/ig-user)
--   [IG Media](/docs/instagram-api/reference/ig-media)
--   [Branded Content Policy](https://www.facebook.com/policies/brandedcontent)
--   [Ad Policy](https://www.facebook.com/policies/ads/)
+A creator must give permission to a brand to use individual posts as partnership ads.
 
-[](#)
+### Check brand partnership status
+
+The `/{ig-media-id}/branded_content_partner_promote` endpoint call allows a creator to get the list of brands that are approved to promote a given branded content post.
+
+#### Example request
+
+```bash
+curl -G \
+  -d  'access_token=<CREATOR_ACCESS_TOKEN>'
+'https://graph.facebook.com/v25.0/<IG_MEDIA_ID>/branded_content_partner_promote'
+```
+
+#### Example response
+
+```json
+{
+  "approved": <BUSINESS_ACCOUNT_ID1, BUSINESS_ACCOUNT_ID2, ...> // list of business account IDs
+}
+```
+
+If successful, the API returns a comma-separated list of approved business account IDs.
+
+### Allow brand partnerships
+
+The `{ig-media-id}/branded_content_partner_promote` endpoint allows a creator to activate the **Allow brand partner to boost** setting without the Instagram app.
+
+**Note:** Creators can tag the brand partner at publish time via the [Content Publishing API](https://developers.facebook.com/docs/instagram-api/guides/content-publishing#partnership-ads-label) or through the native Instagram app.
+
+#### Example request
+
+```bash
+curl -X POST \
+  -d  'sponsor_id=<BUSINESS_ACCOUNT_ID>' // Business account ID for which the creator is granting, or revoking, promotion permissions
+  -d  'permission=true | false'
+  -d  'access_token=<CREATOR_ACCESS_TOKEN>'
+'https://graph.facebook.com/v25.0/<IG_MEDIA_ID>/branded_content_partner_promote'
+```
+
+#### Parameters
+
+| Name | Description |
+| --- | --- |
+| `permission` | **Required.**<br>Set to `true` if permission is given to the tagged brand partner, or `false` if not. |
+
+#### Example response
+
+```json
+{
+  "success": true
+}
+```
+
+**Note:** The API returns `false` on error and does not grant permission to the brand partner.
+
+## Learn more
+
+* [IG User](https://developers.facebook.com/docs/instagram-api/reference/ig-user)
+* [IG Media](https://developers.facebook.com/docs/instagram-api/reference/ig-media)
+* [Branded Content Policy](https://www.facebook.com/policies/brandedcontent)
+* [Ad Policy](https://www.facebook.com/policies/ads/)

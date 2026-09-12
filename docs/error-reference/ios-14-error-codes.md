@@ -1,260 +1,55 @@
 ---
-title: "Códigos de erro do iOS 14 - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/error-reference/ios-14-error-codes"
-scraped_at: "2026-02-01T14:32:26.963Z"
+title: "iOS 14 error code reference"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/error-reference/ios-14-error-codes"
+scraped_at: "2026-09-12T17:42:28.335Z"
 ---
 
-# Referência de códigos de erro do iOS 14
-
-Uma referência para os códigos de erro do Facebook iOS 14 para a API de Marketing.
-
-Código de erro
-
-Mensagem de erro
-
-Pontos de extremidade afetados
-
-`1870125`
-
-Você não pode usar Públicos Personalizados de atividade de app para inclusão na Criação/Edição de Anúncios em uma campanha do iOS 14 devido a alterações no iOS 14 que afetam sua capacidade de detectar ações em dispositivos móveis. [Saiba mais.](https://business.facebook.com/business/help/331612538028890?id=428636648170202)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets#Creating)
-
-[`POST /{adset-id}`](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/#Creating)
-
-`1870141`
-
-Você não pode utilizar conexões de apps para campanhas do iOS 14 devido a alterações no iOS 14.5 que afetam sua capacidade de detectar ações em dispositivos móveis. [Saiba mais.](https://business.facebook.com/business/help/331612538028890?id=428636648170202)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets#Creating)
-
-[`POST /{adset-id}`](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/#Creating)
-
-`2446632`
-
-As campanhas do iOS 14 só podem promover apps para iOS. Selecione um app para iOS ou escolha um tipo de campanha diferente. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446685`
-
-Você não tem permissão para veicular uma campanha de instalações para esse app. Peça permissão ao proprietário do app ou escolha outro app. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446686`
-
-Para campanhas do iOS14, limitamos o número de contas de anúncios que podem promover um determinado app. Esta mensagem de erro aparecerá quando outra conta de anúncios já estiver promovendo o app. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446692`
-
-Não é possível criar uma nova campanha com este ID de app do iTunes porque ele já está sendo usado. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446693`
-
-Para criar uma campanha do iOS 14, certifique-se de que seu app tenha sido atualizado para a versão 8.0 ou posterior do SDK do Facebook. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446694`
-
-Para criar uma campanha do iOS 14, certifique-se de que seu app tenha sido atualizado para a versão {min\_version} ou posterior do SDK do Parceiro de Métricas para Aplicativos de terceiros. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446695`
-
-Seu app está enviando eventos de servidor para servidor e não envia eventos SKAdNetwork automaticamente. Acesse o Gerenciador de Eventos para confirmar que tem a API SKAdNetwork configurada para seu app. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446697`
-
-A conta de anúncios {ad-account-id} já está promovendo seu app. [Saiba mais.](https://developers.facebook.com/docs/app-ads)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446698`
-
-Depois de publicar uma campanha do iOS 14, não é mais possível alterar o tipo de campanha. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446699`
-
-Para veicular esta campanha do iOS 14, você precisa fornecer uma URL do iTunes. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2446700`
-
-Para veicular esta campanha do iOS 14, você precisa fornecer um ID de app do iTunes. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2490208`
-
-A mesma otimização para a veiculação de anúncios é necessária para todos os conjuntos de anúncios em uma campanha do iOS 14. Certifique-se de que todos os conjuntos de anúncios em uma campanha estejam usando a mesma otimização para a veiculação de anúncios. [Saiba mais.](https://developers.facebook.com/docs/marketing-api/bidding/guides/campaign-budget-optimization)
-
-[`POST /act_{ad-account-id}/ads`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/ads/#Creating)
-
-`2490216`
-
-O custo-alvo não está disponível para campanhas de anúncios do iOS 14. Selecione outra estratégia de lance para otimizar sua campanha. [Saiba mais.](https://developers.facebook.com/docs/marketing-api/bidding/overview/bid-strategy)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets#Creating)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns#Creating)
-
-`2490217`
-
-Não é possível selecionar instalações do app como seu evento de cobrança e otimização de veiculação de anúncios. Escolha outro evento de cobrança ou otimização. [Saiba mais.](https://developers.facebook.com/docs/marketing-api/bidding)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets#Creating)
-
-`2490238`
-
-Você atingiu o limite de 5 conjuntos de anúncios para esta campanha do iOS 14. Se quiser veicular um novo conjunto de anúncios, será necessário excluir um existente. [Saiba mais.](https://www.facebook.com/business/help/651033805513936)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490239`
-
-O app escolhido para promover este conjunto de anúncios não é o mesmo que o app escolhido para promover sua campanha. Certifique-se de promover o mesmo app tanto para a campanha como para todos os seus conjuntos de anúncios. [Saiba mais.](https://www.facebook.com/business/help/651033805513936)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490246`
-
-Todas as campanhas do iOS 14 devem ter como objetivo instalações do app. Selecione instalações do app como o objetivo da sua campanha. [Saiba mais.](https://www.facebook.com/business/help/651033805513936)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490247`
-
-Sua conta de anúncios ainda não tem permissão para criar uma campanha do iOS 14, mas essa permissão será disponibilizada em breve. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490249`
-
-O iOS 14.0 é a versão mais antiga do iOS para uma campanha do iOS 14. Selecione o iOS 14.0 ou versões posteriores para continuar. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490250`
-
-Para veicular esta campanha do iOS 14, você precisa fornecer uma URL e um ID de app do iTunes. [Saiba mais.](https://developers.facebook.com/docs/SKAdNetwork)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490252`
-
-Se quiser usar o limite de custos/ROAS mínimo como estratégia de lance, você precisa agendar uma campanha com pelo menos {duração} dias. [Saiba mais.](https://developers.facebook.com/docs/marketing-api/bidding/overview/bid-strategy)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490253`
-
-O iOS {max-version} é a versão mais recente do iOS para este tipo de campanha. Selecione iOS {max-version} ou uma versão anterior para continuar. [Saiba mais.](https://developers.facebook.com/blog/post/2021/01/14/preparing-our-partners-api-endpoint-changes/)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`2490255`
-
-Com as configurações atuais, sua campanha não alcançará pessoas que usam dispositivos no iOS 14. Para veicular uma campanha de instalações do app para alcançar pessoas que usam dispositivos no iOS 14, altere seu tipo de compra para leilão no nível da campanha. [Saiba mais.](https://developers.facebook.com/blog/post/2021/01/14/preparing-our-partners-api-endpoint-changes/)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`2490256`
-
-Campanhas do iOS 14 não aceitam a otimização de cliques no link. Para veicular esta campanha do iOS 14, altere sua otimização para instalações do app, eventos do app ou valor. [Saiba mais.](https://developers.facebook.com/docs/marketing-api/bidding/overview#opt)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`3285004`
-
-Para escolher o valor como a otimização para a veiculação de anúncios, primeiro é necessário ativar o valor definido no Gerenciador de Eventos. [Saiba mais.](https://developers.facebook.com/docs/app-ads/app-event-setup)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`3285005`
-
-Para escolher eventos do app como a otimização para a veiculação de anúncios, primeiro é preciso configurar os eventos do app no Gerenciador de Eventos. [Saiba mais.](https://developers.facebook.com/docs/app-ads/app-event-setup)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`3285006`
-
-O evento selecionado não está configurado como um dos eventos de conversão disponíveis. Escolha outro evento ou atualize sua seleção no Gerenciador de Eventos. [Saiba mais.](https://developers.facebook.com/docs/app-ads/app-event-setup)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`3285007`
-
-Ainda estamos trabalhando no suporte a campanhas do iOS 14 para apps que usam um Parceiro de Métricas para Aplicativos de terceiros. Verifique se há atualizações no seu app do parceiro. [Saiba mais.](https://developers.facebook.com/blog/post/2020/12/16/preparing-partners-ios-14-mobile-web-advertising)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`3285008`
-
-Como resultado dos novos requisitos da política do iOS 14 da Apple, deep links diferidos não estão disponíveis para este anúncio. [Saiba mais.](https://developers.facebook.com/docs/app-ads/deep-linking)
-
-[`POST /act_{ad-account-id}/ads`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/ads/#Creating)
-
-`3285009`
-
-A mesma otimização de eventos é necessária para todos os conjuntos de anúncios em uma campanha do iOS 14. Certifique-se de que todos os conjuntos de anúncios em uma campanha estejam usando a mesma otimização de eventos. [Saiba mais.](https://developers.facebook.com/docs/app-ads/optimizing-your-app-ad)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets/#Creating)
-
-`3285010`
-
-Antes de criar uma campanha do iOS 14 com este ID do app, precisamos verificar a propriedade do app. Para solicitar uma análise, entre em contato com a Central de Ajuda para Empresas do Facebook por meio do seguinte link: [https://www.facebook.com/business/help/support](https://www.facebook.com/business/help/support). [Saiba mais.](https://www.facebook.com/business/help/support)
-
-[`POST /act_{ad-account-id}/campaigns`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-
-`3260002`
-
-Todos os domínios precisam estar associados a um par de eventos de pixel e a um anúncio. Para publicar este anúncio, selecione um novo domínio para o anúncio ou configure um par de eventos de pixel para o domínio no Gerenciador de Eventos. [Saiba mais.](https://www.facebook.com/business/help/721422165168355)
-
-[`POST /{adgroup-id}`](https://developers.facebook.com/docs/marketing-api/reference/adgroup#Creating)
-
-[`POST /act_{ad-account-id}/ads`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/ads#Creating)
-
-`3260007`
-
-Este evento não está configurado em um domínio. Para veicular este conjunto de anúncios, selecione um novo evento. Se o conjunto de anúncios já estiver publicado, é necessário duplicá-lo antes de selecionar um novo evento. Também é possível configurar as definições do evento no Gerenciador de Eventos. [Saiba mais.](https://www.facebook.com/business/help/721422165168355)
-
-[`POST /act_{ad-account-id}/adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adsets#Creating)
-
-[`POST /adsets`](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign/#Creating)
-
-`3260008`
-
-Seu anúncio foi pausado porque você ou alguém que gerencia seus domínios atualizou recentemente os eventos de conversão. Após a atualização, a nova veiculação do anúncio será feita em 72 horas. Você poderá ativar esse anúncio assim que a atualização estiver concluída. [Saiba mais.](https://www.facebook.com/business/help/721422165168355)
-
-[`POST /{adgroup-id}`](https://developers.facebook.com/docs/marketing-api/reference/adgroup#Creating)
-
-[`POST /act_{ad-account-id}/ads`](https://developers.facebook.com/docs/marketing-api/reference/ad-account/ads#Creating)
-
-## Saiba mais
-
--   [Central de Ajuda para Empresas – Sobre como usar anúncios nas tecnologias da Meta para alcançar pessoas que usam dispositivos iOS 14.5 ou posterior](https://business.facebook.com/business/help/331612538028890?id=428636648170202)
-    
--   [Central de Ajuda para Empresas – Como preparar a integração do app para a SKAdNetwork da Apple](https://www.facebook.com/business/help/2750680505215705?id=428636648170202)
-    
-
-[](#)
+# iOS 14 error code reference
+
+
+
+A reference for Facebook iOS 14 Error Codes for Marketing API.
+
+| Error Code | Error Message | Affected Endpoints |
+| --- | --- | --- |
+| `1870125` | You can't use app activity Custom Audiences for inclusion in Ads Creation/Editing on an iOS 14 campaign because of changes in iOS 14 that affect your ability to detect actions on mobile devices. [Learn more.](https://business.facebook.com/business/help/331612538028890?id=428636648170202) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /{adset-id}`](reference/ad-campaign.md#Creating) |
+| `1870141` | You can't use app connections for iOS 14 campaigns because of changes in iOS 14.5 that affect your ability to detect actions on mobile devices. [Learn more.](https://business.facebook.com/business/help/331612538028890?id=428636648170202) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /{adset-id}`](reference/ad-campaign.md#Creating) |
+| `2446632` | iOS 14 campaigns can only promote iOS apps. Select an iOS app or choose a different campaign type. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446685` | You don't have permission to run an app installs campaign for this app. Ask the app owner for permission or choose a different app. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446686` | For iOS 14 Campaigns, Meta limits the number of ad accounts that can promote a given Application. This error message will show up when another ad account is already promoting the application. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446692` | You can't create a new campaign with this iTunes app ID since it's already being used. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446693` | To create an iOS 14 campaign, make sure your app has upgraded to version 8.0 or later of the Facebook SDK. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446694` | To create an iOS 14 campaign, make sure your app has upgraded to version {min_version} or later of the third party mobile measurement partner SDK. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446695` | Your app is sending events via server to server and does not send SKAdNetwork events automatically. Go to Events Manager to confirm you have the SKAdNetwork API set up for your app. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446697` | Ad account {ad-account-id} is already promoting this app. [Learn more.](https://developers.facebook.com/docs/app-ads) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446698` | Once you publish an iOS 14 campaign, you can't change the campaign type. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446699` | To run this iOS 14 campaign, you need to provide an iTunes URL. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2446700` | To run this iOS 14 campaign, you need to provide an iTunes app ID. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2490208` | The same optimization for ad delivery is required for all ad sets in an iOS 14 campaign. Make sure all ad sets within a campaign are using the same optimization for ad delivery. [Learn more.](https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/campaign-budget-optimization) | [`POST /act_{ad-account-id}/ads`](reference/ad-account/ads.md#Creating) |
+| `2490216` | Target cost is not available for iOS 14 ad campaigns. Select another bid strategy to optimize your campaign. [Learn more.](bidding/overview/bid-strategy.md) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2490217` | You can't select app installs as your billing event and ad delivery optimization. Choose a different optimization or billing event. [Learn more.](bidding.md) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490238` | You reached your limit of 5 ad sets for this iOS 14 campaign. If you want to run a new ad set, you'll have to delete an existing one. [Learn more.](https://www.facebook.com/business/help/651033805513936) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490239` | The app you chose to promote for this ad set is not the same as the app you chose to promote for your campaign. Make sure you're promoting the same app for both the campaign and all its ad sets. [Learn more.](https://www.facebook.com/business/help/651033805513936) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490246` | All iOS 14 campaigns must be app installs campaigns. Select app installs as your campaign objective. [Learn more.](https://www.facebook.com/business/help/651033805513936) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490247` | Your ad account doesn't have permission to create an iOS 14 campaign yet, but it will soon. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490249` | iOS 14.0 is the earliest version of iOS for an iOS 14 campaign. Select iOS 14.0 or later to continue. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490250` | To run this iOS 14 campaign, you need to provide an iTunes app ID and URL. [Learn more.](https://developers.facebook.com/docs/SKAdNetwork) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490252` | If you want to use cost cap/minimum ROAS as a bid strategy, you need to schedule a campaign at least {duration} days long. [Learn more.](bidding/overview/bid-strategy.md) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490253` | iOS {max-version} is the latest version of iOS for this campaign type. Select iOS {max-version} or earlier to continue. [Learn more.](https://developers.facebook.com/blog/post/2021/01/14/preparing-our-partners-api-endpoint-changes/) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `2490255` | With your current settings, your campaign won't reach people using devices on iOS 14. To run an app installs campaign to reach people using devices on iOS 14, change your buying type to auction at the campaign level. [Learn more.](https://developers.facebook.com/blog/post/2021/01/14/preparing-our-partners-api-endpoint-changes/) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `2490256` | iOS 14 campaigns don't support link clicks optimization. To run this iOS 14 campaign, change your optimization to app installs, app events, or value. [Learn more.](bidding/overview.md#opt) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `3285004` | To choose value as the optimization for ad delivery, you need to turn on the value set in Events Manager first. [Learn more.](https://developers.facebook.com/docs/app-ads/app-event-setup) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `3285005` | To choose app events as the optimization for ad delivery, you need to set up app events in Events Manager first. [Learn more.](https://developers.facebook.com/docs/app-ads/app-event-setup) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `3285006` | The event you selected is not set up as one of your available conversion events. Choose another event or update your selection in Events Manager. [Learn more.](https://developers.facebook.com/docs/app-ads/app-event-setup) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `3285007` | We're still working on supporting iOS 14 campaigns for apps using a third party mobile measurement partner. Check with your partner app for updates. [Learn more.](https://developers.facebook.com/blog/post/2020/12/16/preparing-partners-ios-14-mobile-web-advertising) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `3285008` | As a result of Apple's new iOS 14 policy requirements, deferred deep links aren't available for this ad. [Learn more.](https://developers.facebook.com/docs/app-ads/deep-linking) | [`POST /act_{ad-account-id}/ads`](reference/ad-account/ads.md#Creating) |
+| `3285009` | The same event optimization is required for all ad sets in an iOS 14 campaign. Make sure all ad sets within a campaign are using the same event optimization. [Learn more.](https://developers.facebook.com/docs/app-ads/optimizing-your-app-ad) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating) |
+| `3285010` | Before creating an iOS 14 campaign with this app ID, we need to verify app ownership. To request a review, contact Facebook Business Help Center through the following link: [https://www.facebook.com/business/help/support](https://www.facebook.com/business/help/support). [Learn more.](https://www.facebook.com/business/help/support) | [`POST /act_{ad-account-id}/campaigns`](reference/ad-account/campaigns.md#Creating) |
+| `3260002` | All domains need to be associated with a pixel event pair and an ad. To publish this ad, either select a new domain for your ad or configure a pixel event pair for your domain in Events Manager. [Learn more.](https://www.facebook.com/business/help/721422165168355) | [`POST /{adgroup-id}`](reference/adgroup.md#Creating)<br>[`POST /act_{ad-account-id}/ads`](reference/ad-account/ads.md#Creating) |
+| `3260007` | This event isn't set up on a domain. To run this ad set, select a new event. If your ad set is already published, you need to duplicate it before selecting a new event. You can also configure your event settings in Events Manager. [Learn more.](https://www.facebook.com/business/help/721422165168355) | [`POST /act_{ad-account-id}/adsets`](reference/ad-account/adsets.md#Creating)<br>[`POST /adsets`](reference/ad-campaign.md#Creating) |
+| `3260008` | Your ad was paused because you or someone managing your domains recently updated your conversion events. After the update, it takes 72 hours before this ad can run again. You can turn this ad on once the update is complete. [Learn more.](https://www.facebook.com/business/help/721422165168355) | [`POST /{adgroup-id}`](reference/adgroup.md#Creating)<br>[`POST /act_{ad-account-id}/ads`](reference/ad-account/ads.md#Creating) |
+
+## Learn more
+
+* [Business Help Center – How Apple's iOS 14 Release May Affect Your Ads and Reporting](https://business.facebook.com/business/help/331612538028890?id=428636648170202)
+* [Business Help Center – Facebook SDK for iOS, App Events API and Mobile Measurement Partners Updates for Apple's iOS 14 Requirements](https://www.facebook.com/business/help/2750680505215705?id=428636648170202)

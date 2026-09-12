@@ -1,71 +1,62 @@
 ---
-title: "Volume de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/insights-api/ads-volume"
-scraped_at: "2026-02-01T14:00:10.760Z"
+title: "Ad Volume"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights-api/ads-volume"
+scraped_at: "2026-09-12T17:42:28.345Z"
 ---
 
-# Volume de anúncios
+# Ad Volume
 
-Veja o volume de anúncios _em veiculação ou em análise_ das suas contas de anúncios. Esses anúncios são contabilizados no limite de anúncios por página instituído no início de 2021. Consulte o número de anúncios em veiculação ou em análise de determinada conta de anúncios.
 
-## Ver volume da sua conta de anúncios
+**Warning:** View the volume of ads *running or in review* for your ad accounts. Ads that are running or in review count against the per-Page ad limit introduced in 2021. Query the number of ads running or in review for a given ad account.
 
-Para ver o volume de anúncios da sua conta:
+## View ad volume for your ad account
 
-```
+To see the ad volume for your ad account:
+
+```bash
 curl -G \
   -d "access_token=<ACCESS_TOKEN>" \
   "https://graph.facebook.com/v<API_VERSION>/act_<AD_ACCOUNT_ID>/ads_volume"
 ```
 
-**Resposta**
+**Response**
 
-```
+```json
 {"data":[{"ads_running_or_in_review_count":2}]}
 ```
 
-Consulte [Sobre o gerenciamento do volume de anúncios](https://www.facebook.com/business/help/2720085414702598) para mais informações.
+For information on managing ad volume, see [About Managing Ad Volume](https://www.facebook.com/business/help/2720085414702598).
 
-[](#)
+## View running or in review status {#view-status}
+To determine if an ad is running or in review, the system checks `effective_status`, then `configured_status`, and the ad account's status:
 
-## Verificar status em veiculação ou em análise
+* If an ad has `effective_status` of `1` - `active`, it is considered in *running or in review* state.
+* If an ad has `configured_status` of `active` and `effective_status` of `9` - `pending review` or `17` - `pending processing`, it is considered *running* or *in review*.
+* The ad can be *running* or *in review* only if the ad account status is in `1` - `active`, `8` - `pending settlement`, or `9` - `in grace period`.
 
-Para ver se um anúncio está em veiculação ou em análise, verifique `effective_status`, `configured_status` e o status da conta de anúncios:
+Whether an ad is running or in review is also determined based on the ad set's schedule:
 
--   Se o `effective_status` de um anúncio for `1` - `active`, isso significa que o estado dele é _em veiculação ou em análise_.
-    
--   Se o `configured_status` de um anúncio for `active` e o `effective_status` for `9` - `pending review` ou `17` - `pending processing`, isso significa que o anúncio está _em veiculação_ ou _em análise_.
-    
--   O anúncio só poderá estar _em veiculação_ ou _em análise_ se o status da conta de anúncio for `1` - `active`, `8` - `pending settlement` ou `9` - `in grace period`.
-    
+* If start time is before current time, and current time is before end time, then the ad is considered running or in review.
+* If start time is before current time and the ad set has no end time, it is also considered running or in review.
 
-Também determinamos se um anúncio está em veiculação ou em análise com base na programação do conjunto de anúncios:
+For example, if the ad set is scheduled to run in the future, the ads are not running or in review. However, if the ad set is scheduled to run from now until 3 months from now, the ads are considered running or in review.
 
--   Se a hora de início for anterior à atual e a hora atual for anterior à hora de término, isso significa que o anúncio está em veiculação ou em análise.
-    
--   Se a hora de início for anterior à atual e o conjunto de anúncios não tiver uma hora de término, isso também significa que o anúncio está em veiculação ou em análise.
-    
+If you are using special ads scheduling features, such as day-parting, the ad is considered running or in review the *whole day*, not just for the part of the day when the ad starts running.
 
-Por exemplo, se a veiculação do conjunto de anúncios estiver programada para o futuro, isso significa que os anúncios não estão em veiculação ou em análise. No entanto, se a veiculação do conjunto de anúncios estiver programada entre agora e 3 meses no futuro, isso significa que os anúncios estão em veiculação ou em análise.
+## Breakdown by actors {#breakdown-by-actors}
 
-Se você estiver usando recursos especiais de programação de anúncios (como divisão do dia), consideraremos o anúncio como em veiculação ou em análise durante o _dia todo_, não só na parte do dia em que o anúncio começou a ser veiculado.
+Use the `show_breakdown_by_actor` field to get a breakdown of ad limits by a specific `actor_id`:
 
-[](#)
-
-## Detalhamento por atores
-
-Use o campo `show_breakdown_by_actor` para obter um detalhamento dos limites de anúncios por um `actor_id` específico:
-
-```
+```bash
 curl -G \
   -d "show_breakdown_by_actor=true" \
   -d "access_token=<ACCESS_TOKEN>" \
   "https://graph.facebook.com/v<API_VERSION>/act_<AD_ACCOUNT_ID>/ads_volume"
 ```
 
-**Resposta**
+**Response**
 
-```
+```json
 {
   "data": [
     {
@@ -86,18 +77,18 @@ curl -G \
 }
 ```
 
-Use `page_id` para obter os limites de anúncios de uma página específica:
+Use `page_id` to get the ad limits for a specific page:
 
-```
+```bash
 curl -G \
   -d "page_id=<PAGE_ID>" \
   -d "access_token=<ACCESS_TOKEN>" \
   "https://graph.facebook.com/v<API_VERSION>/act_<AD_ACCOUNT_ID>/ads_volume"
 ```
 
-**Resposta**
+**Response**
 
-```
+```json
 {
   "data": [
     {
@@ -111,106 +102,10 @@ curl -G \
 }
 ```
 
-### Campos compatíveis
+### Supported fields
 
-Campo
-
-Descrição
-
-`actor_id`
-
-Ator ao qual o limite é aplicado. No momento, ele é representado pela identificação da página.
-
-`ads_running_or_in_review_count`
-
-Número de anúncios em veiculação ou em análise de um ator específico.
-
-`current_account_ads_running_or_in_review_count`
-
-Número de anúncios em veiculação ou em análise de um ator específico na conta de anúncios atual.
-
-`actor_name`
-
-Ator ao qual o volume de anúncios foi agregado. No momento, ele é representado pelo nome da página.
-
-`ad_limit_scope_business`
-
-Usado quando uma conta de anúncios pertence a um Gerenciador de Negócios **e** está sujeita aos limites de anúncios no respectivo nível.
-
-  
-
-Esse campo tem a empresa que define os limites de anúncio na conta de anúncios.
-
-`ad_limit_scope_business_manager_id`
-
-Usado quando uma conta de anúncios pertence a um Gerenciador de Negócios **e** está sujeita aos limites de anúncios no respectivo nível.
-
-  
-
-Esse campo tem o ID do Gerenciador de Negócios de uma empresa que define os limites de anúncio na conta.
-
-`ad_limit_set_by_page_admin`
-
-Limite de anúncios definido por um administrador da página da empresa proprietária da conta.
-
-`ads_running_or_in_review_count_subject_to_limit_set_by_page`
-
-Número de anúncios em veiculação ou em análise de um grupo de contas. Nesse caso, o grupo pode conter contas de anúncios pertencentes a uma conta empresarial ou individual.
-
-  
-
-Se o limite de anúncios não for definido pelo proprietário da página, o valor retornado será `null`.
-
-  
-
-Se o limite de anúncios for definido pelo proprietário da página, o valor retornado será o número de anúncios em veiculação ou em análise no grupo de contas.
-
-`future_limit_activation_date`
-
-A data de início do limite de anúncios que entrará em vigor.
-
-`future_limit_on_ads_running_or_in_review`
-
-O limite de anúncios que entrará em vigor. Esse limite é relacionado ao número de anúncios em veiculação ou em análise de determinado ator.
-
-`limit_on_ads_running_or_in_review`
-
-O limite de anúncios atual do ID de determinado ator. Esse limite está relacionado ao número de anúncios em veiculação ou em análise.
-
-`recommendations`
-
-Recomendações para reduzir o volume de anúncios. Atualmente, os seguintes valores são compatíveis:
-
--   `zero_impression`
-    
--   `learning_limited`
-    
--   `top_campaigns_with_ads_under_cap`
-    
--   `top_adsets_with_ads_under_cap`
-    
-
-Para mais informações, acesse a [Central de Ajuda para Empresas](https://www.facebook.com/business/help/2720085414702598).
-
-### Parâmetros
-
-Campo
-
-Descrição
-
-`recommendation_type`
-
-Tipo de recomendação para reduzir o volume de anúncios. Atualmente, os seguintes valores são compatíveis:
-
--   `zero_impression`
-    
--   `learning_limited`
-    
--   `top_campaigns_with_ads_under_cap`
-    
--   `top_adsets_with_ads_under_cap`
-    
-
-Saiba mais [Sobre o gerenciamento do volume de anúncios](https://www.facebook.com/business/help/2720085414702598).
-
-[](#)
+| Field | Description |
+| --- | --- |
+| `actor_id` | Actor that the limit is enforced against. Currently, this is always the page ID. |
+| `ads_running_or_in_review_count` | Number of ads running or in review for a specific actor. |
+| `current_account_ads_running_or_in_review_count` | Number of ads running or in review within the current ad account on a specific actor. |

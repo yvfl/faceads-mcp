@@ -1,87 +1,54 @@
 ---
-title: "Anúncios de parceiros gerenciados - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/collaborative-ads/managed-partner-ads"
-scraped_at: "2026-02-01T14:19:01.014Z"
+title: "Managed Partner Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/collaborative-ads/managed-partner-ads"
+scraped_at: "2026-09-12T17:42:28.328Z"
 ---
 
-# Anúncios de parceiros gerenciados
+# Managed Partner Ads
 
-Os anúncios de parceiros gerenciados são uma solução baseada em API do programa Anúncios Colaborativos que permite aos marketplaces veicular publicidade em nome dos vendedores como um serviço monetizável em escala.
 
-Os marketplaces podem ajudar a veicular anúncios na Meta em nome dos vendedores que não têm experiência nem recursos para fazer a divulgação por conta própria. Eles também podem usar insights obtidos a partir de dados locais e externos para otimizar as campanhas dos vendedores, o que pode ajudar a direcionar os anúncios a clientes com alta intenção. Como resultado, pequenas empresas de vendedores desconhecidos podem ganhar mais exposição por meio do patrimônio da marca do marketplace.
 
-A interação dos vendedores com o serviço de anúncios acontece exclusivamente pela superfície dedicada, autônoma e integrada do marketplace, e não por meio de uma experiência no site da Meta. Dessa forma, o marketplace pode controlar e gerenciar todos os aspectos do ecossistema de anúncios do vendedor, mesmo que a publicidade apareça fora do site no Facebook.
+Managed Partner Ads provides an API-based solution from Collaborative Ads for marketplaces to run ads on behalf of their sellers as a monetizable service at scale.
 
-Para começar, consulte a seção [Introdução](/docs/marketing-api/collaborative-ads/managed-partner-ads/#get-started) e siga o link para a página que descreve o processo de [integração](/docs/marketing-api/collaborative-ads/managed-partner-ads/integration).
+Marketplaces can help run Meta ads on behalf of sellers who typically lack the expertise or resources to run ads independently. This also allows them to apply insights captured from onsite and offsite data to optimize seller campaigns, which can help target seller ads to high-intent customers. This results in greater exposure of small, unknown seller businesses through the marketplace.
 
-## Benefícios
+Sellers interact with the ad service exclusively through the marketplace's dedicated, self-contained, and built surface, and not through a Meta onsite experience. This allows the marketplace to control and manage all aspects of the seller ads ecosystem, even though the ads appear offsite on Facebook.
 
-Confira algumas das principais vantagens para marketplaces e vendedores:
+To get started, please review the [Get Started](collaborative-ads/managed-partner-ads.md#get-started) section and follow the link to the [Integration](collaborative-ads/managed-partner-ads/integration.md) page.
 
+## Benefits
+Key benefits for marketplaces and sellers:
 ### Marketplace
 
--   Gere mais tráfego e vendas no seu site de comércio eletrônico capacitando os vendedores a veicular anúncios na Meta.
-    
--   Tenha um fluxo de receita extra por meio de uma taxa de serviço opcional.
-    
--   Monitore todas as atividades de marketing do vendedor por meio da Central de Colaboração, uma plataforma desenvolvida pela Meta.
-    
--   Mensure o impacto que as campanhas financiadas pelo vendedor geram nas vendas.
-    
--   Aproveite os insights obtidos a partir de dados locais e externos para otimizar as campanhas dos vendedores, o que pode ajudar a direcionar os anúncios a clientes com alta intenção.
-    
--   Crie uma interface personalizada para os vendedores contratarem seus serviços por meio das APIs de Anúncios de Parceiros Gerenciados.
-    
+* Get more traffic and sales on your eCommerce site by enabling your sellers to run Meta ads
+* Have an additional revenue stream through an optional service fee
+* Monitor all seller marketing activity on Meta through Collaboration Center, a platform powered by Meta
+* Measure the impact of seller-funded campaigns on sales
+* Apply insights captured from onsite and offsite data to optimize seller campaigns, which can help target seller ads to high intent customers
+* Build a custom interface for sellers to engage your services by utilizing the Managed Partner Ads APIs
 
-### Vendedor
+### Seller
 
--   Aumente sua visibilidade online e as vendas de produtos usando uma plataforma que as pessoas já conhecem e acessam.
-    
--   Amplie a exposição e o reconhecimento de pequenas empresas ainda desconhecidas por meio do patrimônio da marca do marketplace.
-    
--   Reduza o custo operacional e criativo da veiculação de anúncios, permitindo que os marketplaces exibam a publicidade no seu lugar.
-    
--   Não é preciso implementar o Pixel nem o SDK da Meta.
-    
--   Mensure o impacto dos anúncios no marketplace.
-    
+* Enable more online discovery and sales of products where people already spend their time
+* Boost exposure and brand image of small, unknown seller businesses via brand equity of the marketplace host
+* Reduce the operational and creative cost of running ads by enabling marketplaces to run it for them
+* Requires no Meta Pixel or Meta SDK implementation on the sellers' side
+* Measure the impact of marketplace-run ads
 
-[](#)
+## Terminology
+The common terminology referenced in the Managed Partner Ads [API documentation/reference](collaborative-ads/managed-partner-ads/reference.md).
+| Term | Description |
+| --- | --- |
+| Marketplace (Parent) or Retailer | Platforms that bring consumers and sellers together exclusively online. They often stock and sell products from different brands. **This is sometimes referred to as "parent" in our [API documentation](collaborative-ads/managed-partner-ads/reference.md)**. |
+| Seller (Child) | Businesses that sell their products through marketplaces and/or retailers. **This is sometimes referred to as "child" in our [API documentation](collaborative-ads/managed-partner-ads/reference.md)**. |
+| [Access Token](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens) | A unique string that Meta generates to allow developers to make Meta API calls from their application. |
+| [Admin System User](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users/overview) | An admin system user from the marketplace Meta Business Suite that is a financial editor and an admin on the marketplace/parent catalog. |
 
-## Terminologia
+## Get started
+There are three main steps to start the integration process for Managed Partner Ads:
 
-Confira a terminologia comum usada na nossa [documentação/referência da API](/docs/marketing-api/collaborative-ads/managed-partner-ads/reference).
+1. Preparation - ensure you meet all the minimum requirements to be eligible for Managed Partner Ads
+2. Integration - start building the integration for your sellers using our APIs
+3. Launch - communicate and launch this service to your sellers
 
-Termo
-
-Descrição
-
-Marketplace (principal) ou varejista
-
-Plataformas onde consumidores e vendedores podem fazer transações que ocorrem exclusivamente online. Elas estocam e vendem produtos de diferentes marcas. **Um marketplace também pode ser chamado de "principal" na nossa [documentação sobre a API](/docs/marketing-api/collaborative-ads/managed-partner-ads/reference)**.
-
-Vendedor (subordinado)
-
-Empresas que vendem produtos por meio de marketplaces e/ou varejistas. **Um vendedor também pode ser chamado de "subordinado" na nossa [documentação sobre a API](/docs/marketing-api/collaborative-ads/managed-partner-ads/reference)**.
-
-[Token de acesso](/docs/facebook-login/access-tokens)
-
-Uma string única gerada pela Meta para permitir que os desenvolvedores façam chamadas de API da Meta usando os próprios apps.
-
-[Usuário do sistema administrador](/docs/marketing-api/system-users/overview)
-
-Um usuário do sistema administrador do Gerenciador de Negócios do marketplace que é um editor financeiro e um administrador no marketplace/catálogo principal.
-
-[](#)
-
-## Introdução
-
-Existem três etapas principais para iniciar o processo de integração dos anúncios de parceiros gerenciados:
-
-1.  Preparação: confirme que você atende a todos os requisitos mínimos de qualificação para usar os anúncios de parceiros gerenciados.
-2.  Integração: comece a fazer a integração dos seus vendedores usando nossas APIs.
-3.  Lançamento: divulgue e disponibilize o serviço para seus vendedores.
-
-Para entender essas etapas em detalhes e iniciar o processo, consulte a seção de [integração](/docs/marketing-api/collaborative-ads/managed-partner-ads/integration) da documentação para desenvolvedores sobre os anúncios de parceiros gerenciados.
-
-[](#)
+To understand these steps in more detail, please review the [Integration Section](collaborative-ads/managed-partner-ads/integration.md) of the Managed Partner Ads developer documentation to start the integration process.

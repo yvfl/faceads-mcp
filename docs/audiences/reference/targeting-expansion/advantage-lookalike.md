@@ -1,24 +1,33 @@
 ---
-title: "Público Semelhante Advantage - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-expansion/advantage-lookalike"
-scraped_at: "2026-02-01T14:14:34.348Z"
+title: "Advantage lookalike"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-lookalike"
+scraped_at: "2026-09-12T17:42:28.314Z"
 ---
 
-# Público Semelhante Advantage
+# Advantage lookalike
 
-Para obter mais informações sobre o público semelhante Advantage, consulte [Central de Ajuda: Sobre o público semelhante Advantage](https://www.facebook.com/business/help/1212225059146059).
 
-**Nota:** campanhas com objetivos compatíveis são habilitadas por padrão.
 
--   Para aceitar, defina o parâmetro `lookalike` dentro de `targeting_relaxation_types` para `1`.
-    
--   Para recusar, defina o parâmetro `lookalike` dentro de `targeting_relaxation_types` para `0`.
-    
+For more information about Advantage lookalike, see [Help Center: About Advantage lookalike](https://www.facebook.com/business/help/1212225059146059).
 
-Se usar o parâmetro `lookalike` dentro de `targeting_relaxation_types` para um objetivo não compatível, será exibida uma mensagem de erro.
+**Note:** Meta enables campaigns with supported objectives by default.
 
-### Exemplo
+* To opt in, set the `lookalike` parameter within `targeting_relaxation_types` to `1`.
+* To opt out, set the `lookalike` parameter within `targeting_relaxation_types` to `0`.
 
-```
-v24.0
+If you use the `lookalike` parameter within `targeting_relaxation_types` for an unsupported objective, you receive an error.
+
+## Example
+
+```bash
+curl \
+  -F "name=relaxation null test" \
+  -F "promoted_object={'application_id': '<APP_ID>', 'object_store_url': 'https://itunes.apple.com/app/<ID>'}" \
+  -F "is_autobid=true" \
+  -F "daily_budget=100" \
+  -F "billing_event=LINK_CLICKS" \
+  -F "campaign_id=<CAMPAIGN_ID>" \
+  -F "access_token=<ACCESS_TOKEN>" \
+  -F "targeting={'geo_locations': {'countries': ['US', 'GB']}, 'user_os': ['iOS'],   'user_device': ['iPad', 'iPhone', 'iPod'], 'custom_audiences': [{<LOOKALIKE_DATA>}],  'targeting_relaxation_types': {'lookalike': 1}}" \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```

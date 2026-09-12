@@ -1,44 +1,38 @@
 ---
-title: "Públicos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences"
-scraped_at: "2026-02-01T13:50:30.039Z"
+title: "Audiences"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences"
+scraped_at: "2026-09-12T17:42:28.304Z"
 ---
 
-# Públicos
+# Audiences
 
-O direcionamento de público ajuda a exibir seus anúncios para as pessoas que interessam a você. Existem duas abordagens gerais (específica ou ampla) para a criação de um público-alvo. Escolha uma dessas opções com base no seu objetivo e nos recursos disponíveis.
 
-É possível usar uma abordagem mais específica e criar públicos com base em dados do cliente, dados de conversão (como atividade no app ou site) e assim por diante. Outra opção é fornecer informações mais amplas, como dados demográficos ou localização, para que possamos exibir seus anúncios às pessoas que atendem a esses atributos.
 
-## Usos comuns
+Audience targeting helps you show your ads to the audiences most relevant to your business. There are two general approaches — specific or broad — you can take when creating a target audience. The approach you choose depends on what you're trying to accomplish and your available resources.
 
--   [**Públicos semelhantes**](/docs/marketing-api/lookalike-audience-targeting): direcione os anúncios a pessoas com características semelhantes às dos seus clientes já estabelecidos.
-    
--   **Públicos personalizados**: crie um público-alvo personalizado com dados de comportamento no [**app para celular**](/docs/marketing-api/audiences-api/mobile-apps) e do [**site**](/docs/marketing-api/audiences-api/websites), do [**CRM**](/docs/marketing-api/audiences-api) e de [**sinais de engajamento**](/docs/marketing-api/audiences-api/engagement). Também é possível criar públicos a partir de [**conversões offline**](/docs/marketing-api/audiences-api/offline).
-    
--   [**Públicos dinâmicos**](/docs/marketing-api/dynamic-product-ads/product-audiences): crie um público a partir de sinais do app para celular e do site.
-    
--   [**Opções de direcionamento**](/docs/marketing-api/buying-api/targeting): o direcionamento básico inclui dados demográficos e eventos, localização, interesses e comportamentos. Você também pode aprender sobre [**direcionamento avançado**](/docs/marketing-api/targeting-specs) .
-    
+You can be specific and create audiences based on customer data, such as conversion data or activity in your app or website. Or, you can provide broader information, such as demographics or location, and Meta delivers ads to people who match those attributes.
 
-[](#)
+## Common uses
 
-## Conteúdo da documentação
+* [Lookalike Audiences](audiences/guides/lookalike-audiences.md) — Target people most like your established customers.
+* **Custom Audiences** — Build your target custom audience with data from [mobile app](audiences/guides/mobile-app-custom-audiences.md) and [website](audiences/guides/website-custom-audiences.md) behavior, [CRM (customer relationship management)](audiences/guides/custom-audiences.md), and [engagement signals](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences-api/engagement). You can also build audiences from [offline conversions](audiences/guides/offline-custom-audiences.md).
+* [Dynamic Audiences](audiences/guides/dynamic-product-audiences.md) — Build an audience from mobile app and website signals.
+* [Targeting Options](audiences/reference/basic-targeting.md) — Basic targeting includes demographics and events, location, interests, and behaviors. You can also learn about [advanced targeting](audiences/reference/advanced-targeting.md).
 
-### [Visão geral](/docs/marketing-api/audiences/overview)
+## Documentation contents
 
-Noções básicas sobre públicos e direcionamento
+### [Overview](audiences/overview.md)
 
-### [Guias](/docs/marketing-api/audiences/guides)
+The basics of audiences and targeting
 
-Crie públicos com dados e saiba mais sobre nossas opções de direcionamento amplo.
+### [Guides](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides)
 
-### [Referência](/docs/marketing-api/audiences/reference)
+Build audiences with data and learn more about our broad targeting options
 
-Conheça nossas opções básicas e avançadas de direcionamento, a pesquisa de direcionamento e os contratos dos Termos de Serviço para públicos personalizados.
+### [Reference](audiences/reference.md)
 
-### [Categoria de anúncio especial](/docs/audiences/special-ad-category)
+Explore our basic and advanced targeting options, targeting search, and the Custom Audience Terms of Service contracts
 
-Veja as opções de direcionamento disponíveis para anunciantes que oferecem oportunidades de moradia, emprego ou crédito.
+### [Special Ad Category](https://developers.facebook.com/docs/audiences/special-ad-category)
 
-[](#)
+Targeting options available for advertisers offering housing, employment, or credit opportunities

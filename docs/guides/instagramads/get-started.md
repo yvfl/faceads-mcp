@@ -1,198 +1,174 @@
 ---
-title: "Introdução - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/guides/instagramads/get-started"
-scraped_at: "2026-02-01T14:12:41.621Z"
+title: "Get Started"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/instagramads/get-started"
+scraped_at: "2026-09-12T17:42:28.341Z"
 ---
 
-# Introdução
+# Get Started
 
-Com a API de Marketing, você pode criar, mensurar e otimizar anúncios no Instagram usando o **Stream** principal, os **Stories**, a aba **Explorar** e o **Reels**. Para criar anúncios:
 
--   Etapa 1: [obter a identificação da conta do Instagram](#account-id).
-    
--   Etapa 2: [criar uma campanha](#campaign).
-    
--   Etapa 3: [criar um conjunto de anúncios](#adset). Escolha um `placement` que inclua o Instagram. Recomendamos incluir o Facebook e o Instagram para que nosso sistema veicule automaticamente anúncios para os melhores públicos nas duas plataformas.
-    
--   Etapa 4: [fornecer um criativo](#creative).
-    
--   Etapa 5: [programar a veiculação](#ad).
-    
 
-É importante lembrar:
+With Marketing API you can create, measure, and optimize ads on Instagram in the main **Stream**, in **Stories**, the **Explore** tab, and in **Reels**. To create your ads:
 
--   Os anúncios do Instagram não são compatíveis com todos os objetivos de anúncios.
-    
--   Nem todos os formatos de criativos suportados pelo Facebook funcionam no Instagram.
-    
+- Step 1: [Get Instagram account ID](#account-id)
+- Step 2: [Create campaign](#campaign)
+- Step 3: [Create ad set](#adset) - Pick a `placement` that includes Instagram. Include both Facebook and Instagram so the system automatically delivers ads to the best audiences on both platforms.
+- Step 4: [Provide ad creative](#creative)
+- Step 5: [Schedule Delivery](#ad)
 
-Para usar os posts do Instagram e do Facebook como anúncios, consulte [Usar posts como anúncios do Instagram](/docs/instagram/ads-api/guides/use-posts-as-ads).
+Be aware that:
 
-## Etapa 1: obter a identificação da conta do Instagram
+- Instagram ads do not support all Facebook ads objectives.
+- Not all creative formats supported by Facebook work on Instagram.
 
-Você precisa saber a identificação da sua conta do Instagram antes de começar a criar anúncios. Há diferentes maneiras de obter esse código, dependendo do tipo de conta:
+**Note:** To use Instagram and Facebook posts as ads, see [Use Posts as Instagram Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads).
 
-Tipo de conta do Instagram
+## Step 1: Get Instagram account ID {#account-id}
 
-Como encontrar a identificação da conta
+You need to know your Instagram account's ID before you start creating ads. Depending on your account's type, you have different ways of getting an account ID:
 
-Conta do Instagram no Gerenciador de Negócios (Recomendado) – [Guia de implementação](/docs/instagram/ads-api/guides/ig-accounts-with-business-manager)
+| Type of Instagram Account | How To Find Account ID |
+| --- | --- |
+| Business Manager Instagram Account (Recommended) - [Implementation Guide](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/ig-accounts-with-business-manager) | See [Set Up Instagram Accounts On Business Manager, Get Associated Accounts](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/ig-accounts-with-business-manager#account_api). Save the ID to use in your ads. |
+| Page-Connected Instagram Accounts - [Implementation Guide](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account#via_page) | See [Set Up Instagram Accounts With Pages, Get Account ID](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account#get-account-id). Save the ID to use in your ads. |
+| Page-Backed Instagram Account -  [Implementation Guide](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account#pbia) | See [Set Up Instagram Accounts With Pages, Read PBIA](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/pages-ig-account#read). Save the ID to use in your ads. |
 
-Consulte [Configurar contas do Instagram no Gerenciador de Negócios, Obter contas associadas](/docs/instagram/ads-api/guides/ig-accounts-with-business-manager#account_api). Salve a identificação para usar nos anúncios.
+## Step 2: Create Ad Campaign {#campaign}
 
-Contas do Instagram conectadas a uma Página – [Guia de implementação](/docs/instagram/ads-api/guides/pages-ig-account#via_page)
+Creating ad objects for Instagram is the same as it is for Facebook ads. To start, [create a Facebook Ad Campaign](get-started/basic-ad-creation/create-an-ad-campaign.md) and specify your objective.
 
-Consulte [Configurar contas do Instagram com Páginas, Obter a identificação da conta](/docs/instagram/ads-api/guides/pages-ig-account#get-account-id). Salve a identificação para usar nos anúncios.
+Instagram compatible objectives vary according to your chosen ad placement:
 
-Conta do Instagram associada a uma Página (PBIA) – [Guia de implementação](/docs/instagram/ads-api/guides/pages-ig-account#pbia)
+| Ad Placement | Compatible Objectives |
+| --- | --- |
+| Ads in Explore | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS`, and `PRODUCT_CATALOG_SALES` |
+| Ads in Instagram Explore home | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES` and `CONVERSIONS`. |
+| Ads in Instagram profile feed | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `MESSAGES`, `CONVERSIONS`, and `STORE_TRAFFIC` |
+| Ads in Instagram search results | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `CONVERSIONS`, and `PRODUCT_CATALOG_SALES` |
+| Reels ads | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `MESSAGES` and `CONVERSIONS` |
+| Story ads | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS`, `PRODUCT_CATALOG_SALES`, and `STORE_TRAFFIC` |
+| Stream ads | `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS`, `PRODUCT_CATALOG_SALES`, and `STORE_TRAFFIC` |
 
-Consulte [Configurar contas do Instagram com Páginas, Ler PBIA](/docs/instagram/ads-api/guides/pages-ig-account#read). Salve a identificação para usar nos anúncios.
+The minimum spend budget on Instagram is the same as the one for Facebook self-serve ads, with different [limits per currency](https://developers.facebook.com/documentation/ads-commerce/marketing-api) and [limits based on `bid_amount`](reference/ad-campaign.md#Creating).
 
-[](#)
+**Note:** [Learn about default placements for your ads](audiences/reference/placement-targeting.md) and [`instagram_positions`.](audiences/reference/placement-targeting.md#newplacement)
 
-## Etapa 2: criar uma campanha
+For Reach And Frequency campaigns, see [Instagram Reach And Frequency](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency#instagram-reach---frequency).
 
-Gerar objetos de anúncio para o Instagram é equivalente a criar anúncios do Facebook. Para começar, [crie uma campanha de anúncios do Facebook](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-campaign) e especifique o objetivo.
+## Step 3: Create Ad Set {#adset}
 
-Os objetivos compatíveis com o Instagram variam de acordo com o posicionamento do anúncio escolhido:
+[Create an ad set](get-started/basic-ad-creation/create-an-ad-set.md) with the desired:
 
-Posicionamento do anúncio
+- [Optimization Goal](bidding/overview.md#opt): Your goal options depend on the objective set at the campaign level. Check our [validation rules](reference/ad-campaign-group.md#objective-validation).
+- [Targeting Options](audiences/reference.md): You can use all [Facebook targeting options](audiences/reference.md) for Instagram campaigns, including Facebook's native [basic targeting options](audiences/reference/basic-targeting.md), [Custom Audiences](reference/custom-audience.md), and [Lookalike Audiences](audiences/guides/lookalike-audiences.md).
+- [Budget](bidding/overview/budgets.md)
+- [Billing Event](bidding/overview/billing-events.md): The `billing_event` depends on which `optimization_goal` you choose. Check our [validation rules](bidding/overview.md#opt-goal-validation).
+- [Schedule](bidding/overview/pacing-and-scheduling.md)
 
-Objetivos compatíveis
+For `APP_INSTALLS` and `CONVERSIONS` campaigns, a `promoted_object` is also required at the ad set level.
 
-Anúncios no Explorar
+If you create a [Reach and Frequency](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency) ad set, set `rf_prediction_id`. The `destination_ids` of the Reach Frequency Prediction must contain the Instagram account ID.
 
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS` e `PRODUCT_CATALOG_SALES`.
+### Placement {#targeting}
 
-Anúncios na página inicial do Explorar do Instagram
+To deliver ads to Instagram, include `instagram` under [`publisher_platforms`](audiences/reference/placement-targeting.md#newplacement) in your ad set. You can use Instagram `stream`, `story`, `explore`, `reels`, `explore_home`, and `ig_search` placements, or you can enable multiple platforms including Instagram's placements. If you choose multiple platforms, Facebook optimizes delivery based on your target audience on each platform with [Placement Optimization](audiences/reference/placement-targeting.md).
 
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES` e `CONVERSIONS`.
+* To show ads exclusively in Stream or Stories specify `stream` or `story` in the `instagram_positions` field.
+* Instagram displays ads using `"instagram_positions":["story"]` in both the Instagram Desktop and Mobile web feeds.
+* If you want to display your ads in Instagram's **Explore** tab you must include both `stream` and `explore` as placements.
+* If you want to display your ads on Instagram's **Explore home** placement you must include both `stream` and `explore` as placements.
+* If you want to display your ads on Instagram's **search results** placement you must include `stream` as a placement.
+* Instagram Web Feeds ads use the `stream` placement and are checked for web eligibility to be delivered to both desktop and mobile web feeds. The compatible objectives are `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `VIDEO_VIEWS`, and `CONVERSIONS`.
 
-Anúncios no feed do perfil do Instagram
+If `instagram_positions` is not specified, ads are delivered to all available Instagram placements.
 
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `MESSAGES`, `CONVERSIONS` e `STORE_TRAFFIC`
+**Note:** To deliver ads only to Instagram Stories, use `story` only inside `instagram_positions`. In this case, you should also have `instagram` as the only value for `publisher_platforms`.
 
-Anúncios nos resultados da pesquisa do Instagram
+### Examples
 
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `CONVERSIONS` e `PRODUCT_CATALOG_SALES`.
-
-Anúncios no Reels
-
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `MESSAGES` e `CONVERSIONS`
-
-Anúncios nos Stories
-
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS`, `PRODUCT_CATALOG_SALES` e `STORE_TRAFFIC`.
-
-Anúncios em streams
-
-`BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `APP_INSTALLS`, `VIDEO_VIEWS`, `LEAD_GENERATION`, `MESSAGES`, `CONVERSIONS`, `PRODUCT_CATALOG_SALES` e `STORE_TRAFFIC`.
-
-O orçamento de gasto mínimo no Instagram é o mesmo dos anúncios de autoatendimento do Facebook, com diferentes [limites por moeda](/docs/marketing-api/adset/budget-limits) e [limites com base no `bid_amount`](/docs/marketing-api/reference/ad-campaign#Creating).
-
-[Saiba mais sobre posicionamentos padrão para seus anúncios](/docs/marketing-api/audiences/reference/placement-targeting) e [`instagram_positions`.](/docs/marketing-api/audiences/reference/placement-targeting#newplacement)
-
-Para campanhas de alcance e frequência, leia [Alcance e frequência do Instagram](/docs/marketing-api/reachandfrequency#instagram-reach---frequency).
-
-[](#)
-
-## Etapa 3: criar um conjunto de anúncios
-
-[Crie um conjunto de anúncios](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-set) com as preferências a seguir:
-
--   [Meta de otimização](/docs/marketing-api/bidding/overview#opt): suas opções de meta dependem do objetivo definido no nível da campanha. Leia nossas [regras de validação](/docs/marketing-api/reference/ad-campaign-group#objective-validation).
-    
--   [Opções de direcionamento](/docs/marketing-api/audiences/reference): você pode usar todas as [opções de direcionamento do Facebook](/docs/marketing-api/audiences/reference) para campanhas do Instagram, incluindo [opções de direcionamento básico](/docs/marketing-api/audiences/reference/basic-targeting) nativas do Facebook, [Públicos Personalizados](/docs/marketing-api/custom-audience-targeting/) e [Públicos Semelhantes](/docs/marketing-api/lookalike-audience-targeting/).
-    
--   [Orçamento](/docs/marketing-api/bidding/overview/budgets)
-    
--   [Evento de cobrança](/docs/marketing-api/bidding/overview/billing-events): o `billing_event` depende da `optimization_goal` escolhida. Leia nossas [regras de validação](/docs/marketing-api/bidding/overview#opt-goal-validation).
-    
--   [Programação](/docs/marketing-api/bidding/overview/pacing-and-scheduling)
-    
-
-Para campanhas de `APP_INSTALLS` e `CONVERSIONS`, um `promoted_object` também é necessário no nível do conjunto de anúncios.
-
-Se você criar um conjunto de anúncios de [alcance e frequência](/docs/marketing-api/reachandfrequency), defina um `rf_prediction_id`. Os `destination_ids` da Previsão de alcance e frequência precisam conter a identificação da conta do Instagram.
-
-### Posicionamento
-
-Para veicular anúncios no Instagram, inclua `instagram` em [`publisher_platforms`](/docs/marketing-api/audiences/reference/placement-targeting#newplacement) no conjunto de anúncios. Use os posicionamentos `stream`, `story`, `explore`, `reels`, `explore_home` e `ig_search` do Instagram ou habilite várias plataformas, incluindo as opções do Instagram. Se você escolher diversas plataformas, o Facebook otimizará a veiculação com base no público-alvo em cada uma delas com a [otimização de posicionamento](/docs/marketing-api/audiences/reference/placement-targeting).
-
--   Para mostrar anúncios exclusivamente no stream ou nos Stories, especifique `stream` ou `story` no campo `instagram_positions`.
-    
--   Anúncios com `"instagram_positions":["story"]` serão exibidos no feed do Instagram para desktop e para dispositivos móveis.
-    
--   Se você quiser exibir os anúncios na aba **Explorar** do Instagram, selecione `stream` e `explore` como posicionamentos.
-    
--   Se você quiser exibir os anúncios na **página inicial do Explorar** do Instagram, selecione `stream` e `explore` como posicionamentos.
-    
--   Se você quiser exibir os anúncios no **resultado da pesquisa** do Instagram, selecione `stream` como posicionamento.
-    
--   Os anúncios nos feeds do Instagram na web usam o posicionamento `stream`, e a elegibilidade deles é verificada para exibição em feeds da web para desktop e dispositivos móveis. Os objetivos compatíveis são `BRAND_AWARENESS`, `REACH`, `LINK_CLICKS`, `POST_ENGAGEMENT`, `VIDEO_VIEWS` e `CONVERSIONS`.
-    
-
-Se as `instagram_positions` não forem especificadas, veicularemos os anúncios nos quatro posicionamentos disponíveis no Instagram.
-
-Para veicular anúncios apenas no Instagram Stories, use `story` somente em `instagram_positions`. Nesse caso, você também deve ter `instagram` como o único valor para `publisher_platforms`.
-
-### Exemplos
-
-Crie um conjunto de anúncios tendo o Instagram como posicionamento:
+Create an ad set with Instagram as placement:
 
 ```
-v24.0
+curl \
+  -F 'name=Instagram Adset' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["instagram"],
+    "user_os": ["iOS"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Crie um conjunto de anúncios com a página inicial do Explorar do Instagram como posicionamento:
+Create an ad set with Instagram Explore home as a targeted placement:
 
 ```
-v24.0
+curl \
+  -F 'name=Instagram Adset' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["instagram"],
+    "instagram_positions": ["stream", "explore", "explore_home"],
+    "user_os": ["iOS"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-Crie um conjunto de anúncios com o resultado da pesquisa do Instagram como posicionamento:
+Create an ad set with Instagram search results as a targeted placement:
 
 ```
-v24.0
+curl \
+  -F 'name=Instagram Adset' \
+  -F 'optimization_goal=LINK_CLICKS' \
+  -F 'billing_event=IMPRESSIONS' \
+  -F 'bid_amount=2' \
+  -F 'daily_budget=1000' \
+  -F 'campaign_id=<CAMPAIGN_ID>' \
+  -F 'targeting={
+    "geo_locations": {"countries":["US"]},
+    "publisher_platforms": ["instagram"],
+    "instagram_positions": ["stream", "ig_search"],
+    "user_os": ["iOS"]
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adsets
 ```
 
-[](#)
+## Step 4: Provide Ad Creative {#creative}
 
-## Etapa 4: fornecer um criativo do anúncio
+At this point, you should [provide your ad creative](get-started/basic-ad-creation/create-an-ad-creative.md). For creatives to be used on Instagram only or mixed placements, you need to supply your [Instagram account ID](guides/instagramads/get-started.md#account-id) and your Facebook Page ID. Your page information does not appear anywhere on your Instagram ad. If the Instagram account is connected to a Page, or is a Page-backed Instagram Account, the same Page needs to be used.
 
-Nesse momento, você deve [fornecer o criativo do anúncio](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-creative). Para os criativos que serão usados apenas no Instagram ou em posicionamentos mistos, você precisa fornecer a [identificação da conta do Instagram](/docs/marketing-api/guides/instagramads/get-started#account-id) e a identificação da Página do Facebook. As informações da sua Página não aparecerão em nenhum lugar do seu anúncio do Instagram. Se a conta do Instagram estiver conectada ou for associada a uma Página, a mesma Página deverá ser usada.
+When you provide ad creative, an unpublished post is created. You can see the unpublished post from the page when you query [promotable feed](https://developers.facebook.com/docs/graph-api/reference/page/feed) using the Page ID.
 
-Quando você fornece um anúncio, criamos uma publicação sem exibição. Você pode ver a publicação sem exibição na Página ao consultar o [feed promovível](/docs/graph-api/reference/page/feed) usando a identificação da Página.
+### Relevant Guides
 
-### Guias relevantes
+- [Use Posts as Instagram Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/use-posts-as-ads)
+- [Add Optional Call-To-Action](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/call-to-action)
+- [Get Ad Preview](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/get-ad-preview)
+- [Instagram Advantage+ Catalog Ads](https://developers.facebook.com/docs/instagram/ads-api/guides/dynamic-ads)
+- [Carousel Ads](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/carousel-ads): You can create carousel ads with [Ads Manager](https://business.facebook.com/adsmanager/manage) as well as the API.
+- [Customize Stories](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/customize-stories)
+- [Add Interactive Elements](https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/guides/add-interactive-elements)
 
--   [Usar publicações como anúncios do Instagram](/docs/instagram/ads-api/guides/use-posts-as-ads)
-    
--   [Adicionar uma chamada para ação opcional](/docs/instagram/ads-api/guides/call-to-action)
-    
--   [Obter uma prévia do anúncio](/docs/instagram/ads-api/guides/get-ad-preview)
-    
--   [Instagram Advantage+ Catalog Ads](/docs/instagram/ads-api/guides/dynamic-ads)
-    
--   [Anúncios em carrossel](/docs/instagram/ads-api/guides/carousel-ads): você pode criar anúncios em carrossel com o [Gerenciador de Anúncios](https://business.facebook.com/adsmanager/manage) e com a API.
-    
--   [Personalizar os Stories](/docs/instagram/ads-api/guides/customize-stories)
-    
--   [Adicionar elementos interativos](/docs/instagram/ads-api/guides/add-interactive-elements)
-    
+## Step 5: Schedule delivery {#ad}
 
-[](#)
+[Create your Ad object to link your creative to your ad set](get-started/basic-ad-creation/create-an-ad.md).
 
-## Etapa 5: programar a veiculação
+### Ad review process {#review}
 
-[Crie o objeto de anúncio para vincular seu criativo ao conjunto de anúncios](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad).
+The ad review policies are the same for Facebook and Instagram. As we make Instagram available to more businesses, we want the same high-quality ad experience on Instagram that we have on Facebook.
 
-### Processo de análise de anúncio
+This requires understanding more about how the community interacts with different kinds of advertiser content on Instagram. Since it takes time to build the same kind of models that drive Facebook ads, Instagram ads currently rely on human review to filter out a small percentage of ads and provide suggestions for improvement.
 
-As políticas da análise de anúncio são as mesmas para o Facebook e o Instagram. Temos disponibilizado o Instagram para um número cada vez maior de empresas e queremos criar a mesma experiência de anúncio de alta qualidade que oferecemos no Facebook.
-
-Para isso, precisamos entender melhor como a comunidade interage com os diferentes tipos de conteúdo do anunciante no Instagram. Como leva tempo para construir o mesmo tipo de modelo que aciona os anúncios do Facebook, atualmente contamos com um processo de análise humana para filtrar uma pequena porcentagem dos anúncios e fornecer sugestões de melhorias.
-
-Nosso objetivo final é tornar a veiculação de campanhas no Facebook e no Instagram uma experiência integrada e fazer com que os anúncios sejam uma parte relevante e valiosa do produto Instagram.
-
-[](#)
+Our ultimate goal is to make running a campaign across Facebook and Instagram a seamless experience and to make ads a relevant, valuable part of the Instagram product.

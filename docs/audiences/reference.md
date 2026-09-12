@@ -1,91 +1,56 @@
 ---
-title: "Referência - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/audiences/reference"
-scraped_at: "2026-02-01T13:58:37.791Z"
+title: "Audiences Reference"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference"
+scraped_at: "2026-09-12T17:42:28.309Z"
 ---
 
-# Referência de públicos
+# Audiences Reference
 
-Documentação de referência para direcionamento de públicos.
 
-#### Direcionamento básico
+Reference documentation for audiences targeting.
 
--   [Dados demográficos e eventos](/docs/marketing-api/buying-api/targeting#demographics)
-    
--   [Localização](/docs/marketing-api/buying-api/targeting#location)
-    
--   [Direcionamento por interesse](/docs/marketing-api/buying-api/targeting#interests)
-    
--   [Direcionamento por comportamento](/docs/marketing-api/buying-api/targeting#behaviors)
-    
--   [Descrição do direcionamento](/docs/marketing-api/audiences/reference/targeting-description)
-    
--   [Estimativa de resultados diários](/docs/marketing-api/audiences/reference/estimated-daily-results)
-    
+#### Basic targeting
 
-#### Direcionamento avançado
+- [Demographics and Events](audiences/reference/basic-targeting.md#demographics)
+- [Location](audiences/reference/basic-targeting.md#location)
+- [Interest Targeting](audiences/reference/basic-targeting.md#interests)
+- [Behavior Targeting](audiences/reference/basic-targeting.md#behaviors)
+- [Targeting Description](audiences/reference/targeting-description.md)
+- [Estimated Daily Results](audiences/reference/estimated-daily-results.md)
 
--   [Direcionamento demográfico avançado](/docs/marketing-api/audiences/reference/advanced-targeting#demographic)
-    
--   [Termos de direcionamento que se tornaram obsoletos](/docs/marketing-api/audiences/reference/deprecated-targeting-terms)
-    
--   [Opções de direcionamento móvel](/docs/marketing-api/targeting-specs#mobile)
-    
--   [Opções de direcionamento por posicionamento](/docs/marketing-api/audiences/reference/placement-targeting)
-    
--   [Posicionamento efetivo com direcionamento](/docs/marketing-api/audiences/reference/placement-targeting#effective_placement)
-    
--   [Educação e trabalho](/docs/marketing-api/targeting-specs#education_and_workplace)
-    
--   [Localidades](/docs/marketing-api/targeting-specs#additional)
-    
--   [Direcionamento por categoria ampla personalizada](/docs/marketing-api/targeting-specs#broadcategories)
-    
--   [Expansão do direcionamento](/docs/marketing-api/audiences/reference/targeting-expansion)
-    
--   [Direcionamento flexível](/docs/marketing-api/audiences/reference/flexible-targeting)
-    
--   [Limitações em relação ao direcionamento de anúncios](/docs/marketing-api/audiences/reference/targeting-restrictions)
-    
+#### Advanced targeting
+- [Advanced Demographic Targeting](audiences/reference/advanced-targeting.md#demographic)
+- [Deprecated Targeting Terms](audiences/reference/deprecated-targeting-terms.md)
+- [Mobile Targeting Options](audiences/reference/advanced-targeting.md#mobile)
+- [Placement Targeting Options](audiences/reference/placement-targeting.md)
+- [Effective Placement with Targeting](audiences/reference/placement-targeting.md#effective_placement)
+- [Education and Work](audiences/reference/advanced-targeting.md#education_and_workplace)
+- [Locales](audiences/reference/advanced-targeting.md#additional)
+- [Custom Broad Category Targeting](audiences/reference/advanced-targeting.md#broadcategories)
+- [Targeting Expansion](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion)
+- [Flexible Targeting](audiences/reference/flexible-targeting.md)
+- [Limitations on ad targeting](audiences/reference/targeting-restrictions.md)
 
-#### Pesquisa de direcionamento
+#### Targeting search
 
--   [Status do direcionamento](/docs/marketing-api/targeting-search#targetingstatus)
-    
--   [Pesquisa geográfica](/docs/marketing-api/targeting-search#geo)
-    
--   [Pesquisa de interesses](/docs/marketing-api/targeting-search#interests)
-    
--   [Pesquisa de comportamentos](/docs/marketing-api/targeting-search#behaviors)
-    
--   [Pesquisa de dados demográficos](/docs/marketing-api/targeting-search#demo)
-    
--   [Direcionamento detalhado](/docs/marketing-api/audiences/reference/detailed-targeting)
-    
--   [Sugestões de direcionamento](/docs/marketing-api/audiences/reference/detailed-targeting#suggestions)
-    
+- [Targeting Status](audiences/reference/targeting-search.md#targetingstatus)
+- [Geographic Search](audiences/reference/targeting-search.md#geo)
+- [Interests Search](audiences/reference/targeting-search.md#interests)
+- [Behaviors Search](audiences/reference/targeting-search.md#behaviors)
+- [Demographics Search](audiences/reference/targeting-search.md#demo)
+- [Detailed Targeting](audiences/reference/detailed-targeting.md)
+- [Targeting Suggestions](audiences/reference/detailed-targeting.md#suggestions)
 
-#### Públicos personalizados
+#### Custom audiences
+- [Custom Audience Targeting](audiences/reference/advanced-targeting.md#custom_audiences)
+- [Custom Audience Terms Of Service](audiences/reference/custom-audience-terms-of-service.md)
 
--   [Direcionamento de público personalizado](/docs/marketing-api/targeting-specs#custom_audiences)
-    
--   [Termos de Serviço para público personalizado](/docs/marketing-api/audiences-api/custom-audience-terms-of-service)
-    
-
-#### Bordas da API de Público personalizado
-
--   [Contas de anúncios POST de público personalizado](/docs/marketing-api/reference/custom-audience/ad_accounts/)
-    
--   [Contas de anúncios GET de público personalizado](/docs/marketing-api/reference/custom-audience/adaccounts/)
-    
--   [Anúncios de público personalizado](/docs/marketing-api/reference/custom-audience/ads/)
-    
--   [Recursos de público personalizado](/docs/marketing-api/reference/custom-audience/capabilities/)
-    
--   [Sessões de público personalizado](/docs/marketing-api/reference/custom-audience/sessions/)
-    
--   [Informações de campanha da conta compartilhada de público personalizado](/docs/marketing-api/reference/custom-audience/shared_account_campaign_info/)
-    
--   [Informações da conta compartilhada de público personalizado](/docs/marketing-api/reference/custom-audience/shared_account_info/)
-    
--   [Usuários de público personalizado](/docs/marketing-api/reference/custom-audience/users/)
+#### Custom audience API edges
+- [Custom Audience POST Ad Accounts](reference/custom-audience/ad_accounts.md)
+- [Custom Audience GET Ad Accounts](reference/custom-audience/adaccounts.md)
+- [Custom Audience Ads](reference/custom-audience/ads.md)
+- [Custom Audience Capabilities](reference/custom-audience/capabilities.md)
+- [Custom Audience Sessions](reference/custom-audience/sessions.md)
+- [Custom Audience Shared Account Campaign Info](reference/custom-audience/shared_account_campaign_info.md)
+- [Custom Audience Shared Account Info](reference/custom-audience/shared_account_info.md)
+- [Custom Audience Users](reference/custom-audience/users.md)

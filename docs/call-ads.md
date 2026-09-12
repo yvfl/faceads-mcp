@@ -1,227 +1,230 @@
 ---
-title: "Anúncios com ligação telefônica - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/call-ads"
-scraped_at: "2026-02-01T13:54:22.250Z"
+title: "Call Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/call-ads"
+scraped_at: "2026-09-12T17:42:28.327Z"
 ---
 
-# Anúncios com ligação telefônica
+# Call Ads
 
-Este guia explica como criar e publicar anúncios com ligação telefônica usando a API de Marketing da Meta.
 
-## Antes de começar
 
-Este guia considera que você já tem o seguinte:
+This guide explains how to create and publish call ads using the Marketing API from Meta.
 
--   Uma [conta de anúncios da Meta](https://adsmanager.facebook.com/adsmanager/) com uma forma de pagamento válida
-    
--   Ativos carregados nos servidores da Meta (como imagens ou vídeos) para usar nos anúncios
-    
+## Before you start
 
-Para fazer chamadas a todos os pontos de extremidade deste guia, você precisará do seguinte:
+This guide assumes you have:
 
--   Um token de acesso à Página solicitado por uma pessoa que pode executar a tarefa `ADVERTIZE` na Página.
-    
--   Estas permissões devem ser concedidas a uma pessoa que usa seu app:
-    
-    -   `ads_management`
-        
-    -   `pages_manage_ads`
-        
-    -   `pages_read_engagement`
-        
-    -   `pages_show_list`
-        
-    
+* An [ad account with Meta](https://adsmanager.facebook.com/adsmanager/) with a valid payment method
+* Uploaded any assets, such as images or videos, to be used in your ads to Meta servers
 
-### Recomendações
+To make successful calls to all endpoints in this guide, you will need:
 
-Defina o horário de funcionamento da sua empresa nas [configurações da Página do Facebook. ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](https://www.facebook.com/help/1623755557908631) .
+* A Page access token requested by a person who can perform the `ADVERTIZE` task on the Page
+* A person using your app must grant the following permissions:
+    * `ads_management`
+    * `pages_manage_ads`
+    * `pages_read_engagement`
+    * `pages_show_list`
 
-Ao testar uma chamada de API, você pode incluir o parâmetro `access_token` definido como seu token de acesso. No entanto, quando fizer chamadas seguras do seu app, use as [classes de token de acesso](https://developers.facebook.com/docs/facebook-login/guides/access-tokens#portabletokens).
+### Recommendations
 
-### Limitações
+Be sure to set the open hours for your business in your
+[Facebook Page Settings.](https://www.facebook.com/help/1623755557908631)
 
--   O público-alvo precisa ter 18 anos ou mais.
-    
--   O número de telefone incluído na chamada para ação deve ser do mesmo país do público-alvo.
-    
+When testing an API call, you can include the `access_token` parameter set to your access token. However, when making secure calls from your app, use the [access token class.](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens#portabletokens)
 
-[](#)
+### Limitations
 
-## Etapa 1: criar uma campanha
+* The target audience must be 18 years old or older
+* The phone number included in Call to Action must be from the same country as the target audience
 
-Para criar uma campanha de anúncios, envie uma solicitação `POST` ao ponto de extremidade `act_**_ad_account_id_**/campaigns`, sendo **_ad\_account\_id_** a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+## Step 1: Create a Campaign
 
--   `name`
-    
--   `objective` – definido como um dos objetivos compatíveis a seguir:
-    
-    -   `OUTCOME_AWARENESS`
-        
-    -   `OUTCOME_ENGAGEMENT`
-        
-    -   `OUTCOME_LEADS`
-        
-    -   `OUTCOME_SALES`
-        
-    -   `OUTCOME_TRAFFIC`
-        
-    
--   `special_ad_categories`
-    
+To create your ad campaign send a `POST` request to the `act_***ad_account_id***/campaigns` endpoint where ***ad_account_id*** is the ID for your Meta ad account. Your request must include:
 
-#### Exemplo de solicitação
+- `name`
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **ad\_account\_id**) pelos seus valores._
-```
-v24.0
+- `objective` – set to one of the following supported objectives:
+
+- `OUTCOME_AWARENESS`
+
+- `OUTCOME_ENGAGEMENT`
+
+- `OUTCOME_LEADS`
+
+- `OUTCOME_SALES`
+
+- `OUTCOME_TRAFFIC`
+
+- `special_ad_categories`
+
+#### Example request
+
+*Formatted for readability. Replace **bold, italics values**, such as **ad_account_id**, with your values.*
+
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_ad_account_id/campaigns" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "name":"Call_ad_campaign_name",
+           "objective":"OUTCOME_TRAFFIC",
+           "special_ad_categories":["NONE"],
+         }'
 ```
 
-Caso ela seja bem-sucedida, o app receberá uma resposta JSON com a identificação da campanha.
+On success your app receives a JSON response with the ID for your campaign.
 
-```
+```json
 {
   "id": "campaign_id"
 }
 ```
 
-[](#)
+## Step 2: Create an Ad Set {#step-2}
 
-## Etapa 2: criar um conjunto de anúncios
+To create an ad set, send a `POST` request to the `act_***ad_account_id***/adsets` endpoint where ***ad_account_id*** is the ID for your Meta ad account. Your request must include:
 
-Para criar um conjunto de anúncios, envie uma solicitação `POST` ao ponto de extremidade `act__**ad_account_id**_/adsets`, sendo _**ad\_account\_id**_ a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+* `bid_amount`
+* `billing_event` set to `IMPRESSIONS`
+* `campaign_id`
+* `daily_budget`
+* `destination_type` set to `PHONE_CALL`
+* `name`
+* `optimization_goal` set to `QUALITY_CALL` for call ads
+* `targeting`
 
--   `bid_amount`
-    
--   `billing_event` definido como `IMPRESSIONS`
-    
--   `campaign_id`
-    
--   `daily_budget`
-    
--   `destination_type` definido como `PHONE_CALL`
-    
--   `name`
-    
--   `optimization_goal` definido como `QUALITY_CALL` para anúncios com ligação telefônica
-    
--   `targeting`
-    
+#### Example request
+*Formatted for readability. Replace **bold, italics values**, such as **ad_account_id**, with your values.*
 
-#### Exemplo de solicitação
-
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **ad\_account\_id**) pelos seus valores._
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_ad_account_id/adsets"
+     -H "Content-Type: application/json"
+     -d '{
+           "bid_amount":"Your_bid_amount",
+           "billing_event":"IMPRESSIONS",
+           "campaign_id":"Your_campaign_id",
+           "daily_budget":"Your_daily_budget",
+           "destination_type":"PHONE_CALL",
+           "name:"Your_call_adset_name",
+           "optimization_goal":"QUALITY_CALL",
+           "targeting":{
+             "geo_locations": { "countries":["US","CA"] },
+             "device_platforms": ["mobile"],
+             "publisher_platforms": ["facebook"]
+           }
+         }'
 ```
-v24.0
-```
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com a identificação do conjunto de anúncios.
+On success your app receives the following JSON response with the ID for the ad set.
 
-```
+```json
 {
   "id": "adset_id"
 }
 ```
 
-[](#)
+## Step 3: Create Ad Creative {#step-3}
 
-## Etapa 3: gerar criativo do anúncio
+The ad creative allows you to add assets to your ads. Carousel, image, text-only, and video ads are supported.
 
-Com o criativo, é possível adicionar ativos aos seus anúncios. Há compatibilidade com anúncios do tipo carrossel, imagem, somente texto e vídeo.
+To create an ad creative, send a `POST` request to the `/act_***ad_account_id***/adcreatives` endpoint where ***ad_account_id*** is the ID for your Meta ad account. Your request must include:
 
-Para fornecer um criativo de anúncio, envie uma solicitação `POST` ao ponto de extremidade `/act__**ad_account_id**_/adcreatives`, sendo _**ad\_account\_id**_ a identificação da conta de anúncios da Meta. A solicitação precisa incluir:
+* `name`
+* `object_story_spec`
+* `object_story_spec` with a `link_data` object that defines the `call_to_action` with `type` set to `CALL_NOW` and `value` as the phone number for your business
 
--   `name`
-    
--   `object_story_spec`
-    
--   `object_story_spec` com um objeto `link_data` que define a `call_to_action` com o `type` configurado como `CALL_NOW` e o `value` como o número de telefone da sua empresa
-    
+#### Image ad example request
 
-#### Exemplo de solicitação de anúncio com imagem
+*Formatted for readability. Replace **bold, italics values**, such as **page_access_token**, with your values.*
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **page\_access\_token**) pelos seus valores._
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_ad_account_id/adcreatives"
+     -H "Content-Type: application/json"
+     -d '{
+           "name":"Your_call_image_ad_name",
+           "object_story_spec":{
+             "page_id": "your_page_id",
+             "link_data": {
+               "picture": "Your_image_URL",
+               "link": "Your_business_page_URL",
+               "call_to_action": {
+                 "type":"CALL_NOW",
+                 "value":{ "link":"tel:+Your_business_phone_number_with_country_code" }
+               }
+             }
+           }
+         }'
 ```
-v24.0
-```
-  
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com a identificação do criativo do anúncio.
+On success your app receives the following JSON response with the ID for the ad creative.
 
-```
+```json
 {
-  "id": "ad_creative_id"
+  "id": "<i style="color:red">ad_creative_id"
 }
 ```
 
-[](#)
+## Step 4: Create the Ad
 
-## Etapa 4: criar o anúncio
+To create the ad you need to associate the ad creative and the ad set. To create the ad, send a `POST` request to the `/act_***ad_account_id/ads***` endpoint where ***ad_account_id*** is the ID for your Meta ad account. Your request must include:
 
-Para criar o anúncio, você precisa associar o criativo ao conjunto de anúncios. Envie uma solicitação `POST` ao ponto de extremidade `/act_**_ad_account_id/ads_**`, sendo **_ad\_account\_id_** a identificação da conta de anúncio da Meta. A solicitação precisa incluir:
+* `adset_id` (from [Step 2](#step-2))
+* `creative_id` (from [Step 3](#step-3))
+* `name`
+* `status`
 
--   `adset_id` (da [Etapa 2](#step-2))
-    
--   `creative_id` (da [Etapa 3](#step-3))
-    
--   `name`
-    
--   `status`
-    
+#### Ad with creative example request
+*Formatted for readability. Replace **bold, italics values**, such as **ad_account_id**, with your values.*
 
-#### Exemplo de solicitação de anúncio com criativo
+```curl
+curl -X POST "https://graph.facebook.com/v25.0/act_ad_account_id/ads"
+     -H "Content-Type: application/json"
+     -d '{
 
-_Texto formatado para facilitar a leitura. Substitua os **valores em negrito e itálico** (como **ad\_account\_id**) pelos seus valores._
+           "adset_id": "Your_ad_set_id",
+           "creative": { "creative_id": "Your_ad_creative_id" },
+           "status": "PAUSED"
+         }'
 ```
-v24.0
-```
 
-Caso ela seja bem-sucedida, o app receberá a resposta JSON a seguir com a identificação do anúncio.
+On success your app receives the following JSON response with the ID for the ad.
 
-```
+```json
 {
   "id": "ad_id"
 }
 ```
 
-[](#)
+## Next steps
 
-## Próximas etapas
+Visit the [Get Started guide](get-started.md#book-ad) to learn how to submit your ad for review.
 
-Acesse o guia [Primeiros passos](/docs/marketing-apis/get-started#book-ad) para saber como enviar o anúncio para análise.
+## Learn more
 
-[](#)
+Learn more about the Marketing API and additional options for call ads.
 
-## Saiba mais
+#### Business Help Center
 
-Saiba mais sobre a API de Marketing e conheça as opções adicionais para anúncios com ligação telefônica.
+- [View metrics for call ads in the Ads Manager](https://www.facebook.com/business/help/237108475737601)
 
-#### Central de Ajuda para Empresas
+#### Marketing API
 
--   [Como visualizar métricas dos anúncios com ligação telefônica no Gerenciador de Anúncios da Meta ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](https://www.facebook.com/business/help/237108475737601) 
-    
+- [Ads Actions Reference](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ads-action-stats)
 
-#### API de Marketing
+- [Ad Campaign Reference](reference/ad-campaign-group.md)
 
--   [Referência sobre ações de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/ads-action-stats/) 
-    
--   [Referência sobre campanha de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/ad-campaign-group) 
-    
--   [Referência sobre insights de campanhas de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/ad-campaign-group/insights) 
-    
--   [Referência sobre criativos do anúncio ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/ad-creative) 
-    
--   [Referência sobre anúncio![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/adgroup)
-    
--   [Referência sobre conjunto de anúncios ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/reference/ad-campaign) 
-    
--   [Referência sobre direcionamento de público ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/audiences/reference/advanced-targeting) 
-    
--   [Comece a usar a API de Marketing ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-apis/get-started) 
-    
--   [Geração de prévia do anúncio ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/generatepreview/v17.0#ad-previews) 
-    
--   [Visão geral das metas de otimização e dos eventos de lances ![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/310307727_3347317042262105_1088877051262827250_n.png?_nc_cat=107&ccb=1-7&_nc_sid=e280be&_nc_ohc=dpWMbs7YsrIQ7kNvwFvziJQ&_nc_oc=AdmF9Umo0zS3CoDWHSaHr81t_CYrfIxmGmqLAe7W3vR18Mc5dpqRVoTCwta3g-tTbASl7Hbj8V1gHnVhVjN3IyWo&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=c7FRSoUrpzBZe0B3rAeZPA&oh=00_Afsqk_R5b2P0RJX4qp9XPmQ6iCpeMtjjS-USZa-GvnNX7w&oe=69999BA2)](/docs/marketing-api/bidding/overview/billing-events#opt_bids) 
-    
+- [Ad Campaign Insights Reference](reference/ad-campaign-group/insights.md)
 
-[](#)
+- [Ad Creative Reference](reference/ad-creative.md)
+
+- [Ad Reference](reference/adgroup.md)
+
+- [Ad Set Reference](reference/ad-campaign.md)
+
+- [Audience Targeting Reference](audiences/reference/advanced-targeting.md)
+
+- [Get Started with the Marketing API](get-started.md)
+
+- [Generate an Ad Preview](https://developers.facebook.com/documentation/ads-commerce/marketing-api/generatepreview/v17.0#ad-previews)
+
+- [Optimization Goals and Bidding Events Overview](bidding/overview/billing-events.md#opt_bids)

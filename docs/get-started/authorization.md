@@ -1,190 +1,98 @@
 ---
-title: "Autorização - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/authorization"
-scraped_at: "2026-02-01T13:52:09.843Z"
+title: "Authorization"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization"
+scraped_at: "2026-09-12T17:42:28.338Z"
 ---
 
-# Autorização
+# Authorization
 
-O processo de autorização verifica os usuários e apps que terão acesso à API de Marketing e concede permissões a eles.
 
-## Funções do app
+**Warning:** **Ads Management Standard Access is now Marketing API Access Tier**
 
-No painel do seu app, é possível definir funções para você ou para os membros da equipe, como Administrador, Desenvolvedor, Testador, conforme necessário.
+**No code changes are needed.**
 
-**Observação:** dependendo do caso de uso pretendido, talvez seja necessário enviar o app para análise a fim de receber permissões específicas relacionadas ao gerenciamento de anúncios.
+Tier labels have been updated: "Standard Access" is now **Limited Access**, and "Advanced Access" is now **Full Access**. The revised qualification threshold for Full Access has been reduced from 1,500 to **500 Marketing API calls** in the past 15 days. The underlying permission identifier remains the same, and existing access levels are preserved automatically. Learn more in the [Marketing API Access Tier documentation](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier).
 
-[](#)
+The authorization process verifies the users and apps that will be accessing the Marketing API and grants them permissions.
 
-## Níveis de acesso, permissões e recursos
+## App Roles
 
-Os apps de empresa estão sujeitos a uma camada adicional de autorização da Graph API chamada [níveis de acesso](/docs/graph-api/overview/access-levels). Durante o processo de [análise](/docs/app-review), seu app também deverá solicitar permissões e recursos específicos.
+In your app's dashboard, you can set roles for yourself or team members as necessary: Admin, Developer, Tester.
 
-Todos os desenvolvedores devem seguir os [Termos da Plataforma](/terms) e as [Políticas do Desenvolvedor](/devpolicy) da Meta. **As chamadas em QUALQUER nível de acesso são feitas em relação aos dados de produção.**
+**Note:** Depending on your intended use case, you may need to submit your app for review to gain access to specific permissions related to ad management.
 
-### Nível de acesso à API de Marketing e do Acesso Padrão ao Gerenciamento de Anúncios
+## Access Levels, Permissions, and Features
 
-As permissões e os recursos para apps contam com dois níveis de acesso diferentes: o acesso padrão e o acesso avançado. **Observação:** nesse contexto, o termo "acesso padrão" não está relacionado ao recurso [Acesso Padrão ao Gerenciamento de Anúncios](/docs/features-reference/ads-management-standard-access). O acesso avançado do Acesso Padrão ao Gerenciamento de Anúncios ainda exige que o app seja aprovado no processo de análise.
+Business apps are subject to an additional layer of Graph API authorization called [access levels](https://developers.facebook.com/docs/graph-api/overview/access-levels). During [App Review](https://developers.facebook.com/docs/app-review), your app must also request specific permissions and features.
 
-#### Mapeamento do acesso à API de Marketing e do Acesso Padrão ao Gerenciamento de Anúncios
+**Warning:** All developers must follow all Meta [Platform Terms](https://developers.facebook.com/terms) and [Developer Policies](https://developers.facebook.com/devpolicy). **Calls on ANY access level are against production data.**
 
-Acesso à API de Marketing
+### Marketing API Access Levels vs. Marketing API Access Tier
 
-[Acesso Padrão ao Gerenciamento de Anúncios](/docs/features-reference/ads-management-standard-access)
+Permissions and features for apps have two different access levels: standard access and advanced access (**Note:** The use of the term "standard access" here refers to platform-wide access levels and is not related to the [Marketing API Access Tier](https://developers.facebook.com/docs/features-reference#marketing-api-access-tier), which has its own tiers: "Limited access" and "Full access".) To upgrade your Marketing API Access Tier, your app must meet the requirements shown in the App Dashboard.
 
-Ação
+#### Marketing API Access Tier overview
 
-Acesso ao desenvolvimento
+The Marketing API Access Tier controls your rate limits, Business Manager access, and system user capacity. Your tier is determined by whether your app has been approved through App Review.
 
-Acesso padrão
+|  | Limited access (default) | Full access (after App Review) |
+| --- | --- | --- |
+| **How to get** | Automatically granted when you add the Marketing API product to your app. | Click **+Upgrade** for the Marketing API Access Tier feature in your App Dashboard. Your app must meet the [requirements below](#get-full-access). |
+| **Rate limits** | Heavily rate-limited per ad account. For development only. Not for production apps running for live advertisers. | Lightly [rate limited](overview/rate-limiting.md) per ad account. |
+| **Account limits** | Manage an unlimited number of ad accounts. App admins or developers can make API calls on behalf of ad account admins or advertisers. | Manage an unlimited number of ad accounts, assuming you get `ads_read` or `ads_management` permission from the ad account. |
+| **Business Manager** | Limited access to [Business Manager](https://developers.facebook.com/docs/business-manager-api) and [Catalog](https://developers.facebook.com/documentation/ads-commerce/catalog) APIs. No Business Manager access to manage ad accounts, user permissions, and Pages. | Access to all [Business Manager](https://developers.facebook.com/docs/business-manager-api) and [Catalog](https://developers.facebook.com/documentation/ads-commerce/catalog) APIs. |
+| **System users** | Can create 1 [system user](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users) and 1 admin system user. | Can create 10 [system users](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users) and 1 admin system user. |
+| **Page creation** | Cannot create Pages through the API. | Cannot create Pages through the API. |
 
-Por padrão
+To check your current access level, go to **App Dashboard** > **App Review** > **Permissions and Features**.
 
-Acesso padrão
+### Permissions and Features
 
-Acesso avançado
+#### Permissions
+The permissions you should request change depending on which API you want to access.
 
-Solicitar no Painel de Apps
+If your app is only managing your ad account, standard access to the `ads_read` and `ads_management` permissions are sufficient. If your app is managing other people's ad accounts, you need advanced access to the `ads_read` and/or `ads_management` permissions. See all [available permissions for business apps](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types#available-permissions-2).
 
-![](https://lookaside.fbsbx.com/elementpath/media/?media_id=379348614568391&version=1765810337)
+#### Features
+The features you should request change depending on how you want to use our APIs. If you're managing ads, a common feature to request is Marketing API Access Tier. See [all available features for business apps](https://developers.facebook.com/docs/development/create-an-app/app-dashboard/app-types#available-features-2).
 
-Para verificar seu nível de acesso atual, navegue até **Painel de Apps** > **Análise do app** > **Permissões e recursos**.
+##### Feature access levels
 
-### Permissões e recursos
+| Feature Access Level | Description |
+| --- | --- |
+| [Standard access](https://developers.facebook.com/docs/graph-api/overview/access-levels#standard-access) | Business apps are automatically approved for standard access for all permissions and features available to the Business app type.<br><br>Use this option if you're getting started. You can build end-to-end workflows before requesting full permissions, and you can access an unlimited number of ad accounts.<br><br>Some API calls may not be available with standard access because they may belong to multiple accounts or the affected account can't be identified programmatically. |
+| [Advanced access](https://developers.facebook.com/docs/graph-api/overview/access-levels#advanced-access) | Advanced access must be approved through the [App Review](https://developers.facebook.com/docs/app-review) process on an individual permission and feature basis.<br><br>1. To request advanced access, go to your app's dashboard and click **App Review** > **Permissions and Features**.<br>2. Find the permission or feature you would like to access and, under **Action**, click **Request advanced access**. You can select one or more features. Once you have selected your options, click **Continue the Request**. You'll be taken to a screen that guides you through the submission process.<br><br>After you submit your information, Meta responds with an approval or denial and additional information if your app is not qualified for standard access.<br><br>If you're approved for advanced access, you need to do the following to maintain your status:<br><br>* Have successfully made at least 500 Marketing API calls in the last 15 days.<br>* Have made Marketing API calls with an error rate of less than 15% in the last 500 calls.<br><br>**Note:** These requirements also apply to upgrading your Marketing API Access Tier from Limited access to Full access. See [Get Full access](#get-full-access) for details. |
 
-#### Permissões
+##### Get Full access
 
-As permissões que precisam ser solicitadas mudam de acordo com a API que você quer acessar.
+In order to get Full access of Marketing API Access Tier, your app needs to meet these requirements:
 
-Caso o app gerencie somente sua conta de anúncios, o acesso padrão e as permissões `ads_read` e `ads_management` serão suficientes. Se o app gerenciar contas de anúncios de outras pessoas, será necessário ter acesso avançado e as permissões `ads_read` e/ou `ads_management`. Veja todas as [permissões disponíveis para apps de empresa](/docs/development/create-an-app/app-dashboard/app-types#available-permissions-2).
+* Have successfully made at least 500 Marketing API calls in the last 15 days.
+* Have made Marketing API calls with an error rate of less than 15% in the last 500 calls.
 
-#### Recursos
+If you're managing someone's ads, use the `scope` parameter to prompt them for the `ads_management` or `ads_read` permissions. Your app gets access when they click **Allow**.
 
-Os recursos que devem ser solicitados mudam conforme a maneira como você pretende usar nossas APIs. Se você gerencia anúncios, um recurso comum a ser solicitado é o Acesso Padrão ao Gerenciamento de Anúncios. Veja [todos os recursos disponíveis para apps de empresa](/docs/development/create-an-app/app-dashboard/app-types#available-features-2).
-
-##### Níveis de acesso ao recurso
-
-Nível de acesso ao recurso
-
-Descrição
-
-[Acesso padrão](/docs/graph-api/overview/access-levels/#standard-access)
-
-O acesso padrão será aprovado automaticamente para todas as permissões e todos os recursos disponíveis para os apps de negócios.
-
-Caso você seja iniciante, use essa opção. Você pode criar fluxos de trabalho de ponta a ponta antes de solicitar permissões totais e pode acessar um número ilimitado de contas de anúncios.
-
-Algumas chamadas de API não estão disponíveis com o acesso padrão, porque podem pertencer a várias contas ou porque não é possível identificar a conta afetada de modo programático.
-
-[Acesso avançado](/docs/graph-api/overview/access-levels/#advanced-access)
-
-O acesso avançado deve ser aprovado para cada permissão ou recurso por meio do processo de [análise do app](/docs/app-review).
-
-1.  Para solicitar o acesso avançado, acesse o Painel de Apps e clique em **Análise do app** > **Permissões e recursos**.
-2.  Encontre a permissão ou o recurso que você quer acessar e clique em **Solicitar acesso avançado** em **Ação**. É possível selecionar um ou mais recursos. Depois de selecionar suas opções, clique em **Continuar a solicitação**. Então, uma tela que fornece orientações para o processo de envio será exibida.
-
-Após o envio das informações, a Meta responderá com uma mensagem de aprovação ou recusa, com informações adicionais se o app não estiver qualificado para o acesso padrão.
-
-Se você tiver aprovação para o acesso avançado, será preciso realizar as seguintes ações para manter esse status:
-
--   Ter feito ao menos 1.500 chamadas da API de Marketing com sucesso nos últimos 15 dias.
-    
--   Ter feito chamadas da API de Marketing com uma taxa de erro menor do que 15% nos últimos 15 dias.
-    
-
-##### Descrição dos níveis de acesso
-
-A tabela abaixo mostra como os níveis de acesso avançado e padrão afetam o recurso Acesso Padrão ao Gerenciamento de Anúncios.
-
-Acesso padrão
-
-Acesso avançado
-
-**Limites de contas**
-
-Gerencie um número ilimitado de contas de anúncios. Administradores ou desenvolvedores de apps podem fazer chamadas de API em nome de administradores de contas de anúncios ou anunciantes.
-
-Gerencie um número ilimitado de contas de anúncios se tiver as permissões `ads_read` ou `ads_management` da conta de anúncios.
-
-**Limites de volume**
-
-Volumes extremamente limitados por conta de anúncio. Somente para desenvolvimento. Não para apps em produção veiculando para anunciantes publicados.
-
-[Volumes ligeiramente limitados](/docs/marketing-apis/rate-limiting) por conta de anúncios.
-
-**Gerenciador de Negócios**
-
-Acesso limitado às APIs do [Gerenciador de Negócios](/docs/business-manager-api) e de [Catálogo](/docs/marketing-api/catalog). Sem acesso do Gerenciador de Negócios para administrar contas de anúncios, permissões de usuários e Páginas.
-
-Acesso a todas as APIs do [Gerenciador de Negócios](/docs/business-manager-api) e de [Catálogo](/docs/marketing-api/catalog).
-
-**Usuário do sistema**
-
-É possível criar um [usuário do sistema](/docs/marketing-api/system-users) e um usuário do sistema administrador.
-
-É possível criar 10 [usuários do sistema](/docs/marketing-api/system-users) e um usuário do sistema administrador.
-
-**Criação da Página**
-
-Não é possível criar Páginas por meio da API.
-
-Não é possível criar Páginas por meio da API.
-
-##### Obter acesso avançado
-
-Para obter o acesso avançado do Acesso Padrão ao Gerenciamento de Anúncios, seu app precisa atender a estes requisitos:
-
--   Ter feito ao menos 1.500 chamadas da API de Marketing com sucesso nos últimos 15 dias.
-    
--   Ter feito chamadas da API de Marketing com uma taxa de erro menor do que 15% nos últimos 15 dias.
-    
-
-Se estiver gerenciando os anúncios de outra pessoa, use o parâmetro `scope` para solicitar que ela forneça as permissões `ads_management` ou `ads_read`. Seu app obterá acesso quando ela clicar em **Permitir**.
-
-```
-v24.0
+```html
+https://www.facebook.com/v25.0/dialog/oauth?
+  client_id=<YOUR_APP_ID>
+  &redirect_uri=<YOUR_URL>
+  &scope=ads_management
 ```
 
-**Observação:** ao preencher o campo `YOUR_URL`, coloque uma `/` à direita (por exemplo, http://www.facebook.com/).
+**Note:** When inputting the `YOUR_URL` field, put a trailing `/` (for example, http://www.facebook.com/).
 
-##### Exemplos de caso de uso
+##### Example Use Cases
 
-Caso de uso
+| Use Case | What To Request |
+| --- | --- |
+| You want to read and manage ads for ad accounts you own or have been granted access to by the ad account owner. | * **Permission:** `ads_management`<br>* **Feature:** Marketing API Access Tier |
+| You want to read ad reports for ad accounts you own or have been granted access to by the ad account owner. | * **Permission:** `ads_read`<br>* **Feature:** Marketing API Access Tier |
+| You want to pull ad reports from a set of clients and to both read and manage ads from another set of clients. | * **Permissions:** `ads_management` and `ads_read`<br>* **Feature:** Marketing API Access Tier |
 
-O que solicitar
+## Business Verification
 
-Você quer ler e gerenciar anúncios das próprias contas ou de contas de anúncios para as quais tenha recebido acesso.
+Business verification is a process that allows us to verify your identity as a business entity, which we require if your app will access sensitive data. Learn more about the [Business Verification](https://developers.facebook.com/docs/apps/business-verification) process.
 
--   **Permissão:**`ads_management`
-    
--   **Recurso:** Acesso Padrão ao Gerenciamento de Anúncios
-    
+## Learn More
 
-Você quer ler relatórios de anúncios das próprias contas ou de contas de anúncios para as quais tenha recebido acesso.
-
--   **Permissão:**`ads_read`
-    
--   **Recurso:** Acesso Padrão ao Gerenciamento de Anúncios
-    
-
-Você quer obter relatórios de anúncios de um conjunto de clientes, bem como ler e gerenciar anúncios de outro conjunto de clientes.
-
--   **Permissões:**`ads_management` e `ads_read`
-    
--   **Recurso:** Acesso Padrão ao Gerenciamento de Anúncios
-    
-
-[](#)
-
-## Verificação da empresa
-
-A verificação da empresa é um processo que nos permite verificar sua identidade como entidade corporativa, o que será necessário caso o app acesse dados sensíveis. Saiba mais sobre o processo de [verificação da empresa](/docs/apps/business-verification).
-
-[](#)
-
-## Saiba mais
-
--   [Permissions Reference for Meta Technologies APIs](/docs/permissions)
-    
-
-[](#)
+- [Permissions Reference for Meta Technologies APIs](https://developers.facebook.com/docs/permissions)

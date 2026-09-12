@@ -1,273 +1,150 @@
 ---
-title: "Opções do feed de ativos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/options"
-scraped_at: "2026-02-01T14:16:15.133Z"
+title: "Asset Feed Spec Options"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/asset-feed-spec/options"
+scraped_at: "2026-09-12T17:42:28.271Z"
 ---
 
-# Opções de especificações do feed de ativos
-
-Você pode usar as seguintes opções nas suas `asset_feed_spec`. Consulte [Ad Asset Feed Spec](/docs/marketing-api/reference/ad-asset-feed-spec/) para ver mais informações de referência.
-
-Nome da propriedade
-
-Descrição
-
-`images`
-
-tipo: matriz de lista
-
-**Obrigatório para os formatos `SINGLE_IMAGE` e `CAROUSEL_IMAGE`.**
-
-Matriz de imagens **qualificadas**. As imagens fornecidas nesta matriz devem ser incluídas na [biblioteca de imagens](/docs/marketing-api/reference/ad-image) da conta de anúncios.
-
-  
-
-Forneça este campo como uma matriz de lista contendo `{"url": "{IMAGE_URL}", "hash": "{IMAGE_HASH}", "url_tags": "{TAG}"}`. É obrigatório incluir `url` ou `hash`.
-
-`videos`
-
-tipo: matriz de lista
-
-**Obrigatório para o formato `SINGLE_VIDEO`.**
-
-Matriz de `video_id`s. Os [`video_id`s](/docs/marketing-api/advideo/) fornecidos nesta matriz devem pertencer à conta de anúncios.
-
-  
-
-Forneça este campo como uma matriz de lista contendo `{"video_id": "{VIDEO_ID}", "thumbnail_url": "{THUMBNAIL_URL}", "url_tags": "{TAG}"}`.
-
-`carousels`  
-Tipo: matriz de lista
-
-**Opcional.**  
-É uma matriz de `child_attachments` com os boolianos `multi_share_end_card` e `multi_share_optimized`, além de `adlabels`. Os `child_attachments` presentes na matriz devem pertencer à conta de anúncios.
-
-Forneça os `child_attachments` como uma matriz de lista contendo `{"image_label": {"name": "{IMAGE_LABEL}"}, "video_label": {"name": "{VIDEO_LABEL}"}, "title_label": {"name": "{TITLE_LABEL}"}, "description_label": {"name": "{DESC_LABEL}", "link_url_label": {"name": "{LINK_URL}"}}`.  
-**Observação:** é preciso incluir `image_label` ou `video_label`.
-
-Consulte a seção [Especificação de campo](/docs/marketing-api/guides/videoads#spec) para saber mais.
-
-`bodies`
-
-tipo: matriz de lista
-
-**Opcional.**
-
-Uma matriz de corpos. A mensagem principal ou o texto do anúncio.
-
-  
-
-Forneça este campo como uma matriz de lista de `{"text": "{BODY_TEXT}", "url_tags": "{TAG}"}`.
-
-`call_to_action_types`
-
-tipo: matriz de lista
-
-**Obrigatório para todos os objetivos, exceto `OUTCOME_AWARENESS`.**
-
-Matriz de valores de chamada para ação.
-
-  
-
-Forneça este campo como uma matriz de lista de `{"{CALL_TO_ACTION}"}`. Você pode fornecer até 5 valores.
-
-`titles`
-
-tipo: matriz de lista
-
-**Opcional.**
-
-Matriz de títulos. Um título é um breve cabeçalho no anúncio, geralmente exibido ao lado de um link, uma imagem ou um vídeo.
-
-  
-
-Forneça este campo como uma matriz de lista de `{"text": "{TITLE}", "url_tags": "{TAG}"}`.
-
-`descriptions`
-
-tipo: matriz de lista
-
-**Opcional.**
-
-Matriz de texto descritivo secundário, exibido com menos destaque do que os corpos ou os títulos. Geralmente, aparece ao lado de um link, uma imagem ou um vídeo. Se não for especificado, o Facebook fará a raspagem do link que você forneceu para gerar esse valor. Use uma string vazia com espaço único para uma descrição em branco, caso não queira usar o texto da raspagem.
-
-  
-
-Forneça este campo como uma matriz de lista de `{"text": "{DESCRIPTION}", "url_tags": "{TAG}"}`.
-
-`link_urls`
-
-tipo: matriz de lista
-
-**Obrigatório.**
-
-Matriz de URLs de links.
-
-  
-
-Forneça este campo como uma matriz de lista de `{"website_url": "{URL}"}`.
-
-`ad_formats`
-
-tipo: matriz de strings
-
-**Obrigatório.**
-
-Uma matriz de formatos de anúncio do Facebook para criação de publicidade. Formatos aceitos: `SINGLE_IMAGE`, `CAROUSEL`, `SINGLE_VIDEO`, `AUTOMATIC_FORMAT`.
-
-  
-
-Forneça este campo como uma matriz de strings `["{AD_FORMAT}"]`.
-
-`optimization_type`
-
-tipo: cadeia de caracteres
-
-**Opcional.**
-
-Tipo de otimização usado no feed de ativos. Valores possíveis: `ASSET_CUSTOMIZATION`, `LANGUAGE`, `PLACEMENT` e `REGULAR`.
-
-`message_extensions`
-
-tipo: matriz de strings
-
-**Opcional.**  
-Tipo de extensão de mensagem usado no feed de ativos.
-
-  
-
-Valor possível: `whatsapp`.
-
-`onsite_destinations`  
-Tipo: matriz de lista
-
-**Obrigatório para anúncios das Lojas.** Válido para anúncios estáticos nos formatos `SINGLE_IMAGE`, `SINGLE_VIDEO` ou `CAROUSEL`.  
-Forneça este campo como uma matriz de lista contendo um dos seguintes valores para especificar o destino da sua loja no site.
-
-```
+# Asset Feed Spec Options
+
+
+
+You can use the following options in your `asset_feed_spec`. See [Ad Asset Feed Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-asset-feed-spec) for more reference information.
+
+| Property Name | Description |
+| --- | --- |
+| `images`<br><br>type: array of objects | **Required for `SINGLE_IMAGE` and `CAROUSEL_IMAGE` format.**<br><br>Array of **eligible** images. Images provided in this array should be included in the ad account's [image library](reference/ad-image.md).<br><br>Provide this field as an array of objects, each containing `{"url": "{IMAGE_URL}", "hash": "{IMAGE_HASH}", "url_tags": "{TAG}"}`. Either `url` or `hash` is required. |
+| `videos`<br><br>type: array of objects | **Required for `SINGLE_VIDEO` format.**<br><br>Array of `video_id`s. The [`video_id`s](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo) provided in this array should belong to the ad account.<br><br>Provide this field as an array of objects, each containing `{"video_id": "{VIDEO_ID}", "thumbnail_url": "{THUMBNAIL_URL}", "url_tags": "{TAG}"}` |
+| `carousels`<br><br>type: array of objects | **Optional.**<br><br>An array of `child_attachments` along with the `multi_share_end_card` and `multi_share_optimized` Booleans, and `adlabels`. The `child_attachments` provided in this array should belong to the ad account.<br><br>Provide the `child_attachments` as an array of objects, each containing `{"image_label": {"name": "{IMAGE_LABEL}"}, "video_label": {"name": "{VIDEO_LABEL}"}, "title_label": {"name": "{TITLE_LABEL}"}, "description_label": {"name": "{DESC_LABEL}", "link_url_label": {"name": "{LINK_URL}"}}`.<br><br>**Note:** Either `image_label` or `video_label` is required.<br><br>See [Field Specifications](guides/videoads.md#spec) for more information. |
+| `bodies`<br><br>type: array of objects | **Optional.**<br><br>Array of bodies. The primary message or copy of the ad.<br><br>Provide this field as an array of objects, each `{"text": "{BODY_TEXT}", "url_tags": "{TAG}"}`. |
+| `call_to_action_types`<br><br>type: array of objects | **Required for all objectives, except `OUTCOME_AWARENESS`.**<br><br>Array of call-to-action-type values.<br><br>Provide this field as an array of objects, each `{"{CALL_TO_ACTION}"}`. You can provide multiple values, up to five. |
+| `titles`<br><br>type: array of objects | **Optional.**<br><br>Array of titles. A title is a short headline in the ad, generally shown next to a link, image, or video.<br><br>Provide this field as an array of objects, each `{"text": "{TITLE}", "url_tags": "{TAG}"}`. |
+| `descriptions`<br><br>type: array of objects | **Optional.**<br><br>Array of secondary description text, displayed less prominently than bodies or titles. Generally appears next to a link, image, or video. If not specified, Facebook scrapes the link you provided to generate the description. Use an empty string with single space for blank description, if you do not want to use the scraped text.<br><br>Provide this field as an array of objects, each `{"text": "{DESCRIPTION}", "url_tags": "{TAG}"}`. |
+| `link_urls`<br><br>type: array of objects | **Required.**<br><br>Array of link URLs.<br><br>Provide this field as an array of objects, each `{"website_url": "{URL}"}`. |
+| `ad_formats`<br><br>type: array of strings | **Required.**<br><br>Array of Facebook ad formats to create the ads in. Supported formats are: `SINGLE_IMAGE`, `CAROUSEL`, `SINGLE_VIDEO`, `AUTOMATIC_FORMAT`.<br><br>Provide this field as an array of strings `["{AD_FORMAT}"]`. |
+| `optimization_type`<br><br>type: string | **Optional.** |
+| `message_extensions`<br><br>type: array of objects | **Optional.**<br><br>Set the message extension type for website ads. Pass the `message_extensions` property as an inline creative in the `POST /ads` call.<br><br>**Values:** `whatsapp`, `messenger`, `instagram_message` |
+| `onsite_destinations`<br><br>type: array of objects | **Required for Shops Ads.** Valid for Static Ads; `SINGLE_IMAGE`, `SINGLE_VIDEO` or `CAROUSEL` format.<br><br>Provide this field as an array of objects containing one of the following values to specify the landing destination for your onsite shop.<br><br>```json
 {"storefront_shop_id": "<SHOP_STOREFRONT_ID>"}
-or 
-{"shop_collection_product_set_id": "<PRODUCT_SET_ID>" 
-or 
+or
+{"shop_collection_product_set_id": "<PRODUCT_SET_ID>"}
+or
 {"details_page_product_id": "<PRODUCT_ID>"}
-```
+``` |
+| `shops_bundle`<br><br>type: boolean | **Required for Shops Ads.** Valid for Advantage+ Catalog Ads.<br><br>Provide this field for shop optimization. Includes both `reasons_to_shop` and `automated_product_tags` shop optimization types.<br><br>Possible values: `true`, `false` |
+| `reasons_to_shop`<br><br>type: boolean | **Required for Shops Ads.** Valid for Advantage+ Catalog Ads.<br><br>Provide this field for shop optimization. Automatically highlights product information from your shop, like "Free shipping", "Trending" or "Low stock".<br><br>Possible values: `true`, `false` |
 
-`shops_bundle`  
-Tipo: booliano
+## Asset feed spec restrictions {#restrictions}
 
-**Obrigatório para anúncios das Lojas.** Válido para anúncios de catálogo Advantage+.  
-Forneça este campo para a otimização da loja. Inclui os tipos de otimização da loja `reasons_to_shop` e `automated_product_tags`.  
-Valores possíveis: `true`, `false`.
+**Ad Formats**
 
-`reasons_to_shop`  
-Tipo: booliano
+- Supported `ad_formats`: `SINGLE_IMAGE`, `CAROUSEL`, `SINGLE_VIDEO`, and `AUTOMATIC_FORMAT`.
+- Only one `ad_format` is allowed per asset feed.
+- `ad_format` counts as one asset in an asset feed.
 
-**Obrigatório para anúncios das Lojas.** Válido para anúncios de catálogo Advantage+.  
-Forneça este campo para a otimização da loja. Destaca automaticamente as informações do produto da sua loja, como "Envio grátis", "Em alta" ou "Baixo estoque".  
-Valores possíveis: `true`, `false`.
+**Number of Assets**:
 
-## Restrições de especificações do feed de ativos
+- Maximum of 30 total assets. For example, you have 28 assets with 10 `images`, 5 `bodies`, 5 `titles`, 5 `description`, 1 `ad_format`, 1 `link_url`, and 1 `call_to_action_types`.
+- Total number of images: <= 10.
+- Total number of videos: <= 10. If you use Instagram as your placement, only square videos or landscape videos allowed.
+- Total number of bodies: <= 5.
+- Total number of call-to-actions:  <= 5.
+- Total number of titles: <= 5.
+- Total number of links: <= 5.
+- Total number of descriptions: <= 5.
 
-**Formatos do anúncio**
+**Image requirements**:
 
--   `ad_formats` aceitos: `SINGLE_IMAGE`, `CAROUSEL`, `SINGLE_VIDEO` e `AUTOMATIC_FORMAT`.
-    
--   Apenas um `ad_format` é permitido por feed de ativos.
-    
--   O `ad_format` é contabilizado como um ativo em um feed de ativos.
-    
+* Recommended image specs: 1.9:1.
+* Recommended [image size](https://www.facebook.com/business/ads-guide/clicks-to-website/links?toggle0=Photo): 1,200 x 628 pixels.
+* For `CAROUSEL_IMAGE` format, you must provide at least 2 images.
+* If you use Instagram as your placement, use square images for better performance.
 
-**Número de ativos**:
+**Text requirements**:
 
--   Total máximo de 30 ativos. Por exemplo, você tem 28 ativos com 10 `images`, 5 `bodies`, 5 `titles`, 5 `description`, 1 `ad_format`, 1 `link_url` e 1 `call_to_action_types`.
-    
--   Número total de imagens: <= 10.
-    
--   Número total de vídeos: <= 10. Se você usar o Instagram como posicionamento, apenas vídeos quadrados ou no formato paisagem serão permitidos.
-    
--   Número total de corpos: <= 5.
-    
--   Número total de chamadas para ação: <= 5.
-    
--   Número total de títulos: <= 5.
-    
--   Número total de links: <= 5.
-    
--   Número total de descrições: <= 5.
-    
+* Title and description text: maximum length of 255 characters.
+* Body text: maximum length of 1024 characters.
+* If you do not specify any description, Facebook scrapes the link you provided to retrieve a description.
+* For `CAROUSEL_IMAGE`, titles are optional.
 
-**Requisitos de imagem**:
+`url_tags` are optional and only available for `images`, `videos`, `bodies`, `descriptions`, and `titles`. Facebook appends `url_tags` to the link URL as parameters for each asset in an ad.
 
--   Especificações de imagem recomendadas: 1.9:1.
-    
--   [Tamanho da imagem](https://www.facebook.com/business/ads-guide/clicks-to-website/links?toggle0=Photo) recomendado: 1.200 pixels x 628 pixels.
-    
--   Para o formato `CAROUSEL_IMAGE`, é preciso fornecer pelo menos 2 imagens.
-    
--   Se você usar o Instagram como posicionamento, escolha imagens quadradas para melhorar o desempenho.
-    
+For example, a valid asset feed combination setup for `SINGLE_IMAGE` format is:
 
-**Requisitos de texto**:
+*    5 `images`
+*    3 `bodies`
+*    3 `titles`
+*    3 `descriptions`
+*    1 format: `SINGLE_IMAGE`
+*    2 `link_urls`
 
--   Título e texto da descrição: comprimento máximo de 255 caracteres.
-    
--   Texto do corpo: comprimento máximo de 1.024 caracteres.
-    
--   Se você não especificar nenhuma descrição, faremos a raspagem do link fornecido para encontrar uma opção.
-    
--   Para `CAROUSEL_IMAGE`, os títulos são opcionais.
-    
-
-`url_tags` são opcionais e estão disponíveis apenas para `images`, `videos`, `bodies`, `descriptions` e `titles`. O Facebook anexa `url_tags` ao URL do link como parâmetros para cada ativo em um anúncio.
-
-Por exemplo, uma combinação de feed de ativos válida para o formato `SINGLE_IMAGE` é:
-
--   5 `images`
-    
--   3 `bodies`
-    
--   3 `titles`
-    
--   3 `descriptions`
-    
--   1 formato: `SINGLE_IMAGE`
-    
--   2 `link_urls`
-    
-
-```
+```json
 "link_urls=[{'website_url':'<WEBSITE_URL>'}, {'website_url':'<WEBSITE_URL>'}]"
 ```
 
-[](#)
+## Use deep links {#deep}
 
-## Usar deep links
+You can use deep links in asset feed specs for campaigns with the following objectives:
 
-Você pode usar deep links nas especificações de feed de ativos para campanhas com os seguintes objetivos:
+* `APP_INSTALLS`
+* `CONVERSIONS`
+* `LINK_CLICKS`
 
--   `APP_INSTALLS`
-    
--   `CONVERSIONS`
-    
--   `LINK_CLICKS`
-    
+Add `deeplink_url` in `link_urls` when you create your `asset_feed_spec`.
 
-Adicione o `deeplink_url` em `link_urls` ao criar suas `asset_feed_spec`.
-
-```
-v24.0
-```
-
-[](#)
-
-## Anúncios do WhatsApp para o site
-
-É possível criar anúncios que direcionam as pessoas ao seu site exibindo um botão do WhatsApp na parte inferior da tela para que elas possam entrar em contato com você instantaneamente. Isso ajudará as pessoas a se conectarem com você no WhatsApp enquanto visitam seu site.
-
-Adicione o parâmetro `message_extensions` com `"type": "whatsapp"` ao criar suas `asset_feed_spec`.
-
-```
-v24.0
+```bash
+curl \
+  -F 'object_story_spec={
+    "page_id": "<PAGE_ID>"
+    "instagram_user_id" : "<IG_USER_ID>",
+  }' \
+  -F "asset_feed_spec={
+    'images': [{'hash':'<IMAGE_HASH>'}],
+    'bodies': [{'text':'<BODY_1>'}, {'text':'<BODY_2>'}],
+    'titles': [{'text':'<TITLE_1>'}, {'text':'<TITLE_2>'}],
+    'descriptions': [{'text':'<DESCRIPTION>'}],
+    'ad_formats': ['SINGLE_IMAGE'],
+    'link_urls': [{'website_url':'<APP_OBJECT_STORE_URL>','deeplink_url':'<DEEPLINK_URL>'}]}" \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-[](#)
+## Website ads that click to message
+
+You can use the `message_extensions` property to create ads that can guide potential customers from your website to a direct WhatsApp, Messenger, or Instagram conversation with your business. When customers click on the ad from a mobile device, your website opens in an in-app browser for Facebook and Instagram. At the bottom of the page, customers see a footer with a button to redirect to your specified messaging destination and can click on it to have a conversation with you about your products or services.
+
+**Note:** This only works for ads that were created with an ad set `destination_type: WEBSITE` or `UNDEFINED`.
+
+Add the `message_extensions` parameter and pass it inline via the [ad creative](reference/ad-creative.md) object. For example, to create a website to WhatsApp ad:
+
+```bash
+curl -X POST \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  -F 'name=<AD_NAME>' \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={"object_story_spec":{"page_id":"<PAGE_ID>","link_data":{"image_hash":"<IMAGE_HASH>","link":"<BUSINESS_URL>","message":"Visit our website!","call_to_action":{"type":"LEARN_MORE","value":{"link":"<BUSINESS_URL>"}}}},"asset_feed_spec":{"message_extensions":[{"type":"whatsapp"}]}}' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+To create a website to Messenger ad, update `message_extensions` to `[{"type":"messenger"}]`.
+
+To create a website to Instagram Direct ad, update `message_extensions` to `[{"type":"instagram_message"}]`.
+
+On success, your app receives a JSON response with the ID of your newly created ad.
+
+```json
+{
+  "id": "<AD_ID>"
+}
+```
+
+To verify that you have successfully created a website ad that clicks to message, make a GET request to `/<AD_ID>`:
+
+```bash
+curl -G "https://graph.facebook.com/v25.0/<AD_ID>" \
+  -d "access_token=<ACCESS_TOKEN>" \
+  -d "fields=name,status,creative{asset_feed_spec},adset{destination_type}"
+```
+
+The response should contain `creative.asset_feed_spec.message_extensions: [{"type": "whatsapp"}]` and `adset.destination_type: "WEBSITE"` or `"UNDEFINED"`.
+
+For a complete step-by-step guide including campaign and ad set creation, supported objectives by channel, and how to identify website ads that click to message, see [Website ads that click to message](ad-creative/messaging-ads/website-ads-click-to-message.md).

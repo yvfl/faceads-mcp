@@ -1,71 +1,48 @@
 ---
-title: "Regras baseadas em gatilho - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/guides/trigger-based-rules"
-scraped_at: "2026-02-01T13:56:10.835Z"
+title: "Trigger based ad rules"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/trigger-based-rules"
+scraped_at: "2026-09-12T17:42:28.291Z"
 ---
 
-# Regras de anúncios baseadas em gatilho
+# Trigger based ad rules
 
-Monitore o estado dos anúncios em tempo real. Uma regra baseada em gatilho é avaliada assim que os dados de insights ou metadados dos objetos do anúncio relevantes são alterados. A latência para alterações em metadados é geralmente de alguns segundos, e a latência para alterações em insights geralmente é dentro de alguns minutos (p99 atual é de cerca de 7,5 minutos).
 
-Para regras baseadas em gatilho, `schedule_spec` não é compatível, uma vez que elas são sempre verificadas em tempo real.
 
-As regras baseadas em gatilho só estão disponíveis na API neste local e não estão acessíveis por meio do Gerenciador de Anúncios.
+Monitor the state of your ads in real time. A Trigger Based Rule is evaluated as soon as its pertinent ad objects' metadata or insights data are changed. The latency for metadata changes is usually a few seconds, and the latency for insights changes is usually within a few minutes (current p99 is about 7.5 minutes).
 
-## Objeto de gatilho
+For Trigger Based Rules, `schedule_spec` is not supported, since they are always checked in real time.
 
-O objeto `trigger` define como é feita a avaliação de uma regra. Todos os tipos de gatilho exigem um `field` de gatilho, exceto `METADATA_CREATION`. Uma regra baseada em gatilho só verifica sua condição quando esse campo é alterado.
+**Note:** Trigger Based Rules are only available in API at this point, they are not accessible through Ads Manager.
 
-Uma regra baseada em gatilho pode ter somente um `trigger`. Se houver condições ou restrições em várias métricas, você poderá adicionar as restantes como `filters`.
+## Trigger object
 
-O campo `filters` é usado da mesma forma que para [regras baseadas em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules). Uma regra baseada em gatilho passa sua avaliação somente quando o `trigger` e todos os `filters` atendem às condições. Então, um gatilho e um filtro serão intercambiáveis se a mudança em um campo levar à mudança de outro. Por exemplo, se você quiser que uma regra seja disparada quando `cost_per_mobile_app_install` > `X` AND `spent` > `Y`, poderá usar `cost_per_mobile_app_install` ou `spent` como o gatilho, e a outra como um dos filtros, porque esses campos dependem entre si.
+The `trigger` object defines how a rule is evaluated. All trigger types require a trigger `field`, except `METADATA_CREATION`. A Trigger Based Rule only checks its condition when this field is changed.
 
-O objeto `trigger` pertence a [`evaluation_spec`](/docs/marketing-api/ad-rules/evaluation-spec) e segue esta estrutura:
+A Trigger Based Rule can only have one `trigger`. If you have conditions or restraints on multiple metrics, you can add the remaining ones as `filters`.
 
-Chaves do objeto de gatilho
+The `filters` field is used the same way as it is in [Schedule Based Rules](ad-rules/guides/scheduled-based-rules.md). A Trigger Based Rule only passes its evaluation when the `trigger` and all the `filters` satisfy the conditions. So a trigger and a filter are interchangeable if the change of one field leads to the change of the other. For instance, if you want a rule to trigger when `cost_per_mobile_app_install` > `X` AND `spent` > `Y`, you can use either `cost_per_mobile_app_install` or `spent` as the trigger, and the other as one of the filters, because those two fields are dependent.
 
-Descrição
+The `trigger` object belongs under [`evaluation_spec`](ad-rules/overview/evaluation-spec.md), and follows the following structure:
 
-`type`
+| Trigger Object Keys | Description |
+| --- | --- |
+| `type` | The type of Trigger Based Rule. Current supported options are:<br><br>`METADATA_CREATION`: Triggers when an ad object is created<br><br>`METADATA_UPDATE`: Triggers when the metadata `field` is updated<br><br>`STATS_CHANGE`: Triggers when the insights `field` changes to satisfy the comparison<br><br>`STATS_MILESTONE`: Triggers when the insights `field` reaches a multiple of the `value` |
+| `field` | The underlying field. Not in use for `METADATA_CREATION` |
+| `value` | The underlying filter value. Not in use for `METADATA_CREATION`. Optional for `METADATA_UPDATE`. |
+| `operator` | The underlying filter operator. Not in use for `METADATA_CREATION`. Optional for `METADATA_UPDATE`. |
 
-O tipo de regra baseada em gatilho. No momento, as opções aceitas são:
+You can create Ad Rules that are triggered in four different ways:
 
-`METADATA_CREATION`: é disparada quando um objeto de anúncio é criado
+* Metadata related: `METADATA_CREATION` or `METADATA_UPDATE`
+* Insights related: `STATS_MILESTONE` or `STATS_CHANGE`
 
-`METADATA_UPDATE`: é disparada quando o `field` de metadados é atualizado
+## Metadata related trigger rules
 
-`STATS_CHANGE`: é disparada quando o `field` de insights muda para cumprir com a comparação
+### Metadata creation rule {#metadata-creation}
 
-`STATS_MILESTONE`: é disparada quando o `field` de insights atingir um múltiplo do `value`
+This rule is used to monitor when an ad object is created. Only `type` is required within the `trigger` spec. For the filters, specify the `entity_type` you wish to monitor.
 
-`field`
-
-O campo subjacente. Não está em uso para `METADATA_CREATION`
-
-`value`
-
-O valor do filtro subjacente. Não está em uso para `METADATA_CREATION`. Opcional para `METADATA_UPDATE`.
-
-`operator`
-
-O operador do filtro subjacente. Não está em uso para `METADATA_CREATION`. Opcional para `METADATA_UPDATE`.
-
-Você pode criar regras de anúncio que são disparadas de quatro maneiras diferentes:
-
--   Relacionadas a metadados: `METADATA_CREATION` ou `METADATA_UPDATE`
-    
--   Relacionadas a insights: `STATS_MILESTONE` ou `STATS_CHANGE`
-    
-
-[](#)
-
-## Regras de gatilho relacionadas a metadados
-
-### Regra de criação de metadados
-
-Esta regra é usada para monitorar quando um objeto de anúncio é criado. Somente `type` é obrigatório na especificação de `trigger`. Para os filtros, especifique o `entity_type` que deseja monitorar.
-
-Veja a seguir um exemplo de uma regra de criação de metadados para monitorar a criação de todos os anúncios que se encaixem em um determinado objetivo. Sempre que um novo anúncio é criado sob uma campanha de anúncios com o objetivo `APP_INSTALLS`, um ping é enviado.
+Here is an example of a metadata creation rule to monitor the creation of all ads falling into a certain objective. Every time a new ad is created under an ad campaign of `APP_INSTALLS` objective, a ping is sent.
 
 ```
 curl -i -X POST \
@@ -95,11 +72,11 @@ curl -i -X POST \
 "https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library"
 ```
 
-### Regra de atualização de metadados
+### Metadata update rule {#metadata-update}
 
-Esta regra é usada para monitorar quando os metadados de um objeto de anúncio são alterados. Consulte a [lista](/docs/marketing-api/ad-rules/overview/evaluation-spec#metadata-filters-supported-by-trigger-and-schedule-based-rules) de campos de metadados compatíveis. Na especificação de `trigger`, `field` é obrigatório, ao passo que `value` e `operator` são opcionais.
+This rule is used to monitor when an ad object's metadata is changed. See [list](ad-rules/overview/evaluation-spec.md#metadata-filters-supported-by-trigger-and-schedule-based-rules) of supported metadata fields. Within `trigger` spec, `field` is required, while `value` and `operator` are optional.
 
-Se você tiver interesse na alteração de um campo, independentemente de qual seja seu valor, basta especificar a opção `field`. Veja a seguir um exemplo de envio de uma notificação do Facebook sempre que o orçamento diário de um conjunto de anúncios for alterado.
+If you are interested in a field's change, no matter what its value is, you only need to specify the `field` option. Here is an example to send you a Facebook Notification whenever an ad set's daily budget is changed.
 
 ```
 curl -i -X POST \
@@ -125,7 +102,7 @@ curl -i -X POST \
 "https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library"
 ```
 
-Se você tiver interesse em somente um subconjunto dos eventos, poderá fornecer as opções `operator` e `value` para refinar a condição `trigger`. Veja a seguir um exemplo para ser notificado quando o orçamento diário de um conjunto de anúncios é alterado e exceder 1.000:
+If you are only interested in a subset of the events, you can provide `operator` and `value` options to refine the `trigger` condition. Here is an example to be notified when an ad set's daily budget is changed and exceeds 1000:
 
 ```
 curl -i -X POST \
@@ -153,223 +130,70 @@ curl -i -X POST \
 "https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library"
 ```
 
-[](#)
-
-## Regras de gatilho relacionadas a insights
-
-### Regra de marco de estatísticas
-
-Com `STATS_MILESTONE` como `type`, `evaluation_spec` será disparado quando `field` atingir um múltiplo de `value` para os objetos correspondentes às condições na matriz de `filters`.
-
-Para esse tipo específico de regra, o `operator` de gatilho deve ser `EQUAL`, e o filtro `time_preset` deve ter um valor de `LIFETIME`.
-
-Há um conjunto mais restritivo de campos compatíveis. Qualquer campo não listado abaixo não é compatível como um `field` de gatilho, mas **ainda pode ser usado como filtro** na lista de `filters`. Além disso, há valores mínimos obrigatórios para o `value` do gatilho, dependendo do `field`.
-
-Valores do campo de gatilho compatíveis
-
-Valor mínimo
-
-`impressions`
-
-1.000
-
-`unique_impressions`
-
-1.000
-
-`reach`
-
-1.000
-
-`clicks`
-
-10
-
-`unique_clicks`
-
-10
-
-`spent`
-
-1.000 (centavos)
-
-`results`
-
-5
-
-`app_custom_event`
-
-1
-
-`app_custom_event_fb_mobile_achievement_unlocked`
-
-1
-
-`app_custom_event_fb_mobile_activate_app`
-
-1
-
-`app_custom_event_fb_mobile_add_payment_info`
-
-1
-
-`app_custom_event_fb_mobile_add_to_cart`
-
-1
-
-`app_custom_event_fb_mobile_add_to_wishlist`
-
-1
-
-`app_custom_event_fb_mobile_complete_registration`
-
-1
-
-`app_custom_event_fb_mobile_content_view`
-
-1
-
-`app_custom_event_fb_mobile_initiated_checkout`
-
-1
-
-`app_custom_event_fb_mobile_level_achieved`
-
-1
-
-`app_custom_event_fb_mobile_purchase`
-
-1
-
-`app_custom_event_fb_mobile_rate`
-
-1
-
-`app_custom_event_fb_mobile_search`
-
-1
-
-`app_custom_event_fb_mobile_spent_credits`
-
-1
-
-`app_custom_event_fb_mobile_tutorial_completion`
-
-1
-
-`app_custom_event_other`
-
-1
-
-`leadgen`
-
-1
-
-`like`
-
-1
-
-`link_click`
-
-1
-
-`mobile_app_install`
-
-1
-
-`offsite_conversion`
-
-1
-
-`offsite_conversion_add_to_cart`
-
-1
-
-`offsite_conversion_checkout`
-
-1
-
-`offsite_conversion_fb_pixel_add_payment_info`
-
-1
-
-`offsite_conversion_fb_pixel_add_to_cart`
-
-1
-
-`offsite_conversion_fb_pixel_add_to_wishlist`
-
-1
-
-`offsite_conversion_fb_pixel_complete_registration`
-
-1
-
-`offsite_conversion_fb_pixel_initiate_checkout`
-
-1
-
-`offsite_conversion_fb_pixel_lead`
-
-1
-
-`offsite_conversion_fb_pixel_other`
-
-1
-
-`offsite_conversion_fb_pixel_purchase`
-
-1
-
-`offsite_conversion_fb_pixel_search`
-
-1
-
-`offsite_conversion_fb_pixel_view_content`
-
-1
-
-`offsite_engagement`
-
-1
-
-`post`
-
-1
-
-`post_comment`
-
-1
-
-`post_engagement`
-
-1
-
-`post_like`
-
-1
-
-`post_reaction`
-
-1
-
-`view_content`
-
-1
-
-`video_play`
-
-1
-
-`video_view`
-
-1
-
-`vote`
-
-1
-
-Veja a seguir um exemplo de uma regra de marco de estatísticas, que envia um ping sempre que alguém faz um comentário no seu post:
+## Insights related trigger rules
+
+### Stats milestone rule {#stats-milestone}
+
+With `STATS_MILESTONE` as `type`, `evaluation_spec` triggers when `field` reaches a multiple of `value` for the objects matching the conditions in the `filters` array.
+
+For this specific type of rule, the trigger `operator` must be `EQUAL`, and the `time_preset` filter must have a value of `LIFETIME`.
+
+There is a more restrictive set of supported fields. Any field not listed below is not supported as a trigger `field`, but **can still be used as a filter** in the list of `filters`. In addition, there are required minimum values for the trigger's `value` depending on the `field`.
+
+| Supported Trigger Field Values | Minimum Value |
+| --- | --- |
+| `impressions` | 1000 |
+| `unique_impressions` | 1000 |
+| `reach` | 1000 |
+| `clicks` | 10 |
+| `unique_clicks` | 10 |
+| `spent` | 1000 (cents) |
+| `results` | 5 |
+| `app_custom_event` | 1 |
+| `app_custom_event_fb_mobile_achievement_unlocked` | 1 |
+| `app_custom_event_fb_mobile_activate_app` | 1 |
+| `app_custom_event_fb_mobile_add_payment_info` | 1 |
+| `app_custom_event_fb_mobile_add_to_cart` | 1 |
+| `app_custom_event_fb_mobile_add_to_wishlist` | 1 |
+| `app_custom_event_fb_mobile_complete_registration` | 1 |
+| `app_custom_event_fb_mobile_content_view` | 1 |
+| `app_custom_event_fb_mobile_initiated_checkout` | 1 |
+| `app_custom_event_fb_mobile_level_achieved` | 1 |
+| `app_custom_event_fb_mobile_purchase` | 1 |
+| `app_custom_event_fb_mobile_rate` | 1 |
+| `app_custom_event_fb_mobile_search` | 1 |
+| `app_custom_event_fb_mobile_spent_credits` | 1 |
+| `app_custom_event_fb_mobile_tutorial_completion` | 1 |
+| `app_custom_event_other` | 1 |
+| `leadgen` | 1 |
+| `like` | 1 |
+| `link_click` | 1 |
+| `mobile_app_install` | 1 |
+| `offsite_conversion` | 1 |
+| `offsite_conversion_add_to_cart` | 1 |
+| `offsite_conversion_checkout` | 1 |
+| `offsite_conversion_fb_pixel_add_payment_info` | 1 |
+| `offsite_conversion_fb_pixel_add_to_cart` | 1 |
+| `offsite_conversion_fb_pixel_add_to_wishlist` | 1 |
+| `offsite_conversion_fb_pixel_complete_registration` | 1 |
+| `offsite_conversion_fb_pixel_initiate_checkout` | 1 |
+| `offsite_conversion_fb_pixel_lead` | 1 |
+| `offsite_conversion_fb_pixel_other` | 1 |
+| `offsite_conversion_fb_pixel_purchase` | 1 |
+| `offsite_conversion_fb_pixel_search` | 1 |
+| `offsite_conversion_fb_pixel_view_content` | 1 |
+| `offsite_engagement` | 1 |
+| `post` | 1 |
+| `post_comment` | 1 |
+| `post_engagement` | 1 |
+| `post_like` | 1 |
+| `post_reaction` | 1 |
+| `view_content` | 1 |
+| `video_play` | 1 |
+| `video_view` | 1 |
+| `vote` | 1 |
+
+Here is an example of a stats milestone rule, which sends a ping whenever someone comments on your post:
 
 ```
 curl \
@@ -402,15 +226,15 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-### Regra de alteração de estatísticas
+### Stats change rule {#stats-change}
 
-Ao usar `STATS_CHANGE` como `type` de gatilho, `execution_spec` é disparado quando o operador lógico `AND` do gatilho e todos os filtros são avaliados de `false` para `true` em um determinado `time_preset`.
+When using `STATS_CHANGE` as trigger `type`, `execution_spec` is triggered when the logical `AND` of the trigger and all filters are evaluated from `false` to `true` in a given `time_preset`.
 
-Se avaliações posteriores do operador lógico `AND` também forem verdadeiras, `execution_spec`**não** é executado. Porém, se a avaliação do operador lógico `AND` mudar de `true` para `false`, `execution_spec` será executado quando for revertido para `true`.
+If subsequent evaluations of the logical `AND` are also true, `execution_spec` **does not** execute. However, if the evaluation of the logical `AND` changes from `true` to `false`, `execution_spec` executes when it changes back to `true`.
 
-Para esse tipo específico de regra, o `operator` de gatilho pode ser `GREATER_THAN`, `LESS_THAN`, `IN_RANGE` ou `NOT_IN_RANGE`.
+For this specific type of rule, the trigger `operator` can be `GREATER_THAN`, `LESS_THAN`, `IN_RANGE`, or `NOT_IN_RANGE`.
 
-Veja a seguir um exemplo de regra de alteração de estatísticas. Pause um anúncio sempre que ele tiver alcançado mais de 5.000 pessoas e for superior a US$ 10 por compra nos últimos 3 dias.
+Here is an example of a stats change rule. Every time an ad has reached more than 5000 people and it is over $10 per purchase for the last 3 days, pause it.
 
 ```
 curl \
@@ -448,21 +272,19 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-### Regras de alteração de insights de veiculação (Beta)
+### Delivery insights change rules (Beta)
 
-Ao usar `DELIVERY_INSIGHTS_CHANGE` como o `type` de gatilho, a regra será disparada quando todos os filtros definidos em `evaluation_spec` forem avaliados como `true`, **e** o gatilho definido em `evaluation_spec` mudar de `false` para `true`.
+When using `DELIVERY_INSIGHTS_CHANGE` as the trigger `type`, the rule is triggered when all the filters defined in `evaluation_spec` are evaluated to be `true`, **and** the trigger defined in `evaluation_spec` just changes from `false` to `true`.
 
-Em avaliações posteriores, se os filtros e o gatilho continuarem sendo avaliados como `true`, a regra não será disparada novamente.
+If subsequent evaluations, if the filters and trigger continue being evaluated to `true`, the rule is not triggered again.
 
-[](#)
+## Webhooks setup {#webhooks}
 
-## Configuração de Webhooks
+To use execution type `PING_ENDPOINT`, you need to set up a subscription for your application through Webhooks. Set up a callback URL, a Facebook App and Webhooks to get notifications from Rules API:
 
-Para usar o tipo de execução `PING_ENDPOINT`, você precisa configurar uma assinatura para seu app por meio do Webhooks. Configure um URL de retorno de chamada, um app do Facebook e Webhooks para receber notificações da API de Regras:
+### Step 1: Setup a callback URL
 
-### Etapa 1: configurar um URL de retorno de chamada
-
-Consulte [Webhooks da Meta](/docs/graph-api/webhooks#setup) e crie um URL de retorno de chamada que possa lidar com o desafio e a resposta durante a verificação. O URL de retorno de chamada lida com a estrutura de dados enviada quando uma regra é disparada:
+See [Webhooks Guide](https://developers.facebook.com/docs/graph-api/webhooks#setup) and create a callback URL that can handle the challenge and response during verification. The callback URL handles the data structure sent when a rule is triggered:
 
 ```
 {
@@ -485,25 +307,18 @@ Consulte [Webhooks da Meta](/docs/graph-api/webhooks#setup) e crie um URL de ret
 }
 ```
 
-O campo `current_value` é uma string codificada por JSON. Seu valor pode ser uma string em aspas duplas, um número, ou uma matriz que começa com `[` (colchete esquerdo) e termina com `]` (colchete direito).
+The `current_value` field is a JSON-encoded string. Its value can be a string in double quotes, a number, or an array that begins with `[` (left bracket) and ends with `]` (right bracket).
 
-### Etapa 2: adicionar o Webhook `ads_rules_engine` ao app
+### Step 2: Add `ads_rules_engine` Webhook to your app
 
-Assim que o URL de retorno de chamada lidar com o desafio e a resposta para verificação, registre-a no seu app quando uma regra é disparada:
+Once the callback URL handles the challenge and response for verification, register it in your app when a rule is triggered:
 
--   Crie um novo [app do Facebook](https://developers.facebook.com/apps/) ou use um existente.
-    
--   Adicione o produto do Webhooks.
-    
+* Create a new [Facebook App](https://developers.facebook.com/apps/) or use an existing one.
+* Add the Webhooks Product.
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/13679797_1162358457169760_1146557786_n.png?_nc_cat=105&ccb=1-7&_nc_sid=e280be&_nc_ohc=ivd2bi65zGwQ7kNvwGPuU0C&_nc_oc=AdnxufVmtSRVR1s9a1O85-z5HEjFQpRITtJMXu1qA6QgrXHEBplqQnIIfL1UT9_wgTW3eYzDt69toMhJPgGajZKw&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=YdPO84s0EhXhIbzFLzPEYg&oh=00_AfsTiV8Dody0J0XBHYiAnK5AU8qL1IxLPLhlV4nveTpB9g&oe=6999B5C3)
+* Create a New Subscription for an Application and select the `ad_rules_engine`.
 
--   Crie uma nova assinatura para um app e selecione o `ad_rules_engine`.
-    
-
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.2365-6/13672009_2067634800128399_1706562654_n.png?_nc_cat=109&ccb=1-7&_nc_sid=e280be&_nc_ohc=oW7xe_6f2VoQ7kNvwG8FtDA&_nc_oc=AdnSA18GZVjMzQMDfgtDzZmGVl7EEKO_pbEWb0vA7j3e_5im6dtgzT-Ssz93lUaH_2st-pyeHiGPMZS-hq5kcAFF&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=YdPO84s0EhXhIbzFLzPEYg&oh=00_AftXJbTlN4InKtG0ji7rZC_sS3NS7aXpnNr-oQVjizkAvA&oe=6999A052)
-
-Você também pode fazer isso por meio da Graph API, **usando um token de acesso do app e não um token de acesso do usuário**:
+Alternatively, this can be done through the Graph API, **using an App access token and not a user access token**:
 
 ```
 curl \
@@ -515,6 +330,4 @@ curl \
 "https://graph.facebook.com/<VERSION>/<APP_ID>/subscriptions"
 ```
 
-Consulte [Subscriptions Reference](/docs/graph-api/reference/app/subscriptions) para obter detalhes sobre `APP_ID/subscriptions`.
-
-[](#)
+See the [Subscriptions Reference](https://developers.facebook.com/docs/graph-api/reference/app/subscriptions) for details on `APP_ID/subscriptions`.

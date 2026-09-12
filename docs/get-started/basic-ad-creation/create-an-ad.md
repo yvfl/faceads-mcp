@@ -1,68 +1,40 @@
 ---
-title: "Criar um anúncio - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/get-started/basic-ad-creation/create-an-ad"
-scraped_at: "2026-02-01T14:06:20.730Z"
+title: "Create an ad"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/basic-ad-creation/create-an-ad"
+scraped_at: "2026-09-12T17:42:28.339Z"
 ---
 
-# Criar um anúncio
+# Create an ad
 
-O conjunto de anúncios e o criativo formam o anúncio.
 
-Para criar o anúncio, envie uma solicitação `POST` ao ponto de extremidade `/act_<AD_ACCOUNT_ID>/ads` junto com parâmetros como a `adset_id` e os detalhes do `creative`.
 
-**Exemplo de solicitação da API:**
+To create an ad, combine an existing ad set with an ad creative.
 
+You create the ad by sending a `POST` request to the `/act_<AD_ACCOUNT_ID>/ads` endpoint along with parameters such as the `adset_id` and `creative` details.
+
+**Example API Request:**
+
+```curl
+curl -X POST \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads \
+  -F 'name=My Ad' \
+  -F 'adset_id=AD_SET_ID' \
+  -F 'creative={"creative_id": "<CREATIVE_ID>"}' \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>'
 ```
-v24.0
-```
 
-### Parâmetros necessários
+### Required parameters
 
-Nome
+The ad-creation request requires the following parameters:
 
-Descrição
+| Name | Description |
+| --- | --- |
+| `adset_id` | The ID of the ad set under which the ad runs. |
+| `creative` | Contains the creative ID for the ad. |
+| `status` | Set `status` to `ACTIVE` to launch the ad, or to `PAUSED` to keep the ad inactive until you finish setup. |
 
-`adset_id`
+## Learn more
 
-A identificação do conjunto de anúncios sob a qual o anúncio será veiculado.
-
-`creative`
-
-Contém a identificação do criativo do anúncio.
-
-`status`
-
-Defina como `ACTIVE` para exibir o anúncio imediatamente.
-
-[](#)
-
-## Saiba mais
-
--   [Referência sobre anúncios da conta de anúncios](/docs/marketing-api/reference/ad-account/ads)
-    
--   [Referência sobre anúncios](/docs/marketing-api/reference/adgroup)
-    
-
-[](#)
-
-[
-
-←
-
-Voltar
-
-Create an Ad Creative
-
-](/docs/marketing-api/get-started/basic-ad-creation/create-an-ad-creative)
-
-[
-
-→
-
-Avançar
-
-Manage Campaigns
-
-](/docs/marketing-api/get-started/manage-campaigns)
-
-[](#)
+* [Ad Account Ads Reference](reference/ad-account/ads.md)
+* [Ad Reference](reference/adgroup.md)

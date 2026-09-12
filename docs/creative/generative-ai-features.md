@@ -1,71 +1,121 @@
 ---
-title: "Recursos de IA generativa - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/creative/generative-ai-features"
-scraped_at: "2026-02-01T13:54:00.288Z"
+title: "Get Started with the Generative AI Features on Marketing API"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/generative-ai-features"
+scraped_at: "2026-09-12T17:42:28.332Z"
 ---
 
-# Comece a usar os recursos de IA generativa na API de Marketing
+# Get Started with the Generative AI Features on Marketing API
 
-**Suporte da API para recursos de IA generativa**
 
-Os anunciantes são responsáveis por pré-visualizar os conteúdos de criativos de anúncio gerados por IA antes de publicarem seus anúncios. Veja as instruções para configurar uma prévia.
 
-A Meta não faz nenhuma garantia quanto a completude, confiabilidade e precisão das gerações de texto sugeridas nem quanto aos planos de fundo gerados ou às imagens expandidas. Se você usa a API de marketing para acessar nossos recursos de IA generativa descritos abaixo, os [Termos de IA generativa de criativo do anúncio](https://www.facebook.com/legal/terms/ad_creative_generative_ai_terms) se aplicam, além dos [Termos da Plataforma Meta](https://developers.facebook.com/terms/dfc_platform_terms/).
+**Warning:** **API support for Generative AI features**  
 
-Este documento mostra como usar recursos de IA generativa para [geração de texto](#text-generation), [expansão de imagem](image-expansion) e [geração de plano de fundo](background-generation) para anúncios.
+Advertisers are responsible for previewing ad creative featuring AI-generated creatives before publishing their ads. See preview configuration instructions.
 
-## Antes de começar
+Meta does not make any warranties regarding the completeness, reliability, and accuracy of the suggested text generations, generated backgrounds, or expanded images. If you use Marketing API to access our Generative AI features outlined below, the [Ad Creative Generative AI Terms](https://www.facebook.com/legal/terms/ad_creative_generative_ai_terms) apply in addition to the [Meta Platform Terms](https://developers.facebook.com/terms/dfc_platform_terms/).
 
-É necessário executar as etapas a seguir para configurar suas campanhas de anúncios com os recursos de IA generativa da Meta.
+This document shows you how to use [text generation](#text-generation), [image expansion](#image-expansion), and [background generation](#background-generation) generative AI features for ads.
 
-1.  [Criar uma campanha](https://developers.facebook.com/docs/marketing-apis/get-started/#campaign)
-2.  [Criar um conjunto de anúncios](https://developers.facebook.com/docs/marketing-apis/get-started/#ad-set-budget)
-3.  [Criar o anúncio ou um criativo independente](https://developers.facebook.com/docs/marketing-apis/get-started/#ad-creative)
-4.  [Ver uma prévia do criativo](https://developers.facebook.com/docs/marketing-api/creative#previews)
-5.  [Habilitar o anúncio](https://developers.facebook.com/docs/marketing-apis/get-started/#book-ad)
+## Before you begin
 
-## Geração de texto
+You need to follow these steps to set up your ad campaigns with Meta generative AI features.
 
-As variações de texto são geradas com IA inspirada no seu texto principal original, nos seus anúncios anteriores ou nos conteúdos da sua Página comercial, para ajudar a fazer sugestões mais relevantes. Adicionar mais opções de texto ao seu anúncio pode ajudar a personalizar seu criativo e a reduzir a fadiga do criativo, o que pode ajudar a aumentar o desempenho. [Saiba mais sobre esse recurso aqui](https://www.facebook.com/business/help/497610041230617).
+1. [Create a Campaign](get-started.md#campaign)
+1. [Create an Ad Set](get-started.md#ad-set-budget)
+1. [Create the Ad or a standalone Creative](get-started.md#ad-creative)
+1. [Preview the Creative](creative.md#previews)
+1. [Enable the Ad](get-started.md#book-ad)
 
-### Etapa 1: opte por usar a geração de texto ao criar o anúncio
+## Text generation
 
-Você pode criar um anúncio através do ponto de extremidade `/ads` ou criar um criativo independente através do ponto de extremidade `/adcreatives`. Optar por usar o recurso aplica-se apenas ao anúncio ou criativo criado na solicitação atual. Em qualquer abordagem, opte por usar o recurso Geração de Texto da seguinte forma:
+Meta generates text variations with AI inspired by your original primary text, your previous ads, or content from your business Page to help make suggestions more relevant. Adding more text options to your ad can help customize your creative and reduce repetition across your creatives, which can help increase performance. [Learn more about this feature here](https://www.facebook.com/business/help/497610041230617).
 
-1.  Fornecendo um texto principal no campo `message` no `object_story_spec`
-2.  Optando por usar `text_generation`
+### Step 1: Opt in to use text generation when creating the ad
 
-Veja exemplos de solicitações abaixo:
+You can create an ad through the `/ads` endpoint or create a standalone creative through the `/adcreatives` endpoint. Opt-in to the feature only applies to the ad or creative created in the current request. In either approach, opt-in to use the Text Generation feature by:
 
-#### Aceite através do ponto de extremidade `/adcreatives`
+1. Providing a primary text in the `message` field in the `object_story_spec`
+2. Opting in to use `text_generation`
 
-```
-v24.0
-```
+See example requests below:
 
-Ou você pode criar um objeto de anúncio com o ponto de extremidade `act_<AD_ACCOUNT_ID>/ads`:
-
-#### Aceite através do ponto de extremidade `/ads`
+#### Opt-in through `/adcreatives` endpoint
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Text Gen Creative' \
+  -F 'object_story_spec={
+      "link_data": {
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<URL>",
+         "message": "<PRIMARY_TEXT_HERE>",  <--- Primary Text Here
+      },
+      "page_id": "<PAGE_ID>"
+  }' \
+  -F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "text_generation": {
+        "enroll_status": "OPT_IN"
+      }
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-### Etapa 2: veja uma prévia para Geração de Texto
+Or you can create an ad object with the `act_<AD_ACCOUNT_ID>/ads` endpoint:
 
-Quando um anúncio é criado com a opção de usar `text_generation`, o recurso será aplicado apenas ao anúncio atual, e os textos principais gerados serão inseridos na especificação do criativo. Se o recurso tiver sido aceito pelo ponto de extremidade `/ads`, o campo `status` no grupo de anúncios será definido como `PAUSED` por padrão ([consulte a documentação](https://developers.facebook.com/docs/marketing-api/reference/adgroup)). Você pode analisar as sugestões geradas antes, definindo manualmente o status do anúncio como `ACTIVE` para que ele possa ser entregue.
-
-A especificação do criativo contendo sugestões geradas pode ser vista previamente, lendo a `asset_feed_spec` na identificação do criativo ou na identificação do anúncio. Veja o exemplo de solicitação e resposta abaixo:
-
-Comece consultando `asset_feed_spec` do seu criativo do anúncio independente criado na etapa 1.
-
-#### Solicitação
+#### Opt-in through `/ads` endpoint
 
 ```
-v24.0
+curl \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Text Gen Adgroup",
+    "object_story_spec": {
+      "link_data": {
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<URL>",
+         "message": "<PRIMARY_TEXT_HERE>",  <--- Primary Text Here
+      },
+      "page_id": "<PAGE_ID>"
+    },
+    "degrees_of_freedom_spec": {
+      "creative_features_spec": {
+        "text_generation": {
+          "enroll_status": "OPT_IN"
+        }
+      }
+    }
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-#### Resposta
+### Step 2: Preview for text generation
+
+When an ad is created with opt-in to use `text_generation`, the feature will only be applied to the current ad, and Meta inserts generated primary texts into the creative spec. If the feature was opted-in through the `/ads` endpoint, the system sets the `status` field on the adgroup to `PAUSED` by default ([see documentation](reference/adgroup.md)). You can review the generated suggestions before manually setting the ad's status to `ACTIVE` so it can be delivered.
+
+You can preview the creative spec containing generated suggestions by reading the `asset_feed_spec` through the creative ID or the ad ID. See example request and response below:
+
+Start by querying `asset_feed_spec` of your standalone ad creative created in step 1.
+
+#### Request
+
+```
+// request from creative
+curl -X GET -G \
+  -d 'fields=asset_feed_spec' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<CREATIVE_ID>
+
+// request from ad
+curl -X GET -G \
+  -d 'fields=creative{asset_feed_spec,status}' \
+  -d 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>
+```
+
+#### Response
 
 ```
 {
@@ -93,58 +143,101 @@ v24.0
 }
 ```
 
-**Depois que as sugestões tiverem sido analisadas e forem aceitáveis para publicação, vá para a etapa 3, para definir o anúncio como `ACTIVE`. Se alguma das sugestões geradas não for aceitável, [crie um novo anúncio ou criativo](https://developers.facebook.com/docs/marketing-apis/get-started/#ad-creative) sem ativar a Geração de Texto.**
+**Once you have reviewed the suggestions and they appear acceptable to publish, continue to Step 3 to set the ad to `ACTIVE`. If any of the generated suggestions are not acceptable, [create a new ad or creative](get-started.md#ad-creative) without opt-in to Text Generation.**
 
-#### Crie o criativo sem ativar a geração de texto
-
-```
-v24.0
-```
-
-### Etapa 3: configure o status do grupo de anúncios como `ACTIVE`
-
-Depois de ter verificado as sugestões de texto gerado, você pode definir o `status` do anúncio como `ACTIVE`. Esta etapa precisa ser realizada em ambos os casos:
-
-1.  Quando um anúncio é ativado para o recurso pelo ponto de extremidade `/ads`
-2.  Se o anúncio for o primeiro a usar um criativo existente com ativação da geração de texto.
-
-#### Solicitação
+#### Create creative without opt-in to text generation
 
 ```
-v24.0
+curl -X POST \
+  -F 'name=Text Gen Creative' \
+  -F 'object_story_spec={
+      "link_data": {
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<URL>",
+         "message": "<PRIMARY_TEXT_HERE>",
+      },
+      "page_id": "<PAGE_ID>"
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-[](#)
+### Step 3: Set the adgroup status to `ACTIVE`
 
-## Expansão de imagem
+After you have verified the generated text suggestions, you can set the `status` of the ad to `ACTIVE`. This step needs to be done in both cases:
 
-Expanda automaticamente sua imagem para caber em mais posicionamentos.
+1. When an ad opts in to the feature through the `/ads` endpoint
+2. If the ad is the first ad to use an existing creative with opt-in to text generation.
 
-### Etapa 1: crie um anúncio ou criativo que optou pela expansão de imagem
-
-Você pode criar um anúncio através do ponto de extremidade `/ads` ou criar um criativo independente através do ponto de extremidade `/adcreatives`. Em qualquer das abordagens, opte por usar o recurso Expansão de Imagem na especificação do criativo (veja exemplos abaixo).
-
-#### Solicitação
+#### Request
 
 ```
-v24.0
+curl \
+  -F 'status=ACTIVE' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/<AD_ID>
 ```
 
-### Etapa 2: veja uma prévia para Expansão de Imagem
+## Image expansion
 
-Este recurso é aceito para posicionamentos `INSTAGRAM_STANDARD`, `FACEBOOK_REELS_MOBILE`, `INSTAGRAM_REELS`, `MOBILE_FEED_STANDARD`, `INSTGRAM_STORY`. Para ver uma prévia desses posicionamentos, faça uma solicitação `GET` para o ponto de extremidade `/<AD_ID>/previews`.
+Automatically expand your image to fit more placements.
 
-**Se alguma das imagens geradas não for aceitável, recrie o anúncio ou criativo sem ativar a Expansão de Imagem:**
+### Step 1: Create an ad or creative opted-in to image expansion
 
--   Defina o `creative_feature` como `image_uncrop`.
-    
--   Solicite a prévia novamente se o `status` for exibido como `pending`.
-    
+You can create an ad through the `/ads` endpoint or create a standalone creative through the `/adcreatives` endpoint. In either approach, opt-in to use the Image Expansion feature in the creative spec (see examples below).
 
-**Nota:** se um nó `transformation_spec` não for exibido, significa que o criativo não é qualificado para expansão de imagem.
+#### Request
 
-#### Solicitação
+```
+// creative example
+curl -X POST \
+  -F 'name=Image Expansion Creative' \
+  -F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "image_uncrop": {
+        "enroll_status": "OPT_IN"
+      }
+    }
+  }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 
+// ad example
+curl \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Image Expansion Adgroup",
+    "object_story_spec": {
+      "link_data": {
+         "image_hash": "<IMAGE_HASH>",
+         "link": "<URL>",
+         "message": "You got this.",
+      },
+      "page_id": "<PAGE_ID>"
+    },
+    "degrees_of_freedom_spec": {
+      "creative_features_spec": {
+        "image_uncrop": {
+          "enroll_status": "OPT_IN"
+        }
+      }
+    }
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
+```
+
+### Step 2: Preview for image expansion
+
+This feature is supported for `INSTAGRAM_STANDARD`, `FACEBOOK_REELS_MOBILE`, `INSTAGRAM_REELS`, `MOBILE_FEED_STANDARD`, `INSTAGRAM_STORY` placements. To look at a preview for these placements, make a `GET` request to the `/<AD_ID>/previews` endpoint.
+
+**If any of the generated images are not acceptable, re-create the ad or creative without opt-in to Image Expansion:**
+
+* Set the `creative_feature` as `image_uncrop`.
+* Re-request the preview if the `status` shows as `pending`.
+
+**Note:** If a `transformation_spec` node is not shown, that means the creative is not eligible for image expansion.
+
+#### Request
 `INSTAGRAM_STANDARD`
 
 ```
@@ -165,7 +258,7 @@ curl -X GET -G \
   https://graph.facebook.com/v19.0/<AD_ID>/previews
 ```
 
-#### Resposta
+#### Response
 
 ```
 {
@@ -185,12 +278,11 @@ curl -X GET -G \
 }
 ```
 
-### (Opcional) Prévia direta sem criação de anúncio
+### (Optional) Direct preview without ad creation
 
-Você também pode solicitar uma prévia usando o ponto de extremidade `act_<AD_ACCOUNT_ID>/generatepreviews` sem, de fato, criar um anúncio.
+You can also request a preview using the `act_<AD_ACCOUNT_ID>/generatepreviews` endpoint without actually creating an ad.
 
-#### Solicitação
-
+#### Request
 `FACEBOOK_REELS_MOBILE`
 
 ```
@@ -210,39 +302,70 @@ curl -X GET -G \
   https://graph.facebook.com/v19.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
 
-[](#)
+## Background generation
 
-## Geração de plano de fundo
+Meta creates different backgrounds for eligible product images and delivers the version that your audience is most likely to respond to. These backgrounds are based on your original asset.
 
-Vamos criar planos de fundo diferentes para imagens de produtos qualificados e apresentar a versão à qual seu público tem maior probabilidade de responder. Esses planos foram criados com base no seu ativo original.
+### Step 1: Create an ad or creative opted-in to background generation
 
-### Etapa 1: crie um anúncio ou criativo com geração de plano de fundo
+**Warning:** Background generation currently only works with dynamic product ads or Advantage+ catalog ads on Mobile Feed.
 
-Atualmente, a geração de plano de fundo funciona apenas com anúncios dinâmicos de produtos ou anúncios de catálogo Advantage+ no feed para celular.
+You can create an ad through the `/ads` endpoint or create a standalone creative through the `/adcreatives` endpoint. In either approach, opt-in to use the Background Generation feature in the creative spec (see examples below).
 
-Você pode criar um anúncio através do ponto de extremidade `/ads` ou criar um criativo independente através do ponto de extremidade `/adcreatives`. Em qualquer das abordagens, opte por usar o recurso Geração de Plano de Fundo na especificação do criativo (veja exemplos abaixo).
-
-#### Solicitação
+#### Request
 
 ```
-v24.0
+// creative example
+  curl -X POST \
+  -F 'name=Background Gen Creative' \
+  -F 'degrees_of_freedom_spec={
+    "creative_features_spec": {
+      "image_background_gen": {
+        "enroll_status": "OPT_IN"
+      }
+    }
+  }' \
+  -F 'product_set_id=<PRODUCT_SET_ID>'
+  -F 'access_token=<ACCESS_TOKEN>' \
+  https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+
+// ad example
+curl \
+  -F 'adset_id=<ADSET_ID>' \
+  -F 'creative={
+    "name": "Background Gen Adgroup",
+    "object_story_spec": {
+      "page_id": "<PAGE_ID>",
+      "template_data": {
+        "description": "Description {{product.description}} ",
+        "link": "https://www.example.com/",
+        "message": "Test {{product.name | titleize}} ",
+        "name": "Headline {{product.price}}"
+      }
+    },
+    "product_set_id": "<PRODUCT_SET_ID>",
+    "degrees_of_freedom_spec": {
+      "creative_features_spec": {
+        "image_background_gen": {
+          "enroll_status": "OPT_IN"
+        }
+      }
+    }
+  }' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/ads
 ```
 
-### Etapa 2: veja uma prévia para Geração de Plano de Fundo
+### Step 2: Preview for background generation
 
-Ao optar pelo recurso, criaremos diferentes planos de fundo para imagens de produtos qualificadas e veicularemos a versão à qual seu público tem mais probabilidade de responder. Só é possível optar pelo recurso para o anúncio criado na solicitação atual. Estes planos de fundo são criados com base no seu ativo original, apresentando diferentes cores ou padrões para imagens de produtos elegíveis. Você verá uma prévia estática ou ao vivo do seu plano de fundo gerado, dependendo da elegibilidade do catálogo.
+With opt-in to the feature, Meta creates different backgrounds for eligible product images and delivers the version that your audience is most likely to respond to. Feature opt-in only applies to the ad created in the current request. These backgrounds are created based on your original asset, featuring different colors or patterns for eligible product images. You will see a static or live preview of your generated background depending on catalog eligibility.
 
-**Se algum dos planos de fundo gerados não for aceitável, crie novamente o anúncio ou criativo sem ativar a Geração de Plano de Fundo.**
+**If any of the generated backgrounds are not acceptable, please re-create the ad or creative without opt-in to Background Generation.**
 
--   A prévia é atualmente aceita somente no posicionamento `MOBILE_FEED_STANDARD`
-    
--   Defina o `creative_feature` como `image_background_gen`
-    
--   Se a prévia ao vivo dos produtos do seu catálogo não estiver pronta, uma prévia do estoque será exibida com `status` definido como `PENDING`
-    
+* Preview is currently supported only the `MOBILE_FEED_STANDARD` placement
+* Set the `creative_feature` as `image_background_gen`
+* If the live preview for your catalog products is not ready, Meta shows a stock preview with `status` set to `PENDING`
 
-#### Solicitação
-
+#### Request
 `MOBILE_FEED_STANDARD`
 
 ```
@@ -253,7 +376,7 @@ curl -X GET -G \
   https://graph.facebook.com/v19.0/<AD_ID>/previews
 ```
 
-#### Resposta
+#### Response
 
 ```
 {
@@ -273,12 +396,11 @@ curl -X GET -G \
 }
 ```
 
-### (Opcional) Prévia direta sem criação de anúncio
+### (Optional) Direct preview without ad creation
 
-Você também pode solicitar uma prévia de um criativo usando o ponto de extremidade `/<AD_CREATIVE_ID>/previews` sem, de fato, criar um anúncio.
+You can also request a preview of a creative using the `/<AD_CREATIVE_ID>/previews` endpoint without actually creating an ad.
 
-#### Solicitação
-
+#### Request
 `MOBILE_FEED_STANDARD`
 
 ```
@@ -289,7 +411,7 @@ curl -X GET -G \
   https://graph.facebook.com/v19.0/<AD_CREATIVE_ID>/generatepreviews
 ```
 
-#### Resposta
+#### Response
 
 ```
 {
@@ -309,23 +431,13 @@ curl -X GET -G \
 }
 ```
 
-[](#)
+## About AI transparency
 
-## Sobre a transparência da IA
+Ad images created or materially edited with certain Meta generative AI creative features available in our marketing tools may include AI info within the three-dot menu of an ad or have an AI info label next to the Sponsored label. Learn about [generative AI transparency for ads](https://www.facebook.com/business/help/539137881899016).
 
-Imagens de anúncios criadas ou editadas materialmente com determinados recursos de criativo de IA generativa da Meta disponíveis nas nossas ferramentas de marketing podem incluir informações de IA no menu de três pontos de um anúncio ou ter uma etiqueta de informação de IA ao lado da etiqueta Patrocinado. Consulte [Transparência dos anúncios de IA generativa](https://www.facebook.com/business/help/539137881899016).
+## Learn more
 
-[](#)
-
-## Saiba mais
-
--   [Criativo do anúncio](/docs/marketing-api/reference/ad-creative)
-    
--   [Grupo de anúncios](/docs/marketing-api/reference/adgroup/)
-    
--   [Especificação para story do objeto de criativo do anúncio](/docs/marketing-api/reference/ad-creative-object-story-spec/)
-    
--   [Recursos de IA generativa para anúncios](https://www.facebook.com/business/news/generative-ai-features-for-ads-coming-to-all-advertisers)
-    
-
-[](#)
+* [Ad Creative](reference/ad-creative.md)
+* [Adgroup](reference/adgroup.md)
+* [Ad Creative Object Story Spec](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-object-story-spec)
+* [Generative AI features for Ads](https://www.facebook.com/business/news/generative-ai-features-for-ads-coming-to-all-advertisers)

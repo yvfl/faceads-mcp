@@ -1,307 +1,95 @@
 ---
-title: "Opções de processamento de dados - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/overview/data-processing-options"
-scraped_at: "2026-02-01T13:52:05.874Z"
+title: "Data Processing Options for US Users"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/data-processing-options"
+scraped_at: "2026-09-12T17:42:28.353Z"
 ---
 
-# Opções de processamento de dados para usuários nos EUA
+# Data Processing Options for US Users
 
-O Uso Limitado de Dados permite maior controle sobre como seus dados são usados nos sistemas da Meta e oferece melhor suporte para garantir a conformidade com vários regulamentos de privacidade estaduais nos EUA. Para usar esse recurso, você precisa habilitar o Uso Limitado de Dados. Quando receber dados com Uso Limitado de Dados habilitado de pessoas nos estados onde o recurso está disponível, a Meta fará o processamento de acordo com nossa função de provedor ou operador do serviço, conforme aplicável, e limitará o uso dessas informações com base nos [Termos específicos do estado](https://www.facebook.com/legal/terms/state-specific).
 
-## Produtos da Meta que oferecem o Uso Limitado de Dados
 
-Os produtos da Meta a seguir oferecem o Uso Limitado de Dados. A disponibilidade varia de acordo com o estado. Consulte a tabela abaixo para ver os detalhes:
+Limited Data Use is a data processing option that gives you more control over how your data is used in Meta's systems and better supports your compliance efforts with various US state privacy regulations.
+To utilize this feature, you must proactively enable Limited Data Use. When Meta receives data with Limited Data Use enabled from people in the states where Limited Data Use applies, we will process that data in accordance with our role as a service provider or processor, as applicable, and limit the use of that data as specified in our [State-Specific Terms](https://www.facebook.com/legal/terms/state-specific).
 
-[Ferramentas da Meta para Empresas](https://www.facebook.com/help/331509497253087)
+## Meta products that offer the Limited Data Use
 
-(Pixel da Meta, Eventos do app via SDK do Facebook, API de Eventos do App, API de Conversões, API de Conversões Offline)
+The following Meta products offer Limited Data Use. Availability varies by state. See the table below for details:
 
-[SDK do Audience Network](/docs/audience-network)
+|  | [Meta Business Tools](https://www.facebook.com/help/331509497253087)<br><br>(Meta Pixel, App Events via Facebook SDK, App Events API, Conversions API, Offline Conversions API) | [Audience Network SDK](https://developers.facebook.com/docs/audience-network) | [Customer List Custom Audiences](audiences/guides/custom-audiences.md) |
+| --- | --- | --- | --- |
+| **California** | ✅ | ✅ | ✅<br><br>*Effective June 1, 2023* |
+| **Colorado** | ✅<br><br>*Effective June 1, 2023* | ✅<br><br>*Effective June 1, 2023* | ❌ |
+| **Connecticut** | ✅<br><br>*Effective June 1, 2023* | ✅<br><br>*Effective June 1, 2023* | ❌ |
+| **Delaware** | ✅<br><br>*Effective December 18, 2024* | ✅<br><br>*Effective December 18, 2024* | ❌ |
+| **Florida** | ✅<br><br>*Effective June 24, 2024* | ✅<br><br>*Effective June 24, 2024* | ❌ |
+| **Montana** | ✅<br><br>*Effective September 23, 2024* | ✅<br><br>*Effective September 23, 2024* | ❌ |
+| **Nebraska** | ✅<br><br>*Effective December 18, 2024* | ✅<br><br>*Effective December 18, 2024* | ❌ |
+| **New Hampshire** | ✅<br><br>*Effective December 18, 2024* | ✅<br><br>*Effective December 18, 2024* | ❌ |
+| **New Jersey** | ✅<br><br>*Effective December 18, 2024* | ✅<br><br>*Effective December 18, 2024* | ❌ |
+| **Oregon** | ✅<br><br>*Effective June 24, 2024* | ✅<br><br>*Effective June 24, 2024* | ❌ |
+| **Texas** | ✅<br><br>*Effective June 24, 2024* | ✅<br><br>*Effective June 24, 2024* | ❌ |
+| **Minnesota** | ✅<br><br>*Effective June 2, 2025* | ✅<br><br>*Effective June 2, 2025* | ❌ |
+| **Maryland** | ✅<br><br>*Effective September 9, 2025* | ✅<br><br>*Effective September 9, 2025* | ❌ |
+| **Rhode Island** | ✅<br><br>*Effective November 17, 2025* | ✅<br><br>*Effective November 17, 2025* | ❌ |
 
-[Públicos personalizados a partir de um arquivo de cliente](/docs/marketing-api/audiences/guides/custom-audiences)
+Limited Data Use is sent through a parameter called Data Processing Options, and it can optionally be sent alongside a user's country and state. If an advertiser is not sure of the country or state, they can opt for Meta to determine if the event or record is from an applicable state.
 
-**Califórnia**
+### For Business Tools and Audience Network SDK
 
-  
+For [Business Tools](https://www.facebook.com/help/331509497253087) and Audience Network, Limited Data Use is available only for people in California, Colorado, Connecticut, Delaware, Florida, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas, Minnesota, Maryland, or Rhode Island. If a business enables Limited Data Use but does not set the location parameters to US and California, Colorado, Connecticut, Delaware, Florida, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas, Minnesota, Maryland, or Rhode Island we will determine if the event is from one of those states. If Limited Data Use is enabled for an event in California, Colorado, Connecticut, Delaware, Florida, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Texas, Minnesota, Maryland, or Rhode Island we will process data in accordance with our role as a service provider or processor and limit the use of that data in accordance with our [State-Specific Terms](https://www.facebook.com/legal/terms/state-specific).
 
-_Em vigor a partir de 1º de junho de 2023_
+Businesses may notice an impact to campaign performance and effectiveness, and retargeting and measurement capabilities will be limited when Limited Data Use is enabled.
 
-**Colorado**
+### For Customer List Custom Audiences
 
-  
+For Customer List Custom Audiences, Limited Data Use is available only for people in California. If Limited Data Use is enabled for a record in a customer list from California, we will process data in accordance with our role as a service provider and limit the use of that data in accordance with our [State-Specific Terms](https://www.facebook.com/legal/terms/state-specific). If a business enables Limited Data Use but does not set the location parameters to US and California, we will determine if the record is from California.
 
-_Em vigor a partir de 1º de junho de 2023_
+Businesses may notice an impact to audience size when Limited Data Use is enabled.
 
-  
+Supported APIs are listed below.
 
-_Em vigor a partir de 1º de junho de 2023_
+Learn more about Data Processing Options:
 
-**Connecticut**
+* [Business Help Center: About Limited Data Use](https://www.facebook.com/business/help/1151133471911882)
 
-  
+## Reference
 
-_Em vigor a partir de 1º de junho de 2023_
+| Field | Description |
+| --- | --- |
+| **Data Processing Options**  <br><br>array | Processing options you would like to enable for a specific event or record. Current accepted value is `LDU` for Limited Data Use.<br><br>The name of this field can be presented differently, depending on the API and implementation you are using. For example, this is `dataProcessingOptions` for a Meta Pixel JavaScript call, but `data_processing_options` for a Conversions API call. Please see the example calls below.<br><br>An empty array can be sent to explicitly specify that this event or record shouldn't be processed with the Limited Data Use restrictions. |
+| **Data Processing Options Country**<br><br>integer | **Optional for most APIs.** See note below for details.<br><br>A country that you want to associate with this data processing option. Current accepted values are `1` for the United States of America, or `0` to request that Meta perform geolocation. |
+| **Data Processing Options State**<br><br>integer | **Optional for most APIs.** See note below for details.<br><br>A state that you want to associate to this data processing option. Current accepted values are `1000` for California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island or `0` to request that we perform geolocation.<br><br>**Note:**<br><br>* If you set a country, you must also set a state. Otherwise, we will perform geolocation. |
 
-  
+## Supported Tools and APIs
 
-_Em vigor a partir de 1º de junho de 2023_
+### [Meta Pixel](https://developers.facebook.com/docs/facebook-pixel)
 
-**Delaware**
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-**Flórida**
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-**Montana**
-
-  
-
-_Em vigor a partir de 23 de setembro de 2024_
-
-  
-
-_Em vigor a partir de 23 de setembro de 2024_
-
-**Nebraska**
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-**New Hampshire**
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-**Nova Jersey**
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-  
-
-_Em vigor a partir de 18 de dezembro de 2024_
-
-**Oregon**
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-**Texas**
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-  
-
-_Em vigor a partir de 24 de junho de 2024_
-
-**Minnesota**
-
-  
-
-_Em vigor a partir de 2 de junho de 2025_
-
-  
-
-_Em vigor a partir de 2 de junho de 2025_
-
-**Maryland**
-
-  
-
-_Em vigor a partir de 9 de setembro de 2025_
-
-  
-
-_Em vigor a partir de 9 de setembro de 2025_
-
-**Rhode Island**
-
-  
-
-_Em vigor a partir de 17 de novembro de 2025_
-
-  
-
-_Em vigor a partir de 17 de novembro de 2025_
-
-O Uso Limitado de Dados é enviado por meio de um parâmetro chamado Opções de processamento de dados. Ele também pode ser enviado com o país e o estado do usuário. Se um anunciante não tiver certeza do país ou estado, ele poderá solicitar que a Meta determine se o evento ou registro é proveniente de uma localização aceita.
-
-### Ferramentas para Empresas e SDK do Audience Network
-
-No caso das [Ferramentas para Empresas](https://www.facebook.com/help/331509497253087) e do Audience Network, o Uso Limitado de Dados está disponível apenas para pessoas na Califórnia, no Colorado, em Connecticut, em Delaware, na Flórida, em Montana, em Nebraska, em New Hampshire, em Nova Jersey, no Oregon, no Texas, em Minnesota, em Maryland ou em Rhode Island. Se uma empresa habilitar o Uso Limitado de Dados, mas não definir os parâmetros de localização como EUA e Califórnia, Colorado, Connecticut, Delaware, Flórida, Montana, Nebraska, New Hampshire, Nova Jersey, Oregon, Texas, Minnesota, Maryland ou Rhode Island, a Meta determinará se o evento é proveniente de um desses estados. Caso o Uso Limitado de Dados esteja habilitado para um evento na Califórnia, no Colorado, em Connecticut, em Delaware, na Flórida, em Montana, em Nebraska, em New Hampshire, em Nova Jersey, no Oregon, no Texas, em Minnesota, em Maryland ou em Rhode Island, faremos o processamento de acordo com nossa função de provedor ou operador do serviço e limitaremos o uso dessas informações com base nos [Termos específicos do estado](https://www.facebook.com/legal/terms/state-specific).
-
-As empresas talvez notem um impacto no desempenho e na eficácia da campanha, e os recursos de redirecionamento e mensuração ficarão restritos quando o Uso Limitado de Dados estiver habilitado.
-
-### Para públicos personalizados de lista de clientes
-
-No caso de públicos personalizados de lista de clientes, o Uso Limitado de Dados está disponível apenas para pessoas na Califórnia. Se o Uso Limitado de Dados estiver habilitado para registro em uma lista de clientes da Califórnia, faremos o processamento de acordo com nossa função de provedor de serviços e limitaremos o uso dessas informações com base nos [Termos específicos do estado](https://www.facebook.com/legal/terms/state-specific). Se uma empresa habilitar o Uso Limitado de Dados, mas não definir os parâmetros de localização como EUA e Califórnia, a Meta determinará se o registro é proveniente desse estado.
-
-As empresas talvez notem um impacto no tamanho do público quando o Uso Limitado de Dados estiver habilitado.
-
-Veja as APIs compatíveis listadas abaixo.
-
-Saiba mais sobre as opções de processamento de dados:
-
--   [Central de Ajuda da Meta para Empresas: Sobre Uso Limitado de Dados](https://www.facebook.com/business/help/1151133471911882)
-    
-
-## Referência
-
-Campo
-
-Descrição
-
-**Opções de processamento de dados**
-
-matriz
-
-As opções de processamento que você quer habilitar para um evento ou registro específico. O valor aceito atualmente é `LDU` para o Uso Limitado de Dados.
-
-  
-
-Dependendo da API e da implementação sendo usada, o nome desse campo pode ser diferente. Por exemplo, `dataProcessingOptions` para uma chamada do Pixel da Meta em JavaScript, mas `data_processing_options` para uma chamada da API de Conversões. Veja os exemplos de chamada a seguir.
-
-  
-
-Uma matriz vazia pode ser enviada para especificar de modo explícito que esse evento ou registro não deve ser processado com as restrições de Uso Limitado de Dados.
-
-**País para opções de processamento de dados**
-
-número inteiro
-
-**Opcional para a maioria das APIs.** Veja mais detalhes nas observações a seguir.
-
-  
-
-Um país que você quer associar a essa opção de processamento de dados. No momento, os valores aceitos são `1` para Estados Unidos da América ou `0` para solicitar que a Meta realize a geolocalização.
-
-**Estado para opções de processamento de dados**
-
-número inteiro
-
-**Opcional para a maioria das APIs.** Veja mais detalhes nas observações a seguir.
-
-  
-
-Um estado que você deseja associar a essa opção de processamento de dados. No momento, os valores aceitos são `1000` para California, `1001` para Colorado, `1002` para Connecticut, `1003` para Florida, `1004` para Oregon, `1005` para Texas, `1006` para Montana, `1007` para Delaware, `1008` para Nebraska, `1009` para New Hampshire, `1010` para Nova Jersey, `1011` para Minnesota, `1012` para Maryland, `1013` para Rhode Island ou `0` para solicitar que a Meta detecte a geolocalização.
-
-  
-
-**Observação:**
-
--   Se você definir um país, será preciso escolher um estado também. Caso contrário, a Meta realizará a geolocalização.
-    
-
-[](#)
-
-## Ferramentas e APIs compatíveis
-
-### [Pixel da Meta](/docs/facebook-pixel)
-
-Implementação
-
-Inclusão das opções de processamento de dados
-
-Pixel do navegador
-
-Atualize o código de inicialização do Pixel para especificar o método `dataProcessingOptions` antes de fazer a chamada `fbq('init')`.
-
-  
-
-Para não habilitar o Uso Limitado de Dados de modo explícito:
-
-```
+| Implementation | Adding Data Processing Options |
+| --- | --- |
+| Browser Pixel | Update Pixel initialization code to specify the `dataProcessingOptions` method before you call `fbq('init')`.<br><br>To explicitly not enable Limited Data Use (LDU):<br><br>```
 fbq('dataProcessingOptions', []);
 fbq('init', '{pixel_id}');
 fbq('track', 'PageView');
-```
-
-Para habilitar o Uso Limitado de Dados e fazer com que a Meta realize a geolocalização:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation:<br><br>```
 fbq('dataProcessingOptions', ['LDU'], 0, 0);
-```
-
-Para habilitar o Uso Limitado de Dados e especificar a localização, por exemplo, para a Califórnia:
-
-```
+```<br><br>To enable LDU and specify the location, e.g., for California:<br><br>```
 fbq('dataProcessingOptions', ['LDU'], 1, 1000);
-```
-
-Tag de imagem
-
-Adicione o seguinte à tag de imagem do pixel:
-
--   `dpo`: opções de processamento de dados
-    
--   `dpoco`: país para opções de processamento de dados
-    
--   `dpost`: estado para opções de processamento de dados
-    
-
-Consulte [Referência](/docs/marketing-apis/data-processing-options#reference) para conferir os valores aceitos.
-
-  
-
-Para não habilitar o Uso Limitado de Dados de modo explícito, transmita um valor vazio para o parâmetro `dpo`:
-
-```
+``` |
+| Image tag | Add the following to the Pixel image tag:<br><br>* `dpo`: data processing options<br>* `dpoco`: data processing options country<br>* `dpost`: data processing options state<br><br>See [Reference](overview/data-processing-options.md#reference) for accepted values.<br><br>To explicitly not enable LDU, pass an empty value for the `dpo` parameter:<br><br>```
 <img src="https://www.facebook.com/tr?id={pixel_id}&ev=Purchase&dpo=" />
-```
-
-Para habilitar o Uso Limitado de Dados e fazer com que a Meta realize a geolocalização:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation:  <br><br>```
 <img src="https://www.facebook.com/tr?id={pixel_id}&ev=Purchase&vdpo=LDU&dpoco=0&dpost=0" />
-```
-
-Para habilitar o Uso Limitado de Dados e especificar manualmente a localização (por exemplo, para a Califórnia):
-
-```
+```<br><br>To enable LDU and manually specify the location, e.g., for California:<br><br>```
 <img src="https://www.facebook.com/tr?id={pixel_id}&ev=Purchase&dpo=LDU&dpoco=1&dpost=1000" />
-```
+``` |
 
-[](#)
+### [Conversions API](https://developers.facebook.com/documentation/ads-commerce/conversions-api) and [Offline Conversions API](https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events)
 
-### [API de Conversões](/docs/marketing-api/server-side-api) e [API de Conversões Offline](/docs/marketing-api/offline-conversions)
+For these two APIs, implement data processing options by adding `data_processing_options`, `data_processing_options_country`, and `data_processing_options_state` inside each event within the [data parameter](https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/main-body#data) of your events.
 
-Para estas duas APIs, implemente opções de processamento de dados adicionando `data_processing_options`, `data_processing_options_country` e `data_processing_options_state` a cada evento no [parâmetro de dados](/docs/marketing-api/server-side-api/parameters/main-body#data) dos seus eventos.
+**Note:** The App Events and Offline Conversions APIs are no longer recommended for new integrations. Instead, it is recommended that you use the Conversions API as it now supports web, app, and offline events. See [Conversions API for App Events](https://developers.facebook.com/documentation/ads-commerce/conversions-api/app-events) and [Conversions API for Offline Events](https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events) for more information.
 
-**Observação**: as APIs de Eventos do App e Conversões Offline não são mais recomendadas para novas integrações. Em vez dessas opções, use a API de Conversões, que agora é compatível com eventos da web, de apps e offline. Consulte [Conversions API for App Events](/docs/marketing-api/conversions-api/app-events) e [Conversions API for Offline Events](/docs/marketing-api/conversions-api/offline-events) para saber mais.
-
-Para não habilitar o Uso Limitado de Dados de modo explícito, especifique uma matriz vazia para cada evento ou simplesmente remova o campo na carga:
+To explicitly not enable Limited Data Use (LDU), specify an empty array for each event or simply remove the field in the payload:
 
 ```
 {
@@ -322,7 +110,7 @@ Para não habilitar o Uso Limitado de Dados de modo explícito, especifique uma 
 }
 ```
 
-Para habilitar o Uso Limitado de Dados e fazer com que a Meta realize a geolocalização:
+To enable LDU and have Meta perform geolocation:
 
 ```
 {
@@ -346,7 +134,7 @@ Para habilitar o Uso Limitado de Dados e fazer com que a Meta realize a geolocal
 }
 ```
 
-Para habilitar o Uso Limitado de Dados e especificar manualmente a localização (por exemplo, para a Califórnia):
+To enable LDU and manually specify the location, e.g., for California:
 
 ```
 {
@@ -369,19 +157,19 @@ Para habilitar o Uso Limitado de Dados e especificar manualmente a localização
 }
 ```
 
-#### Interface do usuário para carregamento manual
+#### Manual Upload UI
 
-A API de Conversões Offline oferece a opção de carregar manualmente seus eventos a partir de um arquivo `.csv`. Nesse caso, adicione "Opções de processamento de dados", "País para processamento de dados" e "Estado para processamento de dados" como colunas dentro do seu arquivo. Para saber mais, consulte a interface do usuário para carregamento.
+The Offline Conversions API offers the option to manually upload your events from a `.csv` file. In this case, add Data Processing Options, Data Processing Country, and Data Processing State as columns inside your file. More information about this can be found in the upload user interface.
 
-[](#)
 
-### [API de Eventos do App](/docs/app-events)
-
-Se você estiver chamando a API de Eventos do Aplicativo e não estiver enviando dados diretamente de dispositivos do usuário, você deve enviar o endereço IP do cliente usando o cabeçalho X-Forwarded-For `HTTP` ou explicitamente especificar a geografia.
+### [App Events API](https://developers.facebook.com/docs/app-events)
 
 ### Graph API
 
-Para implementar as Opções de Processamento de Dados usando a Graph API, adicione `data_processing_options`, `data_processing_options_country` e `data_processing_options_state` à sua chamada de API. Para explicitamente habilitar o modo LDU, envie uma matriz `data_processing_options` vazia:
+To implement Data Processing Options using the Graph API, add `data_processing_options`, `data_processing_options_country`, and `data_processing_options_state` to your API call.
+
+To explicitly not enable LDU, send an empty `data_processing_options` array:
+
 ```
 {
   "event": "CUSTOM_APP_EVENTS",
@@ -391,7 +179,9 @@ Para implementar as Opções de Processamento de Dados usando a Graph API, adici
   "data_processing_options": []
 }
 ```
-Para habilitar o LDU para os usuários com geolocalização, você pode enviar um evento com o seguinte código:
+
+To enable LDU and have Meta perform geolocation, you can send an event with the following code:
+
 ```
 {
   "event": "CUSTOM_APP_EVENTS",
@@ -403,9 +193,11 @@ Para habilitar o LDU para os usuários com geolocalização, você pode enviar u
   "data_processing_options_state": 0
 }
 ```
-Para habilitar o LDU para os usuários e especificar a geografia do usuário, você pode enviar um evento com o seguinte código:
+
+To enable LDU and manually specify the location, e.g., for California, you can send an event with the following code:
+
 ```
-{
+  {
   "event": "CUSTOM_APP_EVENTS",
   "application_tracking_enabled": "1",
   "advertiser_tracking_enabled": "1",
@@ -416,502 +208,188 @@ Para habilitar o LDU para os usuários e especificar a geografia do usuário, vo
 }
 ```
 
-### SDKs móveis
+### Mobile SDKs
 
-Implementação
+We recommend using our latest versions to ensure the functionality of Data Processing Options. The below implementation instructions are accurate for the following SDK versions:
 
-Adicionar opções de processamento de dados
+* iOS Facebook SDK v7.1.1 or higher
+* Android Facebook SDK v7.1.0 or higher
+* Unity SDK v7.21.0 or higher
 
-SDK para iOS (Objective C)
+Please update if you are using any versions below the ones listed above.
 
-Com Objective C, use `FBSDKSettings setDataProcessingOptions`.
+As of July 1, 2023, we are ending the Transition Period for older versions of App Events via the Facebook SDK, whereby we applied Limited Data Use to all personal information shared about people in California. The ability to enable default Limited Data Use will no longer be available  for any versions below iOS Facebook SDK v7.1.1, Android Facebook SDK v7.1.0 and Unity SDK  v7.21.0.  If you choose to use Limited Data Use for a person in California, Colorado, Connecticut, Florida, Texas, or Oregon on or after July 1, 2023, you must update your SDK and implement Data Processing Options as set forth in this document.
 
-  
-
-Para explicitamente não habilitar o modo de Uso Limitado de dados (LDU), use:
-
-```
+| Implementation | Adding Data Processing Options |
+| --- | --- |
+| Facebook SDK for iOS v7.1.1+ (Objective-C) | With Objective-C, use `FBSDKSettings setDataProcessingOptions`.<br><br>To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 [FBSDKSettings setDataProcessingOptions:@[]];
-```
-
-Para habilitar o LDU com geolocalização, use:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation,  use:<br><br>```
 [FBSDKSettings setDataProcessingOptions:@[@"LDU"] country:0 state:0];
-```
-
-Para habilitar o LDU para os usuários e especificar a geografia do usuário, use:
-
-```
+```<br><br>To enable LDU and manually specify the location, e.g., for California, use:<br><br>```
 [FBSDKSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
-SDK para iOS (Swift)
-
-Com Swift, use `setDataProcessingOptions`.
-
-  
-
-Para explicitamente não habilitar o modo LDU, use:
-
-```
+``` |
+| Facebook SDK for iOS v7.1.1+ (Swift) | With Swift, use `setDataProcessingOptions`.<br><br>To explicitly not enable LDU, use:<br><br>```
 Settings.setDataProcessingOptions(modes: [])
-```
-
-Para habilitar o LDU para os usuários com geolocalização, use:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>```
 Settings.setDataProcessingOptions(modes: ["LDU"], country: 0, state: 0)
-```
-
-Para habilitar o LDU para os usuários e especificar a geografia do usuário, use:
-
-```
+```<br><br>To enable LDU and manually specify the location, e.g., for California, use:<br><br>```
 Settings.setDataProcessingOptions(modes: ["LDU"], country: 1, state: 1000)
-```
-
-SDK do Android
-
-Use o método `setDataProcessingOptions`.
-
-  
-
-Para explicitamente não habilitar o modo LDU, use:
-
-```
+``` |
+| Facebook SDK for Android v7.1.0+ | Use the `setDataProcessingOptions` method.<br><br>To explicitly not enable LDU, use:<br><br>```
 FacebookSdk.setDataProcessingOptions(new String[] {});
-```
-
-Para habilitar o LDU para os usuários com geolocalização, use:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>```
 FacebookSdk.setDataProcessingOptions(new String[] {"LDU"}, 0, 0);
-```
-
-Para habilitar o LDU para os usuários com uma geografia específica, use:
-
-```
+```<br><br>To enable LDU and manually specify the location, e.g., for California, use:<br><br>```
 FacebookSdk.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
-```
-
-SDK do Unity
-
-Para explicitamente não habilitar o modo LDU, envie um evento com:
-
-```
+``` |
+| Unity SDK v7.21.1+ | To explicitly not enable LDU, send an event with:<br><br>```
 FB.Mobile.SetDataProcessingOptions(new string[] {});
-```
-
-Para habilitar o LDU para os usuários com geolocalização, envie um evento com:
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, send an event with:<br><br>```
 FB.Mobile.SetDataProcessingOptions(new string[] {"LDU"}, 0, 0);
-```
-
-Para habilitar o LDU para os usuários e especificar a geografia do usuário, envie um evento com:
-
-```
+```<br><br>To enable LDU and manually specify the location, e.g., for California, send an event with:<br><br>```
 FB.Mobile.SetDataProcessingOptions(new string[] {"LDU"}, 1, 1000);
-```
+``` |
 
-### [SDK do Audience Network](/docs/audience-network/)
+### [Audience Network SDK](https://developers.facebook.com/docs/audience-network)
 
-**Os gerenciadores de anúncios que atualizaram o SDK do Audience Network para a versão 5.10 ou superior precisam configurar a sinalização de Uso Limitado de Dados para que o Facebook continue aplicando restrições às informações pessoais que publicam sobre pessoas na Califórnia.**
+We recommend using our latest Audience Network SDK versions to ensure the functionality of Data Processing Options. The below implementation instructions are accurate for Audience Network SDK versions 5.10 and above.
 
-Implementação
+As of July 1, 2023,  we are ending the Transition Period for older versions of Audience Network SDK, whereby we limited the data for all personal information that businesses share about people in California and the ability to enable default Limited Data Use will not be available for Audience Network SDK versions below 5.10.  If you choose to use Limited Data Use to indicate a person in California, Colorado, Connecticut, Florida, Texas, or Oregon or on or after July 1, 2023, you must update your SDK and implement Data Processing Options as set forth in this document.
 
-Adicionar opções de processamento de dados
-
-SDK para iOS, v5.10+
-
-Use `FBAdSettings setDataProcessingOptions`.
-
-  
-
-Para explicitamente não ativar o modo LDU (Uso Limitado de Dados), use:
-
-```
+| Implementation | Adding Data Processing Options |
+| --- | --- |
+| Facebook SDK for iOS, v5.10+ | Use `FBAdSettings setDataProcessingOptions`.<br><br>To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 [FBAdSettings setDataProcessingOptions:@[]];
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0`  to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 [FBAdSettings setDataProcessingOptions:@[@"LDU"] country:0 state:0];
-```
-
-Android SDK, v5.10+
-
-Use o método `setDataProcessingOptions`.
-
-  
-
-Para explicitamente não ativar o modo LDU, use:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
+``` |
+| Facebook SDK for Android, v5.10+ | Use the `setDataProcessingOptions` method.<br><br>To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {})
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 0, 0);
-```
-
-Unity SDK, v5.10+ (**sem** usar o wrapper para Unity fornecido pelo Audience Network)
-
-Se você **não** estiver usando o wrapper para Unity fornecido pelo Audience Network, insira este código.
-
-  
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
+``` |
+| Unity SDK, v5.10+ (**not** using the Audience Network-supplied Unity wrapper) | If you are **not** using the Audience Network-supplied Unity wrapper, enter the following code.<br><br>```
 using UnityEngine;
-            using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 
-            namespace AudienceNetwork
-            {
-            public static class AdSettings
-            {
+namespace AudienceNetwork
+{
+public static class AdSettings
+{
 
-            public static void SetDataProcessingOptions(string[] dataProcessingOptions)
-            {
-            #if UNITY_ANDROID
-            AndroidJavaClass adSettings = new AndroidJavaClass("com.facebook.ads.AdSettings");
-            adSettings.CallStatic("setDataProcessingOptions", (object)dataProcessingOptions);
-            #endif
+public static void SetDataProcessingOptions(string[] dataProcessingOptions)
+{
+#if UNITY_ANDROID
+AndroidJavaClass adSettings = new AndroidJavaClass("com.facebook.ads.AdSettings");
+adSettings.CallStatic("setDataProcessingOptions", (object)dataProcessingOptions);
+#endif
 
-            #if UNITY_IOS
-            FBAdSettingsBridgeSetDataProcessingOptions(dataProcessingOptions, dataProcessingOptions.Length);
-            #endif
-            }
+#if UNITY_IOS
+FBAdSettingsBridgeSetDataProcessingOptions(dataProcessingOptions, dataProcessingOptions.Length);
+#endif
+}
 
-            public static void SetDataProcessingOptions(string[] dataProcessingOptions, int country, int state)
-            {
-            #if UNITY_ANDROID
-            AndroidJavaClass adSettings = new AndroidJavaClass("com.facebook.ads.AdSettings");
-            adSettings.CallStatic("setDataProcessingOptions", (object)dataProcessingOptions, country, state);
-            #endif
+public static void SetDataProcessingOptions(string[] dataProcessingOptions, int country, int state)
+{
+#if UNITY_ANDROID
+AndroidJavaClass adSettings = new AndroidJavaClass("com.facebook.ads.AdSettings");
+adSettings.CallStatic("setDataProcessingOptions", (object)dataProcessingOptions, country, state);
+#endif
 
-            #if UNITY_IOS
-            FBAdSettingsBridgeSetDetailedDataProcessingOptions(dataProcessingOptions, dataProcessingOptions.Length, country, state);
-            #endif
-            }
+#if UNITY_IOS
+FBAdSettingsBridgeSetDetailedDataProcessingOptions(dataProcessingOptions, dataProcessingOptions.Length, country, state);
+#endif
+}
 
-            #if UNITY_IOS
-            [DllImport("__Internal")]
-            private static extern void FBAdSettingsBridgeSetDataProcessingOptions(string[] dataProcessingOptions, int length);
+#if UNITY_IOS
+[DllImport("__Internal")]
+private static extern void FBAdSettingsBridgeSetDataProcessingOptions(string[] dataProcessingOptions, int length);
 
-            [DllImport("__Internal")]
-            private static extern void FBAdSettingsBridgeSetDetailedDataProcessingOptions(string[] dataProcessingOptions, int length, int country, int state);
-            #endif
-            }
-            }
-```
-
-Depois de inserir o código, é possível seguir as instruções do SDK do Unity na linha abaixo como se estivesse usando o wrapper para Unity.
-
-Unity SDK, v5.10+ (usando o wrapper para Unity fornecido pelo Audience Network)
-
-Se você estiver usando o wrapper para Unity fornecido pelo Audience Network, utilize estas `SetDataProcessingOptions`.
-
-  
-
-Para explicitamente não ativar o modo LDU, use:
-
-```
+[DllImport("__Internal")]
+private static extern void FBAdSettingsBridgeSetDetailedDataProcessingOptions(string[] dataProcessingOptions, int length, int country, int state);
+#endif
+}
+}
+```<br><br>After entering this code, you can follow the Unity SDK instructions in the row below as if you are using the Unity wrapper. |
+| Unity SDK, v5.10+ (using the Audience Network-supplied Unity wrapper) | If you are using the Audience Network-supplied Unity wrapper, use the following  `SetDataProcessingOptions`.<br><br>To explicitly not enable LDU, use:<br><br>```
 AdSettings.SetDataProcessingOptions(new string[]{})
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-AdSettings.SetDataProcessingOptions(new string[] {"LDU"}, 1, 1000);
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 AdSettings.SetDataProcessingOptions(new string[] {"LDU"}, 0, 0);
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+AdSettings.SetDataProcessingOptions(new string[] {"LDU"}, 1, 1000);
+``` |
 
-Os publishers que usam um parceiro de mediação precisam configurar a sinalização de opções de processamento de dados (Uso Limitado de Dados) no SDK do Audience Network do Facebook **antes** de inicializar o SDK de Mediação, para que seja recebido na solicitação de lance.
+Publishers using a Mediation Partner must set the Data Processing Options (Limited Data Use) on the Meta Audience Network SDK before initializing the Mediation SDK so that it is received by us in the bidding request.
 
-Implementação
-
-Adicionar opções de processamento de dados
-
-Android
-
-Para explicitamente não ativar o modo LDU, use:
-
-```
+| Implementation | Adding Data Processing Options |
+| --- | --- |
+| Android | To explicitly not enable LDU for the event, use:<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {})
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 0, 0);
-```
-
-Após configurar a sinalização de LDU, inicie o SDK do parceiro de mediação, como de costume.
-
-iOS
-
-Para explicitamente não ativar o modo LDU (Uso Limitado de Dados), use:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
+```<br><br>After setting LDU, initialize the Mediation Partner SDK as per usual. |
+| iOS | To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 FBAdSettings setDataProcessingOptions:@[]];
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 [FBAdSettings setDataProcessingOptions:@[@"LDU"] country:0 state:0];
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
+```<br><br>After setting the LDU for the event, initialize the Mediation Partner SDK as per usual. |
 
-Após configurar a sinalização de LDU, inicie o SDK do parceiro de mediação, como de costume.
+For publishers that are working with us through Bidding Kit and other Server-side Bidding, please follow the implementation methods below.
 
-Se você for um gerenciador de anúncios que trabalha conosco por kit de lances ou outros lances do lado do servidor, siga os métodos de implementação abaixo.
-
-Implementação
-
-Adicionar opções de processamento de dados
-
-Kit 2.0 para Android/lances
-
-Para explicitamente não ativar o modo LDU, use:
-
-```
+| Implementation | Adding Data Processing Options |
+| --- | --- |
+| Android/Bidding Kit 2.0 | To explicitly not enable LDU, use:<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {})
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 0, 0);
-```
-
-Após configurar a sinalização de LDU, gere o token do licitante:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
+```<br><br>After setting the LDU for the event, generate the bidder token:<br><br>```
 String token = BidderTokenProvider.getBidderToken(Context);
-```
-
-Kit 2.0 para iOS/lances
-
-Para explicitamente não ativar o modo LDU (Uso Limitado de Dados), use:
-
-```
+``` |
+| iOS/Bidding Kit 2.0 | To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 [FBAdSettings setDataProcessingOptions:@[]];
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 [FBAdSettings setDataProcessingOptions:@[@"LDU"] country:0 state:0];
-```
-
-Após configurar a sinalização de LDU, gere o token do licitante:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
+```<br><br>After setting the LDU for the event, generate the bidder token:<br><br>```
 NSString *token = [FBAdSettings bidderToken];
-```
-
-Outros lances do lado do servidor
-
-Para cada plataforma, siga as instruções abaixo se quiser configurar a sinalização de LDU e recuperar o token do licitante antes de fazer uma solicitação de lance do lado do servidor.
-
-  
-
-**Para o cliente Android:**
-
-Para explicitamente não ativar o modo LDU, use:
-
-```
+``` |
+| Other Server-Side Bidding | For each platform follow the instructions below to specify LDU for the event and retrieve the bidder token before making the server-side bid request.<br><br>**For Android client:**<br><br>To explicitly not enable LDU, use:<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {})
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 0, 0);
-```
-
-Após configurar a sinalização de LDU, gere o token do licitante:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+AdSettings.setDataProcessingOptions(new String[] {"LDU"}, 1, 1000);
+```<br><br>After setting the LDU for the event, generate the bidder token:<br><br>```
 String token = BidderTokenProvider.getBidderToken(Context);
-```
-
-**Para o cliente iOS:**
-
-Para explicitamente não ativar o modo LDU (Uso Limitado de Dados), use:
-
-```
+```<br><br>**For iOS client:**<br><br>To explicitly not enable Limited Data Use (LDU), use:<br><br>```
 [FBAdSettings setDataProcessingOptions:@[]];
-```
-
-Para ativar o LDU para os usuários e especificar a geografia do usuário, use:
-
--   **País:**`1` para os EUA.
-    
--   **Estado:**`1000` para a Califórnia.
-    
-
-```
-[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
-Para ativar o LDU para os usuários com geolocalização, use:
-
--   **País:**`0` para solicitar a geolocalização do evento.
-    
--   **Estado:**`0` para solicitar a geolocalização do evento.
-    
-
-```
+```<br><br>To enable LDU and have Meta perform geolocation, use:<br><br>* **Country:** `0` to request that we determine the location<br>* **State:** `0` to request that we determine the location<br><br>```
 [FBAdSettings setDataProcessingOptions:@[@"LDU"] country:0 state:0];
-```
-
-Após configurar a sinalização de LDU, gere o token do licitante:
-
-```
+```<br><br>To enable LDU and manually specify the location, use:<br><br>* **Country:** `1` to indicate USA<br>* **State:** `1000` to indicate California, `1001` for Colorado, `1002` for Connecticut, `1003` for Florida, `1004` for Oregon, `1005` for Texas, `1006` for Montana, `1007` for Delaware, `1008` for Nebraska, `1009` for New Hampshire, `1010` for New Jersey, `1011` for Minnesota, `1012` for Maryland, `1013` for Rhode Island<br><br>```
+[FBAdSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
+```<br><br>After setting the LDU for the event, generate the bidder token:<br><br>```
 NSString *token = [FBAdSettings bidderToken];
-```
+``` |
 
-Para uma versão de SDK inferior à 5.10, as empresas podem substituir a aplicação automática do período de restrições do Uso Limitado de Dados por meio de uma configuração no Gerenciador de Monetização. A configuração para substituição é aplicável somente quando uma solicitação relacionada a uma pessoa na Califórnia não foi sinalizada como Uso Limitado de Dados (por exemplo, solicitações de um SDK de versão inferior à 5.10).
+### [Customer List Custom Audiences](audiences/guides/custom-audiences.md)
 
-![](https://scontent.fcpq7-1.fna.fbcdn.net/v/t39.8562-6/106878819_1496826714037523_5336179980997982437_n.png?_nc_cat=108&ccb=1-7&_nc_sid=f537c7&_nc_ohc=tXWtoXyXmTsQ7kNvwEaTmnT&_nc_oc=AdlbBb1SqKodWhedQTMwwZysxx8YYieX3T35YELs1jUD-DXKvdV-T7UzicRmOP_4Y7AbH8lQZmURuxNmQIeBwcB5&_nc_zt=14&_nc_ht=scontent.fcpq7-1.fna&_nc_gid=nyfUxF4OhVIUAs-RyRhjYg&oh=00_AfuXlOPEZxsFAZVWcgXK0zd0QRvj97_jS1xGOl2HbG_eVw&oe=69852C8A)
+**Note:** If you want to enable Limited Data Use for people in California via customer list custom audiences on or after June 1, 2023, you must upload new audiences or [update your existing audiences](audiences/guides/custom-audiences.md) with the Limited Data Use flag. Regularly update and maintain your audiences and people’s Limited Data Use statuses as needed.
 
-### [Públicos personalizados a partir de um arquivo de cliente](/docs/marketing-api/audiences/guides/custom-audiences)
+Please note that a Limited Data Use flag applied to a user in one audience will not automatically carry over to different audiences. In the same way advertisers must manage each of their existing customer list custom audiences separately by the criteria they select, the Limited Data Use flag must be applied separately to each audience they leverage for their advertising.
 
-Se você quiser habilitar o Uso Limitado de Dados para pessoas na Califórnia por meio de públicos personalizados de lista de clientes a partir de 1º de junho de 2023, carregue novos públicos ou [atualize os existentes](/docs/marketing-api/audiences/guides/custom-audiences) com a sinalização de Uso Limitado de Dados. Atualize e mantenha os status de Uso Limitado de Dados dos seus públicos e das pessoas, conforme necessário.
-
-Uma sinalização de Uso Limitado de Dados aplicada a um usuário em um público não será transferida automaticamente para públicos diferentes. Da mesma forma que os anunciantes devem gerenciar cada um dos públicos personalizados de lista de clientes separadamente pelos critérios selecionados, a sinalização de Uso Limitado de Dados precisa ser aplicada de modo específico a cada público usado para publicidade.
-
-Para NÃO habilitar o `LDU` de forma explícita para o registro, você pode enviar uma matriz de `data_processing_options` vazia ou remover o campo na carga. Exemplo de uma matriz vazia:
+To explicitly NOT enable `LDU` for the record, you can either send an empty `data_processing_options` array or remove the field in the payload. Example of an empty array:
 
 ```
 {
@@ -931,7 +409,7 @@ Para NÃO habilitar o `LDU` de forma explícita para o registro, você pode envi
 }
 ```
 
-Para habilitar o `LDU` de forma explícita e fazer com que a Meta realize a geolocalização (ao não incluir o estado nem o país do registro), especifique uma matriz contendo `LDU` para cada registro:
+To explicitly enable `LDU`, and have Meta perform geolocation (by not including state and country of the given record), specify an array containing `LDU` for each record:
 
 ```
 {
@@ -951,7 +429,7 @@ Para habilitar o `LDU` de forma explícita e fazer com que a Meta realize a geol
 }
 ```
 
-Para habilitar o Uso Limitado de Dados e especificar manualmente a localização:
+To enable LDU and manually specify the location:
 
 ```
 {
@@ -974,7 +452,3 @@ Para habilitar o Uso Limitado de Dados e especificar manualmente a localização
     }
 }
 ```
-
-[](#)
-
-[](#)

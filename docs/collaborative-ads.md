@@ -1,130 +1,81 @@
 ---
-title: "Anúncios Colaborativos - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/collaborative-ads"
-scraped_at: "2026-02-01T13:54:04.890Z"
+title: "Collaborative Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/collaborative-ads"
+scraped_at: "2026-09-12T17:42:28.327Z"
 ---
 
-# Anúncios Colaborativos
+# Collaborative Ads
 
-Os Anúncios Colaborativos são uma solução desenvolvida a partir dos [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-ads). Ela permite que os anunciantes da marca colaborem com um varejista ou parceiro de marketing de forma segura e atinjam metas de publicidade, como direcionar um produto para a venda usando o conteúdo fornecido pelo varejista.
 
-O varejista ou parceiro de marketing deve compartilhar um segmento do catálogo com o anunciante da marca contendo todos os respectivos produtos. Esse segmento é uma parte do catálogo ou um superconjunto de conjuntos de produtos. Depois, o anunciante da marca poderá aceitar o segmento do catálogo e começar a veicular [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-ads) usando esse segmento do catálogo. Os anunciantes da marca não podem editar o segmento do catálogo, mas podem criar os próprios conjuntos de produtos a partir dele.
 
-Basicamente, um anunciante veicula uma campanha de [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-ads) para vendas do catálogo com um catálogo de produtos. Portanto, é possível usar os relatórios de anúncios padrão do Facebook, que agora incluem métricas relacionadas ao segmento do catálogo.
+Collaborative Ads is a solution built on top of [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads). It enables brand advertisers to safely collaborate with a retailer or a marketing partner and achieve advertising goals such as target product for sales using retailer-provided content.
 
-Além disso, você pode usar relatórios no nível do produto e do varejista para mostrar apenas as compras da marca ao anunciante.
+The retailer or marketing partner should share a catalog segment with the brand advertiser with all their products. This segment is a portion of their catalog or a superset of product sets. The brand advertiser can then accept this catalog segment and start running [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads) using this catalog segment. Brand advertisers cannot edit the catalog segment but they can create their own product sets from it.
 
-## Etapas gerais
+An advertiser essentially runs a [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads) campaign for catalog sales with a product catalog. Therefore they can use standard Facebook ads reports which now include metrics related to the catalog segment.
 
-[**Para varejistas e parceiros de marketing:**](#for-retailers)
+In addition, you can use product-level reporting and retailer-level reporting to show only the brand's purchases to the brand advertiser.
 
--   **Etapa 1: fazer a integração com os Anúncios Colaborativos**
-    
--   **Etapa 2: criar um segmento do catálogo.** O segmento deve conter produtos que pertencem a um dos parceiros de marca em potencial.
-    
--   **Etapa 3: compartilhar o segmento do catálogo com o parceiro de marca**
-    
--   (Apenas para parceiros de marketing) **Etapa 4: fornecer ferramentas de descoberta para marcas**
-    
+## High-Level Steps {#steps}
 
-[**Para marcas:**](#for-brands)
+[**For retailers and marketing partners:**](#for-retailers)
 
--   **Etapa 1: aceitar o segmento do catálogo**
-    
--   **Etapa 2: criar uma campanha de anúncios com um segmento do catálogo**
-    
--   **Etapa 3: ver relatórios.** Veja relatórios relacionados aos produtos no segmento do catálogo.
-    
--   **Etapa 4 (opcional): fazer a depuração** – Use as ferramentas para diagnosticar e resolver problemas mencionadas no artigo [Ferramentas de depuração dos Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/debugging-tools).
-    
+- **Step 1: Onboard into Collaborative Ads**
+- **Step 2: Create Catalog Segment** - The segment must contain products belonging to one of its prospective brand partners.
+- **Step 3: Share Catalog Segment with Brand Partner**
+- (For Marketing Partners Only) **Step 4: Provide Discovery Tools for Brands**
 
-[](#)
+[**For brands:**](#for-brands)
 
-## Etapas para varejistas e parceiros de marketing
+- **Step 1: Accept Catalog Segment**
+- **Step 2: Create Ad Campaign with Catalog Segment**
+- **Step 3: View Reporting** - View reporting related to the products in the catalog segment.
+- **Optional Step 4: Debugging** - Use tools to diagnose and resolve problems, see [Advantage+ catalog ads, Debugging Tools](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/debugging-tools).
 
-### Etapa 1: fazer a integração com os Anúncios Colaborativos
+## Steps For Retailers and Marketing Partners {#for-retailers}
 
-Para concluir esta etapa, seu app precisará das permissões [`business_management`](/docs/permissions/reference/business_management) e [`catalog_management`](/docs/permissions/reference/catalog_management).
+### Step 1: Onboard into Collaborative Ads
+**Note:** To complete this step, your app needs [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) and [`catalog_management`](https://developers.facebook.com/docs/permissions/reference/catalog_management) permissions.
 
-No momento, não é possível executar essa ação via API. Em vez disso, use a interface do usuário. Para iniciar o processo, clique em "Ser um parceiro varejista" no [Diretório do varejista](https://www.facebook.com/collaborative_ads/retailer_directory/).
+Currently, this is not supported via API, and must be completed via UI. To start this process, click 'Become a Retail Partner' in the [Collaborative Ads Retailer Directory](https://www.facebook.com/collaborative_ads/retailer_directory/).
 
-### Etapa 2: criar um segmento do catálogo
+### Step 2: Create Catalog Segment
+**Note:** To complete this step, your app needs [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) and [`catalog_management`](https://developers.facebook.com/docs/permissions/reference/catalog_management) permissions.
 
-Para concluir esta etapa, seu app precisará das permissões [`business_management`](/docs/permissions/reference/business_management) e [`catalog_management`](/docs/permissions/reference/catalog_management).
+Create a catalog segment from one of your existing catalogs. The segment must contain all the products you would like to share with your brand partner.
 
-Crie um segmento do catálogo usando um dos seus catálogos existentes. O segmento deve conter todos os produtos que você gostaria de compartilhar com seu parceiro de marca.
+To create a catalog segment via API, make a `POST` request to the [`owned_product_catalogs` edge](reference/business/owned_product_catalogs.md#Creating). The following fields are required for catalog segment creation:
 
-Para criar um segmento do catálogo via API, faça uma solicitação `POST` para a [borda `owned_product_catalogs`](/docs/marketing-api/reference/business/owned_product_catalogs/#Creating). Estes campos são obrigatórios para a criação de um segmento do catálogo:
+- `parent_catalog_id`: The parent catalog from which your segment was created. This catalog needs to be Collaborative Ads compliant. You can find your catalog's status in Commerce Manager.
+- `catalog_segment_filter`: A JSON-encoded rule used to create the catalog segment.
 
--   `parent_catalog_id`: o catálogo principal a partir do qual seu segmento foi criado. Esse catálogo precisa estar em conformidade com os Anúncios Colaborativos. É possível ver o status do seu catálogo no Gerenciador de Comércio.
-    
--   `catalog_segment_filter`: uma regra codificada em JSON usada para criar o segmento do catálogo.
-    
+### Step 3: Share Catalog Segment
+**Note:** To complete this step, your app needs [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) and [`catalog_management`](https://developers.facebook.com/docs/permissions/reference/catalog_management) permissions.
 
-### Etapa 3: compartilhar segmento do catálogo
+Share your catalog segment with your brand partner. To do this via API, make a `POST` request to `/{catalog_segment_id}/agencies`. In your call, you can add the following fields:
 
-Para concluir esta etapa, seu app precisará das permissões [`business_management`](/docs/permissions/reference/business_management) e [`catalog_management`](/docs/permissions/reference/catalog_management).
+| Field | Description |
+| --- | --- |
+| `business`<br><br>type: numeric string or integer | **Required.**<br><br>ID for the business the catalog will be shared with. |
+| `permitted_tasks`<br><br>type: array < enum {MANAGE, ADVERTISE} > | **Required.**<br><br>Tasks the business will be allowed to execute. Available options are: `['ADVERTISE', 'MANAGE']`. |
+| `utm_settings`<br><br>type: JSON object {enum{campaign_source,campaign_medium,campaign_name}: string} | **Optional.**<br><br>You can specify `campaign_source`, `campaign_medium`, and `campaign_name`.<br><br>For example: `{campaign_source: "fb_campaign_source"}`. |
+| `enabled_collab_terms`<br><br>type: array < enum {ENFORCE_CREATE_NEW_AD_ACCOUNT, ENFORCE_SHARE_AD_PERFORMANCE_ACCESS} > | **Optional.**<br><br>Collaboration terms to be enforced on new brand partners. Available options are: `['ENFORCE_CREATE_NEW_AD_ACCOUNT', 'ENFORCE_SHARE_AD_PERFORMANCE_ACCESS']`. |
 
-Compartilhe o segmento do catálogo com seu parceiro de marca. Para fazer isso via API, faça uma solicitação `POST` para `/{catalog_segment_id}/agencies`. Na sua chamada, você pode incluir os seguintes campos:
+### (For Marketing Partners Only) Step 4: Provide Discovery Tools for Brands
 
-Campo
+**Note:** To complete this step, your app needs the [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) permission. The API call must include a user access token and that user needs to have permission on the suggested partner, business, or collaboration request.
 
-Descrição
+As a marketing partner, you should provide a way for brands to discover possible Collaborative Ads partners. You can use the following endpoints to find retailers to work with:
 
-`business`
+- [`GET {business-id}?fields=collaborative_ads_suggested_partners`](reference/business.md) — Find partners for a specific business.
+- [`GET collaborative_ads_directory?fields=collaborative_ads_merchants`](https://developers.facebook.com/docs/graph-api/reference/collaborative-ads-directory) — Get the complete list of collaborative ads retailers.
+- [`GET {cpas-advertiser-partnership-recommendation-id}?fields=advertiser_business_id,brand_business_id,brands,countries,merchant_business_id,status,status_reason`](https://developers.facebook.com/docs/graph-api/reference/cpas-advertiser-partnership-recommendation) — Get one single retailer recommendation.
 
-tipo: string numérica ou número inteiro
-
-**Obrigatório.**
-
-ID da empresa com a qual o catálogo será compartilhado.
-
-`permitted_tasks`
-
-tipo: matriz < enumeração {MANAGE, ADVERTISE} >
-
-**Obrigatório.**
-
-Tarefas que a empresa poderá executar. Estas são as opções disponíveis: `['ADVERTISE', 'MANAGE']`.
-
-`utm_settings`
-
-tipo: objeto JSON {enum{campaign\_source,campaign\_medium,campaign\_name}: string}
-
-**Opcional.**
-
-Você pode especificar `campaign_source`, `campaign_medium` e `campaign_name`.
-
-  
-
-Por exemplo: `{campaign_source: “fb_campaign_source”}`.
-
-`enabled_collab_terms`
-
-Tipo: array < enum {ENFORCE\_CREATE\_NEW\_AD\_ACCOUNT, ENFORCE\_SHARE\_AD\_PERFORMANCE\_ACCESS} >
-
-**Opcional.**
-
-Os termos de colaboração a serem aplicados em novos parceiros de marca. Opções disponíveis: `['ENFORCE_CREATE_NEW_AD_ACCOUNT', 'ENFORCE_SHARE_AD_PERFORMANCE_ACCESS']`.
-
-### (Apenas para parceiros de marketing) Etapa 4: fornecer ferramentas de descoberta para marcas
-
-Para concluir essa etapa, o app precisa da permissão [`business_management`](/docs/permissions/reference/business_management). A chamada de API deve incluir um token de acesso do usuário, e esse usuário precisa ter permissão na solicitação de sugestão de parceiro, empresa ou colaboração.
-
-Como parceiro de marketing, você deve fornecer uma maneira para as marcas descobrirem possíveis parceiros de Anúncios Colaborativos. Você pode usar estes pontos de extremidade para encontrar varejistas com os quais trabalhar:
-
--   [`GET {business-id}?fields=collaborative_ads_suggested_partners`](/docs/marketing-api/reference/business/): encontre parceiros para uma empresa específica.
-    
--   [`GET collaborative_ads_directory?fields=collaborative_ads_merchants`](/docs/graph-api/reference/collaborative-ads-directory/): confira a lista completa de varejistas de Anúncios Colaborativos.
-    
--   [`GET {cpas-advertiser-partnership-recommendation-id}?fields=advertiser_business_id,brand_business_id,brands,countries,merchant_business_id,status,status_reason`](/docs/graph-api/reference/cpas-advertiser-partnership-recommendation/) – Receba uma única recomendação de varejista.
-    
-
-Se uma marca encontrar um parceiro, você poderá entrar em contato com o varejista com uma solicitação de colaboração. Para isso, faça a seguinte solicitação `POST` para [`/{cpas-collaboration-request-id}`](/docs/graph-api/reference/cpas-collaboration-request/):
+If a brand finds a partner, you can reach out to the retailer with a collaboration request. Do that by making the following `POST` request to [`/{cpas-collaboration-request-id}`](https://developers.facebook.com/docs/graph-api/reference/cpas-collaboration-request):
 
 ```
 {business-id}/collaborative_ads_collaboration_requests?
-brands=”[“[BRAND NAME]”, “[BRAND NAME 2]”]”&
+brands="["[BRAND NAME]", "[BRAND NAME 2]"]"&
 contact_email=[CONTACT_EMAIL]&
 contact_first_name=[CONTACT_FIRST_NAME]&
 contact_last_name=[CONTACT_LAST_NAME]&
@@ -133,39 +84,34 @@ receiver_business=[RECEIVING BUSINESS ID]
 requester_agency_or_brand=[REQUESTING ENTITY - AGENCY, BRAND or MERCHANT]
 ```
 
-Monitore os [contatos](/docs/graph-api/reference/cpas-collaboration-request/) com estes pontos de extremidade:
+Keep track of your [reach outs](https://developers.facebook.com/docs/graph-api/reference/cpas-collaboration-request) with the following endpoints:
 
--   [`GET {business-id}/collaborative_ads_collaboration_requests`](/docs/marketing-api/reference/business/)
-    
--   [`GET {cpas-collaboration-request-id}?fields=phone_number,receiver_business,request_type,source,status`](/docs/graph-api/reference/cpas-collaboration-request/)
-    
+- [`GET {business-id}/collaborative_ads_collaboration_requests`](reference/business.md)
+- [`GET {cpas-collaboration-request-id}?fields=phone_number,receiver_business,request_type,source,status`](https://developers.facebook.com/docs/graph-api/reference/cpas-collaboration-request)
 
-[](#)
+## Steps For Brands {#for-brands}
 
-## Etapas para marcas
+### Step 1: Accept Catalog Segment
 
-### Etapa 1: aceitar o segmento do catálogo
+If your brand has not accepted the Terms of Service for the new shared business, you must do so.
 
-Caso sua marca não tenha aceitado os Termos de Serviço da nova empresa compartilhada, faça isso.
+After receiving the shared asset, the business admin user needs to:
 
-Confira o que o usuário administrador da empresa deve fazer depois de receber o ativo compartilhado:
+1. Go to the [Collaboration Center](https://www.facebook.com/collaboration_center).
+2. Select the business you're accepting Terms of Service for.
+3. Select **Partners** from the left side navigation.
+4. Click the **Accept assets** button to begin the acceptance workflow.
 
-1.  Acessar a [Central de Colaboração](https://www.facebook.com/collaboration_center)
-2.  Selecionar a empresa para a qual você está aceitando os Termos de Serviço.
-3.  Selecionar **Parceiros** na navegação do lado esquerdo.
-4.  Clicar no botão **Aceitar ativos** para começar o fluxo de trabalho de aceitação
+After accepting the terms, your brand can add people to the catalog segment using the [`/{product-catalog-id}/assigned_users`](reference/product-catalog/assigned_users.md) endpoint. **Note:** This requires the [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) permission.
 
-Depois de aceitar os termos, sua marca poderá adicionar pessoas ao segmento do catálogo usando o ponto de extremidade [`/{product-catalog-id}/assigned_users`](/docs/marketing-api/reference/product-catalog/assigned_users/). **Observação**: essa ação exige a permissão [`business_management`](/docs/permissions/reference/business_management).
+In addition to accepting the terms of service, brands may also be required to agree to retailer-mandated collaboration terms; creating a new ad account and/or granting view access so the retailer can see ad performance. It is necessary to accept these terms in order to complete onboarding.
 
-Além de aceitar os termos de serviço, as marcas podem precisar concordar com termos de colaboração impostos pelo varejista, como criar uma nova conta de anúncios e/ou conceder acesso de visualização para que o varejista possa acompanhar o desempenho da publicidade. É necessário aceitar esses termos para concluir o processo de integração.
+### Step 2: Create Ad Campaign
+**Note:** To complete this step, your app needs [`business_management`](https://developers.facebook.com/docs/permissions/reference/business_management) and [`ads_management`](https://developers.facebook.com/docs/permissions/reference/ads_management) permissions.
 
-### Etapa 2: criar uma campanha
+Your brand can use the accepted catalog segment to create ad campaigns. You should use a separate ad account for each retailer you want to run Collaborative Ads for. Once the dedicated ad account is linked to a retailer, it can only select catalog segments belonging to that specific retailer.
 
-Para concluir esta etapa, o app precisa das permissões [`business_management`](/docs/permissions/reference/business_management) e [`ads_management`](/docs/permissions/reference/ads_management/).
-
-Sua marca pode usar o segmento do catálogo aceito para criar campanhas de anúncios. É preciso usar uma conta de anúncios diferente para cada varejista para o qual você quer veicular Anúncios Colaborativos. Depois que a conta de anúncios dedicada estiver vinculada a um varejista, ela só poderá selecionar segmentos de catálogo pertencentes a esse varejista específico.
-
-Para criar e veicular anúncios, siga o mesmo processo que você usaria no seu catálogo de produtos. Porém, será preciso fornecer a `catalog_segment_ID` em vez da identificação do catálogo:
+To create and run ads you do as you normally do for your own product catalog, however you should provide `catalog_segment_ID` instead of a catalog ID:
 
 ```
 curl \
@@ -177,7 +123,7 @@ curl \
   https://graph.facebook.com/<API_VERSION>/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-Caso a solicitação seja bem-sucedida, você terá uma nova identificação de campanha de anúncios:
+On success, you get a new ad campaign ID:
 
 ```
 {
@@ -185,113 +131,62 @@ Caso a solicitação seja bem-sucedida, você terá uma nova identificação de 
 }
 ```
 
-Existem quatro campos que você normalmente pode definir com [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/ads-management#adgroup), mas não com um segmento do catálogo:
+There are four fields which you can normally set with [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#adgroup) which you cannot with a catalog segment:
 
--   `multi_share_end_card` é definido como `false` por padrão e não pode ser alterado
-    
--   Não é possível alterar `description` em `template_data`
-    
--   `template_url_spec` que você pode usar para URLs de deep link deve apontar para o site do comerciante
-    
--   As [especificações de rastreamento personalizadas](/docs/marketing-api/tracking-specs) estão desabilitadas.
-    
+- `multi_share_end_card` is set to `false` by default and you cannot change
+- You cannot change `description` in `template_data`
+- `template_url_spec` which you can use for deeplink URLs must point to merchant's website
+- [Custom tracking specs](tracking-specs.md) are disabled
 
-### Etapa 3: ver relatórios
+### Step 3: View Reports  
 
-Depois que os anúncios estiverem em veiculação, os anunciantes da marca poderão acessar as métricas sobre o desempenho dos anúncios. Temos várias métricas de insights novas em diferentes níveis de objetos de anúncio. Confira `catalog_segment_value` e as métricas relacionadas para:
+Once the ads are running, Brand Advertisers can get metrics on how ads are performing. We have several new insights metrics at different ad object levels. See `catalog_segment_value` and related metrics for:
 
--   [Conta de anúncios](/docs/marketing-api/reference/ad-account/insights)
-    
--   [Campanha de anúncios](/docs/marketing-api/reference/ad-campaign-group/insights/)
-    
--   [Conjunto de anúncios](/docs/marketing-api/reference/ad-campaign/insights)
-    
--   [Anúncio](/docs/marketing-api/reference/adgroup/insights)
-    
+- [Ad Account](reference/ad-account/insights.md)
+- [Ad Campaign](reference/ad-campaign-group/insights.md)
+- [Ad Set](reference/ad-campaign/insights.md)
+- [Ad](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/adgroup/insights)
 
-`catalog_segment_value` inclui um detalhamento dos eventos de conversão, como compras, adições ao carrinho e visualização de produtos do segmento do catálogo em cada nível de objeto de anúncio. Ele agrega eventos de fontes como sites, dispositivos móveis e omnicanais. Saiba mais sobre as [métricas de insights estimadas e em desenvolvimento](/docs/marketing-api/insights/estimated-in-development#collaborative-ads).
+`catalog_segment_value` includes a breakdown of the conversion events, including purchases, add-to-carts and view products for the catalog segment at each ad object level. It aggregates events across website, mobile and omni-channel sources. Learn more about [Estimated and In-Development Insights Metrics](https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/estimated-in-development#collaborative-ads).
 
-### Etapa 4: fazer a depuração e diagnosticar problemas
+### Step 4: Debug and Diagnose Issues
 
-Agora, as marcas devem solucionar e depurar problemas ao veicular [anúncios de catálogo Advantage+](/docs/marketing-api/dynamic-product-ads) para o segmento do catálogo.
+Brands should now troubleshoot and debug any issues running their [Advantage+ catalog ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads) for the catalog segment.
 
-Consulte [Ferramentas de depuração dos Anúncios de Catálogo Advantage+](/docs/marketing-api/dynamic-product-ads/debugging-tools).
-
-[](#)
+See [Advantage+ Catalog Ads Debugging Tools](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/debugging-tools).
 
 ## Insights
 
-As seguintes métricas estimadas estão relacionadas aos Anúncios Colaborativos. Consulte [Sobre métricas estimadas, em desenvolvimento e de terceiros](https://www.facebook.com/business/help/metrics-labeling#estimated).
+The following estimated metrics are related to Collaborative Ads —see [About Estimated, In development, and Third-party metrics](https://www.facebook.com/business/help/metrics-labeling#estimated).
 
-Para consultar qualquer uma das nossas métricas de relatório:
+To query any of our reporting metrics:
 
--   Seu app precisa ter as permissões `ads_management` e `business_management`. Consulte [Análise do app](/docs/app-review).
-    
--   É preciso ter um token de acesso de usuário, e esse usuário deve ter permissão para ver relatórios da conta de anúncios em questão.
-    
+- Your app needs to have `ads_management` and `business_management` permissions. See [App Review](https://developers.facebook.com/docs/app-review).
+- You need to have a user access token and this user must be allowed to view reporting for the ad account in question.
 
-É possível fazer consultas nos seguintes objetos: conta de anúncios, campanha de anúncios, conjunto de anúncios e anúncio.
+Queries can be made on the following objects: ad account, ad campaign, ad set, and ad.
+**Warning:** The `action_converted_product_id` breakdown is not supported on the ad account level.
 
-O detalhamento `action_converted_product_id` não é compatível com o nível da conta de anúncios.
+| Metric | Description |
+| --- | --- |
+| `catalog_segment_value` | Value from conversion events, including a breakdown of purchases, add-to-carts and view products for the catalog segment at each ad object level. |
+| `catalog_segment_value_omni_purchase_roas` | Total return on ad spend (ROAS) from purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailer' connected Facebook Business Tools. The amount is attributed to your ads. |
+| `catalog_segment_value_website_purchase_roas` | Total return on ad spend (ROAS) from website purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailers' connected Facebook Business Tools. The amount is attributed to your ads. |
+| `catalog_segment_value_mobile_purchase_roas` | The total return on ad spend (ROAS) from mobile app purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailers' connected Facebook Business Tools. The amount is attributed to your ads. |
+| `catalog_segment_actions` | Similar to `catalog_segment_value`, when using this metric a breakdown of actions is given for the catalog segment at each ad object level. |
+| `converted_product_value` | Value of conversions driven by your ads for a given product ID. This number is recorded by your Retailer partner's Pixel or App SDK.<br><br>The API only returns Product IDs —see [`/{product-item-id}`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-item) for information. If you want to get brand names as well, please use Ads Manager. |
+| `converted_product_quantity` | Quantity of conversions driven by your ads for a given product ID. This number is recorded by your Retailer partner's Pixel or App SDK.<br><br>The API only returns Product IDs —see [`/{product-item-id}`](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-item) for information. If you want to get brand names as well, please use Ads Manager. |
 
-Metric
+### Breakdowns
+Breakdowns are used to group your insights results into different sets —see [Breakdowns](insights/breakdowns.md). You can use following breakdowns with Collaborative Ads metrics:
 
-Description
+- **Date:** Get insights for a specific date range. To use this breakdown, add `time_range` to your query. For example: `&time_range[since]=2020-03-01&time_range[until]=2020-04-01`.
 
-`catalog_segment_value`
+- **Product Level:** Get insights for a specific product. Use this breakdown for `converted_product_value` and `converted_product_quantity metrics` by adding `&action_breakdowns=action_converted_product_id` to your query.
 
-Value from conversion events, including a breakdown of purchases, add-to-carts and view products for the catalog segment at each ad object level.
+#### Combining Breakdowns
+Use the following combining breakdowns for Collaborative Ads:
+**Warning:** The `action_converted_product_id` breakdown is not supported on the ad account level.
 
-`catalog_segment_value_omni_purchase_roas`
-
-Total return on ad spend (ROAS) from purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailer' connected Facebook Business Tools. The amount is attributed to your ads.
-
-`catalog_segment_value_website_purchase_roas`
-
-Total return on ad spend (ROAS) from website purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailers' connected Facebook Business Tools. The amount is attributed to your ads.
-
-`catalog_segment_value_mobile_purchase_roas`
-
-The total return on ad spend (ROAS) from mobile app purchases of items shared between Brand and Retailer. This number is based on information received from one or more Retailers' connected Facebook Business Tools. The amount is attributed to your ads.
-
-`catalog_segment_actions`
-
-Similar to `catalog_segment_value`, when using this metric a breakdown of actions is given for the catalog segment at each ad object level.
-
-`converted_product_value`
-
-Value of conversions driven by your ads for a given product ID. This number is recorded by your Retailer partner's Pixel or App SDK.
-
-  
-
-The API only returns Product IDs —see [`/{product-item-id}`](/docs/marketing-api/reference/product-item/) for information. If you want to get brand names as well, please use Ads Manager.
-
-`converted_product_quantity`
-
-Quantity of conversions driven by your ads for a given product ID. This number is recorded by your Retailer partner's Pixel or App SDK.
-
-  
-
-The API only returns Product IDs —see [`/{product-item-id}`](/docs/marketing-api/reference/product-item/) for information. If you want to get brand names as well, please use Ads Manager.
-
-### Detalhamentos
-
-Os detalhamentos são usados para agrupar os resultados dos insights em diferentes conjuntos. Consulte [Detalhamentos](/docs/marketing-api/insights/breakdowns). Os detalhamentos a seguir podem ser usados com as métricas de Anúncios Colaborativos:
-
--   **Data:** confira insights para um intervalo de datas específico. Para usar esse detalhamento, adicione `time_range` à sua consulta. Por exemplo: `&time_range[since]=2020-03-01&time_range[until]=2020-04-01`.
-    
--   **Nível do produto**: obtenha insights para um produto específico. Use esse detalhamento para `converted_product_value` e `converted_product_quantity metrics` incluindo `&action_breakdowns=action_converted_product_id` na sua consulta.
-    
-
-#### Como combinar detalhamentos
-
-Use estes detalhamentos combinados para Anúncios Colaborativos:
-
-O detalhamento `action_converted_product_id` não é compatível com o nível da conta de anúncios.
-
--   `action_converted_product_id`
-    
--   `action_type`, `action_converted_product_id`
-    
-
-[](#)
+- `action_converted_product_id`
+- `action_type`, `action_converted_product_id`

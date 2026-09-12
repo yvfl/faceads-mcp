@@ -1,496 +1,123 @@
 ---
-title: "Catálogo de destinos - Criativo do anúncio"
-source: "https://developers.facebook.com/docs/marketing-api/destination-ads/catalog"
-scraped_at: "2026-02-01T14:11:15.898Z"
+title: "Destination Ads - Catalog & Feed"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/destination-ads/catalog"
+scraped_at: "2026-09-12T17:42:28.333Z"
 ---
 
-# Anúncios de destino – Catálogo e feed
+# Destination Ads - Catalog & Feed
 
-Você precisa compartilhar informações sobre destinos para promovê-los no Facebook. Para isso, crie um catálogo e preencha-o com destinos.
 
-[Carregue arquivos CSV ou XML para "feeds de destino" com os destinos que você quer promover](#destination-feed).
 
-Você pode criar e gerenciar seu catálogo de destinos no [Gerenciador de Comércio](https://www.facebook.com/products).
+To promote destinations on Facebook, you have to share information about them with Facebook. You do this by creating a destination catalog and then filling it with destinations.
 
-Para usar a API no gerenciamento do seu catálogo:
+[Upload CSV or XML files for 'destination feeds' with the destinations you want to promote](#upload-destination-feed)
 
-1.  [Crie um catálogo de destinos](#destination-catalog)
-2.  [Carregue seu feed no Facebook](#feed-upload)
-3.  [Crie conjuntos de produtos a partir do catálogo de destinos](#destination-catalog)
-4.  [Associe o catálogo às suas origens de evento](#event-sources)
+You can create and manage your destination catalog in your [Commerce Manager](https://www.facebook.com/products).
 
-## Feed de destino – Carregar os destinos no Facebook
+To use the API to manage your catalog:
 
-Um feed de destino é um arquivo com os destinos que você quer promover. Cada linha ou item no arquivo representa um destino único. Você pode usar um mais feeds de destino, desde que o conjunto dos feeds reúna todos os destinos que você quer promover.
+1. [Create a destination catalog](#destination-catalog)
+2. [Upload your feed to Facebook](#feed-upload)
+3. [Create product sets out of your destination catalog](#destination-catalog)
+4. [Associate the catalog to your event sources](#event-sources)
 
-### Formatos de feed de destino aceitos
+## Destination feed - upload your destinations to Facebook {#upload-destination-feed}
 
-#### CSV – Exemplo e descrição
+A destination feed is a file with the destinations you want to promote. Every line or item in the file represents a single destination. You can use one or more destination feeds, as long as all feeds together contain all destinations you want to promote.
 
-[Exemplo de CSV](https://lookaside.facebook.com/developers/resources/?id=destination_example.csv) | [Exemplo de TSV (simples)](https://lookaside.facebook.com/developers/resources/?id=dat_destinations_flattened.tsv) | [Exemplo de TSV (estilo JSON)](https://lookaside.facebook.com/developers/resources/?id=dat_destinations_json.tsv)
+### Supported destination feed formats
 
--   A primeira linha deve listar os nomes de campo escolhidos na ordem em que os valores serão fornecidos. As linhas seguintes informam os valores correspondentes para cada destino.
-    
--   Os campos com espaços em branco ou vírgulas devem ficar entre `"`aspas duplas`"`.
-    
--   Campos aninhados ou com diversos valores (como `address`, `neighborhood` ou `image`) podem ser representados por meio de valores codificados em JSON ou por um conjunto de colunas de texto "simples" rotuladas com a sintaxe de caminho JSON, por exemplo, `address.city`, `neighborhood[0]`, `image[0].url`, `image[0].tag[0]` e `image[0].tag[1]`. As duas convenções podem ser usadas alternadamente no mesmo arquivo.
-    
+#### CSV - sample and description
+[CSV sample](https://lookaside.facebook.com/developers/resources/?id=destination_example.csv) | [TSV sample (flattened)](https://lookaside.facebook.com/developers/resources/?id=dat_destinations_flattened.tsv) | [TSV sample (JSON-style)](https://lookaside.facebook.com/developers/resources/?id=dat_destinations_json.tsv)
 
-#### XML – Exemplo e descrição
+* The first row must list the chosen field names in the order the values will be given. Subsequent rows then supply the corresponding values for each destination.
+* Fields containing whitespace or commas should be enclosed in `"`double quotes`"`.
+* Nested or multi-value fields, such as `address`, `neighborhood` or `image` can be represented using JSON-encoded values or by a set of "flattened" plain-text columns labeled using JSON-path syntax, such as `address.city`, `neighborhood[0]`, `image[0].url`, `image[0].tag[0]`, `image[0].tag[1]`. Both conventions can be used interchangeably in the same file.
 
-[Exemplo de XML](https://lookaside.facebook.com/developers/resources/?id=dat_destination_feed.xml)
+#### XML - sample and description
+[XML sample](https://lookaside.facebook.com/developers/resources/?id=dat_destination_feed.xml)
 
--   Um nó XML raiz `<listings>` inclui um conjunto de nós `<listing>`, cada um representando um destino.
-    
--   O arquivo deve iniciar por uma tag de declaração `<?xml` válida.
-    
+* A root `<listings>` XML node encloses a set of `<listing>` nodes, each of which represents a destination.
+* The file must begin with a valid `<?xml` declaration tag.
 
-O analisador de feed detecta automaticamente codificações de texto `UTF8`, `UTF16` ou `UTF32` e adota `LATIN1` como padrão caso encontre sequências de byte inesperadas. É possível fornecer texto nos valores de campo em qualquer idioma, **mas os nomes de campo devem ser fornecidos exatamente como mostrado abaixo, em inglês.**
+The feed parser automatically detects `UTF8`, `UTF16`, or `UTF32` text encodings, and defaults to `LATIN1` if it encounters an unexpected byte sequences. You can provide text in field values in any language; **however, field names must be given exactly as below, in English.**
 
-### Campos compatíveis – Destinos
+### Supported fields - destinations {#supported-fields-destination}
 
-Os campos compatíveis a seguir foram criados para itens que você adiciona ao seu catálogo de produtos.
+The following supported fields are designed for items you add to your product catalog.
 
-Para catálogos localizados, consulte os [campos aceitos para destinos](#).
+For localized catalogs, see [supported fields for destinations](https://developers.facebook.com/documentation/ads-commerce/catalog/reference#loc-cat-destination).
+| Field Name and Type | Description |
+| --- | --- |
+| `destination_id`<br><br>type: string | **Required**.<br><br>Max length: 100<br><br>Your unique identifier for the destination within the catalog. This identifier will be matched with any `content_ids` provided in your `destination` app and pixel events. **Tip**: To improve performance, avoid using a space for this unique identifier field. |
+| `address`<br><br>type: object | **Required**.<br><br>Complete address for the destination that must be resolvable to its location.<br><br>See [**Address Object Parameters**](#address-object) |
+| `image`<br><br>type: object | **Required**.<br><br>Max items: 20<br><br>Image data for this destination. You can provide up to 20 images for the destination. Each image contains two fields: `url` and `tag`. You can have multiple tags associated with an image. You must provide at least one `image`. Each image can be up to 4 MB in size.<br><br>See [**Image Object Parameters**](#image-object) |
+| `url`<br><br>type: string | **Required**.<br><br>Link to the external site where you can view the destination page. You can specify a URL on [ad level](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-travel/ads-management#creative) too using `template_url_spec`. URLs on ad level take precedence over URLs in the feed. |
+| `type`<br><br>type: string | **Required**.<br><br>Max items: 20<br><br>Type of destination, such as beach, city, food, sightseeing, culture, history, shopping, museum, tranquility, scenery, nature, architecture, business, friendly people, relaxation, night market, mountain, temple, hiking, snorkeling, and so on. There can be multiple types associated with a destination; meaning a destination can have multiple attributes, such as `beach` and `sightseeing`. |
+| `name`<br><br>type: string | **Required**.<br><br>Most common name of the destination. |
+| `neighborhood`<br><br>type: string | **Optional**.<br><br>Max items: 20<br><br>One or more neighborhood(s) for the destination.<br><br>Examples: `Soho`, `Las Vegas Strip` |
+| `latitude`<br><br>type: float | **Optional**.<br><br>Latitude of the destination.<br><br>Example: `37.484100` |
+| `longitude`<br><br>type: float | **Optional**.<br><br>Longitude of the destination.<br><br>Example: `-122.148252` |
+| `description`<br><br>type: string | **Optional**.<br><br>Max size: 5000<br><br>Short paragraph describing the destination. |
+| `price`<br><br>type: string | **Optional**.<br>Can be lowest or average price for this destination. You must specify the value with currency.<br><br>Example: `99.99 USD` |
+| `price_change`<br><br>type: int | **Optional**.<br>Price change:<br><br>* __0__: No price change<br>* __-10__: 10% price drop<br>* __20__: 20% price increase<br><br>Can be used for building product sets and in the universal creative ("average price dropped by X"). |
+| `applink`<br><br>type: element | **Optional**.<br>Deep link straight to the destination details page in your mobile app using [App Links](https://developers.facebook.com/docs/applinks). Specify deep links in order of precedence, highest to lowest:<br><br>1. On [ad level](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-ads-for-travel/ads-management) using `template_url_spec`<br>2. here in the feed using an [**Applink Object**](#applink-object)<br>3. By adding [App Link meta tags](https://developers.facebook.com/docs/applinks) to your website. |
+| `status`<br><br>type: string | Controls whether an item is active or archived in your catalog. Only active items can be seen by people in your ads, shops, or any other channels. Supported values: `active`, `archived`. Items are active by default. Learn more about [archiving items](https://www.facebook.com/business/help/543317109402043?id=725943027795860).<br><br>Example: `active`<br><br>**Note**: Some partner platforms such as Shopify may sync items to your catalog with a status called **staging**, which behaves the same as `archived`.<br><br>**Warning:** This field was previously called `visibility`. The old field name is still supported, but use the new name `status`. |
+| `custom_label_0`  <br>`custom_label_1`  <br>`custom_label_2`  <br>`custom_label_3`  <br>`custom_label_4`<br><br>type: string | Max character limit: 100<br><br>Up to five custom fields for any additional information you want to filter items by when you create sets. For example, you could use a custom field to indicate all items that are part of a summer sale, and then filter those items into a set. This field supports any text value, including numbers.<br><br>Example: `Summer Sale`<br><br>**Note:** This field is supported by supplementary feeds. |
+| `custom_number_0`  <br>`custom_number_1`  <br>`custom_number_2`  <br>`custom_number_3`  <br>`custom_number_4`<br><br>type: int | Up to five custom fields for any additional number-related information you want to filter items by when you create sets. This field allows you to filter by number ranges (**is greater than** and **is less than**) when you create a set. For example, you could use this field to indicate the year an item was produced, and then filter a certain year range into a set.<br><br>This field supports whole numbers between 0 and 4294967295. It doesn't support negative numbers, decimal numbers, or commas, such as -2, 5.5, or 10,000.<br><br>Example: `2022` |
+| `internal_label`<br><br>type: string | Add internal labels to help filter items when you create [product sets](https://www.facebook.com/business/help/620275848114281?id=725943027795860). For example, you could add a "summer" label to all items that are part of a summer promotion and then filter those items into a set. Labels are only visible to you<br><br>Enclose each label in single quotes (') and separate multiple labels with commas (,). Don't include white spaces at the beginning or end of a label. Character limit: Up to 5,000 labels per product and 110 characters per label.  <br><br>Example (TSV, XLSX, Google Sheets): ['summer','trending']<br><br>Example (CSV): "['summer','trending']"<br><br>**Note**: If you're currently using custom labels (`custom_label_0` to `custom_label_4`) for filtering product sets, switching to internal labels (`internal_label`) instead is recommended. Unlike custom labels, you can add or update internal labels as often as needed without sending items through policy review each time, which can impact ad delivery.<br><br>**Warning:** This field was previously called `product_tags`. The old field name is still supported, but use the new name `internal_label`. |
 
-Nome e tipo de campo
+## Product deep links
+[Provide deep links](https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-deep-links) in feed following the [App Links](https://developers.facebook.com/docs/applinks) specification. Deep link information in feed takes precedence over any information Facebook collects with App Links metadata with our web crawler.
 
-Descrição
+If you already have deep link information from App Links, you don't need to specify this data. Facebook uses information from App Links to display the correct deep link. To display deep links in your ads, see [Advantage+ Catalog Ads, Ad Template](https://developers.facebook.com/documentation/ads-commerce/marketing-api/dynamic-product-ads/ads-management#adtemplate).
 
-`destination_id`
+## Image object parameters {#image-object}
+| Field Name and Type | Description |
+| --- | --- |
+| `url`<br><br>type: string | **Required**.<br><br>URL of the destination image. Follow these image specifications:<br><br>* All images must be in JPG, GIF, or PNG format.<br><br>* For carousel ads and collection ads: Images display in square (1:1) format. The minimum image size is 500 x 500 px. For best quality, use 1024 x 1024 px.<br><br>* For single image ads: Images display at a 1.91:1 aspect ratio. The minimum image size is 500 x 500 px. For best quality, use 1200 x 628 px. |
+| `tag`<br><br>type: string | **Optional**.<br><br>String that represents what's in the image. There can be multiple tags associated with an image.<br><br>Examples: `Fitness Center`, `Swimming Pool`<br><br>`INSTAGRAM_STANDARD_PREFERRED` - Allows advertisers to tag a specific image in their feed as the default image that will be used for Instagram. This tag is case sensitive. |
 
-tipo: string
+## Address object parameters {#address-object}
+**Note:** Nested or multi-value fields, such as `address` can be represented using JSON-encoded values or by a set of "flattened" plain-text columns labeled using JSON-path syntax, such as `address.region`. Both conventions can be used interchangeably in the same file.
 
-**Obrigatório.**
+| Field Name and Type | Description |
+| --- | --- |
+| `addr1` (`address.addr1`)<br><br>type: string | Street address of destination.<br><br>Example: `675 El Camino Real` |
+| `address.city` (`city`)<br><br>type: string | **Required**.<br><br>City where destination is located.<br><br>Example: `Palo Alto` |
+| `address.region` (`region`)<br><br>type: string | **Required**.<br><br>State, county, region, or province for destination.<br><br>Example: `California` |
+| `address.postal_code` (`postal_code`)<br><br>type: string | Postal code or zip code for destination. **Required** unless country does not have a postal code system.<br><br>Examples:<br><br>* `94125`<br>* `NW1 3FG` |
+| `address.country` (`country`)<br><br>type: string | **Required**.<br><br>Country of the destination.<br><br>Example: `United States` |
+| `address.city_id` (`city_id`)<br><br>type: string | Value to use in deep link URL (`template_url`) in the universal creative. |
 
-Comprimento máximo: 100
+#### Applink Object Parameters {#applink-object}
 
-Seu identificador único para o destino no catálogo. Será associado a todos os `content_ids` fornecidos no seu app de `destination` e nos eventos de pixel. **Dica**: para aumentar o desempenho, evite usar espaços nesse campo de identificador único.
+If you have separate apps for iPhone and iPad, specify iPhone and iPad specific information. Otherwise specify only iOS information.
 
-`address`
+| Field Name and Type | Description |
+| --- | --- |
+| `ios_url`<br><br>type: string | A custom scheme for the iOS app.<br><br>Example: `example-ios://electronic` |
+| `ios_app_store_id`<br><br>type: string | The app ID for the App Store.<br><br>Example: 1234 |
+| `ios_app_name`<br><br>type: string | The name of the app (suitable for display).<br><br>Example: `Electronic Example iOS` |
+| `iphone_url`<br><br>type: string | A custom scheme for the iPhone app.<br><br>Example: `example-iphone://electronic` |
+| `iphone_app_store_id`<br><br>type: string | The app ID for the App Store.<br><br>Example: `5678` |
+| `iphone_app_name`<br><br>type:string | The name of the app (suitable for display).<br><br>Example: `Electronic Example iPhone` |
+| `ipad_url`<br><br>type: string | A custom scheme for the iPhone app.<br><br>Example: `example-ipad://electronic` |
+| `ipad_app_store_id`<br><br>type: string | The app ID for the App Store.<br><br>Example: `9010` |
+| `ipad_app_name`<br><br>type: string | The name of the app (suitable for display).<br><br>Example: `Electronic Example iPad` |
+| `android_url`<br><br>type: string | A custom scheme for the Android app.<br><br>Example: `example-android://electronic` |
+| `android_package`<br><br>type: string | A fully-qualified package name for intent generation.<br><br>Exammple: `com.electronic` |
+| `android_app_name`<br><br>type: string | The name of the app (suitable for display).<br><br>Example: `Electronic Example Android` |
 
-tipo: objeto
+**The following sections are only relevant to manage your catalogs using this API.**
 
-**Obrigatório.**
+## Create a destination catalog using the API {#destination-catalog}
 
-O endereço completo do destino. Deve levar à própria localização.
+A destination catalog is a container for the destinations you want to promote. To use the catalog API, make sure you have the appropriate [Marketing API Access Level](get-started/authorization.md#limits) and that you have accepted the [Terms of Service](https://business.facebook.com/legal/product_catalog_terms/) by creating your first catalog through [Meta Business Suite](https://business.facebook.com).
 
-Consulte [**Parâmetros do objeto Address**](#address-object)
+To create a destination catalog for destination ads, set `vertical` to `destinations`:
 
-`image`
-
-tipo: objeto
-
-**Obrigatório.**
-
-Máximo de itens: 20
-
-Os dados de imagem desse destino. Você pode fornecer até 20 imagens do destino. Cada uma delas contém dois campos: `url` e `tag`. Você pode ter várias tags associadas a uma imagem. É necessário fornecer pelo menos uma `image`. Cada imagem pode ter até 4 MB.
-
-Consulte [**Parâmetros do objeto Image**](#image-object).
-
-`url`
-
-tipo: string
-
-**Obrigatório.**
-
-O link do site externo em que você pode visualizar a página de destino. Também é possível especificar um URL no [nível do anúncio](/docs/marketing-api/dynamic-ads-for-travel/ads-management#creative) por meio de `template_url_spec`. Os URLs no nível do anúncio têm prioridade sobre os URLs no feed.
-
-`type`
-
-tipo: string
-
-**Obrigatório.**
-
-Máximo de itens: 20
-
-O tipo de destino, por exemplo, praia, cidade, gastronomia, passeios, cultura, história, compras, museus, tranquilidade, paisagens, natureza, arquitetura, empresa, povo simpático, relaxamento, mercado noturno, montanha, templo, trilhas, snorkeling e assim por diante. Diversos tipos podem ser associados a um só destino, como `beach` e `sightseeing`.
-
-`name`
-
-tipo: string
-
-**Obrigatório.**
-
-O nome mais comum do destino.
-
-`neighborhood`
-
-tipo: string
-
-**Opcional.**
-
-Máximo de itens: 20
-
-Um ou mais bairros do destino.
-
-Exemplos: `Soho` e `Las Vegas Strip`
-
-`latitude`
-
-tipo: float
-
-**Opcional.**
-
-A latitude do destino.
-
-Exemplo: `37.484100`
-
-`longitude`
-
-tipo: float
-
-**Opcional.**
-
-A longitude do destino.
-
-Exemplo: `-122.148252`
-
-`description`
-
-tipo: string
-
-**Opcional.**
-
-Tamanho máximo: 5.000
-
-Um parágrafo curto que descreve o destino.
-
-`price`
-
-tipo: string
-
-**Opcional.** O preço mais baixo ou o preço médio do destino. Você deve definir o valor com a moeda.
-
-Exemplo: `99.99 USD`
-
-`price_change`
-
-tipo: int
-
-**Opcional.** Uma alteração no preço:
-
--   **0** – sem alteração
-    
--   **\-10** – redução de 10%
-    
--   **20** – aumento de 20%
-    
-
-Esse campo pode ser usado no criativo universal ("redução de X no preço médio") e para desenvolver conjuntos de produtos.
-
-`applink`
-
-tipo: elemento
-
-**Opcional.** Um deep link que usa [App Links](/docs/applinks) para encaminhar diretamente à página de detalhes do destino no seu app para celular. Especifique os deep links em ordem de prioridade, da mais alta à mais baixa:
-
-1.  No [nível do anúncio](/docs/marketing-api/dynamic-ads-for-travel/ads-management), usando `template_url_spec`.
-2.  Aqui no feed, via [**objeto Applink**](#applink-object).
-3.  Ao adicionar [metatags de App Link](/docs/applinks) ao seu site.
-
-`status`
-
-Tipo: string
-
-Controla se um item está ativo ou foi arquivado no seu catálogo. Apenas itens ativos podem ser vistos por pessoas nos seus anúncios, lojas ou outros canais. Valores compatíveis: `active`, `archived`. Os itens estão ativos por padrão. Saiba mais sobre [como arquivar itens](https://www.facebook.com/business/help/543317109402043?id=725943027795860).
-
-  
-
-Exemplo: `active`
-
-  
-
-**Observação**: algumas plataformas parceiras como a Shopify podem sincronizar itens ao seu catálogo com um status chamado **staging**. Ele se comporta da mesma forma que `archived`.
-
-Esse campo era chamado anteriormente de `visibility`. Apesar da compatibilidade do antigo nome desse campo, recomendamos que você use o novo nome.
-
-`custom_label_0`  
-`custom_label_1`  
-`custom_label_2`  
-`custom_label_3`  
-`custom_label_4`
-
-Tipo: string
-
-Limite máximo de caracteres: 100
-
-Até cinco campos personalizados para as informações adicionais que deseja usar para filtrar os itens ao criar conjuntos. Por exemplo, você pode usar um campo personalizado para indicar todos os itens que fazem parte de uma liquidação de verão e, em seguida, filtrar esses itens para formar um conjunto. Esse campo é compatível com qualquer valor de texto, incluindo números.
-
-  
-
-Exemplo: `Summer Sale`
-
-Esse campo é compatível com feeds complementares.
-
-`custom_number_0`  
-`custom_number_1`  
-`custom_number_2`  
-`custom_number_3`  
-`custom_number_4`
-
-Tipo: int
-
-Até cinco campos personalizados para informações numéricas adicionais que você quer usar para filtrar itens ao criar conjuntos. Esse campo permite que você filtre por intervalos de números (**é maior que** e **é menor que**) ao criar um conjunto. Por exemplo, é possível usar esse campo para indicar o ano de produção de um item e filtrar um intervalo de anos específico no conjunto.
-
-  
-
-Esse campo é compatível com números inteiros entre 0 e 4294967295. Não é possível usar números negativos, vírgulas ou pontos, como -2, 5,5 ou 10.000.
-
-  
-
-Exemplo: `2022`
-
-`internal_label`
-
-Tipo: string
-
-Adicione rótulos internos para ajudar a filtrar itens quando estiver criando [conjuntos de produtos](https://www.facebook.com/business/help/620275848114281?id=725943027795860). Por exemplo, você poderia adicionar um rótulo de "verão" a todos os itens que fazem parte de uma promoção de verão e depois filtrar esses itens para formar um conjunto. Apenas você poderá ver esses rótulos.
-
-Coloque cada rótulo entre aspas simples (') e separe vários rótulos com vírgulas (,). Não inclua espaços em branco no início nem no fim de um rótulo. Limite: 5.000 rótulos por produto e 110 caracteres por rótulo.
-
-Exemplo (TSV, XLSX, Planilhas Google): \['verão','tendência'\]
-
-Exemplo (CSV): “\['verão','tendência'\]”
-
-**Observação**: se você estiver usando rótulos personalizados (`custom_label_0` a `custom_label_4`) para filtrar conjuntos de produtos, recomendamos fazer a troca para os rótulos internos (`internal_label`). Ao contrário dos rótulos personalizados, você pode adicionar ou atualizar rótulos internos sempre que necessário sem enviar itens por meio de uma análise da política, o que pode afetar a veiculação de anúncios.
-
-Antes, esse campo era chamado de `product_tags`. Apesar da compatibilidade do antigo nome desse campo, recomendamos que você use o novo nome.
-
-[](#)
-
-## Deep links de produtos
-
-[Forneça deep links](https://developers.internmc.facebook.com/docs/marketing-api/catalog/guides/product-deep-links/) no feed seguindo a especificação de [App Links](https://developers.facebook.com/docs/applinks). As informações de deep link no feed têm prioridade sobre as que o Facebook coleta com metadados de App Links no nosso rastreador da web.
-
-Não será necessário especificar esses dados se você já tiver informações de deep link do App Links. O Facebook usa as informações do App Links para exibir o deep link certo. Para exibir deep links nos seus anúncios, consulte a documentação sobre os [modelos de anúncios de catálogo Advantage+](https://developers.facebook.com/docs/marketing-api/dynamic-product-ads/ads-management/#adtemplate).
-
-[](#)
-
-## Parâmetros do objeto Image
-
-Nome e tipo de campo
-
-Descrição
-
-`url`
-
-tipo: string
-
-**Obrigatório.**
-
-O URL da imagem do destino. Siga estas especificações de imagem:
-
--   Todas as imagens precisam estar em formato JPG, GIF ou PNG.
-    
--   Para anúncios em carrossel e em coleções: as imagens são exibidas no formato quadrado (1:1). O tamanho mínimo da imagem é 500 x 500 px. Recomendamos 1.024 x 1.024 px para garantir melhor qualidade.
-    
--   Para anúncios de imagem única: a imagem é exibida na taxa de proporção 1.91:1. O tamanho mínimo da imagem é 500 x 500 px. Recomendamos 1.200 x 628 px para garantir melhor qualidade.
-    
-
-`tag`
-
-tipo: string
-
-**Opcional.**
-
-Uma string que representa o que está na imagem. Pode haver diversas tags associadas a uma imagem.
-
-Exemplos: `Fitness Center` e `Swimming Pool`
-
-`INSTAGRAM_STANDARD_PREFERRED` – permite que os anunciantes marquem uma imagem específica no próprio feed como a imagem-padrão a ser usada no Instagram. A tag diferencia letras maiúsculas de minúsculas.
-
-[](#)
-
-## Parâmetros do objeto Address
-
-Os campos aninhados ou com diversos valores (como `address`) podem ser representados por valores JSON codificados ou por um conjunto de colunas simples, com texto sem formatação, rotuladas usando a sintaxe de caminho JSON (como `address.region`). As duas convenções podem ser usadas alternadamente no mesmo arquivo.
-
-Nome e tipo de campo
-
-Descrição
-
-`addr1` (`address.addr1`)
-
-tipo: string
-
-O endereço do destino.
-
-Exemplo: `675 El Camino Real`
-
-`address.city` (`city`)
-
-tipo: string
-
-**Obrigatório.**
-
-A cidade do destino.
-
-Exemplo: `Palo Alto`
-
-`address.region` (`region`)
-
-tipo: string
-
-**Obrigatório.**
-
-O estado, condado, região ou província do destino.
-
-Exemplo: `California`
-
-`address.postal_code` (`postal_code`)
-
-tipo: string
-
-O CEP ou código postal do destino. **Obrigatório** a não ser que o país não tenha sistema de código postal.
-
-Exemplos:
-
--   `94125`
-    
--   `NW1 3FG`
-    
-
-`address.country` (`country`)
-
-tipo: string
-
-**Obrigatório.**
-
-O país do destino.
-
-Exemplo: `United States`
-
-`address.city_id` (`city_id`)
-
-tipo: string
-
-O valor para uso em URL de deep link (`template_url`) no criativo universal.
-
-#### Parâmetros do objeto Applink
-
-Se você tiver aplicativos separados para iPhone e iPad, insira informações específicas do iPhone e iPad. Caso contrário, especifique somente informações do iOS.
-
-Nome e tipo de campo
-
-Descrição
-
-`ios_url`
-
-tipo: cadeia de caracteres
-
-Um esquema personalizado para o aplicativo iOS.
-
-Exemplo: `example-ios://electronic`
-
-`ios_app_store_id`
-
-tipo: cadeia de caracteres
-
-O ID do aplicativo da App Store.
-
-Exemplo: 1234
-
-`ios_app_name`
-
-tipo: cadeia de caracteres
-
-O nome do aplicativo (adequado para exibição).
-
-Exemplo: `Electronic Example iOS`
-
-`iphone_url`
-
-tipo: cadeia de caracteres
-
-Um esquema personalizado para o aplicativo do iPhone.
-
-Exemplo: `example-iphone://electronic`
-
-`iphone_app_store_id`
-
-tipo: cadeia de caracteres
-
-O ID do aplicativo da App Store.
-
-Exemplo: `5678`
-
-`iphone_app_name`
-
-tipo: cadeia de caracteres
-
-O nome do aplicativo (adequado para exibição).
-
-Exemplo: `Electronic Example iPhone`
-
-`ipad_url`
-
-tipo: cadeia de caracteres
-
-Um esquema personalizado para o aplicativo do iPhone.
-
-Exemplo: `example-ipad://electronic`
-
-`ipad_app_store_id`
-
-tipo: cadeia de caracteres
-
-O ID do aplicativo da App Store.
-
-Exemplo: `9010`
-
-`ipad_app_name`
-
-tipo: cadeia de caracteres
-
-O nome do aplicativo (adequado para exibição).
-
-Exemplo: `Electronic Example iPad`
-
-`android_url`
-
-tipo: cadeia de caracteres
-
-Um esquema personalizado para o aplicativo do Android.
-
-Exemplo: `example-android://electronic`
-
-`android_package`
-
-tipo: cadeia de caracteres
-
-Um nome de pacote totalmente qualificado para geração de intenção.
-
-Exemplo: `com.electronic`
-
-`android_class`
-
-tipo: cadeia de caracteres
-
-Um nome de classe de atividade totalmente qualificado para geração de intenção.
-
-Exemplo: `com.electronic.Example`
-
-`android_app_name`
-
-tipo: cadeia de caracteres
-
-O nome do aplicativo (adequado para exibição).
-
-Exemplo: `Electronic Example Android`
-
-[](#)
-
-**As seções a seguir são relevantes apenas para gerenciar seus catálogos com a API.**
-
-## Criar um catálogo de destinos por meio da API
-
-Um catálogo de destinos é um contêiner para os destinos que você quer promover. Para usar a API de catálogo, verifique se você tem o [nível de acesso à API de Marketing](/docs/marketing-api/access#limits) adequado e se aceitou os [Termos de Serviço](https://business.facebook.com/legal/product_catalog_terms/) ao criar seu primeiro catálogo por meio do [Gerenciador de Negócios](https://business.facebook.com/).
-
-Defina `vertical` como `destinations` para criar um catálogo para anúncios de destino.
-
-```
+```bash
 curl -X POST \
   -F 'name="Test Destination Catalog"' \
   -F 'vertical="destinations"' \
@@ -498,21 +125,31 @@ curl -X POST \
   https://graph.facebook.com/v10.0/BUSINESS_ID/owned_product_catalogs
 ```
 
-[](#)
+## Upload your destination feeds via the API {#feed-upload}
 
-## Carregar feeds de destino pela API
+Once you have created the catalog, you must upload your destination feed(s) to Facebook. Use the API to create a feed object for every feed you want to upload. Scheduled and direct uploads are supported.
 
-Depois de criar o catálogo, será necessário carregar seus feeds de destino no Facebook. Use a API para criar um objeto Feed para todo feed que você queira carregar. Aceitamos carregamentos agendados e diretos.
+For scheduled uploads, specify a schedule when you create the feed. For non scheduled uploads, don't specify a schedule.
 
-Em caso de carregamentos agendados, especifique uma programação ao criar o feed. Em carregamentos não agendados, não especifique uma programação.
+```html
+curl -X POST \
+  -F 'name="Test Feed"' \
+  -F 'schedule={
+       "interval": "DAILY",
+       "url": "http://www.example.com/sample_feed.tsv",
+       "hour": "22"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/product_feeds
+```
 
-Em qualquer caso, a resposta é:
+In either case, the response is:
 
 ```
 { "id" : <PRODUCT_FEED_ID> }
 ```
 
-Depois que você criar o feed (com ou sem programação), poderá fazer um carregamento único do feed usando a `PRODUCT_FEED_ID`:
+Once you have created the feed (with or without schedule), you can do a one time upload of your feed using the `PRODUCT_FEED_ID`:
 
 ```
 curl \
@@ -521,137 +158,91 @@ curl \
 https://graph.facebook.com/<API_VERSION>/<PRODUCT_FEED_ID>/uploads
 ```
 
-Em caso de carregamentos programados, especifique uma programação ao criar o feed. Para carregamentos não programados, não especifique uma programação.
+For scheduled uploads, specify a schedule when you create the feed. For non scheduled uploads, don't specify a schedule.
 
-```
-v24.0
+```html
+curl -X POST \
+  -F 'name="Test Feed"' \
+  -F 'schedule={
+       "interval": "DAILY",
+       "url": "http://www.example.com/sample_feed.tsv",
+       "hour": "22"
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/product_feeds
 ```
 
-Em qualquer caso, a resposta é:
+In either case, the response is:
 
-```
+```json
 { "id" : <PRODUCT_FEED_ID> }
 ```
 
-Depois de criar o feed (com ou sem programação), você poderá fazer um carregamento único do feed usando a `PRODUCT_FEED_ID`:
+Once you have created the feed (with or without schedule), you can do a one time upload of your feed using the `PRODUCT_FEED_ID`:
 
-```
+```bash
 curl \
 -F "url=http://www.example.com/sample_feed.xml" \
 -F "access_token=<ACCESS_TOKEN>" \
 https://graph.facebook.com/<API_VERSION>/<PRODUCT_FEED_ID>/uploads
 ```
 
-[](#)
+## Filter destination catalog to destination sets {#create-destination-set}
 
-## Filtrar catálogo para conjuntos de destinos
+A destination set is a subset of your catalog. To setup destination ads, you need a destination set. Therefore, you have to create at least one.
 
-Um conjunto de destinos é um subconjunto do seu catálogo. Você precisa de um conjunto desse tipo para configurar anúncios de destino. Portanto, é necessário criar pelo menos um conjunto.
+Destination sets are defined by filters that are applied to the destination catalog. For example, you can create a destination set with all destinations that had a large price drop. Do note you can also create a destination set without any filters. When you create a destination set without filters, the destination set will contain all destinations in your catalog.
 
-Os conjuntos de destinos são definidos por filtros aplicados ao catálogo correspondente. Por exemplo, você pode criar um conjunto com todos os destinos cujo preço diminuiu consideravelmente. Lembre-se de que também é possível criar um conjunto de destinos sem nenhum filtro. Nesse caso, o conjunto terá todos os destinos do seu catálogo.
-
+```html
+curl \
+  -F 'name=Test Destination Set' \
+  -F 'filter={"price_change":{"lt":-20}}' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/product_sets
 ```
-v24.0
+
+The `filter` parameter is made up of the following operators and data:
+
+| Operators | Filter Type |
+| --- | --- |
+| `i_contains` | Contains substring. Operator is case-insensitive. |
+| `i_not_contains` | Does not contain substring. Operator is case-insensitive. |
+| `contains` | Contains substring. Operator is case-insensitive. |
+| `not_contains` | Does not contain substring. Operator is case-insensitive. |
+| `eq` | Equal to. Operator is case-insensitive. |
+| `neq` | Not equal to. Operator is case-insensitive. |
+| `lt` | Less than. For numeric fields only. |
+| `lte` | Less than or equal to. For numeric fields only. |
+| `gt` | Greater than. For numeric fields only. |
+| `gte` | Greater than or equal to. For numeric fields only. |
+
+| Data | The data being filtered |
+| --- | --- |
+| `country` | Country of the destination. |
+| `price` | Price for this destination. The price is in cents. |
+| `currency` | Currency. |
+| `price_change` | Price drop or increase. |
+| `city` | City of the destination. |
+| `description` | Description for this destination. |
+| `name` | Name for this destination. |
+| `destination_set_id` | Your unique identifier for the destination within the catalog. |
+
+## Associate the Catalog to Your Event Sources {#event-sources}
+
+To map the data from your event sources (your pixels and app events) to your catalog, every catalog must be associated with these event sources:
+
+1. Go to your [business manager's catalog page](https://business.facebook.com/settings/product-catalogs/) and click **Associate Sources**.
+2. Select the app and pixel that are receiving the travel events. Alternatively, you can use the API.
+
+```html
+curl \
+  -F 'external_event_sources=["<PIXEL_ID>","<APP_ID>"]' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<PRODUCT_CATALOG_ID>/external_event_sources
 ```
 
-O parâmetro `filter` é formado pelos seguintes operadores e dados:
+When making the API call, specify the following parameters:
 
-Operadores
-
-Tipo de filtro
-
-`i_contains`
-
-Contém substring. O operador não diferencia letras maiúsculas de minúsculas.
-
-`i_not_contains`
-
-Não contém substring. O operador não diferencia letras maiúsculas de minúsculas.
-
-`contains`
-
-Contém substring. O operador não diferencia letras maiúsculas de minúsculas.
-
-`not_contains`
-
-Não contém substring. O operador não diferencia letras maiúsculas de minúsculas.
-
-`eq`
-
-Igual a. O operador não diferencia letras maiúsculas de minúsculas.
-
-`neq`
-
-Não é igual a. O operador não diferencia letras maiúsculas de minúsculas.
-
-`lt`
-
-Menor que. Somente para campos numéricos.
-
-`lte`
-
-Menor ou igual a. Somente para campos numéricos.
-
-`gt`
-
-Maior que. Somente para campos numéricos.
-
-`gte`
-
-Maior ou igual a. Somente para campos numéricos.
-
-Dados
-
-Dados que estão sendo filtrados
-
-`country`
-
-O país do destino.
-
-`price`
-
-O preço do destino. O valor está em centavos.
-
-`currency`
-
-Moeda.
-
-`price_change`
-
-Uma redução ou aumento no preço.
-
-`city`
-
-A cidade do destino.
-
-`description`
-
-A descrição do destino.
-
-`name`
-
-O nome do destino.
-
-`destination_set_id`
-
-Seu identificador único para o destino no catálogo.
-
-[](#)
-
-## Associe o catálogo às suas origens de eventos
-
-Para mapear os dados das suas origens de evento (pixels e eventos do aplicativo) para seu catálogo, todo catálogo deve ser associado a essas origens de eventos. Para isso, acesse sua [página do catálogo do Gerenciador de negócios](https://business.facebook.com/settings/product-catalogs/) e clique no botão **Associar fonte**. Não se esqueça de selecionar o aplicativo e o pixel que estão recebendo os eventos de viagem. Como alternativa, você pode usar a API.
-
-Ao fazer a chamada à API, especifique os seguintes parâmetros:
-
-Nome e tipo do parâmetro
-
-Descrição
-
-`external_event_sources`
-
-tipo: `int[]`
-
-Uma lista de IDs do pixel e do aplicativo a ser associada ao catálogo.
-
-[](#)
+| Parameter Name & Type | Description |
+| --- | --- |
+| `external_event_sources`<br><br>type: `int[]` | A list of Pixel and App IDs to associate with the catalog. |

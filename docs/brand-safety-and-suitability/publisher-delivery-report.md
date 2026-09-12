@@ -1,276 +1,107 @@
 ---
-title: "API de Relatórios de Veiculação de Publishers - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/brand-safety-and-suitability/publisher-delivery-report"
-scraped_at: "2026-02-01T14:02:25.793Z"
+title: "Publisher Delivery Reports API"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/brand-safety-and-suitability/publisher-delivery-report"
+scraped_at: "2026-09-12T17:42:28.326Z"
 ---
 
-# API de Relatórios de Veiculação de Publishers
+# Publisher Delivery Reports API
 
-Os relatórios de veiculação fornecem informações aproximadas de impressões no nível do publisher e do conteúdo. Eles fornecem mais transparência sobre a exibição dos anúncios.
 
-Usamos controles de adequação para marca da maneira mais eficiente possível. No entanto, não podemos garantir que todo o conteúdo e os publishers estejam em conformidade ou alinhados com os padrões exclusivos de adequação para marca dos anunciantes.
 
-Durante ou após uma campanha, os relatórios de veiculação fornecem informações aproximadas de impressão do publisher para Páginas do Facebook (anúncios em vídeo in-stream, sobreposição e anúncios no Reels), contas do Instagram (anúncios no feed do perfil do Instagram) e apps do Audience Network (vídeos com incentivo e anúncios nativos, de banner e intersticiais).
+Delivery reports provide approximate impressions information at the publisher level and the content level. They give greater transparency into where advertisers ads appeared.
 
-Confira outras documentações que você pode analisar e/ou compartilhar com anunciantes:
+While we apply brand suitability controls as effectively as possible, we can't guarantee that all content and publishers will be compliant or aligned with advertisers unique brand suitability standards.
 
--   [Sobre os relatórios de veiculação | Central de Ajuda da Meta para Empresas](https://business.facebook.com/business/help/1547244292106324?id=1769156093197771)
-    
--   [Como analisar relatórios de veiculação | Central de Ajuda para Empresas da Meta](https://business.facebook.com/business/help/602174603449509?id=1769156093197771)
-    
+During or after a campaign, delivery reports provide approximate publisher impression information for Facebook Pages (in-stream video ads, overlay and ads on Reels), Instagram accounts (Ads in Instagram profile feed) and Audience Network apps (rewarded videos and native, banner and interstitial ads).
 
-## Permissões
+Additional documentation you can review and/or share with advertisers:
 
--   O app exige a concessão do recurso `brand_safety_third_party_partners`.
-    
+* [About Delivery Reports \| Meta Business Help Center](https://business.facebook.com/business/help/1547244292106324?id=1769156093197771)
 
-## Perguntas frequentes
+* [Review Delivery Reports \| Meta Business Help Center](https://business.facebook.com/business/help/602174603449509?id=1769156093197771)
 
-P: Como consultar a lista de conta de anúncios de uma empresa?
+## Permissions
+* The app requires the `brand_safety_third_party_partners` capability grant.
 
-R: [Referência a Graph API: empresa | Contas de anúncios](https://developers.facebook.com/docs/marketing-api/reference/business/ad_accounts/)
+## FAQ
 
-P: Como consultar a lista de campanhas de uma conta de anúncios?
+Q: How to get a list of ad accounts for a business?
 
-R: [Referência a Graph API: conta de anúncios | Campanhas](https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/)
+A: [Graph API Reference: Business \| Ad Accounts](reference/business/ad_accounts.md)
 
-P: Como consultar a lista de conjuntos de anúncios de uma campanha?
+Q: How to get a list of campaigns for an ad account?
 
-R: [Referência a Graph API: campanha | Conjuntos de anúncio](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/adsets/)
+A: [Graph API Reference: Ad Account \| Campaigns](reference/ad-account/campaigns.md)
 
-[](#)
+Q: How to get a list of adsets for a campaign?
 
-## Parâmetros
+A: [Graph API Reference: Campaign \| Adsets](reference/ad-campaign-group/adsets.md)
 
-Todas as APIs de Relatórios de Veiculação de Publishers (PDR, pelas iniciais em inglês) dão suporte a um conjunto de parâmetros comuns.
+## Parameters
 
-Campos
+All Publisher Delivery Report (PDR) APIs support a common set of parameters.
 
-Tipo
+| Fields | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| platform | enum | Y |  | Ads reporting platform type. Accepted values are: audience_network, facebook, instagram. |
+| position | enum | Y |  | Ads reporting platform position type. Accepted values are: instream_video, facebook_reels_overlay, an_classic, rewarded_video. |
+| sort_by | enum |  |  | Sort the result by a field. If omitted, sort the results by impressions_descending. Take in exactly one option.<br><br>* impressions_desc - sort by impressions (most to least)<br>* impressions_asc - sort by impressions (least to most)<br>* url_desc - sort by url alphabetically (A-Z), ignoring case<br>* url_asc - sort by url alphabetically (Z-A), ignoring case<br>* name_desc - sort by name, alphabetically (A-Z)<br>* name_asc - sort by name alphabetically (Z-A)<br><br>Note: Only supported by `an_classic` and `rewarded_video` placements. |
+| name_contains | string |  |  | Filter results that contain the specified substring in the publisher name field.<br><br>* takes in exactly one option<br>* must be a string<br>* NOT case-sensitive |
+| publisher_status | enum |  | all | The publisher status. This parameter only applies to the instream_video placement. Accepted values are: all, partner, non_partner. If omitted, default to all. |
+| start_date | datetime |  | Earliest date available | The start date for the delivery report in the format: YYYY-MM-DD. If both start_date and end_date are omitted, then te default value will be used. Default value = today - 29 days. |
+| end_date | datetime |  | Latest date available | The end date for the delivery report in the format: YYYY-MM-DD. If both start_date and end_date are omitted, then the default value will be used. Default value = most recent date available. |
+| platform | enum | Y |  | Filter results that contain the specified substring in the publisher name field.<br><br>* takes in exactly one option<br>* must be a string<br>* NOT case-sensitive |
 
-Obrigatório
+### Fields
 
-Padrão
+All Publisher Delivery Report (PDR) APIs support a common set of fields
 
-Descrição
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| url | string | Y | The URL of the publisher where the ad appeared. |
+| name | string | Y | Vanity name of the publisher where the ad. |
+| estimated_impressions* | integer | Y | Estimated number of users who have interacted with/viewed this ad |
+| content_types | list(enum) | Y | The list of content types. This field only applies to the instream_video placement. Possible values are: vod, live. |
+| status | enum | Y | The publisher status. This field only applies to the instream_video placement. Possible values are: all, partner, non_partner. |
 
-platform
+*Estimated_impressions is listed as an "estimated" number of impressions, due to our backend calculating this number semi-real time. It matches what we ultimately show in our own reporting and ads billing.
 
-enumeração
+## Summary
 
-Sim
+All Publisher Delivery Report (PDR) APIs support a common set of summary fields.
 
-O tipo de plataforma de relatórios de anúncios. Os valores aceitos são: audience\_network, facebook e instagram.
+Takes in only true  (e.g. summary=true) or multiple of the other options (e.g. summary=start_date,end_date)
+true - returns all of the fields listed below.
 
-position
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| start_date | datetime | Y | Oldest date from which data was gathered for this report |
+| end_date | datetime | Y | Most recent date from which data was gathered for this report. |
+| total_count | integer | Y | Total number of rows in the report. |
+| non_partner_count | integer | Y | The total count of non partners. This field only applies to the instream_video and facebook_reels_overlay placement. |
 
-enumeração
+## Permission
 
-Sim
+The app requires ads_reads permissions.
 
-O tipo de posição na plataforma de relatórios de anúncios. Os valores aceitos são: instream\_video, facebook\_reels\_overlay, an\_classic e rewarded\_video.
+All API calls must be made with an access token associated with an Admin access level user of your Business Manager account.
 
-sort\_by
+## Get a publisher delivery report
 
-enumeração
+### Get the available date range for the report
 
-Classifique o resultado por um campo. Se for omitido, classifique os resultados por impressions\_descending. Inclui exatamente uma opção.
+**Sample Request**
 
--   impressions\_desc - classificar por impressões (mais a menos)
-    
--   impressions\_asc - classificar por impressões (menos a mais)
-    
--   url\_desc - classificar por url em ordem alfabética (A-Z), ignorando maiúsculas e minúsculas
-    
--   url\_asc - classificar por url em ordem alfabética (Z-A), ignorando maiúsculas e minúsculas
-    
--   name\_desc - classificar por nome em ordem alfabética (A-Z)
-    
--   name\_asc - classificar por nome em ordem alfabética (Z-A)
-    
-
-Observação: este parâmetro é somente compatível com os posicionamentos `an_classic` e `rewarded_video`.
-
-name\_contains
-
-string
-
-Filtre os resultados que contêm a substring especificada no campo de nome do publisher.
-
--   inclui exatamente uma opção
-    
--   deve ser uma string
-    
--   NÃO diferencia maiúsculas de minúsculas
-    
-
-publisher\_status
-
-enumeração
-
-all
-
-O status do publisher. Este parâmetro só se aplica ao posicionamento instream\_video. Os valores aceitos são: all, partner, non\_partner. Se for omitido, o valor all será definido como padrão.
-
-start\_date
-
-datetime
-
-Data mais próxima possível
-
-A data de início do relatório de veiculação no formato: AAAA-MM-DD. Se start\_date e end\_date forem omitidos, o valor padrão será usado. Valor padrão = hoje - 29 dias.
-
-end\_date
-
-datetime
-
-Data mais distante possível
-
-A data de término do relatório de veiculação no formato: AAAA-MM-DD. Se start\_date e end\_date forem omitidos, o valor padrão será usado. Valor padrão = data mais recente disponível.
-
-platform
-
-enumeração
-
-Sim
-
-Filtre os resultados que contêm a substring especificada no campo de nome do publisher.
-
--   inclui exatamente uma opção
-    
--   deve ser uma string
-    
--   NÃO diferencia maiúsculas de minúsculas
-    
-
-### Campos
-
-Todas as APIs de Relatórios de Veiculação de Publisher (PDR) dão suporte a um conjunto de campos comuns.
-
-Campo
-
-Tipo
-
-Padrão
-
-Descrição
-
-url
-
-string
-
-Sim
-
-O URL do publisher onde o anúncio foi exibido.
-
-name
-
-string
-
-Sim
-
-O nome personalizado do publisher onde o anúncio foi exibido.
-
-estimated\_impressions\*
-
-número inteiro
-
-Sim
-
-O número estimado de usuários que interagiram/visualizaram este anúncio.
-
-content\_types
-
-list(enum)
-
-Sim
-
-A lista de tipos de conteúdo. Este campo só se aplica ao posicionamento instream\_video. Os valores possíveis são: vod e live.
-
-status
-
-enumeração
-
-Sim
-
-O status do publisher. Este campo só se aplica ao posicionamento instream\_video. Os valores possíveis são: all, partner, non\_partner.
-
-\*Estimated\_impressions está listado como uma "estimativa" do número de impressões, pois nosso backend calcula esse número em tempo quase real. Isso corresponde ao que, em última análise, mostramos no nosso próprio relatório e na nossa cobrança de anúncios.
-
-[](#)
-
-## Resumo
-
-Todas as APIs de Relatórios de Veiculação de Publisher (PDR) dão suporte a um conjunto de campos de resumo comuns.
-
-Inclui apenas true (por exemplo, summary=true) ou várias das outras opções (por exemplo, summary=start\_date,end\_date) true - retorna todos os campos listados abaixo.
-
-Campo
-
-Tipo
-
-Padrão
-
-Descrição
-
-start\_date
-
-datetime
-
-Sim
-
-A data mais antiga de coleta de dados para esse relatório.
-
-end\_date
-
-datetime
-
-Sim
-
-Data mais recente de coleta de dados para esse relatório.
-
-total\_count
-
-número inteiro
-
-Sim
-
-O número total de linhas no relatório.
-
-non\_partner\_count
-
-número inteiro
-
-Sim
-
-A contagem total de não parceiros. Este campo só se aplica ao posicionamento instream\_video e facebook\_reels\_overlay.
-
-[](#)
-
-## Permissão
-
-O app requer permissões ads\_reads.
-
-Todas as chamadas à API devem ser feitas com um token de acesso associado e um usuário com nível de acesso de administrador da sua conta do Gerenciador de Negócios.
-
-[](#)
-
-## Consultar relatório de veiculação de publisher
-
-### Consulte intervalo de datas disponível para o relatório.
-
-**Exemplo de solicitação**
-
-```
+```curl
 GET /publisher_delivery_report_date_ranges
 ?platform=facebook
 &position=instream_video
 &fields=start_date,end_date
 ```
 
-**Exemplo de resposta**
+**Sample Response**
 
-```
+```json
 {
   "data": [
     {
@@ -285,19 +116,19 @@ GET /publisher_delivery_report_date_ranges
 }
 ```
 
-**Observação:** para posicionamentos instream\_video e facebook\_reels\_overlay, pode haver no máximo dois intervalos de datas disponíveis não sobrepostos. Os intervalos de datas são classificados na ordem cronológica inversa.
+**Note:** For instream_video and facebook_reels_overlay placements, there could be at most two non-overlapping available date ranges. The date ranges are sorted in reverse chronological order.
 
-### Consultar um relatório de veiculação de publisher no nível do conjunto de anúncios
+### Get an adset level publisher delivery report
 
-**Permissões**
+**Permissions**
 
-Exige o acesso de "Visualização de desempenho" à conta de anúncios que contém o conjunto de anúncios.
+Requires "View Performance" access to the ad account that contains the ad set.
 
-Consulte um relatório de veiculação de publisher no nível do conjunto de anúncios para um posicionamento e um intervalo de datas específicos. Substitua `ad_set_id` pela identificação do conjunto de anúncios no relatório. E certifique-se de que `start_date` e `end_date` estejam dentro do intervalo disponível indicado acima:
+Get an ad set level publisher delivery report for a specific placement and date range. Replace `ad_set_id` with the ad set ID for the report. And ensure the `start_date` and `end_date` is within the available range from above:
 
-**Exemplo de solicitação**
+**Sample Request**
 
-```
+```curl
 GET /{ad_set_id}/publisher_delivery_report
 ?platform=facebook
 &position=instream_video
@@ -307,9 +138,9 @@ GET /{ad_set_id}/publisher_delivery_report
 &summary=true
 ```
 
-**Exemplo de resposta**
+**Sample Response**
 
-```
+```json
 {
   "data": [
     {
@@ -342,107 +173,51 @@ GET /{ad_set_id}/publisher_delivery_report
 }
 ```
 
-[](#)
+## Error Codes
 
-## Códigos de erro
+See also [Marketing API \| Error Reference](error-reference.md)
 
-Veja também [API de Marketing | Referência do erro](https://developers.facebook.com/docs/marketing-api/error-reference)
+| Code | Subcode | Description |
+| --- | --- | --- |
+| 100 |  | Invalid Parameter |
+|  | 2349019 | Invalid Platform And Position Parameter Combination. |
+|  | 2349020 | Both Start Date And End Date Required. |
+|  | 2349022 | Start Date Out Of Range. |
+|  | 2349023 | End Date Out Of Range. |
+|  | 2349024 | Start Date Or End Date Out Of Range. |
+|  | 2349025 | Start Date Must Be Earlier Than End Date. |
+| 200 |  | Permissions error. |
+| 80011 |  | There have been too many calls to Brand Safety APIs. Wait a bit and try again. |
 
-Código
+`fbtrace_id`: Internal support identifier. When reporting a bug related to a Graph API call, include the fbtrace_id to help us find log data for debugging
 
-Subcódigo
+## Limits
 
-Descrição
+**[Page Limits](https://developers.facebook.com/docs/graph-api/results)**
 
-100
+| Placement | Default Page Size | Maximum Page Size |
+| --- | --- | --- |
+| `an_classic`<br><br>`rewarded_video` | 25 | 5000 |
+| `instream_video`<br><br>`facebook_reels_overlay` | 100 | Not configurable. |
 
-Parâmetro inválido
+**[Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting)**
 
-2349019
+The following rate limits apply at the product-level, meaning all Publisher List endpoints collectively. Relative quota usage per resource is returned in the `x-business-use-case-usage` response header for every request.
 
-Combinação inválida de parâmetro de plataforma e posição.
+* Maximum call count per hour: 144K calls.
 
-2349020
+## Additional Useful Documentation
 
-Datas de início e de término obrigatórias.
+[Graph API - Overview](https://developers.facebook.com/docs/graph-api/overview)
 
-2349022
+For a user-friendly, interactive UI, try out [Meta's Graph API Explorer](https://developers.facebook.com/tools/explorer/)
 
-Data de início fora do intervalo.
+[Marketing API \| Best Practices](best-practices.md)
 
-2349023
+[Marketing API \| Authorization](get-started/authorization.md)
 
-Data de término fora do intervalo.
+[API Changelog \| Developer Doc](https://developers.facebook.com/docs/graph-api/changelog)
 
-2349024
+[System Users \| Developer Doc](https://developers.facebook.com/documentation/ads-commerce/marketing-api/system-users#generate-token)
 
-Data de início ou de término fora do intervalo.
-
-2349025
-
-A data de início deve ser anterior à data de término.
-
-200
-
-Erro de permissões.
-
-80011
-
-Ocorreram chamadas em excesso às APIs de Segurança para Marcas. Espere um pouco e tente de novo.
-
-`fbtrace_id`: identificador de suporte interno. Ao relatar um bug relacionado a uma chamada da Graph API, inclua fbtrace\_id para nos ajudar a encontrar os dados de registro para depuração
-
-[](#)
-
-## Limites
-
-**[Limites de página](https://developers.facebook.com/docs/graph-api/results)**
-
-Posicionamento
-
-Tamanho padrão da página
-
-Tamanho máximo da página
-
-`an_classic`
-
-`rewarded_video`
-
-25
-
-5000
-
-`instream_video`
-
-`facebook_reels_overlay`
-
-100
-
-Não configurável.
-
-**[Limites de volume](https://developers.facebook.com/docs/graph-api/overview/rate-limiting)**
-
-Os limites de volume a seguir se aplicam ao nível do produto, ou seja, todos os pontos de extremidade da Lista de publishers coletivamente. O uso relativo de quota por recurso retorna no cabeçalho de resposta `x-business-use-case-usage` de cada solicitação.
-
--   Contagem máxima de chamadas por hora: 144 mil chamadas.
-    
-
-[](#)
-
-## Documentação adicional útil
-
-[Graph API: visão geral](https://developers.facebook.com/docs/graph-api/overview)
-
-Para uma interface do usuário simples e interativa, experimente o [Explorador da Graph API da Meta](https://developers.facebook.com/tools/explorer/)
-
-[API de Marketing | Boas práticas](https://developers.facebook.com/docs/marketing-api/best-practices)
-
-[API de Marketing | Autorização](https://developers.facebook.com/docs/marketing-api/overview/authorization)
-
-[Registro de alterações de API | Documentação para desenvolvedores](https://developers.facebook.com/docs/graph-api/changelog)
-
-[Usuários do sistema | Documentação para desenvolvedores](https://developers.facebook.com/docs/marketing-api/system-users#generate-token)
-
-[Tokens de acesso | Documentação para desenvolvedores](https://developers.facebook.com/docs/facebook-login/guides/access-tokens)
-
-[](#)
+[Access Tokens \| Developer Doc](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens)

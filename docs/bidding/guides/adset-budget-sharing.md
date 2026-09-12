@@ -1,170 +1,94 @@
 ---
-title: "Compartilhamento do orçamento do conjunto de anúncios - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/bidding/guides/adset-budget-sharing"
-scraped_at: "2026-02-01T14:24:07.867Z"
+title: "Ad Set Budget Sharing"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/guides/adset-budget-sharing"
+scraped_at: "2026-09-12T17:42:28.320Z"
 ---
 
-# Compartilhamento do orçamento do conjunto de anúncios
+# Ad Set Budget Sharing
 
-Com o compartilhamento do orçamento do conjunto de anúncios, é possível compartilhar até 20% do seu orçamento diário com outros conjuntos de anúncios para melhorar o desempenho de campanhas sem usar um orçamento da campanha. Isso permite que você controle os orçamentos de cada conjunto de anúncios enquanto ajusta até 20% do orçamento dos seus conjuntos de anúncios para mais ou para menos em tempo real, dependendo de quando há mais oportunidades disponíveis para melhorar o desempenho geral da sua campanha.
 
-Com o compartilhamento do orçamento do conjunto de anúncios, você pode:
 
--   Manter o controle do orçamento no nível do conjunto de anúncios e ter alguma flexibilidade com seu orçamento.
-    
--   Diminuir as suposições manuais automatizando parte da sua alocação de orçamento com base no desempenho em tempo real.
-    
--   Usar diferentes programações de conjuntos de anúncios enquanto mantém a flexibilidade nos conjuntos de anúncios. Observação: se os seus conjuntos de anúncios terminarem e só houver um conjunto de anúncios ativo em veiculação, o compartilhamento do orçamento do conjunto de anúncios não será aplicado, porque não haverá conjuntos de anúncios ativos com os quais compartilhar orçamentos.
-    
+Ad set budget sharing allows you to share up to 20% of your daily budget with other ad sets to improve performance for campaigns not using a campaign budget. This allows you to control budgets for each ad set while adjusting up to 20% of your ad sets' spend up or down in real time, depending on when more opportunities are available to improve your campaign's overall performance.
 
-Existem vários recursos que você pode usar com o compartilhamento do orçamento:
+With ad set budget sharing, you can:
 
--   No momento, o compartilhamento do orçamento só pode ser usado nas campanhas com orçamento diário.
-    
--   Você pode usar o compartilhamento do orçamento para todos os objetivos no leilão.
-    
--   O compartilhamento do orçamento é compatível com várias estratégias de lance (automática, manual, entre outras). Contudo, a estratégia de lance tem que ser a mesma em todos os conjuntos de anúncios da campanha.
-    
--   O compartilhamento do orçamento do conjunto de anúncios afetará apenas campanhas novas e duplicadas. As campanhas existentes não serão afetadas.
-    
--   No momento, o compartilhamento do orçamento do conjunto de anúncios está disponível durante a criação da campanha e durante a veiculação. Você pode habilitar ou desabilitar esse recurso a qualquer momento.
-    
+* Maintain budget control at the ad set level and allow some flexibility with your budget.
+* Lessen manual guesswork by automating some of your budget allocation based on performance in real time.
+* Use different ad set schedules while still having flexibility across ad sets. Note: If your ad sets end and there is only one active ad set still running, ad set budget sharing will not be applied because there are no active ad sets to share budgets with.
 
-## Quando usar o compartilhamento do orçamento do conjunto de anúncios
+There are several features you can use with budget sharing:
 
-Você pode usar o compartilhamento do orçamento quando quiser aumentar as conversões, mas mantendo o controle sobre a maioria dos orçamentos com automação **parcial**, por exemplo, ao gerenciar controles de orçamento em
+* Budget sharing can only be used for campaigns with a daily budget at this time.
+* You can use budget sharing for all objectives within the auction.
+* Budget sharing is compatible with multiple bid strategies (auto, manual, etc), however the bid strategy must be the same across all ad sets in the campaign.
+* Ad set budget sharing will only affect new and duplicated campaigns. Existing campaigns will not be impacted.
+* Ad set budget sharing is currently available during campaign creation and mid-flight. You may enable or disable at any time.
 
--   Públicos (por exemplo, ao fazer o redirecionamento e a prospecção de públicos)
-    
--   Produtos ou promoções (por exemplo, para vendas ou eventos baseados em tempo)
-    
--   Regiões (por exemplo, para pontos comerciais físicos)
-    
--   Criativos (por exemplo, ao permitir a alocação de orçamento para criativos novos e existentes)
-    
+## When to use ad set budget sharing
 
-[](#)
+You can use budget sharing when you want want to increase conversions, while still maintaining control over majority of their budgets with **partial** automation, for example managing budget controls across
 
-## Qual é a diferença entre o compartilhamento do orçamento do conjunto de anúncios e o orçamento da campanha Advantage+
+* Audiences, such as re-targeting and prospecting audiences
+* Product or promotions, such as for sales or or time-based events
+* Geographies, such as for brick and mortar locations
+* Creative, such as to allow budget delivery across new and existing creatives
 
-O compartilhamento do orçamento do conjunto de anúncios permite controlar a maioria dos locais para onde seu orçamento é alocado. Além disso, ele só pode ser usado com orçamentos diários. Este é um produto de automação parcial. Nele, até 20% do orçamento é flexível com outros conjuntos de anúncios na mesma campanha (somente quando houver chances de encontrar mais oportunidades).
+## How  ad set budget sharing is different from Advantage+ campaign budget
 
-O orçamento da campanha permite aproveitar a automação total e alcançar os resultados mais eficientes. Isso porque 100% do seu orçamento é flexível e alocado automaticamente para encontrar as melhores oportunidades. Com o orçamento da campanha, os anunciantes podem especificar limites de gastos mínimos e máximos do conjunto de anúncios.
+Ad set budget sharing allows you to control the majority of where your budget is delivered and can only be used with daily budgets. This is a partial automation product, where up to 20% of the budget is flexible with other ad sets in the same campaign and only when it is likely to find more opportunities.
 
-[](#)
+Campaign budget allows you to leverage full automation and achieve the most efficient results because 100% of your budget is flexible and automatically allocated to find the best opportunities. With campaign budget, advertisers may specify minimum and maximum ad set spending limits.
 
-## Como o compartilhamento do orçamento do conjunto de anúncios funciona com o orçamento diário
+## How  ad set budget sharing works with your daily budget
+When you use budget sharing with your campaign, each ad set will not exceed 20% of its weekly budget, regardless of whether other ad sets are willing to share up to 20% of their budget. The only case when it may exceed 20% is if the ad set cannot reach delivery for the allocated budget, such as for audience that is too small. The maximum amount an ad set can spend daily is up to 20% on top of the daily flexibility value (75%).
 
-Quando você usa o compartilhamento do orçamento com sua campanha, cada conjunto de anúncios não excederá 20% do seu orçamento semanal, independentemente de outros conjuntos de anúncios estarem dispostos a compartilhar até 20% do orçamento deles. O único caso em que pode exceder 20% é se o conjunto de anúncios não conseguir alcançar a veiculação para o orçamento alocado (por exemplo, para um público muito pequeno). O valor máximo que um conjunto de anúncios pode gastar diariamente é até 20% além do valor de flexibilidade diário (75%).
+For example, this can look like:
 
-Por exemplo:
+|  | Ad set 1 | Ad set 2 | Description |
+| --- | --- | --- | --- |
+| Daily budget | $10 | $20 | This is the average an ad set may spend per day. |
+| Daily budget flexibility | 75% | 75% | There may be certain days when better opportunities are available. On those days, we may spend up to 75% over your daily budget. |
+| Shared budget per day | $2 | $4 | Up to 20% of your budget is shared with other ad sets to maximize performance. |
+| Shared budget per week | $14 | $28 | This is 7 times your shared ad set budget per day. |
+| Maximum daily spend | $21 | $42 | Your maximum daily spend includes daily budget flexibility and shared budget ((Daily budget + shared budget a day) x 1.75)) |
+| Maximum weekly ad set spend | $84 | $168 | Your maximum weekly spend per ad set ((Daily budget + shared budget a day) x 7 days)) |
 
-Conjunto de anúncios 1
+## Reading
+You can read `is_adset_budget_sharing_enabled` field by making read request to [campaign](reference/ad-campaign-group.md#Reading).
 
-Conjunto de anúncios 2
+### Example
 
-Descrição
-
-Orçamento diário
-
-US$ 10
-
-US$ 20
-
-Esta é a média que um conjunto de anúncios pode gastar por dia.
-
-Flexibilidade do orçamento diário
-
-75%
-
-75%
-
-Pode ser que, em alguns dias, oportunidades melhores sejam disponibilizadas. Nesses dias, poderemos gastar até 75% acima do seu orçamento diário.
-
-Orçamento compartilhado por dia
-
-US$ 2
-
-US$ 4
-
-Até 20% do seu orçamento é compartilhado com outros conjuntos de anúncios para maximizar o desempenho.
-
-Orçamento compartilhado por semana
-
-US$ 14
-
-US$ 28
-
-Isso é sete vezes seu orçamento do conjunto de anúncios compartilhado por dia.
-
-Gasto diário máximo
-
-US$ 21
-
-US$ 42
-
-Seu gasto diário máximo inclui flexibilidade do orçamento diário e orçamento compartilhado, ou seja: (orçamento diário + orçamento compartilhado por dia) x 1,75
-
-Gasto semanal máximo do conjunto de anúncios
-
-US$ 84
-
-US$ 168
-
-Seu gasto semanal máximo por conjunto de anúncios, ou seja: (orçamento diário + orçamento compartilhado por dia) x 7 dias
-
-[](#)
-
-## Leitura
-
-Você pode ler o campo `is_adset_budget_sharing_enabled` fazendo um pedido de leitura para [campanha](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group#Reading).
-
-### Exemplo
-
-```
+```curl
 curl -X GET \
   -d 'fields="is_adset_budget_sharing_enabled"' \
   -d 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/v23.0/<CAMPAIGN_ID>/
 ```
 
-Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](https://developers.facebook.com/docs/graph-api/overview).
+If you want to learn how to use the Graph API, read our Using [Graph API guide](https://developers.facebook.com/docs/graph-api/overview).
 
-### Parâmetros
+### Parameters
+| Parameter | Description |
+| --- | --- |
+| is_adset_budget_sharing_enabled | Whether the child ad sets are managed under ad set budget sharing. With ad set budget sharing, advertisers can now share up to 20% of their budget with other ad sets in the same campaign. |
 
-Parâmetro
+### Return Type
 
-Descrição
-
-is\_adset\_budget\_sharing\_enabled
-
-Se os conjuntos de anúncios secundários são gerenciados de acordo com o compartilhamento do orçamento do conjunto de anúncios. Com o compartilhamento do orçamento do conjunto de anúncios, os anunciantes agora podem compartilhar até 20% do orçamento deles com outros conjuntos de anúncios na mesma campanha.
-
-### Tipo de retorno
-
-```
+```php
 {is_adset_budget_sharing_enabled: True }
 ```
 
-### Códigos de erro
+### Error codes
+| Error | Description |
+| --- | --- |
+| 613 | Calls to this api have exceeded the rate limit. |
 
-Erro
+## Creating
+You can enable ad set budget sharing during the [campaign creation](reference/ad-campaign-group.md#Creating) by passing in True to the `is_adset_budget_sharing_enabled` field. Starting with v24.0+, you must pass either "True" or "False" to this field if you plan on setting a budget at the adset level, meaning you are not passing in the campaign budget during the campaign creation. Passing in "True" to that field will turn on the optimization. You do not need to pass this field if you are using a campaign budget, meaning you set either `daily_budget` or `lifetime_budget` at the campaign level.
 
-Descrição
+### Example
 
-613
-
-As chamadas para esta API ultrapassaram o limite de volume.
-
-[](#)
-
-## Criação
-
-Você pode habilitar o compartilhamento do orçamento do conjunto de anúncios durante a [criação da campanha](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group#Creating) ao definir Verdadeiro para o campo `is_adset_budget_sharing_enabled`. A partir da versão 24.0 ou superior, é necessário definir “Verdadeiro” ou “Falso” para esse campo se você planeja configurar um orçamento no nível do conjunto de anúncios, ou seja, se não estiver definindo o orçamento da campanha durante a criação dela. Se você definir “Verdadeiro” para esse campo, a otimização será ativada. Você não precisa definir esse campo se estiver usando um orçamento de campanha, ou seja, se definir `daily_budget` ou `lifetime_budget` no nível da campanha.
-
-### Exemplo
-
-```
+```curl
 curl -X POST \
   -F 'name="My campaign"' \
   -F 'objective="OUTCOME_TRAFFIC"' \
@@ -175,101 +99,60 @@ curl -X POST \
   https://graph.facebook.com/v23.0/act_<AD_ACCOUNT_ID>/campaigns
 ```
 
-Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](https://developers.facebook.com/docs/graph-api/overview).
+If you want to learn how to use the Graph API, read our Using [Graph API guide](https://developers.facebook.com/docs/graph-api/overview).
 
-### Parâmetros
+### Parameters
+| Parameter | Description |
+| --- | --- |
+| is_adset_budget_sharing_enabled | Whether the child ad sets are managed under ad set budget sharing. With ad set budget sharing, advertisers can now share up to 20% of their budget with other ad sets in the same campaign. |
 
-Parâmetro
+### Return Type
 
-Descrição
+It will return the campaign ID.
 
-is\_adset\_budget\_sharing\_enabled
-
-Se os conjuntos de anúncios secundários são gerenciados de acordo com o compartilhamento do orçamento do conjunto de anúncios. Com o compartilhamento do orçamento do conjunto de anúncios, os anunciantes agora podem compartilhar até 20% do orçamento deles com outros conjuntos de anúncios na mesma campanha.
-
-### Tipo de retorno
-
-Retornará a identificação da campanha.
-
-```
+```php
 { id: numeric string }
 ```
 
-### Códigos de erro
+### Error codes
+| Error | Description |
+| --- | --- |
+| 4834005 | You cannot enable ad set budget sharing without bid strategy. |
+| 4834002 | You cannot use ad set budget sharing with campaign budget. Please disable ad set budget sharing or use ad set budget. |
+| 4834009 | Must have uniform spec when creating an ad set with ad set budget sharing enabled in the parent campaign. |
+| 4834009 | Must have uniform spec when creating an ad set with ad set budget sharing enabled in the parent campaign. |
+| 4834011 | Must specify True or False in is_adset_budget_sharing_enabled field. This is required field starting v24 if you are not setting budget at the campaign level |
 
-Erro
+## Updating
 
-Descrição
+Turning on ad set budget sharing midflight is currently not supported. However, you can turn it off midflight by updating the [campaign](reference/ad-campaign-group.md#Updating) with `is_adset_budget_sharing_enabled` field set to False.
 
-4834005
-
-Você não pode habilitar o compartilhamento do orçamento do conjunto de anúncios sem a estratégia de lance.
-
-4834002
-
-Você não pode usar o compartilhamento do orçamento do conjunto de anúncios com o orçamento da campanha. Desabilite o compartilhamento do orçamento do conjunto de anúncios ou use o orçamento do conjunto de anúncios.
-
-4834009
-
-É necessário ter especificações uniformes ao criar um conjunto de anúncios com o compartilhamento do orçamento do conjunto de anúncios habilitado na campanha principal.
-
-4834009
-
-É necessário ter especificações uniformes ao criar um conjunto de anúncios com o compartilhamento do orçamento do conjunto de anúncios habilitado na campanha principal.
-
-4834011
-
-É necessário especificar Verdadeiro ou Falso no campo is\_adset\_budget\_sharing\_enabled. Esse campo é obrigatório a partir da versão 24 se você não estiver configurando o orçamento no nível da campanha
-
-[](#)
-
-## Atualização
-
-No momento, não há suporte para a ativação do compartilhamento do orçamento do conjunto de anúncios durante a veiculação. No entanto, você pode desativá-lo durante a veiculação. Para isso, atualize a [campanha](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/#Updating) com o campo `is_adset_budget_sharing_enabled` definido como Falso.
-
-```
+```curl
 curl -X POST \
   -F 'is_adset_budget_sharing_enabled="False"' \
   -F 'access_token=<ACCESS_TOKEN>' \
   https://graph.facebook.com/v23.0/<CAMPAIGN_ID>/
 ```
 
-Para saber como usar a Graph API, leia nosso guia [Como usar a Graph API](https://developers.facebook.com/docs/graph-api/overview).
+If you want to learn how to use the Graph API, read our Using [Graph API guide](https://developers.facebook.com/docs/graph-api/overview).
 
-### Parâmetros
+### Parameters
+| Parameter | Description |
+| --- | --- |
+| is_adset_budget_sharing_enabled | Whether the child ad sets are managed under ad set budget sharing. With ad set budget sharing, advertisers can now share up to 20% of their budget with other ad sets in the same campaign. |
 
-Parâmetro
+### Return Type
 
-Descrição
-
-is\_adset\_budget\_sharing\_enabled
-
-Se os conjuntos de anúncios secundários são gerenciados de acordo com o compartilhamento do orçamento do conjunto de anúncios. Com o compartilhamento do orçamento do conjunto de anúncios, os anunciantes agora podem compartilhar até 20% do orçamento deles com outros conjuntos de anúncios na mesma campanha.
-
-### Tipo de retorno
-
-```
+```php
 { success: true }
 ```
 
-### Códigos de erro
+### Error codes
+| Error | Description |
+| --- | --- |
+| 3858418 | Budget flex cannot be enabled on a running campaign. Please create a new campaign to use budget flex. |
+| 4834006 | You cannot change bid strategy midflight when ad set budget sharing is enabled |
 
-Erro
+## Deleting
 
-Descrição
-
-3858418
-
-A flexibilidade de orçamento não pode ser habilitada em uma campanha em veiculação. Crie uma nova campanha para usar a flexibilidade de orçamento.
-
-4834006
-
-Você não pode usar a estratégia de lance durante a veiculação quando o compartilhamento de conjunto de anúncios está habilitado
-
-[](#)
-
-## Exclusão
-
-A operação de exclusão não é compatível com este ponto de extremidade. No entanto, você pode alcançar o mesmo resultado ao atualizar is\_adset\_budget\_sharing\_enabled com o valor Falso para desabilitar o compartilhamento do orçamento do conjunto de anúncios.
-
-[](#)
+Although deletion operation is not supported on this endpoint, you can achieve the same result by updating is_adset_budget_sharing_enabled with False value to disable ad set budget sharing.

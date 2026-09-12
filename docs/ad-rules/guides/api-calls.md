@@ -1,14 +1,15 @@
 ---
-title: "Chamadas de API - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-rules/guides/api-calls"
-scraped_at: "2026-02-01T13:56:45.427Z"
+title: "API Calls"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/api-calls"
+scraped_at: "2026-09-12T17:42:28.289Z"
 ---
 
-# Chamadas de API
+# API Calls
 
-Veja exemplos de chamadas de API para usar o mecanismo de regras de anúncio.
 
-## Ler todas as regras de uma conta
+See examples of API calls to use the Ad Rules Engine.
+
+## Read all rules of an account {#read-all}
 
 ```
 curl -G   \
@@ -17,9 +18,7 @@ curl -G   \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_library
 ```
 
-[](#)
-
-## Ler uma regra
+## Read a rule {#read-rule}
 
 ```
 curl -G   \
@@ -28,11 +27,8 @@ curl -G   \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>
 ```
 
-[](#)
-
-## Atualizar uma regra
-
-Para atualizar uma especificação, forneça todos os campos, **incluindo os que permanecerão inalterados**. Confira a seguir um exemplo de atualização do gatilho de regras para cada 1.000 impressões. Não é preciso alterar as especificações para atualizar o status de uma regra.
+## Update a rule {#update-rule}
+To update a spec, provide all fields, **including those that are unchanged**. The following is an example updating the rule's trigger to be for every 1,000 impressions. Updating a rule's status requires no spec changes.
 
 ```
 curl \
@@ -51,7 +47,7 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>
 ```
 
-Confira a seguir um exemplo de atualização dos filtros para selecionar todos os anúncios que receberam mais de 200 cliques. Outros filtros, como `entity_type` e `time_preset`, devem estar nessa atualização.
+Here is an example updating the filters to select all ads that have more than 200 clicks. Other filters such as `entity_type` and `time_preset` must still be in this update.
 
 ```
 curl \
@@ -71,9 +67,7 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>
 ```
 
-[](#)
-
-## Excluir uma regra
+## Delete a rule {#delete-rule}
 
 ```
 curl -X DELETE \
@@ -81,11 +75,8 @@ curl -X DELETE \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>
 ```
 
-[](#)
-
-## Acessar o histórico de execução de uma regra
-
-Existe um ponto de extremidade para acessar dados históricos das execuções de cada regra. Por padrão, ele fornece dados relevantes, como resultados e ações. Você também pode verificar o estado da regra em cada execução para rastrear edições.
+## Access a rule's execution history {#history}
+Access historic data for each rule's executions through a dedicated endpoint. By default, this endpoint provides relevant data, such as results and actions. You can also check the state of the rule at each execution to track edits.
 
 ```
 curl -G   \
@@ -93,9 +84,9 @@ curl -G   \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>/history
 ```
 
-Além disso, esse ponto de extremidade é compatível com três mecanismos de filtragem dos dados: `object_id`, `action` e `hide_no_changes`. É possível filtrar os resultados por `object_id` ou `action` para ver dados relacionados apenas a esse tipo de `object_id` ou `action`.
+In addition, this endpoint supports three filtering mechanisms on the data: `object_id`, `action`, and `hide_no_changes`. You can filter the results by an `object_id` or an `action` to see results for only that `object_id` or `action` type.
 
-Você também pode filtrar os resultados usando a sinalização `hide_no_changes` a fim de excluir todas as execuções sem nenhuma alteração. Se quiser restringir ainda mais seus resultados, use uma combinação de filtros.
+You can also filter the results using the `hide_no_changes` flag to exclude executions that made no changes. You can combine the `object_id`, `action`, and `hide_no_changes` filters to further narrow your results.
 
 ```
 curl -G   \
@@ -106,13 +97,10 @@ curl -G   \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>/history
 ```
 
-[](#)
+## Access an account's execution history {#account-history}
+Access aggregated history data for all rules under your account through a dedicated endpoint. By default, this endpoint provides the same relevant data as the [rule's execution history](#history), but also includes the id of the rules for each entry.
 
-## Acessar o histórico de execução de uma conta
-
-Existe um ponto de extremidade que permite acessar dados históricos agregados para todas as regras da sua conta. Por padrão, ele fornece os mesmos dados relevantes que o [histórico de execução da regra](#history), mas também inclui a identificação das regras para cada entrada.
-
-Essas entradas são ordenadas da mais recente para a mais antiga. Além disso, esse ponto de extremidade é compatível com os mesmos mecanismos de filtragem citados acima: `object_id`, `action` e `hide_no_changes`.
+Entries in this endpoint are ordered from newest to oldest. This endpoint also supports the same filtering mechanisms as above: `object_id`, `action`, and `hide_no_changes`.
 
 ```
 curl -G   \
@@ -120,11 +108,8 @@ curl -G   \
 https://graph.facebook.com/<VERSION>/<AD_ACCOUNT_ID>/adrules_history
 ```
 
-[](#)
-
-## Ver a prévia de uma regra
-
-Existe um ponto de extremidade para visualizar a avaliação de uma [regra baseada em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules). Quando uma solicitação `POST` é enviada, o ponto de extremidade retorna uma lista de objetos que correspondem a todos os filtros da regra especificados naquele momento.
+## Preview a rule {#preview}
+Preview the evaluation of a [Schedule Based Rule](ad-rules/guides/scheduled-based-rules.md) by sending a `POST` request to this endpoint, which returns a list of objects that satisfy all specified filters of the rule at that time.
 
 ```
 curl \
@@ -132,11 +117,8 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>/preview
 ```
 
-[](#)
-
-## Executar manualmente uma regra
-
-Existe um ponto de extremidade para executar manualmente uma [regra baseada em programação](/docs/marketing-api/ad-rules/overview/scheduled-based-rules). Quando uma solicitação `POST` é enviada a ele, ocorre o agendamento imediato da regra para execução.
+## Manually execute a rule {#execute}
+Manually execute a [Schedule Based Rule](ad-rules/guides/scheduled-based-rules.md) by sending a `POST` request to this endpoint. When a `POST` request is sent to this endpoint, the engine immediately schedules the rule to run.
 
 ```
 curl \
@@ -144,20 +126,15 @@ curl \
 https://graph.facebook.com/<VERSION>/<AD_RULE_ID>/execute
 ```
 
-Será possível buscar os resultados no histórico quando a execução da regra for concluída.
+You can fetch results from the execution history once execution completes.
 
-[](#)
+## Read governing rules for an object {#govern}
+Read all the rules that govern each ad, ad set, and ad campaign through these endpoints. By default, a rule governs an object if it statically references it by the `id` filter or dynamically references it by the `entity_type` filter.
 
-## Ler as regras que regem um objeto
-
-Existem pontos de extremidade para ler todas as regras que regem cada anúncio, conjunto de anúncios e campanha. Por padrão, uma regra regerá um objeto se ela fizer referência a ele de modo estático pelo filtro `id` ou dinâmico pelo filtro `entity_type`.
-
-Esse ponto de extremidade também é compatível com o campo `pass_evaluation` opcional. Isso permite que você limite ainda mais a lista de regras, dependendo da correspondência do objeto com os filtros da regra naquele momento. Se `pass_evaluation` for `true`, retornaremos todas as regras que, quando são [visualizadas](#preview), retornam o objeto. Caso seja `false`, retornaremos todas as regras que não resultam na mesma resposta.
+This endpoint also supports an optional `pass_evaluation`. With `pass_evaluation`, you can further limit the list of rules, by whether or not the object would pass the rule's filters at that time. If `pass_evaluation` is `true`, you receive all rules that, when [previewed](#preview), would return the object. If it is `false`, you receive all rules that would not.
 
 ```
 curl \
 -F 'access_token=<ACCESS_TOKEN>' \
 https://graph.facebook.com/<VERSION>/<AD_OBJECT_ID>/adrules_governed
 ```
-
-[](#)

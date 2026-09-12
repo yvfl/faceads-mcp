@@ -1,83 +1,61 @@
 ---
-title: "Anúncios omnichannel - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/ad-creative/omnichannel-ads"
-scraped_at: "2026-02-01T13:53:56.418Z"
+title: "Omnichannel Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/omnichannel-ads"
+scraped_at: "2026-09-12T17:42:28.277Z"
 ---
 
-# Anúncios omnichannel
+# Omnichannel Ads
 
-Os anúncios omnichannel são uma nova solução de otimização que permite impulsionar vendas na loja e no site usando uma campanha promocional. A solução também inclui novos recursos de anúncios de localização da loja para que os compradores saibam onde ficam os estabelecimentos mais próximos.
 
-A configuração de anúncios omnichannel na interface do usuário do Gerenciador de Anúncios da Meta só está disponível para anunciantes, que também podem usar as APIs de Marketing para criar e configurar campanhas.
 
-Veja a seguir as integrações de API necessárias para criar campanhas, conjuntos de anúncios e anúncios omnichannel.
+Omnichannel ads is a new optimization solution that lets you drive in-store and website sales using one sales campaign. The solution also includes new store location ad features to make shoppers aware of their nearest store locations.
 
-## Pré-requisitos
+Omnichannel ad setup is only officially supported in the Meta Ads Manager UI for advertisers, who can also use Marketing APIs for campaign setup and creation.
 
-### Permissão do app
+The following are the API integrations needed to create omnichannel campaigns, ad sets and ads.
 
-Os apps devem ter as seguintes permissões:
+## Prerequisites
 
--   `ads_management`
-    
--   `ads_read`
-    
+### App permission
 
-Para encontrar informações mais detalhadas sobre permissões e acesso, [clique aqui](/docs/marketing-api/get-started/authorization#permissions-and-features).
+Apps should have the following permissions:
 
-### Ativos
+* `ads_management`
+* `ads_read`
 
-Os anunciantes precisarão ter acesso aos seguintes ativos:
+More detailed information on permissions and access can be found [here](get-started/authorization.md#permissions-and-features).  
 
--   `AD_ACCOUNT_ID`: identificação da conta de anúncios à qual as campanhas, os conjuntos de anúncios e os anúncios serão associados. Para saber mais, [clique aqui](/docs/marketing-api/business-asset-management/guides/ad-accounts/).
-    
--   `PIXEL_ID`: o ID do Pixel da Meta. Usado no `promoted_object` durante a criação do conjunto de anúncios. Para saber mais sobre configuração e permissões, [clique aqui](https://www.facebook.com/business/help/952192354843755?id=1205376682832142).
-    
--   `OFFLINE_CONVERSION_DATASET_ID`: a identificação do conjunto de dados offline. Usado no `promoted_object` durante a criação do conjunto de anúncios. Para saber mais sobre configuração e permissões, [clique aqui](/docs/marketing-api/conversions-api/offline-events/#prerequisites).
-    
+### Assets
 
-[](#)
+Advertisers will need access to the following assets:
 
-## Recursos de anúncios compatíveis
+* `AD_ACCOUNT_ID`: ID of the ad account that ad campaigns, ad sets and ads will be associated with. More information [here](https://developers.facebook.com/documentation/ads-commerce/marketing-api/business-asset-management/guides/ad-accounts).
+* `PIXEL_ID`: ID of a Meta Pixel. Used in `promoted_object` in ad set creation. More information on setup and permissions [here](https://www.facebook.com/business/help/952192354843755?id=1205376682832142).
+* `OFFLINE_CONVERSION_DATASET_ID`: ID of offline dataset. Used in `promoted_object` in ad set creation. More information on setup and permissions [here](https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events#prerequisites).
 
-Os anúncios omnichannel são compatíveis com muitos recursos de anúncios da Meta, incluindo:
+## Supported ad features
 
--   [Anúncios de catálogo Advantage+](https://www.facebook.com/business/help/397103717129942?id=1913105122334058): mostre automaticamente às pessoas seus produtos mais relevantes com base em interesses, intenções e ações.
-    
-    -   Os anúncios omnichannel são compatíveis com anúncios de catálogo Advantage+ no nível da campanha. Para ativar o recurso, será preciso incluir o campo product\_catalog\_id no parâmetro promoted\_object durante a criação de uma campanha de anúncios omnichannel.
-        
-    -   Além do catálogo de comércio eletrônico, o catálogo de inventário local na loja (SBLI, pelas iniciais em inglês) também estará disponível por meio do mesmo fluxo de configuração. Ele fornecerpa, de forma eficiente, produtos relevantes disponíveis na loja próxima a uma pessoa.
-        
-    
--   [Campanha de compras Advantage+](https://www.facebook.com/business/help/1362234537597370): alcance públicos valiosos com menos tempo de configuração e maior eficiência.
-    
-    -   Os anúncios omnichannel são compatíveis com campanhas de compras Advantage+.
-        
-    
--   [Criativo Advantage+](https://www.facebook.com/business/help/297506218282224?id=649869995454285): otimize imagens e vídeos para aumentar a probabilidade de interação do público.
-    
-    -   Os anúncios omnichannel são compatíveis com o criativo Advantage+.
-        
-    -   A localização da loja é uma funcionalidade do criativo Advantage+ omnichannel de alto desempenho que ajuda a impulsionar conversões offline (disponível apenas para anúncios de catálogo que não sejam Advantage+). Para ativar o recurso, será preciso incluir o campo local\_store\_extension nas degrees\_of\_freedom\_spec ao gerar o criativo do anúncio.
-        
-    
+Omnichannel ads support many features of Meta ads, including:
 
-[](#)
+* [Advantage+ Catalog Ads](https://www.facebook.com/business/help/397103717129942?id=1913105122334058): automatically show people your most relevant products based on their interests, intent, and actions.
+    * Omnichannel ads support Advantage+ Catalog ads at the campaign level. To opt-in, the field `product_catalog_id` is required in the `promoted_object` parameter in omnichannel ad campaign creation.
+    * Besides e-commerce catalog, store-based local inventory (SBLI) catalog will also be available through the same setup flow. It will efficiently deliver relevant products available at a person's nearby store.
+* [Advantage+ Shopping Campaigns](https://www.facebook.com/business/help/1362234537597370): help you reach valuable audiences with less set up time and greater efficiency.
+    * Omnichannel ads support ASC campaigns.
+* [Advantage+ Creative](https://www.facebook.com/business/help/297506218282224?id=649869995454285): Optimize your images and videos to versions your audience is more likely to interact with.
+    * Omnichannel ads support all kinds of A+C features
+    * Store locations is the high performance Omnichannel A+C feature that helps drive offline conversions (Only available for non Advantage+ catalog ads). To opt-in, the field `local_store_extension` is required under `degrees_of_freedom_spec` in ad creative creation.
 
-## Campanhas de anúncios omnichannel
+## Omnichannel ad campaigns
 
-Para criar uma nova campanha de anúncios omnichannel, faça uma solicitação `POST` ao ponto de extremidade `/campaigns` com os parâmetros a seguir:
+To create a new omnichannel ad campaign, make a `POST` request to the `/campaigns` endpoint with the following parameters:
 
--   `name`: o nome da campanha.
-    
--   `objective`: o objetivo da campanha. O valor válido é `OUTCOME_SALES`.
-    
--   `status`: o status da campanha. Os valores válidos são `ACTIVE` e `PAUSED`.
-    
--   `promoted_object`: ao adicionar `product_catalog_id`, você habilitará os anúncios de catálogo Advantage+.
-    
+* `name`: The name of the campaign.
+* `objective`: The objective of the campaign. Valid value is `OUTCOME_SALES`.
+* `status`: The status of the campaign. Valid values are `ACTIVE`, `PAUSED`.
+* `promoted_object`: Adding `product_catalog_id` will enable Advantage+ catalog ads.
 
-#### Exemplo:
+#### Example:
 
 ```
 curl -X POST \
@@ -88,7 +66,7 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/campaigns \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-#### Exemplo de anúncios de catálogo Advantage+:
+#### Example for Advantage+ catalog ads:  
 
 ```
 curl -X POST \
@@ -100,11 +78,11 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/campaigns \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-### Exemplo de resposta
+### Sample response
 
-Uma resposta bem-sucedida retornará a identificação da nova campanha.
+A successful response will return the ID of the newly created campaign.
 
-Exemplo:
+Example:
 
 ```
 {
@@ -112,9 +90,9 @@ Exemplo:
 }
 ```
 
-Uma resposta malsucedida retornará um objeto de erro com uma explicação para a causa do problema.
+An unsuccessful response will return an error object with an explanation for the cause of the error.
 
-#### Exemplo:
+#### Example:
 
 ```
 {
@@ -126,49 +104,30 @@ Uma resposta malsucedida retornará um objeto de erro com uma explicação para 
 }
 ```
 
-### Códigos de erro
+### Error codes
 
-Os [códigos de erro](/docs/marketing-api/reference/ad-account/campaigns/#error-codes-2) retornados durante a criação de uma campanha de anúncios omnichannel são os mesmos das campanhas padrão.
+The error codes that may be returned when creating an omnichannel ad campaign are the same [error codes](reference/ad-account/campaigns.md#error-codes-2) as in regular campaigns.
 
-[](#)
+## Omnichannel ad sets
 
-## Conjuntos de anúncios omnichannel
+To create a new omnichannel ad set, make a `POST` request to the `/adsets` endpoint with the following parameters:
 
-Para criar um novo conjunto de anúncios omnichannel, faça uma solicitação `POST` ao ponto de extremidade `/adsets` com os parâmetros a seguir:
+* `name`: The name of the ad set.
+* `campaign_id`: The ID of the campaign that the ad set belongs to.
+* `bid_strategy`: The bid strategy for the ad set to suit your specific business goals.
+* `daily_budget`: The daily budget for the ad set.
+* `attribution_spec`: Conversion attribution spec used for attributing conversions for optimization. For omnichannel ads, only CLICK_THROUGH `event_type` with a 7 `window_days` and VIEW_THROUGH `event_type` with a 1 `window_days` are supported.
+* `promoted_object`: The object your ad set is promoting across all its ads.
+    * For an omnichannel ad set, `promoted_object` should have an `omnichannel_object` with Pixel and offline objects. PURCHASE is the only custom event type supported for omnichannel ad sets. Please review the example below.
+        * If you are using a Meta Pixel to track website events and a separate dataset to track offline events, please send both Pixel ID and offline dataset ID (see example 1 below).
+        * If you are using a single dataset to manage both your website and offline events, please use that dataset ID in both fields. (see [example 2 below](#example-2)).
+    * If you are creating **Advantage+ catalog ads** at ad campaign level, you'll also need to add `product_set_id` with the `variation` field set to PRODUCT_SET_AND_IN_STORE. See the [example below](#adv-plus-eg).
+        * You can also create a **website, app, and in-store** ad with Advantage+ catalog. You will need to add a `product_set_id`, a `pixel_id` that has an associated offline conversion dataset, an app ID, and a Pixel ID. You will also need to set the `variation` to PRODUCT_SET_WEBSITE_APP_AND_INSTORE. You do not need an `omnichannel_object`. See the [example below](#web-app-instore).
+* `targeting`: The targeting spec for the ad set.
+* `optimization_goal`: OFFSITE_CONVERSIONS, which will optimize for people more likely to make a conversion in the site and store
+* `status`: The status of the ad set. Valid values are `ACTIVE`, `PAUSED`
 
--   `name`: o nome do conjunto de anúncios.
-    
--   `campaign_id`: a identificação da campanha à qual o conjunto de anúncios pertence.
-    
--   `bid_strategy`: a estratégia de lances do anúncio é definida para atender às suas metas de negócios específicas.
-    
--   `daily_budget`: o orçamento diário para o conjunto de anúncios.
-    
--   `attribution_spec`: a especificação de atribuição de conversão usada ao atribuir conversões para otimização. Os anúncios omnichannel só são compatíveis com o `event_type` CLICK\_THROUGH com janela de 7 dias (`window_days`) e com o `event_type` VIEW\_THROUGH com janela de 1 dia (`window_days`).
-    
--   `promoted_object`: o objeto que seu conjunto está promovendo em todos os anúncios.
-    
-    -   Para um conjunto de anúncios omnichannel, o `promoted_object` deve ter um `omnichannel_object` com pixel e objetos offline. PURCHASE é o único tipo de evento personalizado compatível com conjuntos de anúncios omnichannel. Veja o exemplo abaixo.
-        
-        -   Se você estiver usando um Pixel da Meta para rastrear eventos do site e um conjunto de dados separado para rastrear eventos offline, envie o ID do pixel e a identificação do conjunto de dados offline.Veja o exemplo 1 abaixo.
-            
-        -   Caso você esteja usando um único conjunto de dados para gerenciar seu site e eventos offline, use essa identificação do conjunto de dados em ambos os campos. Veja o [exemplo 2 abaixo](#example-2).
-            
-        
-    -   Ao criar **anúncios de catálogo Advantage+** no nível da campanha, também será preciso adicionar `product_set_id` com o campo `variation` definido como PRODUCT\_SET\_AND\_IN\_STORE. Veja o [exemplo abaixo](#adv-plus-eg).
-        
-        -   Você também pode criar anúncios do **site, do app e na loja** com o catálogo Advantage+. Você precisará adicionar um `product_set_id`, um `pixel_id` que tenha um conjunto de dados de conversão offline associado, um ID do app e um ID do pixel. Você também precisará definir `variation` como PRODUCT\_SET\_WEBSITE\_APP\_AND\_INSTORE. Você não precisa de um `omnichannel_object`. Veja o [exemplo abaixo](#web-app-instore).
-            
-        
-    
--   `targeting`: a especificação de segmentação para o conjunto de anúncios.
-    
--   `optimization_goal`: OFFSITE\_CONVERSIONS, que otimizará para pessoas com maior probabilidade de gerar uma conversão no site e na loja.
-    
--   `status`: o status do conjunto de anúncios. Os valores válidos são `ACTIVE` e `PAUSED`.
-    
-
-#### Exemplo 1 – Usar o Pixel da Meta para rastrear eventos do site e um conjunto de dados separado para rastrear eventos offline:
+#### Example 1 - Using Meta Pixel to track website events and separate dataset to track offline events: {#example-1}
 
 ```
 curl -X POST \
@@ -193,9 +152,8 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/adsets \
 -F 'optimization_goal=OFFSITE_CONVERSIONS' \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
-  
 
-#### Exemplo 2 – Usar um único conjunto de dados para rastrear eventos online e offline:
+#### Example 2 - Using single dataset to track both online and offline events: {#example-2}
 
 ```
 curl -X POST \
@@ -220,9 +178,8 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/adsets \
 -F 'optimization_goal=OFFSITE_CONVERSIONS' \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
-  
 
-#### Exemplo de anúncios de catálogo Advantage+:
+#### Example for Advantage+ catalog ads: {#adv-plus-eg}  
 
 ```
 curl -X POST \
@@ -250,9 +207,8 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/adsets \
 -F 'optimization_goal=OFFSITE_CONVERSIONS' \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
-  
 
-#### Exemplo de anúncios do site, do app e na loja:
+#### Example for web+app+in-store ads: {#web-app-instore}
 
 ```
 curl -X POST \
@@ -278,11 +234,11 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/adsets \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-### Exemplo de resposta
+### Sample response  
 
-Uma resposta bem-sucedida retornará a identificação do novo conjunto de anúncios.
+A successful response will return the ID of the newly created ad set.
 
-#### Exemplo:
+#### Example:
 
 ```
 {
@@ -290,9 +246,9 @@ Uma resposta bem-sucedida retornará a identificação do novo conjunto de anún
 }
 ```
 
-Uma resposta malsucedida retornará um objeto de erro com uma explicação para a causa do problema.
+An unsuccessful response will return an error object with an explanation for the cause of the error.
 
-#### Exemplo:
+#### Example:
 
 ```
 {
@@ -308,79 +264,38 @@ Uma resposta malsucedida retornará um objeto de erro com uma explicação para 
 }
 ```
 
-### Códigos de erro
+### Error codes
 
-Os [códigos de erro](/docs/marketing-api/reference/ad-account/adsets/#error-codes-2) retornados durante a criação de uma campanha de anúncios omnichannel são os mesmos das campanhas padrão.
+The error codes that may be returned when creating an omnichannel ad campaign are the same [error codes](reference/ad-account/adsets.md#error-codes-2) as in regular campaigns.
 
-### Subcódigos de erro
+### Error subcodes
 
-Os códigos de erro a seguir podem ser retornados ao criar uma campanha:
+The following error codes may be returned when creating a campaign:
+| Subcode | Description |
+| --- | --- |
+| `2446432` | Omnichannel ads only support the OUTCOME_SALES objective. |
+| `3858449` | Omnichannel ads are only available for eligible ad account IDs. Use an eligible ad account ID or contact your Meta representative for more info. |
+| `3858450` | Ad set needs a valid Meta Pixel ID for omnichannel ads. Use a valid ID or create a Pixel in Meta Events Manager. |
+| `3858451` | Omnichannel ads ad sets need a valid custom event type. The only valid event type is "PURCHASE". |
+| `3858452` | Omnichannel ads ad sets need a valid offline dataset ID. Use a valid offline dataset or set one up in Events Manager. |
+| `3858453` | Omnichannel ads ad sets only support an attribution spec of 7-day click-through and 1-day view-through. |
+| `3858454` | Omnichannel ads ad sets only support the `offsite_conversions` optimization goal. |
+| `3858513` | For datasets, Pixel ID and offline dataset ID fields must be the same. |
+| `3858514` | Dataset must contain an offline dataset ID. |
+| `3858515` | Dataset contains an invalid offline dataset ID. Check the setup of your unified dataset. |
 
-Subcódigo
+## Omnichannel ad creative
 
-Descrição
+To create a new ad, make a `POST` request to the `/adcreatives` endpoint with the following parameters:
 
-`2446432`
+* `name`: The name of the ad creative.
+* `object_story_spec`: The specifications of a creative containing the page ID and other content to create a new unpublished page post specified using one of `link_data`, `photo_data`, `video_data`, `text_data` or `template_data`.
+* `degrees_of_freedom_spec`: Specifies the types of transformations that are enabled for the given creative.
+    * For example: specify `local_store_extension` for a high performance omnichannel ad format. (Only available for non Advantage+ catalog ads).
+* `product_set_id`: Use the same product set as in ad set creation, if you are creating Advantage+ catalog ads.
+* `recommender_settings`: Use for store-based local inventory (SBLI) ads creation. Set `product_sales_channel` to `omni`.
 
-Os anúncios omnichannel só são compatíveis com o objetivo OUTCOME\_SALES.
-
-`3858449`
-
-Os anúncios omnichannel estão disponíveis somente para identificações de contas de anúncios qualificadas. Use a identificação de uma conta qualificada ou entre em contato com seu representante da Meta para saber mais.
-
-`3858450`
-
-O conjunto de anúncios precisa do ID de um Pixel da Meta válido para anúncios omnichannel. Use um ID válido ou crie um pixel no Gerenciador de Eventos da Meta.
-
-`3858451`
-
-Os conjuntos de anúncios omnichannel precisam de um tipo de evento personalizado válido. "Purchase" é o único tipo de evento válido.
-
-`3858452`
-
-Os conjuntos de anúncios omnichannel precisam da identificação de um conjunto de dados offline válido. Use um conjunto de dados offline válido ou configure um no Gerenciador de Eventos.
-
-`3858453`
-
-Os conjuntos de anúncios omnichannel só são compatíveis com uma especificação de atribuição de cliques de 7 dias e de visualização de 1 dia.
-
-`3858454`
-
-Os conjuntos de anúncios omnichannel só são compatíveis com a meta de otimização offsite\_conversions.
-
-`3858513`
-
-Para conjuntos de dados, os campos ID do pixel e ID do conjunto de dados offline devem ser os mesmos.
-
-`3858514`
-
-O conjunto de dados deve conter um ID de conjunto de dados offline.
-
-`3858515`
-
-O conjunto de dados contém um ID de conjunto de dados offline inválido. Verifique a configuração do seu conjunto de dados unificado.
-
-[](#)
-
-## Criativo do anúncio omnichannel
-
-Para criar um novo anúncio, faça uma solicitação `POST` ao ponto de extremidade `/adcreatives` com os parâmetros a seguir:
-
--   `name`: o nome do criativo do anúncio.
-    
--   `object_story_spec`: as especificações de um criativo que incluem a identificação da Página e outro conteúdo para criar um post sem exibição na Página definido usando `link_data`, `photo_data`, `video_data`, `text_data` ou `template_data`.
-    
--   `degrees_of_freedom_spec`: especifica os tipos de transformações que são habilitadas para o criativo fornecido.
-    
-    -   Por exemplo: especifique `local_store_extension` para um formato de anúncio omnichannel de alto desempenho. Disponível somente para anúncios de catálogo que não sejam Advantage+.
-        
-    
--   `product_set_id`: utilize o mesmo conjunto de produtos usado na criação do conjunto de anúncios se estiver criando anúncios de catálogo Advantage+.
-    
--   Recommender\_settings: use para criar anúncios com SBLI. Defina `product_sales_channel` como `omni`.
-    
-
-#### Exemplo de anúncios de catálogo não Advantage+ com extensão de loja local:
+#### Example of non Advantage+ catalog ads with local store extension:
 
 ```
 curl -X POST \
@@ -409,12 +324,12 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-#### Exemplo de anúncios de catálogo Advantage+:
+#### Example for Advantage+ catalog ads:  
 
 ```
 curl -X POST \
 https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
--F 'name=My Omni Advantage+ Catalog Ad Creative'' \
+-F 'name=My Omni Advantage+ Catalog Ad Creative' \
 -F 'object_story_spec={
 "page_id":"<PAGE_ID>",
 "template_data":{
@@ -422,20 +337,20 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
 "link":"<LINK>",
 "name":"Headline {{product.price}}",
 "description": "Description {{product.description}}",
-"message": "Test {{product.name | titleize}}",  
+"message": "Test {{product.name | titleize}}",
 }
 }' \
--F 'product_set_id="&lt;PRODUCT_SET_ID&gt;"' \
+-F 'product_set_id="<PRODUCT_SET_ID>"' \
 -F 'status=ACTIVE' \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-#### Exemplo de anúncios de catálogo Advantage+ com catálogo de inventário local na loja:
+#### Example for Advantage+ catalog ads with store-based local inventory catalog:
 
 ```
 curl -X POST \
 https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
--F 'name=My Omni Advantage+ Catalog Ad Creative'' \
+-F 'name=My Omni Advantage+ Catalog Ad Creative' \
 -F 'object_story_spec={
 "page_id":"<PAGE_ID>",
 "template_data":{
@@ -443,31 +358,25 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
 "link":"<LINK>",
 "name":"Headline {{product.price}}",
 "description": "Description {{product.description}}",
-"message": "Test {{product.name | titleize}}",  
+"message": "Test {{product.name | titleize}}",
 }
 }' \
--F 'product_set_id="&lt;PRODUCT_SET_ID_FROM_SBLI_CATALOG&gt;"' \
--F 'recommender_settings={"product_sales_channel": "omni"}`
+-F 'product_set_id="<PRODUCT_SET_ID_FROM_SBLI_CATALOG>"' \
+-F 'recommender_settings={"product_sales_channel": "omni"}' \
 -F 'status=ACTIVE' \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-[](#)
+## Omnichannel Ads
 
-## Anúncios omnichannel
+To create a new ad, make a `POST` request to the `/ads` endpoint with the following parameters
 
-Para criar um anúncio, faça uma solicitação `POST` ao ponto de extremidade `/ads` com os parâmetros a seguir:
+* `name`: The name of the ad.
+* `adset_id`: The ID of the ad set that the ad belongs to.
+* `creative`: The creative spec or the ID of the ad creative for the ad.
+* `status`: The status of the ad. Valid values are `ACTIVE`, `PAUSED`.
 
--   `name`: o nome do anúncio.
-    
--   `adset_id`: a identificação do conjunto ao qual o anúncio pertence.
-    
--   `creative`: a especificação ou o ID do criativo do anúncio.
-    
--   `status`: o status do anúncio. Os valores válidos são `ACTIVE` e `PAUSED`.
-    
-
-#### Exemplo:
+#### Example:
 
 ```
 curl -X POST \
@@ -479,11 +388,11 @@ https://graph.facebook.com/v20.0/act_<AD_ACCOUNT_ID>/ads \
 -F 'access_token=<ACCESS_TOKEN>'
 ```
 
-### Resposta esperada:
+### Expected response:
 
-Uma resposta bem-sucedida retornará a identificação do novo anúncio.
+A successful response will return the ID of the newly created ad.
 
-#### Exemplo:
+#### Example:
 
 ```
 {
@@ -491,60 +400,32 @@ Uma resposta bem-sucedida retornará a identificação do novo anúncio.
 }
 ```
 
-### Códigos de erro
+### Error codes
 
-Os [códigos de erro](/docs/marketing-api/reference/ad-account/ads/#error-codes-2) retornados durante a criação de anúncios omnichannel são os mesmos dos anúncios padrão.
+The error codes that may be returned when creating omnichannel ads are the same [error codes](reference/ad-account/ads.md#error-codes-2) as in regular ads.
 
-### Subcódigos de erro
+### Error subcodes
 
-Os códigos de erro a seguir podem ser retornados ao criar uma campanha:
+The following error codes may be returned when creating a campaign:
 
-Subcódigo
+| Subcode | Description |
+| --- | --- |
+| `3858455` | Omnichannel ads don't support flexible formats for ad creative. Instead use single image or video, collection, or carousel formats. |
+| `3858456` | Omnichannel ads don't support using ad creative from an existing post or creative hub mockup. |
 
-Descrição
+## Other resources
 
-`3858455`
-
-Os anúncios omnichannel não são compatíveis com formatos flexíveis de criativos do anúncio. Por isso, use formatos de mídia única, como imagem ou vídeo, além de coleções ou carrosséis.
-
-`3858456`
-
-Os anúncios omnichannel não são compatíveis com o uso de criativos de posts existentes nem de modelos da Central de Criativos.
-
-[](#)
-
-## Outros recursos
-
--   [Visão geral da Graph API do Facebook da Meta](/docs/graph-api/overview)
-    
--   [Autorização](/docs/marketing-api/get-started/authorization#permissions-and-features)
-    
--   Referência da API
-    
-    -   [Ad Account, Ad Campaigns](/docs/marketing-api/reference/ad-account/campaigns/#Creating)
-        
-    -   [Ad Account Adsets](/docs/marketing-api/reference/ad-account/adsets/#Creating)
-        
-    -   [Ad Account Ads](/docs/marketing-api/reference/ad-account/ads/#Creating)
-        
-    -   [Criativo do anúncio](/docs/marketing-api/reference/ad-creative)
-        
-    
--   [Criativo do anúncio](/docs/marketing-api/creative)
-    
--   Evento de rastreamento de conversões offline e no site
-    
-    -   [Guia de configuração técnica omni: boas práticas e requisitos](/docs/marketing-apis/guides/omni-optimal-setup-guide)
-        
-    
--   Recursos em destaque
-    
-    -   [Ad Creative Features Spec](/docs/marketing-api/reference/ad-creative-features-spec/)
-        
-    -   [Introdução aos anúncios de catálogo Advantage+](/docs/marketing-api/advantage-catalog-ads/get-started)
-        
-    -   [Campanhas de compras Advantage+](/docs/marketing-api/advantage-shopping-campaigns/)
-        
-    
-
-[](#)
+* [Graph API Overview](https://developers.facebook.com/docs/graph-api/overview)
+* [Ad Permissions and Access](get-started/authorization.md#permissions-and-features)
+* API Reference
+    * [Ad Campaign Creation](reference/ad-account/campaigns.md#Creating)
+    * [Ad Set Creation](reference/ad-account/adsets.md#Creating)
+    * [Ad Creation](reference/ad-account/ads.md#Creating)
+    * [Ad Creative](reference/ad-creative.md)
+* [Ad Creative: Marketing API](creative.md)
+* Website and Offline Conversion Tracking Event
+    * [Omni Setup Guide](best-practices/omni-optimal-setup-guide.md)
+* Highlight Features
+    * [Local store extension setup under Advantage+ Creative](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-creative-features-spec)
+    * [Advantage+ Catalog Ads](advantage-catalog-ads/get-started.md)
+    * [Advantage+ Shopping Campaign API: Marketing API](advantage-shopping-campaigns.md)

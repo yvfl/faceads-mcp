@@ -1,235 +1,85 @@
 ---
-title: "Anúncios em vários idiomas - API de Marketing"
-source: "https://developers.facebook.com/docs/marketing-api/multi-language-ads"
-scraped_at: "2026-02-01T14:22:01.935Z"
+title: "Multi-Language Ads"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/multi-language-ads"
+scraped_at: "2026-09-12T17:42:28.351Z"
 ---
 
-# Anúncios em vários idiomas
+# Multi-Language Ads
 
-Personalize diferentes partes do criativo do anúncio, como a imagem, o vídeo, o texto e o corpo de um anúncio, para interagir com os falantes de idiomas diferentes. O Facebook otimiza seu anúncio para mostrar a versão correta do idioma às pessoas certas.
 
-Isso ajuda você a configurar facilmente um anúncio em vários idiomas e veicular a versão de idioma mais relevante do seu anúncio para um usuário ao mesmo tempo que mantém um direcionamento amplo do anúncio. Isso permite que você tenha um conteúdo personalizado com base no idioma do usuário e, ao mesmo tempo, mantenha anúncios com melhor custo-benefício.
 
-Para obter informações gerais sobre esse recurso, consulte [Central de Ajuda para Anúncios, Anuncie para um público multilíngue](https://www.facebook.com/help/1852644738394400?locale=en_US). Consulte os [objetivos de campanha de anúncios](/docs/marketing-api/asset-customization-rules#campaign) com suporte.
+Customize different parts of ad creative such as the image, video, text, and body of an ad to reach speakers of different languages. Facebook optimizes your ad to show the right language version to the right people.
 
-A opção de anúncios em vários idiomas é uma das nossas três APIs que usam [regras de personalização de ativos](/docs/marketing-api/asset-customization-rules).
+This helps you set up an ad in multiple languages and deliver the most relevant language version in your ad to a viewer while retaining a broad targeting for the ad. This enables you to have personalized content based on a viewer's spoken language while maintaining cost-efficient ads.
 
-## Começar
+For general information on this feature, see [Ads Help Center, Advertise to a multilingual audience](https://www.facebook.com/help/1852644738394400?locale=en_US). See supported [ad campaign objectives](ad-creative/asset-feed-spec/asset-customization-rules.md#campaign).
 
-Antes de começar, confira as [restrições](#limits) para esse produto. Se o seu caso de uso atender às nossas especificações, prossiga para as seguintes etapas:
+Multi-Language Ads is one of our three APIs that use [asset customization rules](ad-creative/asset-feed-spec/asset-customization-rules.md).
 
--   Etapa 1: [Criar uma campanha de anúncios e um conjunto de anúncios](/docs/marketing-api/asset-customization-rules#campaign)
-    
--   Etapa 2: [Fornecer o criativo por meio de `asset_feed_spec`](#asset) — consulte também os [Idiomas disponíveis](#lang).
-    
--   Etapa 3: [Criar um anúncio com `asset_feed_spec` em `creative_spec`](#ad_asset)
-    
--   Etapa 4 (opcional): [Ver prévia do seu anúncio](#preview)
-    
+## Get started
 
-Se você não tiver recursos para traduzir seu anúncio manualmente, confira nosso [serviço de tradução automática](#auto).
+Before you get started, check [restrictions](#limits) for this product. If your use case meets our specifications, move on to the following steps:
 
-[](#)
+* Step 1: [Create an ad campaign and ad set](ad-creative/asset-feed-spec/asset-customization-rules.md#campaign)
+* Step 2: [Provide creative via `asset_feed_spec`](#asset) — see also [Available Languages](#lang).
+* Step 3: [Create an ad with `asset_feed_spec` in `creative_spec`](#create)
+* Optional Step 4: [Preview your ad](#preview)
 
-## Etapa 2: Fornecer o criativo por meio de `asset_feed_spec`
+If you do not have the resources to manually translate your ad, check out our [automatic translation service](#auto).
 
-Criativos de anúncios em vários idiomas são especificados usando `asset_feed_spec`s. Um feed de ativos é uma coleção de diferentes elementos de criativo, como imagens, títulos, corpos e assim por diante. Crie um `asset_feed_spec` em [`/adcreative`](/docs/marketing-api/reference/ad-creative).
+## Step 2: Provide creative via `asset_feed_spec` {#asset}
 
-Para criar um `asset_feed_spec`, forneça uma matriz de ativos para cada idioma. Adicione um rótulo para marcar cada ativo para identificar o idioma a que cada um pertence. O Facebook usa os rótulos em `asset_customization_rules` para agrupar ativos por idioma. Forneça **pelo menos um ativo por tipo**.
+Specify Multi-Language Ads creatives using `asset_feed_spec`s. An asset feed is a collection of different creative elements, such as image, titles, bodies, and so on. You create an `asset_feed_spec` at [`/adcreative`](reference/ad-creative.md).
 
-### Parâmetros disponíveis
+To create an `asset_feed_spec`, provide an array of assets for each different language. Add a label to tag each asset to identify the language the asset belongs to. Facebook uses the labels in `asset_customization_rules` to group assets together by language. You should provide **at least one asset per asset type**.
 
-Os parâmetros a serem fornecidos no `asset_feed_spec` incluem:
+### Available parameters
 
-Nome da propriedade
+Parameters to provide in `asset_feed_spec` include:
 
-Descrição
+| Property Name | Description |
+| --- | --- |
+| `images`  <br><br>type: array | **Required for `SINGLE_IMAGE` ad format. Provide `url` or `hash`.**<br><br>Images as `url` or `hash`. You should provide images which are in the [ad account's image library](reference/ad-image.md).<br><br>Provide this field as an array of `{"url": "<IMAGE_URL>", "hash": "<IMAGE_HASH>", "url_tags": "<TAG>", "adlabels": [{name: "<LABEL>"}]}`. |
+| `videos`  <br><br>type: array | **Required for `SINGLE_VIDEO` ad format.**<br><br>Array of `video_ids`. Videos should be in the [ad account's video library](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advideo).<br><br>Provide this field as an array of `{"video_id": "<VIDEO_ID>","thumbnail_url": "{<THUMBNAIL_URL>}", "url_tags": "{<TAG>}", "adlabels": [{"name": "<LABEL>"}]}`. |
+| `bodies`  <br><br>type: array | **Required, but `url_tags` are optional.**<br><br>Array of bodies containing primary message of ad.<br><br>Provide this field as an array of `{"text": "<BODY_TEXT>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`. |
+| `titles`  <br><br>type: array | **Required, but `url_tags` are optional.**<br><br>Array of titles. A short headline in the ad, generally shown next to a link, image, or video.<br><br>Provide this field as an array of `{"text": "<TITLE>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`. |
+| `descriptions`  <br><br>type: array | **Required, but `url_tags` are optional.**<br><br>Array of secondary description text, displayed less prominently than bodies or titles.<br><br>Provide this field as an array of `{"text": "<DESCRIPTION>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`. Use an empty string with a single space for blank description. |
+| `link_urls`  <br><br>type: array | **Required, but `display_url` and `deeplink_url` are optional.**<br><br>Array of link URLs.<br><br>Provide this field as an array of `{"website_url": "<URL>", "adlabels": [{"name": "<LABEL>"}], "deeplink_url": "<DEEPLINK>", "display_url": "<URL>"}`. |
+| `call_to_action_types`  <br><br>type: array | **Required.**<br><br>Array of call-to-action-type values.<br><br>Provide this field as an array of supported call to actions: `["<CALL_TO_ACTION>"]`. |
+| `ad_formats` | **Required.**<br><br>Array of Facebook ad formats you want to create the ads in. Supported formats are: `SINGLE_IMAGE`, `SINGLE_VIDEO`.<br><br>Provide this field as an array of supported ad formats: `["{<AD_FORMAT>}"]`. |
+| `asset_customization_rules`  <br><br>type: see table below under [Asset Customization Rules](#custom) | **Required.**<br><br>Array of asset customization rules. |
 
-`images`
+### Asset customization rules {#custom}
 
-tipo: matriz
+Define the assets that appear together for viewers who speak a particular language. Each rule has a `customization_spec` which defines the locales of people who view these assets during ad delivery.
 
-**Obrigatório para o formato de anúncio `SINGLE_IMAGE`. Forneça `url` ou `hash`.**
+Provide exactly one *default rule*. This rule must include the assets that Facebook displays if someone's preferred language does not match any locales specified in the asset feed. This helps prevent under-delivery of your ads.
 
-Imagens como `url` ou `hash`. Forneça imagens que estejam na [biblioteca de imagens da conta de anúncios](/docs/marketing-api/reference/ad-image).
+| Property Name | Description |
+| --- | --- |
+| `customization_spec`  <br><br>type: `{"locales": [<LOCALE1>, <LOCALE2>]}` | **Required.**<br><br>Define the locales where the assets in this rule should deliver. For supported locales, see [Available Languages](#lang). |
+| `image_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required for `SINGLE_IMAGE` ad format.**<br><br>Label attached to one of the image assets in the asset feed. |
+| `video_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required for `SINGLE_VIDEO` ad format.**<br><br>Label attached to one of the video assets in the asset feed. |
+| `body_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required.**<br><br>Label attached to one of the body assets in the asset feed. |
+| `title_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required.**<br><br>Label attached to one of the title assets in the asset feed. |
+| `description_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required.**<br><br>Label attached to one of the description assets in the asset feed. |
+| `link_url_label`  <br><br>type: `{"name": "<LABEL>"}` | **Required.**<br><br>Label attached to one of the `link_url` assets in the asset feed. |
+| `is_default`  <br><br>type: boolean | **Required.**<br><br>Boolean flag to identify the default rule. You should set exactly one rule with `is_default` flag as `true`. |
 
-  
+### Available languages {#lang}
 
-Forneça esse campo como uma matriz de `{"url": "<IMAGE_URL>", "hash": "<IMAGE_HASH>", "url_tags": "<TAG>", "adlabels": [{name: "<LABEL>"}]}`.
-
-`videos`
-
-tipo: matriz
-
-**Obrigatório para o formato de anúncio `SINGLE_VIDEO`.**
-
-Matriz de `video_ids`. Os vídeos devem estar na [biblioteca de vídeos da conta de anúncios](/docs/marketing-api/advideo).
-
-  
-
-Forneça esse campo como uma matriz de `{"video_id": "<VIDEO_ID>","thumbnail_url": "{<THUMBNAIL_URL>}", "url_tags": "{<TAG>}", "adlabels": [{"name": "<LABEL>"}]}`.
-
-`bodies`
-
-tipo: matriz
-
-**Obrigatório, mas `url_tags` são opcionais.**
-
-Matriz de corpos contendo a mensagem principal do anúncio.
-
-  
-
-Forneça esse campo como uma matriz de `{"text": "<BODY_TEXT>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`.
-
-`titles`
-
-tipo: matriz
-
-**Obrigatório, mas `url_tags` são opcionais.**
-
-Matriz de títulos. Um breve cabeçalho no anúncio, geralmente exibido ao lado de um link, uma imagem ou um vídeo.
-
-  
-
-Forneça esse campo como uma matriz de `{"text": "<TITLE>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`.
-
-`descriptions`
-
-tipo: matriz
-
-**Obrigatório, mas `url_tags` são opcionais.**
-
-Matriz de texto descritivo secundário, exibido com menos destaque do que os corpos ou os títulos.
-
-  
-
-Forneça esse campo como uma matriz de `{"text": "<DESCRIPTION>", "url_tags": "<TAG>", "adlabels": [{"name": "<LABEL>"}]}`. Use uma string vazia com espaço único para a descrição em branco.
-
-`link_urls`
-
-tipo: matriz
-
-**Obrigatório, mas `display_url` e `deeplink_url` são opcionais.**
-
-Matriz de URLs de links.
-
-  
-
-Forneça esse campo como uma matriz de `{"website_url": "<URL>", "adlabels": [{"name": "<LABEL>"}], "deeplink_url": "<DEEPLINK>", "display_url": "<URL>"}`.
-
-`call_to_action_types`
-
-tipo: matriz
-
-**Obrigatório.**
-
-Matriz de valores call-to-action-type.
-
-  
-
-Forneça esse campo como uma matriz de chamadas para ação aceitas: `["<CALL_TO_ACTION>"]`.
-
-`ad_formats`
-
-**Obrigatório.**
-
-Matriz de formatos de anúncio do Facebook nos quais você quer criar os anúncios. Os formatos aceitos são: `SINGLE_IMAGE`, `SINGLE_VIDEO`.
-
-  
-
-Forneça esse campo como uma matriz de formatos de anúncio aceitos: `["{<AD_FORMAT>}"]`.
-
-`asset_customization_rules`
-
-Tipo: veja a tabela abaixo em [Regras de personalização de ativo](#custom)
-
-**Obrigatório.**
-
-Matriz de regras de personalização de ativo.
-
-### Regras de personalização de ativo
-
-Defina os ativos que aparecem juntos para os visualizadores que falam um determinado idioma. Cada regra tem um `customization_spec`, que define as localidades das pessoas que visualizarem esses ativos durante a veiculação de anúncio.
-
-Forneça exatamente uma _regra padrão_. Essa regra deve incluir os ativos que o Facebook exibe se o idioma preferencial de um usuário não corresponder a nenhuma localidade especificada no feed de ativos. Isso ajuda a evitar a veiculação insuficiente dos seus anúncios.
-
-Nome da propriedade
-
-Descrição
-
-`customization_spec`
-
-Tipo: `{"locales": [<LOCALE1>, <LOCALE2>]}`
-
-**Obrigatório.**
-
-Defina as localidades onde os ativos desta regra devem ser veiculados. Para obter as localidades aceitas, consulte [Idiomas disponíveis](#available).
-
-`image_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório para o formato de anúncio `SINGLE_IMAGE`.**
-
-O rótulo anexado a um dos ativos de imagem no feed de ativos.
-
-`video_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório para o formato de anúncio `SINGLE_VIDEO`.**
-
-O rótulo anexado a um dos ativos de vídeo no feed de ativos.
-
-`body_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório.**
-
-O rótulo anexado a um dos ativos de corpo no feed de ativos.
-
-`title_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório.**
-
-O rótulo anexado a um dos ativos de título no feed de ativos.
-
-`description_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório.**
-
-O rótulo anexado a um dos ativos de descrição no feed de ativos.
-
-`link_url_label`
-
-tipo: `{"name": "<LABEL>"}`
-
-**Obrigatório.**
-
-O rótulo anexado a um dos ativos `link_url` no feed de ativos.
-
-`is_default`
-
-tipo: booliano
-
-**Obrigatório.**
-
-Sinalizador booliano para identificar a regra padrão. Defina exatamente uma regra com a sinalização `is_default` como `true`.
-
-### Idiomas disponíveis
-
-As localidades fornecidas em `customization_spec` devem ser IDs de localização com suporte no direcionamento de anúncios. Consulte [Direcionamento e posicionamento, Localidades](/docs/marketing-api/targeting-specs#additional). Você pode pesquisar um idioma específico usando o ponto de extremidade `/search`. Use o parâmetro `q` para pesquisar o nome de um idioma específico. Deixe esse parâmetro em branco para obter a lista de todos os idiomas compatíveis:
+The locales you provide in `customization_spec` must be locale IDs supported in ads targeting. See [Targeting and Placement, Locales](audiences/reference/advanced-targeting.md#additional). You can search for specific language using the `/search` endpoint. Use the `q` parameter to search for a specific language name. Leave this parameter blank to get the list of all supported languages:
 
 ```
-v24.0
+curl -G \
+  -d "type=adlocale" \
+  -d "q=en" \
+  -d "limit=2" \
+  -d "access_token=<ACCESS_TOKEN>" \
+  https://graph.facebook.com/v25.0/search
 ```
 
-Em caso de sucesso, você terá uma lista de idiomas:
+On success you get a list of languages:
 
 ```
 {
@@ -252,309 +102,290 @@ Em caso de sucesso, você terá uma lista de idiomas:
 }
 ```
 
-Você deve usar as chaves nos resultados dessa pesquisa como localidades nas regras de personalização de ativos. Para obter mais informações, consulte [Pesquisa de direcionamento](/docs/marketing-api/targeting-search).
+You should use the keys in these search results as locales in your asset customization rules. For more information, see [Targeting Search](audiences/reference/targeting-search.md).
 
-[](#)
+## Step 3: Create ads using asset feed specs {#create}
 
-## Etapa 3: Criar anúncios usando especificações de feed de ativo
-
-Você pode criar um feed de ativos usando o campo `asset_feed_spec` em `POST ad_account_ID/adcreatives`:
+You can create an asset feed using the `asset_feed_spec` field in `POST ad_account_ID/adcreatives`:
 
 ```
-v24.0
+curl \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_user_id": "<IG_USER_ID>",
+     }' \
+  -F 'asset_feed_spec={
+       "ad_formats": ["SINGLE_IMAGE"],
+       "bodies": [
+         {
+           "text": "Try our delicious guacamole recipe!",
+           "adlabels": [{"name": "english"}],
+         },
+         {
+           "text": "Essayez notre délicieuse recette de guacamole!",
+           "adlabels": [{"name": "french"}],
+         },
+       ],
+       "titles": [
+         {
+           "text": "Jaspers Market",
+           "adlabels": [{"name": "english"}],
+         },
+         {
+           "text": "Jaspers Market",
+           "adlabels": [{"name": "french"}],
+         },
+       ],
+       "descriptions": [
+         {
+           "text": "The best avocados!",
+           "adlabels": [{"name": "english"}],
+         },
+         {
+           "text": "Les meilleurs avocats!",
+           "adlabels": [{"name": "french"}],
+         },
+       ],
+       "link_urls": [
+         {
+           "website_url": "www.jaspersmarket.com/en",
+           "adlabels": [{"name": "english"}],
+         },
+         {
+           "website_url": "www.jaspersmarket.com/fr",
+           "adlabels": [{"name": "french"}],
+         },
+       ],
+       "images": [
+         {
+           "hash": "<IMAGE_HASH>",
+         },
+       ],
+       "call_to_action_types": ["SHOP_NOW"],
+       "asset_customization_rules": [
+         {
+           "customization_spec": {
+             "locales": [9,44],
+           },
+           "title_label": {"name": "french"},
+           "body_label": {"name": "french"},
+           "description_label": {"name": "french"},
+           "link_url_label": {"name": "french"},
+         },
+         {
+             "is_default": true,
+           "customization_spec": {
+             "locales": [24]
+           },
+           "title_label": {"name": "english"},
+           "body_label": {"name": "english"},
+           "description_label": {"name": "english"},
+           "link_url_label": {"name": "english"},
+         },
+       ]
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
 ```
 
-Em caso de sucesso, você recebe o ID do criativo do anúncio:
+On success, you get the ID for the ad creative:
 
 ```
 {"id":"238474593777777"}
 ```
 
-Se o seu `asset_feed_spec` atender às [restrições](#limits) abaixo, você receberá um erro.
+If your `asset_feed_spec` does not meet the [restrictions](#limits) below, you see an error.
 
-Para criar um anúncio com esse ID de criativo do anúncio, chame `POST act_AD_ACCOUNT_ID/ads`. Como alternativa, para exibir idiomas diferentes no seu anúncio, forneça `asset_feed_spec` e `object_story_spec` no parâmetro `creative` do anúncio.
+To create an ad with this ad creative ID, call `POST act_AD_ACCOUNT_ID/ads`. Alternatively, to display different languages in your ad, provide the `asset_feed_spec` and `object_story_spec` in the `creative` parameter for the ad.
 
-Para verificar o novo `asset_feed_spec`, chame `GET` no ID do anúncio ou no ID do criativo do anúncio:
-
-```
-v24.0
-```
-
-[](#)
-
-## Etapa 4 (opcional): Ver prévia do seu anúncio
-
-Veja uma prévia das diferentes versões de idiomas do anúncio usando o ponto de extremidade [`generatepreview`](/docs/marketing-api/generatepreview/). Adicione um campo `dynamic_asset_label` com um `adlabel` em uma regra para visualizar uma versão de idioma específico.
-
-Por exemplo, para ver uma prévia da versão em francês do criativo acima:
+To verify the new `asset_feed_spec`, you call `GET` on the ad ID or the ad creative ID:
 
 ```
-v24.0
+curl -G \
+-d 'fields=object_story_spec,asset_feed_spec' \
+-d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/<CREATIVE_ID>
 ```
 
-[](#)
+## Optional step 4: Preview your ad {#preview}
 
-## Traduções automáticas
+Preview the different language versions of your ad using the [`generatepreview`](generatepreview.md) endpoint. Add a `dynamic_asset_label` field with an `adlabel` in a rule to view a specific language version.
 
-Você pode usar nosso serviço de tradução automática se não tiver os recursos para traduzir manualmente seu anúncio. Esse recurso traduz sua cópia do anúncio padrão para idiomas adicionais para que você possa alcançar um público multilíngue.
-
-A origem para a tradução automática pode ser encontrada nos ativos de texto especificados pela regra de personalização de ativo padrão. Cópias de anúncios traduzidas automaticamente são rotuladas como "Traduzida automaticamente".
-
-Para criar uma versão traduzida automaticamente da sua cópia do anúncio, adicione `autotranslate` a `asset_feed_spec`. Em seguida, especifique os idiomas para os quais deseja que sua cópia seja traduzida. Veja o exemplo:
+For example, to preview the French version of the above creative:
 
 ```
-v24.0
+curl -G \
+  --data-urlencode 'creative={
+    "object_story_spec": {
+      "page_id": "<PAGE_ID>"
+    },
+    "asset_feed_spec": {
+      ...
+    }
+  }' \
+  -d 'ad_format=DESKTOP_FEED_STANDARD' \
+  -d 'dynamic_asset_label=french'
+  -d 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/generatepreviews
 ```
 
-É possível revisar os textos traduzidos automaticamente com uma chamada do campo `asset_feed_spec` no criativo.
-
-**Quaisquer edições nas cópias traduzidas automaticamente nas especificações serão descartadas se o mesmo idioma for especificado no campo `autotranslate`. Essas edições serão substituídas por novas traduções da cópia do anúncio padrão. Se você realmente precisar das edições, remova o idioma do campo `autotranslate`.**
-
-#### `link_urls`
-
-Você pode adicionar um URL de link personalizado à versão do anúncio traduzida automaticamente.
-
-**Para fazer isso, adicione um URL `language-specific` ao campo `link_urls` juntamente com um `adlabel` e adicione uma nova regra em `asset_customization_rules` com os códigos de localidade associados e o `link_url_label` para o idioma em questão.**
-
-[](#)
-
-## Restrições
-
-Veja a seguir as restrições e os limites no feed de ativos.
-
-### Formatos de anúncios
-
--   Somente um formato do anúncio por `asset_feed_spec`
-    
--   Para o formato `SINGLE_IMAGE`, você deve fornecer pelo menos uma imagem.
-    
--   Para o formato `SINGLE_VIDEO`, você deve fornecer pelo menos um vídeo
-    
-
-### Ativos, geral
-
--   Você pode fornecer no máximo 49 ativos para cada tipo, exceto `call_to_action_types`.
-    
--   Você deve fornecer exatamente um ativo `call_to_action_type` para todos os objetivos.
-    
-
-### Ativos de texto
-
--   Você deve fornecer pelo menos um ativo de texto, como `title`s, corpos, `description`s e `link_urls` para cada idioma no feed de ativos.
-    
--   Todos os ativos de texto devem ter o campo `adlabels`.
-    
--   Tamanho máximo: 255 caracteres para o título, 4.096 caracteres para o corpo e 10.000 caracteres para a descrição.
-    
-
-### Ativos de imagem e vídeo
-
--   Para obter os tamanhos de imagem recomendados por posicionamento e objetivo, consulte o [Guia de anúncios](https://www.facebook.com/business/ads-guide/image/facebook-feed/traffic).
-    
--   Você pode usar até um ativo de imagem ou vídeo sem um `adlabel`. Usamos essa imagem ou esse vídeo para todas as versões do idioma.
-    
--   Se você fornecer vídeos ou imagens adicionais, deverá incluir `adlabel`s e fornecer esses rótulos na sua regra de personalização de ativos.
-    
-
-### Ativos de URL de link
-
--   Se você fornecer `url_tags`, nós os anexaremos ao `link_url` como parâmetros para cada ativo no anúncio.
-    
--   Se você usar o objetivo `APP_INSTALLS`, seu `link_url` deve ser o mesmo que o `promoted_object.object_store_url` do conjunto de anúncios.
-    
-
-### Regras de personalização de ativo
-
--   Você deve fornecer uma regra de personalização de ativos para cada variante de idioma em `asset_feed_spec`.
-    
--   Forneça também uma **regra padrão**. Ela é uma regra de personalização de ativo com `is_default` definido como `true`. Ela funciona como uma regra alternativa e permite que os anúncios sejam exibidos mesmo quando a localidade de alguém não corresponde a nenhum dos idiomas em `asset_feed_spec`.
-    
-
-### [Posicionamentos](/docs/marketing-api/reference/ad-campaign-group#placement)
-
--   Anúncios em vários idiomas permitem todos os posicionamentos.
-    
-
-### [Objetivos](/docs/marketing-api/reference/ad-campaign-group#placement) e tipos de destinos disponíveis
-
--   `LINK_CLICKS` - Sites e apps, sem Messenger.
-    
--   `APP_INSTALLS` - Apps para desktop e celular.
-    
--   `CONVERSIONS` - Sites e apps, sem Messenger.
-    
--   `REACH` - Todos os tipos de destino.
-    
--   `BRAND_AWARENESS` - Todos os tipos de destino.
-    
--   `VIDEO_VIEWS` - Todos os tipos de destino.
-    
-
-### Tipos de compras aceitos
-
--   `REACH` - [Alcance e frequência](/docs/marketing-api/reachandfrequency)
-    
--   [`AUCTION`](/docs/marketing-api/cost-per-action-ads)
-    
-
-### Direções de tradução aceitas
-
-As direções de tradução a seguir são aceitas. Use o código de dialeto correspondente no campo `autotranslate`:
-
-Idioma de origem
-
-Idioma de destino da tradução
-
-Código do dialeto
-
-Inglês
-
-Espanhol
-
-`es_XX`
-
-Inglês
-
-Francês
-
-`fr_XX`
-
-Inglês
-
-Alemão
-
-`de_DE`
-
-Inglês
-
-Português
-
-`pt_XX`
-
-Inglês
-
-Italiano
-
-`it_IT`
-
-Inglês
-
-Árabe
-
-`ar_AR`
-
-Inglês
-
-Holandês
-
-`nl_XX`
-
-Inglês
-
-Malaio
-
-`ms_MY`
-
-Inglês
-
-Sueco
-
-`sv_SE`
-
-Inglês
-
-Indonésio
-
-`id_ID`
-
-Inglês
-
-Polonês
-
-`pl_PL`
-
-Inglês
-
-Hindi
-
-`hi_IN`
-
-Inglês
-
-Dinamarquês
-
-`da_DK`
-
-Inglês
-
-Turco
-
-`tr_TR`
-
-Inglês
-
-Tagalo
-
-`tl_XX`
-
-Inglês
-
-Romeno
-
-`ro_RO`
-
-Alemão
-
-Inglês
-
-`en_XX`
-
-Árabe
-
-Inglês
-
-`en_XX`
-
-Hebraico
-
-Inglês
-
-`en_XX`
-
-Espanhol
-
-Inglês
-
-`en_XX`
-
-Japonês
-
-Inglês
-
-`en_XX`
-
-Norueguês
-
-Inglês
-
-`en_XX`
-
-Francês
-
-Inglês
-
-`en_XX`
-
-Holandês
-
-Inglês
-
-`en_XX`
-
-Sueco
-
-Inglês
-
-`en_XX`
-
-[](#)
+## Automatic translations {#auto}
+
+You can use our automatic translation service, if you do not have the resources to manually translate your ad. This capability translates your default ad copy to additional languages, so you can reach a multilingual audience.
+
+The text assets specified by the default asset customization rule provide the source for the automatic translation. Meta labels automatically translated ad copies as "Automatically Translated".
+
+To create an automatically translated version of your ad copy, add `autotranslate` to `asset_feed_spec`. Then, specify the languages you would like your copy to be translated to. See example:
+
+```
+curl \
+  -F 'object_story_spec={
+       "page_id": "<PAGE_ID>",
+       "instagram_user_id": "<IG_USER_ID>",
+     }' \
+  -F 'asset_feed_spec={
+       "ad_formats": ["SINGLE_IMAGE"],
+       "autotranslate": ["fr_XX"],
+       "bodies": [
+         {
+           "text": "Try our delicious guacamole recipe!",
+           "adlabels": [{"name": "english"}],
+         }
+       ],
+       "titles": [
+         {
+           "text": "Jaspers Market",
+           "adlabels": [{"name": "english"}]
+         }
+       ],
+       "descriptions": [
+         {
+           "text": "The best avocados!",
+           "adlabels": [{"name": "english"}]
+         }
+       ],
+       "link_urls": [
+         {
+           "website_url": "www.jaspersmarket.com",
+           "adlabels": [{"name": "english"}]
+         }
+       ],
+       "images": [
+         {
+           "hash": "<IMAGE_HASH>"
+         },
+       ],
+       "call_to_action_types": ["SHOP_NOW"],
+       "optimization_type": "LANGUAGE",
+       "asset_customization_rules": [
+         {
+           "is_default": true,
+           "customization_spec": {
+             "locales": [6]
+           },
+           "title_label": {"name": "english"},
+           "body_label": {"name": "english"},
+           "description_label": {"name": "english"},
+           "link_url_label": {"name": "english"}
+         }
+       ]
+     }' \
+  -F 'access_token=<ACCESS_TOKEN>' \
+https://graph.facebook.com/v25.0/act_<AD_ACCOUNT_ID>/adcreatives
+```
+
+To review the automatically translated copies, call the `asset_feed_spec` field on the creative.  
+
+**If you specify the same language on the `autotranslate` field, your edits to the auto translated copies on the spec are dropped. Fresh translations from the default ad copy replace these edits. If you absolutely need the edits, remove the language from the `autotranslate` field.**
+
+### `link_urls`
+You can add a custom link URL to the automatically translated ad version.
+
+**To do this, add a `language-specific` URL to the `link_urls` field along with an `adlabel` and add a new rule into `asset_customization_rules` with the associated locale codes and `link_url_label` for this language.**
+
+## Restrictions {#limits}
+
+The following are restrictions and limits on your asset feed.
+
+### Ad formats
+
+* Only one ad format per `asset_feed_spec`.
+* For `SINGLE_IMAGE` format, you must provide at least one image.
+* For `SINGLE_VIDEO` format, you must provide at least one video.
+
+### Assets, general
+
+* You can provide at most 49 assets for every asset type except `call_to_action_types`.
+* You must provide exactly one `call_to_action_type` asset for all objectives.
+
+### Text assets
+
+* You must provide at least one text asset, such as `title`s, bodies, `description`s and `link_urls`, for every language version in the asset feed.
+* All text assets should have the `adlabels` field.
+* Maximum length: 255 characters for title, 4096 characters for body, and 10000 characters for description.
+
+### Image and video assets
+
+* For recommended image sizes by placement and objective, see the [Ads Guide](https://www.facebook.com/business/ads-guide/image/facebook-feed/traffic).
+* You can use up to one image or video asset without an `adlabel`. Meta uses this image or video for all the language versions.
+* If you provide additional videos or images, you must include `adlabel`s and provide these labels in your asset customization rule.
+
+### Link URL assets
+
+* If you provide `url_tags`, they are appended to the `link_url` as parameters for each asset in the ad.
+* If you use the `APP_INSTALLS` objective, your `link_url` should be the same as the ad set's `promoted_object.object_store_url`.
+
+### Asset customization rules
+
+* You should provide an asset customization rule for every language variant in `asset_feed_spec`.
+* You should provide one **default rule**. This is an asset customization rule with `is_default` set to `true`. This acts as a backup rule and enables ads to display even when someone's locale does not match any of the languages in `asset_feed_spec`.
+
+### [Placements](reference/ad-campaign-group.md#placement)
+
+* Multi-Language Ads supports all placements.
+
+### Available [objectives](reference/ad-campaign-group.md#placement) and destination types
+
+* `LINK_CLICKS` - Website and apps, no Messenger.
+* `APP_INSTALLS` - Desktop or mobile apps.
+* `CONVERSIONS` - Website and apps, no Messenger.
+* `REACH` - All destination types.
+* `BRAND_AWARENESS` - All destination types.
+* `VIDEO_VIEWS` - All destination types.
+
+### Supported buying types
+
+* `REACH` - [Reach and Frequency](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reachandfrequency)
+* [`AUCTION`](bidding/guides/cost-per-action-ads.md)
+
+### Supported translation directions
+
+The following translation directions are supported. Use the corresponding dialect code in the `autotranslate` field:
+
+| Source Language | Target Translation Language | Dialect Code |
+| --- | --- | --- |
+| English | Spanish | `es_XX` |
+| English | French | `fr_XX` |
+| English | German | `de_DE` |
+| English | Portuguese | `pt_XX` |
+| English | Italian | `it_IT` |
+| English | Arabic | `ar_AR` |
+| English | Dutch | `nl_XX` |
+| English | Malay | `ms_MY` |
+| English | Swedish | `sv_SE` |
+| English | Indonesian | `id_ID` |
+| English | Polish | `pl_PL` |
+| English | Hindi | `hi_IN` |
+| English | Danish | `da_DK` |
+| English | Turkish | `tr_TR` |
+| English | Tagalog | `tl_XX` |
+| English | Romanian | `ro_RO` |
+| German | English | `en_XX` |
+| Arabic | English | `en_XX` |
+| Hebrew | English | `en_XX` |
+| Spanish | English | `en_XX` |
+| Japanese | English | `en_XX` |
+| Norwegian | English | `en_XX` |
+| French | English | `en_XX` |
+| Dutch | English | `en_XX` |
+| Swedish | English | `en_XX` |

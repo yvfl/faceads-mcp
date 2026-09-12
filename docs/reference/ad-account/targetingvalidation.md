@@ -1,29 +1,26 @@
 ---
-title: "Graph API Referência v24.0: Ad Account Targetingvalidation"
-source: "https://developers.facebook.com/docs/marketing-api/reference/ad-account/targetingvalidation"
-scraped_at: "2026-02-01T15:43:27.314Z"
+title: "Ad Account Targetingvalidation"
+source: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/targetingvalidation"
+scraped_at: "2026-09-12T17:42:28.367Z"
 ---
-
-Versão Graph API
-
-[v24.0](#)
 
 # Ad Account Targetingvalidation
 
-[](#)
 
-## Leitura
+
+## Reading
 
 Query the ads framework for validation
 
-### Exemplo
+#### Example
 
-HTTPPHP SDKJavaScript SDKAndroid SDKiOS SDK[Graph API Explorer](/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Ftargetingvalidation&version=v24.0)
-
+### HTTP
 ```
-GET /v24.0/{ad-account-id}/targetingvalidation HTTP/1.1
+GET /v25.0/{ad-account-id}/targetingvalidation HTTP/1.1
 Host: graph.facebook.com
 ```
+
+### PHP SDK
 ```
 /* PHP SDK v5.0.0 */
 /* make the API call */
@@ -43,6 +40,8 @@ try {
 $graphNode = $response->getGraphNode();
 /* handle the result */
 ```
+
+### JavaScript SDK
 ```
 /* make the API call */
 FB.api(
@@ -54,6 +53,8 @@ FB.api(
     }
 );
 ```
+
+### Android SDK
 ```
 /* make the API call */
 new GraphRequest(
@@ -68,6 +69,8 @@ new GraphRequest(
     }
 ).executeAsync();
 ```
+
+### iOS SDK
 ```
 /* make the API call */
 FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
@@ -81,102 +84,55 @@ FBSDKGraphRequest *request = [[FBSDKGraphRequest alloc]
 }];
 ```
 
-Se quiser saber como usar a Graph API, leia nosso [guia sobre Como usar a Graph API](/docs/graph-api/using-graph-api/).
+Try it in [Graph API Explorer](https://developers.facebook.com/tools/explorer/?method=GET&path=%7Bad-account-id%7D%2Ftargetingvalidation&version=v25.0)
 
-### Parâmetros
+If you want to learn how to use the Graph API, read our [Using Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api)
 
-Parâmetro
+#### Parameters
 
-Descrição
+| Parameter | Description |
+| --- | --- |
+| `id_list`<br><br>*list<int64>* | List of IDs to validate. Supports interest and categories.<br> |
+| `is_exclusion`<br><br>*boolean* | **Default value: **`false`<br>Whether the targeting IDs can be used in exclusion.<br> |
+| `name_list`<br><br>*list<string>* | List of names to validate. Supports interest and categories.<br> |
+| `targeting_list`<br><br>*list<JSON or object-like arrays>* | List with targeting type and ID pairs<br><br><br>`type` *enum {interests, education_statuses, education_schools, education_majors, work_positions, work_employers, interested_in, relationship_statuses, college_years, family_statuses, industries, life_events, political_views, politics, behaviors, income, net_worth, home_type, home_ownership, home_value, ethnic_affinity, generation, household_composition, moms, office_type, user_adclusters}*<br><br>`id` *int64* |
 
-`id_list`
+#### Fields
 
-list<int64>
-
-List of IDs to validate. Supports interest and categories.
-
-`is_exclusion`
-
-boolean
-
-Valor padrão: `false`
-
-Whether the targeting IDs can be used in exclusion.
-
-`name_list`
-
-list<string>
-
-List of names to validate. Supports interest and categories.
-
-`targeting_list`
-
-list<JSON or object-like arrays>
-
-List with targeting type and ID pairs
-
-`type`
-
-enum {interests, education\_statuses, education\_schools, education\_majors, work\_positions, work\_employers, interested\_in, relationship\_statuses, college\_years, family\_statuses, industries, life\_events, political\_views, politics, behaviors, income, net\_worth, home\_type, home\_ownership, home\_value, ethnic\_affinity, generation, household\_composition, moms, office\_type, user\_adclusters}
-
-`id`
-
-int64
-
-### Campos
-
-A leitura desta borda retornará um resultado formatado em JSON:
+Reading from this edge will return a JSON formatted result:
 
 ```
-data
+{
+"data": [],
+"paging": {}
+}
 ```
 
-#### `data`
+##### data
 
-Uma lista de nós AdAccountTargetingUnified.
+A list of AdAccountTargetingUnified nodes.
 
-#### `paging`
+##### paging
 
-Para saber mais detalhes sobre paginação, consulte o [Guia da Graph API](/docs/graph-api/using-graph-api/#paging).
+For more details about pagination, see the [Graph API guide](https://developers.facebook.com/docs/graph-api/using-graph-api#paging).
 
-### Error Codes
+#### Error Codes
 
-Erro
+| Error Code | Description |
+| --- | --- |
+| 80004 | There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to /docs/graph-api/overview/rate-limiting#ads-management. |
+| 100 | Invalid parameter |
+| 200 | Permissions error |
+| 190 | Invalid OAuth 2.0 Access Token |
 
-Descrição
+## Creating
 
-80004
+You can't perform this operation on this endpoint.
 
-There have been too many calls to this ad-account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting#ads-management.
+## Updating
 
-100
+You can't perform this operation on this endpoint.
 
-Invalid parameter
+## Deleting
 
-200
-
-Permissions error
-
-190
-
-Invalid OAuth 2.0 Access Token
-
-[](#)
-
-## Criando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Atualizando
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
-
-## Excluindo
-
-Não é possível executar esta operação neste ponto de extremidade.
-
-[](#)
+You can't perform this operation on this endpoint.
