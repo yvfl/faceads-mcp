@@ -72,6 +72,28 @@ export const SYNONYMS: Record<string, string[]> = {
   business: ['empresa', 'negocio', 'negócio', 'business manager', 'bm'],
   account: ['conta', 'contas', 'accounts'],
   user: ['usuario', 'usuário', 'usuarios', 'usuários', 'users'],
+
+  // Mensageria e destinos de conversa
+  whatsapp: ['zap', 'wpp', 'whats', 'wa', 'wamo'],
+  messaging: ['mensagem', 'mensagens', 'conversa', 'conversas', 'messages', 'chat'],
+  messenger: ['direct', 'inbox', 'caixa de entrada'],
+  ctwa: ['click to whatsapp', 'clique para whatsapp', 'click-to-message', 'clique para mensagem'],
+
+  // Superfícies e formatos mais novos
+  threads: ['threads ads', 'thread'],
+  reel: ['reels', 'video curto', 'vídeo curto'],
+  partnership: ['parceria', 'creator', 'criador', 'influenciador', 'branded content', 'conteudo de marca', 'conteúdo de marca'],
+  testimonial: ['depoimento', 'depoimentos', 'testemunho'],
+
+  // Automação e monitoramento
+  webhook: ['webhooks', 'callback', 'notificacao', 'notificação', 'assinatura de evento'],
+  fatigue: ['fadiga', 'desgaste', 'saturacao', 'saturação'],
+  recommendation: ['recomendacao', 'recomendação', 'recomendacoes', 'recomendações', 'sugestao', 'sugestão'],
+
+  // Advantage+ e IA de criativo
+  advantage: ['advantage plus', 'advantage+', 'vantagem'],
+  genai: ['ia generativa', 'generative ai', 'geracao por ia', 'geração por ia'],
+  automation: ['automacao', 'automação', 'automatico', 'automático'],
 };
 
 /**
@@ -144,8 +166,20 @@ export function stemWord(word: string): string[] {
  * Expande query com sinônimos
  */
 export function expandQueryWithSynonyms(query: string): string[] {
-  const words = normalizeText(query).split(' ').filter(Boolean);
+  const normalizedQuery = normalizeText(query);
+  const words = normalizedQuery.split(' ').filter(Boolean);
   const expandedTerms: string[] = [...words];
+
+  // Sinônimos de mais de uma palavra ("clique para whatsapp", "branded content")
+  // não casam na varredura palavra a palavra abaixo, então são testados contra
+  // a query inteira.
+  for (const [key, synonyms] of Object.entries(SYNONYMS)) {
+    const multiWord = synonyms.map(normalizeText).filter((synonym) => synonym.includes(' '));
+    if (multiWord.some((synonym) => normalizedQuery.includes(synonym))) {
+      expandedTerms.push(normalizeText(key));
+      expandedTerms.push(...synonyms.map(normalizeText));
+    }
+  }
 
   for (const word of words) {
     // Adicionar stems

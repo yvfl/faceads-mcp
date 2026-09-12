@@ -148,6 +148,21 @@ async function main() {
       check(`search_documentation("${query}")`, hasHits, `${text.length} chars`);
     }
 
+    // ---- Sinônimos PT para as áreas novas (docs vêm em inglês) ----
+    const synonymCases = [
+      { query: 'clique para whatsapp', expect: 'click-to-whatsapp' },
+      { query: 'threads', expect: 'threads-ads' },
+      { query: 'advantage creative ia', expect: 'advantage' },
+    ];
+    for (const { query, expect } of synonymCases) {
+      const result = await client.request('tools/call', {
+        name: 'search_documentation',
+        arguments: { query, limit: 3 },
+      });
+      const text = textOf(result);
+      check(`busca PT alcança doc em inglês: "${query}" → ${expect}`, text.includes(expect));
+    }
+
     // ---- Seções ----
     const sections = await client.request('tools/call', { name: 'list_sections', arguments: {} });
     const sectionsText = textOf(sections);
