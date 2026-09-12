@@ -406,6 +406,20 @@ Com base na frequência e utilidade, estas chamadas são **candidatas prioritár
 | `GET {object_id}` (status) | Verificar effective_status | `get_object_status` |
 | `POST adcreatives` (com IG) | Complexo, muitos erros | Melhorar `create_creative` |
 
+### Áreas novas da documentação (set/2026)
+
+Seções que apareceram na documentação da Meta e ainda não têm tool dedicada. Implementar sob demanda — só vale a pena quando a gente realmente usar.
+
+| Área | O que cobre | Docs |
+|------|-------------|------|
+| Ads Webhooks | Assinar eventos de `effective_status`, fadiga de criativo, recomendações e objetos em processamento, em vez de ficar consultando em loop | `ads-webhooks/*.md` |
+| Anúncios no status do WhatsApp | Identidade (`wamo_whatsapp_identity_spec`), targeting de idade desconhecida, carrossel de 10 cards | `ads-in-whatsapp-status/*.md` |
+| Profile visit ads | Anúncios que levam ao perfil do Facebook, do Instagram ou multidestino | `ad-creative/profile-visit-ads/*.md` |
+| Product set optimization | Divisão de orçamento por conjunto de produtos e otimização de produtos promovidos | `product-set-optimization/*.md` |
+| Marketing messages | Mensagens de marketing, sucessoras das Recurring Notifications | `marketing-messages.md` |
+| Metadata tagging de criativo | Marcação de metadados para organizar e analisar criativos | `creative/metadata-tagging.md` |
+| Performance recommendations history | Histórico das recomendações de performance da conta | `overview/performance-recommendations-history-api.md` |
+
 ---
 
 ## Histórico de Atualizações
@@ -415,6 +429,7 @@ Com base na frequência e utilidade, estas chamadas são **candidatas prioritár
 | 2026-02-05 | Documento criado com base em sessão de testes do MCP |
 | 2026-02-05 | Adicionada seção completa sobre Atribuição e Janelas de Conversão |
 | 2026-02-05 | Criada tool `get_attribution_comparison` para análise comparativa |
+| 2026-09-12 | Registradas as áreas novas da documentação como candidatas a tool |
 
 ---
 

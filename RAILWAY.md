@@ -36,7 +36,7 @@ Environment variables:
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `META_ACCESS_TOKEN` | For execution tools | Meta Marketing API token. Documentation tools work without it. |
-| `META_API_VERSION` | No | Graph API version (default: `v24.0`) |
+| `META_API_VERSION` | No | Graph API version (default: `v26.0`) |
 | `MCP_BASE_URL` | Recommended | Public URL of the deployment (Railway assigns one — paste it here for OAuth callbacks) |
 | `DATABASE_URL` | Multi-tenant only | PostgreSQL connection string. Auto-injected by Railway's plugin. |
 | `MCP_ENCRYPTION_KEY` | If `DATABASE_URL` is set | 32-byte hex key for token encryption. Generate with `openssl rand -hex 32`. |

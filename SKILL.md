@@ -35,7 +35,7 @@ Configure o MCP `fb-marketing-mcp` no seu cliente:
 
 ### Variáveis de Ambiente
 - `META_ACCESS_TOKEN` - Token de acesso da API (obrigatório para execução)
-- `META_API_VERSION` - Versão da API (opcional, default: v24.0)
+- `META_API_VERSION` - Versão da API (opcional, default: v26.0)
 
 **Multi-Account:** Um token pode acessar múltiplas contas. Use `discover_ad_accounts` para listar e passe `account_id` em cada chamada.
 
@@ -229,7 +229,7 @@ IA: [Usa execute_api com:
 - **NUNCA inventar IDs de conta** - sempre usar `discover_ad_accounts` para obter IDs reais
 - **Passar `account_id` explicitamente** em cada chamada de tool que opera em nível de conta
 
-### Parâmetros Obrigatórios (v24.0+)
+### Parâmetros Obrigatórios (v24.0+, ainda valem na v26.0)
 - **Campanhas sem CBO**: Incluir `is_adset_budget_sharing_enabled` (ver diferença abaixo)
 - **Ad Sets**: Incluir `bid_strategy` (ex: `LOWEST_COST_WITHOUT_CAP`)
 - **Orçamento mínimo**: Varia por país (consulte [PLAYBOOK.md](PLAYBOOK.md) para valores específicos)
@@ -248,9 +248,9 @@ IA: [Usa execute_api com:
 - Use **ABO sem sharing** para testes A/B com controle exato
 - Use **ABO com sharing** para controle com alguma flexibilidade
 
-### Advantage+ Audience (v24.0)
+### Advantage+ Audience
 
-O parâmetro `advantage_audience` é **obrigatório** na API v24.0:
+O parâmetro `advantage_audience` é **obrigatório** desde a v24.0:
 
 | Valor | Comportamento | Restrição de Idade |
 |-------|---------------|-------------------|
@@ -264,6 +264,31 @@ O parâmetro `advantage_audience` é **obrigatório** na API v24.0:
 **Quando usar cada opção:**
 - **advantage_audience=1**: Campanhas de performance onde o Meta pode otimizar
 - **advantage_audience=0**: Testes A/B ou quando precisa controle exato de idade
+
+**Special ad category (habitação, emprego, crédito):** a v26.0 exige `advantage_audience` explícito (0 ou 1) nesses ad sets. A tool `create_adset` consulta a campanha pai e devolve erro de validação se você deixar no default.
+
+### O que saiu na v25.0 e na v26.0
+
+Mudanças que quebram chamadas que antes funcionavam. Todas já estão validadas pelas tools.
+
+| Mudança | Versão | Vale para todas as versões em |
+|---|---|---|
+| Advantage+ Shopping e Advantage+ App: criação, duplicação e update bloqueados | v25.0 | 19/05/2026 (já ativo) |
+| Placement `instagram_positions: explore` removido — a API devolve erro | v26.0 | 27/10/2026 |
+| Placement `messenger_positions: story` removido — a API descarta em silêncio | v26.0 | 27/10/2026 |
+| `poll_spec` e `interactive_components_spec` com enquete recusados | v26.0 | 27/10/2026 |
+| `applink_treatment=web_only` não pode ir em campanha site+app | v26.0 | 27/10/2026 |
+| `advantage_audience` explícito em special ad category | v26.0 | — |
+| Campos `daily_outcomes_curve`, `budget_guardrail` e `estimate_dau` removidos do delivery estimate, sem substituto | v26.0 | 27/10/2026 |
+
+Novidades que dá para usar:
+
+- **Anúncios no status do WhatsApp**: passe `wamo_whatsapp_identity_spec` em `create_creative`. Carrossel aceita até 10 cards e o posicionamento suporta otimização para conversão off-site.
+- **Insights assíncronos**: jobs que falham agora devolvem `error_code`, `error_message`, `error_subcode`, `error_user_title` e `error_user_msg`.
+
+**Prazo de versão:** a v24.0 sai do ar em 06/10/2026 e a v25.0 em 17/02/2027. O default do MCP é v26.0.
+
+**Nome do tier de acesso:** "Ads Management Standard Access" virou **Marketing API Access Tier** em 05/04/2026. "Standard Access" agora é "Limited access" e "Advanced Access" é "Full access". O limite de auto-aprovação caiu de 1.500 para 500 chamadas em 15 dias.
 
 ### Localização - NUNCA Invente Keys!
 

@@ -265,7 +265,7 @@ O parametro `advantage_audience` controla se a Meta otimiza o publico automatica
 
 Para proteger aquisicao de novos clientes, crie listas de exclusao:
 
-> **IMPORTANTE (v24.0):** Custom audience exclusions devem usar `excluded_custom_audiences` no nivel RAIZ do ad set.
+> **IMPORTANTE (desde a v24.0):** Custom audience exclusions devem usar `excluded_custom_audiences` no nivel RAIZ do ad set.
 > O campo `targeting.exclusions.custom_audiences` foi **depreciado** e retorna erro 1870221.
 
 ```
@@ -538,7 +538,7 @@ Para e-commerce, considere migrar para a estrutura Advantage+ unificada:
 }
 ```
 
-**Nota:** `AUTOMATED_SHOPPING_ADS` esta depreciado na v25.0. Use `GUIDED_CREATION` ou migre campanhas existentes com `migrate_to_advantage_plus=true`.
+**Nota:** `AUTOMATED_SHOPPING_ADS` foi alem de depreciado. Desde 19/05/2026 a Meta bloqueia criacao, duplicacao e update de Advantage+ Shopping e Advantage+ App campaigns em todas as versoes da API. Use `GUIDED_CREATION` ou migre campanhas existentes com `migrate_to_advantage_plus=true`. Detalhes em `advantage-campaigns.md`.
 
 #### Exemplo de Estrutura Completa
 

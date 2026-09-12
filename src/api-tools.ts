@@ -925,6 +925,11 @@ Exemplo correto: key 460 = São Paulo, BR
           },
         },
         platform_customizations: { type: 'object', description: 'Customizações por plataforma (imagem diferente para Instagram vs Facebook)' },
+        wamo_whatsapp_identity_spec: {
+          type: 'object',
+          description:
+            'Identidade do anúncio no status do WhatsApp. Obrigatório a partir da v26.0 quando o criativo roda nesse posicionamento.',
+        },
         creative_features_spec: {
           type: 'object',
           description: 'Advantage+ Creative / GenAI features. Cada feature aceita {"enroll_status": "OPT_IN" | "OPT_OUT"}. Internamente é envelopado em degrees_of_freedom_spec.creative_features_spec antes de chegar à API.',
@@ -1906,9 +1911,22 @@ Refs: docs/ad-creative/messaging-ads.md, docs/ad-creative/messaging-ads/click-to
         start_time: { type: 'string', description: 'ISO 8601.' },
         end_time: { type: 'string', description: 'ISO 8601.' },
         status: { type: 'string', description: 'ACTIVE | PAUSED. Default: PAUSED.' },
-        targeting: { type: 'object', description: 'Targeting (geo, age, interests).' },
+        targeting: {
+          type: 'object',
+          description:
+            'Targeting do ad set. Obrigatório — informe pelo menos geo_locations, ex: {"geo_locations": {"countries": ["BR"]}}.',
+        },
       },
-      required: ['account_id', 'campaign_id', 'name', 'destination', 'page_id', 'optimization_goal', 'billing_event'],
+      required: [
+        'account_id',
+        'campaign_id',
+        'name',
+        'destination',
+        'page_id',
+        'optimization_goal',
+        'billing_event',
+        'targeting',
+      ],
     },
   },
   {
@@ -1966,6 +1984,112 @@ Refs: docs/ad-creative/partnership-ads/ads-creation.md`,
  */
 function normalizeAccountId(accountId: string): string {
   return accountId.startsWith('act_') ? accountId : `act_${accountId}`;
+}
+
+/**
+ * Placements que a v26.0 removeu.
+ *
+ * Instagram Explore devolve erro quando pedido explicitamente; Messenger
+ * Stories é descartado em silêncio, o que entregaria menos posicionamento do
+ * que o pedido sem avisar ninguém. Os dois viram erro de validação aqui.
+ *
+ * Ref: developers.facebook.com/blog/post/2026/07/29/introducing-graph-api-v26-and-marketing-api-v26
+ * (a Meta ainda não publicou o changelog v26.0 em markdown — a página devolve 500)
+ */
+function validateV26Placements(targeting: unknown): string | null {
+  if (!targeting || typeof targeting !== 'object' || Array.isArray(targeting)) return null;
+
+  const removed: string[] = [];
+  const spec = targeting as Record<string, unknown>;
+
+  const instagram = spec.instagram_positions;
+  if (Array.isArray(instagram) && instagram.includes('explore')) {
+    removed.push(
+      '`instagram_positions: explore` — o feed da seção Explorar saiu na v26.0. ' +
+        'A API rejeita a chamada. Remova o valor e a entrega migra sozinha para os outros posicionamentos.'
+    );
+  }
+
+  const messenger = spec.messenger_positions;
+  if (Array.isArray(messenger) && messenger.includes('story')) {
+    removed.push(
+      '`messenger_positions: story` — Messenger Stories saiu na v26.0. ' +
+        'A API aceita a chamada mas descarta o valor sem avisar, então o ad set rodaria com menos posicionamento do que você pediu. ' +
+        'Vale para todas as versões a partir de 27/10/2026.'
+    );
+  }
+
+  if (removed.length === 0) return null;
+
+  return `# Erro de Validação\n\nPlacement removido na Marketing API v26.0:\n\n${removed
+    .map((item) => `- ${item}`)
+    .join('\n')}`;
+}
+
+/**
+ * Componentes de enquete, descontinuados na v26.0.
+ *
+ * `poll_spec` e `interactive_components_spec` com `type: poll` deixaram de ser
+ * aceitos na criação e na atualização de criativo. Vale para todas as versões
+ * a partir de 27/10/2026.
+ *
+ * Ref: developers.facebook.com/blog/post/2026/07/29/introducing-graph-api-v26-and-marketing-api-v26
+ * (a Meta ainda não publicou o changelog v26.0 em markdown — a página devolve 500)
+ */
+function validateV26PollComponents(objectStorySpec: unknown): string | null {
+  if (!objectStorySpec || typeof objectStorySpec !== 'object') return null;
+
+  const found = new Set<string>();
+
+  const visit = (node: unknown, depth: number): void => {
+    if (depth > 6 || !node || typeof node !== 'object') return;
+
+    if (Array.isArray(node)) {
+      for (const item of node) visit(item, depth + 1);
+      return;
+    }
+
+    for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+      if (key === 'poll_spec') {
+        found.add('`poll_spec`');
+      } else if (key === 'interactive_components_spec') {
+        found.add('`interactive_components_spec`');
+      }
+      visit(value, depth + 1);
+    }
+  };
+
+  visit(objectStorySpec, 0);
+
+  if (found.size === 0) return null;
+
+  return (
+    `# Erro de Validação\n\n` +
+    `Componente de enquete descontinuado na Marketing API v26.0: ${[...found].join(', ')}.\n\n` +
+    `A Meta parou de aceitar enquete na criação e na atualização de criativo, e o bloqueio vale para todas as versões a partir de 27/10/2026. ` +
+    `Remova o campo do \`object_story_spec\` e crie o criativo sem o componente.`
+  );
+}
+
+/**
+ * Lê as special ad categories da campanha pai.
+ * Devolve null quando não dá para consultar — nesse caso quem chama segue
+ * com o default em vez de bloquear a criação por causa de um GET que falhou.
+ */
+async function fetchSpecialAdCategories(
+  client: MetaClient,
+  campaignId: string
+): Promise<string[] | null> {
+  try {
+    const campaign = await client.getCampaign(campaignId, ['id', 'special_ad_categories']);
+    const categories = (campaign as { special_ad_categories?: unknown }).special_ad_categories;
+    if (!Array.isArray(categories)) return [];
+    return categories.filter(
+      (category): category is string => typeof category === 'string' && category !== 'NONE'
+    );
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -2772,9 +2896,37 @@ async function handleCreateAdset(
     };
   }
   
-  // Preparar targeting com targeting_automation (obrigatório na v24.0)
-  const advantageAudience = args.advantage_audience ?? 1; // Default: ativado
   const targeting = args.targeting as Record<string, unknown>;
+
+  // v26.0: placements removidos. Explore devolve erro; Messenger Stories some em silêncio.
+  const placementError = validateV26Placements(targeting);
+  if (placementError) {
+    return { content: [{ type: 'text', text: placementError }] };
+  }
+
+  // v26.0: em special ad category, advantage_audience precisa ser explícito.
+  if (args.advantage_audience === undefined) {
+    const categories = await fetchSpecialAdCategories(client, args.campaign_id);
+    if (categories && categories.length > 0) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text:
+              `# Erro de Validação\n\n` +
+              `A campanha está em special ad category (**${categories.join(', ')}**). ` +
+              `A partir da v26.0 a Meta exige que \`advantage_audience\` seja informado explicitamente (0 ou 1) nesses ad sets — não dá para deixar no default.\n\n` +
+              `- \`advantage_audience: 0\` mantém o targeting que você definiu, dentro das restrições da categoria.\n` +
+              `- \`advantage_audience: 1\` deixa a Meta ampliar o público.\n\n` +
+              `Refaça a chamada escolhendo um dos dois.`,
+          },
+        ],
+      };
+    }
+  }
+
+  // Preparar targeting com targeting_automation (obrigatório a partir da v24.0)
+  const advantageAudience = args.advantage_audience ?? 1; // Default: ativado
   
   // Injetar targeting_automation.advantage_audience se não existir
   if (!targeting.targeting_automation) {
@@ -3159,6 +3311,12 @@ async function handleCreateCreative(
     };
   }
 
+  // v26.0: componentes de enquete saíram da criação e da atualização de criativo.
+  const pollError = validateV26PollComponents(args.object_story_spec);
+  if (pollError) {
+    return { content: [{ type: 'text', text: pollError }] };
+  }
+
   // Se usar object_story_spec, validar page_id
   if (args.object_story_spec) {
     const spec = args.object_story_spec as { page_id?: string };
@@ -3182,6 +3340,7 @@ async function handleCreateCreative(
     degrees_of_freedom_spec: args.creative_features_spec
       ? { creative_features_spec: args.creative_features_spec }
       : undefined,
+    wamo_whatsapp_identity_spec: args.wamo_whatsapp_identity_spec,
     asset_feed_spec: args.asset_feed_spec,
     image_hash: args.image_hash,
     image_url: args.image_url,
@@ -4756,7 +4915,13 @@ async function handleCreateThreadsAdSet(
   args: CreateThreadsAdSetArgs
 ): Promise<{ content: Array<{ type: 'text'; text: string }> }> {
   const accountId = normalizeAccountId(args.account_id);
-  const userTargeting = args.targeting ?? {};
+  const userTargeting = (args.targeting ?? {}) as Record<string, unknown>;
+
+  // Os placements de Threads são fixos nesta tool. Se o chamador mandou os
+  // dele, avisa em vez de sobrescrever calado.
+  const overridden = ['publisher_platforms', 'instagram_positions', 'threads_positions'].filter(
+    (key) => userTargeting[key] !== undefined
+  );
 
   const targeting = {
     ...userTargeting,
@@ -4784,7 +4949,14 @@ async function handleCreateThreadsAdSet(
     content: [
       {
         type: 'text',
-        text: `# Threads Ad Set criado\n\n**ID:** ${result.id}\n**Nome:** ${args.name}\n**Placements:** instagram/stream + threads/threads_stream\n**Status:** ${args.status ?? 'PAUSED'}\n\n**Próximo passo:** criar criativo com create_creative (passe instagram_user_id e threads_user_id no object_story_spec) e depois create_ad.`,
+        text:
+          `# Threads Ad Set criado\n\n**ID:** ${result.id}\n**Nome:** ${args.name}\n**Placements:** instagram/stream + threads/threads_stream\n**Status:** ${args.status ?? 'PAUSED'}` +
+          (overridden.length > 0
+            ? `\n\n⚠️ Esta tool fixa os placements de Threads, então ${overridden
+                .map((key) => `\`${key}\``)
+                .join(', ')} que você passou foi substituído. Para placements próprios, use \`create_adset\`.`
+            : '') +
+          `\n\n**Próximo passo:** criar criativo com create_creative (passe instagram_user_id e threads_user_id no object_story_spec) e depois create_ad.`,
       },
     ],
   };
@@ -4822,6 +4994,26 @@ async function handleCreateClickToMessageAdSet(
     };
   }
 
+  // Targeting é obrigatório: um default escondido gastaria verba no país errado.
+  if (!args.targeting || Object.keys(args.targeting).length === 0) {
+    return {
+      content: [
+        {
+          type: 'text',
+          text:
+            '# Erro de Validação\n\n`targeting` é obrigatório.\n\n' +
+            'Informe pelo menos `geo_locations`, por exemplo `{"geo_locations": {"countries": ["BR"]}}`. ' +
+            'Use `search_geolocation` para achar as keys de cidade, região ou raio.',
+        },
+      ],
+    };
+  }
+
+  const placementError = validateV26Placements(args.targeting);
+  if (placementError) {
+    return { content: [{ type: 'text', text: placementError }] };
+  }
+
   const accountId = normalizeAccountId(args.account_id);
 
   const promotedObject: { page_id: string; whatsapp_phone_number?: string } = {
@@ -4841,7 +5033,7 @@ async function handleCreateClickToMessageAdSet(
     start_time: args.start_time,
     end_time: args.end_time,
     status: args.status ?? 'PAUSED',
-    targeting: args.targeting ?? { geo_locations: { countries: ['BR'] } },
+    targeting: args.targeting,
     destination_type: args.destination,
     promoted_object: promotedObject as never,
   });

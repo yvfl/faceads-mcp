@@ -45,7 +45,7 @@ Este MCP (Model Context Protocol) permite que IAs:
 | Variável | Obrigatório | Descrição |
 |----------|-------------|-----------|
 | `META_ACCESS_TOKEN` | Para execução | Token de acesso da API |
-| `META_API_VERSION` | Não | Versão da API (default: v24.0) |
+| `META_API_VERSION` | Não | Versão da API (default: v26.0) |
 
 > **Nota**: As variáveis de ambiente são necessárias apenas para as tools de execução. A consulta de documentação funciona sem configuração.
 
@@ -200,7 +200,7 @@ IA: [Usa create_campaign com objective: "OUTCOME_TRAFFIC"]
 6. create_ad
 ```
 
-> **Importante (v24.0):** Ad sets com `advantage_audience=1` (padrão) requerem `age_min=18` e `age_max=65`. Para controle rígido de idade, use `advantage_audience=0`.
+> **Importante (v26.0):** Ad sets com `advantage_audience=1` (padrão) requerem `age_min=18` e `age_max=65`. Para controle rígido de idade, use `advantage_audience=0`.
 
 ## Desenvolvimento
 
@@ -237,14 +237,17 @@ Para desenvolvimento e testes, configure o MCP para usar o código local em vez 
 
 > **Importante:** Após alterações no código TypeScript, execute `npm run build` e reinicie o MCP (Reload MCP Servers) para que as mudanças tenham efeito.
 
-### Scripts de scraping (manutenção)
+### Scripts de coleta da documentação (manutenção)
 
 ```bash
-npm run scrape          # Scraping completo
-npm run scrape:resume   # Retomar scraping
-npm run retry-errors    # Retry de erros
-npm run discover        # Descobrir URLs
+npm run discover        # ~5s  — lista as URLs a partir da árvore de navegação do site
+npm run scrape          # ~30min — baixa cada página em markdown e grava docs/
+npm run scrape:resume   # retoma a coleta e refaz só as páginas que deram erro
 ```
+
+A Meta serve a documentação em markdown quando o request manda `Accept: text/markdown`,
+então a coleta é feita com `fetch` simples — sem browser. O conteúdo vem em inglês;
+a busca do MCP tem sinônimos PT/EN para compensar.
 
 ## Estrutura do Projeto
 
@@ -261,7 +264,7 @@ npm run discover        # Descobrir URLs
 │       ├── fileLoader.ts # Carregamento de arquivos
 │       └── search.ts     # Sistema de busca
 ├── docs/                 # 656 arquivos de documentação
-├── scripts/              # Scripts de scraping
+├── scripts/              # Coleta da documentação (discover + scrape)
 ├── SKILL.md              # Skill para ClawdBots
 ├── ANDROMEDA.md           # Guia oficial Meta Andromeda (estratégia + técnico)
 └── PLAYBOOK.md            # Regras de negócio e otimização

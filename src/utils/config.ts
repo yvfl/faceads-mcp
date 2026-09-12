@@ -60,7 +60,7 @@ loadDotEnv();
  * - META_ACCESS_TOKEN: Token de acesso da API
  *
  * Variáveis opcionais:
- * - META_API_VERSION: Versão da API (default: v24.0)
+ * - META_API_VERSION: Versão da API (default: v26.0)
  */
 export function getMetaConfig(): MetaConfig | null {
   const accessToken = process.env.META_ACCESS_TOKEN;
@@ -71,7 +71,7 @@ export function getMetaConfig(): MetaConfig | null {
 
   return {
     accessToken,
-    apiVersion: process.env.META_API_VERSION || 'v24.0',
+    apiVersion: process.env.META_API_VERSION || 'v26.0',
   };
 }
 
@@ -95,7 +95,7 @@ export function getConfigurationError(): string {
   return `A API da Meta não está configurada. Configure as seguintes variáveis de ambiente:
 
 - META_ACCESS_TOKEN: Token de acesso da API (obrigatório)
-- META_API_VERSION: Versão da API (opcional, default: v24.0)
+- META_API_VERSION: Versão da API (opcional, default: v26.0)
 
 Exemplo de configuração no MCP:
 {

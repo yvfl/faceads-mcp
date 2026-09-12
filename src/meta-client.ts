@@ -117,7 +117,7 @@ export class MetaClient {
     if (authCtx) {
       this.config = {
         accessToken: authCtx.accessToken,
-        apiVersion: authCtx.apiVersion || 'v24.0',
+        apiVersion: authCtx.apiVersion || 'v26.0',
       };
       return;
     }
@@ -631,6 +631,15 @@ export class MetaClient {
     degrees_of_freedom_spec?: object;
     creative_features_spec?: object;
     platform_customizations?: object;
+    // v26.0: identidade obrigatória em anúncios no status do WhatsApp
+    wamo_whatsapp_identity_spec?: object;
+    // Partnership ads
+    object_id?: string;
+    source_instagram_media_id?: string;
+    instagram_boost_post_access_token?: string;
+    facebook_boost_post_access_token?: string;
+    facebook_branded_content?: object;
+    instagram_branded_content?: object;
   }): Promise<{ id: string }> {
     return this.post<{ id: string }>(`${accountId}/adcreatives`, params);
   }
